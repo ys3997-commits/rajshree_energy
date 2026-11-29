@@ -42,11 +42,14 @@ import { capitalizeName } from "@/lib/domain/format";
 import { joinPersonName, splitPersonName } from "@/lib/domain/personName";
 import { INDIAN_STATES_AND_UTS } from "@/lib/domain/indianStates";
 import { PeopleManager, type PeopleRow } from "./PeopleManager";
+import { MembersAccessReport } from "./MembersAccessReport";
 import type { DocumentGroup } from "@/app/(dashboard)/documents/documentEntities";
 import {
   categoryMeta,
   type CategoryId,
 } from "./optionsCategories";
+
+type PeopleTab = "directory" | "report";
 
 type Opt = { id: string; name: string };
 type PortOpt = Opt & { state: string };
@@ -109,6 +112,7 @@ export function OptionsClient({
   });
   const [peopleItems, setPeopleItems] = useState(people);
   const activeId = categoryId;
+  const [peopleTab, setPeopleTab] = useState<PeopleTab>("directory");
   const [query, setQuery] = useState("");
   const [draft, setDraft] = useState("");
   const [lastDraft, setLastDraft] = useState("");
@@ -409,10 +413,40 @@ export function OptionsClient({
         </div>
       </Modal>
 
+      {activeId === "people" && (
+        <div className="options-tabs" role="tablist" aria-label="Team Members">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={peopleTab === "directory"}
+            className={`options-tab${peopleTab === "directory" ? " options-tab-active" : ""}`}
+            onClick={() => setPeopleTab("directory")}
+          >
+            Directory
+            <span className="options-tab-count">{peopleItems.length}</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={peopleTab === "report"}
+            className={`options-tab${peopleTab === "report" ? " options-tab-active" : ""}`}
+            onClick={() => setPeopleTab("report")}
+          >
+            Members Report
+          </button>
+        </div>
+      )}
+
       <section className="options-card">
         <div className="options-card-header">
           <div>
-            {active.description ? (
+            {activeId === "people" ? (
+              <p className="options-card-desc">
+                {peopleTab === "directory"
+                  ? "Manage people, login, and page access."
+                  : "Who can use each area — and who still cannot."}
+              </p>
+            ) : active.description ? (
               <p className="options-card-desc">{active.description}</p>
             ) : null}
           </div>
@@ -429,13 +463,21 @@ export function OptionsClient({
         </div>
 
         {activeId === "people" ? (
-          <PeopleManager
-            people={peopleItems}
-            saleExecutives={items.saleExecutives}
-            documentGroups={documentGroups}
-            query={query}
-            onChange={setPeopleItems}
-          />
+          peopleTab === "directory" ? (
+            <PeopleManager
+              people={peopleItems}
+              saleExecutives={items.saleExecutives}
+              documentGroups={documentGroups}
+              query={query}
+              onChange={setPeopleItems}
+            />
+          ) : (
+            <MembersAccessReport
+              people={peopleItems}
+              documentGroups={documentGroups}
+              query={query}
+            />
+          )
         ) : (
           <>
         <form onSubmit={onAdd} className="options-toolbar">

@@ -57,9 +57,14 @@ export async function loadOptionsData(categoryId: CategoryId) {
     case "ports":
       data.ports = await listPortOptions();
       break;
-    case "saleExecutives":
-      data.saleExecutives = await listSaleExecutiveOptions();
+    case "saleExecutives": {
+      const saleExecutives = await listSaleExecutiveOptions();
+      data.saleExecutives = saleExecutives.map((row) => ({
+        id: row.id,
+        name: row.name,
+      }));
       break;
+    }
     case "cities":
       data.cities = await listCityOptions();
       break;
@@ -85,7 +90,10 @@ export async function loadOptionsData(categoryId: CategoryId) {
         ageingReportSalesExecs: row.ageingReportSalesExecs,
         customerLedgerSalesExecs: row.customerLedgerSalesExecs,
       }));
-      data.saleExecutives = saleExecutives;
+      data.saleExecutives = saleExecutives.map((row) => ({
+        id: row.id,
+        name: row.name,
+      }));
       data.documentGroups = documentGroups;
       break;
     }
