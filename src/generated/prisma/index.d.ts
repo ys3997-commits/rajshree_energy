@@ -147,6 +147,11 @@ export type Payment = $Result.DefaultSelection<Prisma.$PaymentPayload>
  */
 export type Discount = $Result.DefaultSelection<Prisma.$DiscountPayload>
 /**
+ * Model SalesCommissionPayment
+ * Commission payout to a sales executive (Report → Sales → Commission on Sales).
+ */
+export type SalesCommissionPayment = $Result.DefaultSelection<Prisma.$SalesCommissionPaymentPayload>
+/**
  * Model VegPayment
  * Money paid to an industry-customer veg contact (Report → Veg → Veg Payment).
  */
@@ -807,6 +812,16 @@ export class PrismaClient<
   get discount(): Prisma.DiscountDelegate<ExtArgs>;
 
   /**
+   * `prisma.salesCommissionPayment`: Exposes CRUD operations for the **SalesCommissionPayment** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more SalesCommissionPayments
+    * const salesCommissionPayments = await prisma.salesCommissionPayment.findMany()
+    * ```
+    */
+  get salesCommissionPayment(): Prisma.SalesCommissionPaymentDelegate<ExtArgs>;
+
+  /**
    * `prisma.vegPayment`: Exposes CRUD operations for the **VegPayment** model.
     * Example usage:
     * ```ts
@@ -1422,6 +1437,7 @@ export namespace Prisma {
     DispatchCorrection: 'DispatchCorrection',
     Payment: 'Payment',
     Discount: 'Discount',
+    SalesCommissionPayment: 'SalesCommissionPayment',
     VegPayment: 'VegPayment',
     VegDiscount: 'VegDiscount',
     Bill: 'Bill',
@@ -1452,7 +1468,7 @@ export namespace Prisma {
 
   export type TypeMap<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, ClientOptions = {}> = {
     meta: {
-      modelProps: "staff" | "transporter" | "originOption" | "qualityOption" | "portOption" | "saleExecutiveOption" | "cityOption" | "stateOption" | "sectorOption" | "dealingCompanyOption" | "indirectExpenseOption" | "governmentTaxOption" | "documentOption" | "documentEntry" | "memberDocument" | "ownerOption" | "qualityClass" | "customer" | "veg" | "vessel" | "order" | "purchaseOrder" | "dispatch" | "dispatchCorrection" | "payment" | "discount" | "vegPayment" | "vegDiscount" | "bill" | "billFile" | "investmentCompany" | "investmentOpenDue" | "investmentPeriod" | "investmentPeriodValue" | "bankAccountTypeOption" | "bankAccount" | "bankTransfer" | "bookExpense" | "taxExpense" | "savingAccountTxn" | "unallocatedReceiptTxn"
+      modelProps: "staff" | "transporter" | "originOption" | "qualityOption" | "portOption" | "saleExecutiveOption" | "cityOption" | "stateOption" | "sectorOption" | "dealingCompanyOption" | "indirectExpenseOption" | "governmentTaxOption" | "documentOption" | "documentEntry" | "memberDocument" | "ownerOption" | "qualityClass" | "customer" | "veg" | "vessel" | "order" | "purchaseOrder" | "dispatch" | "dispatchCorrection" | "payment" | "discount" | "salesCommissionPayment" | "vegPayment" | "vegDiscount" | "bill" | "billFile" | "investmentCompany" | "investmentOpenDue" | "investmentPeriod" | "investmentPeriodValue" | "bankAccountTypeOption" | "bankAccount" | "bankTransfer" | "bookExpense" | "taxExpense" | "savingAccountTxn" | "unallocatedReceiptTxn"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -3276,6 +3292,76 @@ export namespace Prisma {
           }
         }
       }
+      SalesCommissionPayment: {
+        payload: Prisma.$SalesCommissionPaymentPayload<ExtArgs>
+        fields: Prisma.SalesCommissionPaymentFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.SalesCommissionPaymentFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesCommissionPaymentPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.SalesCommissionPaymentFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesCommissionPaymentPayload>
+          }
+          findFirst: {
+            args: Prisma.SalesCommissionPaymentFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesCommissionPaymentPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.SalesCommissionPaymentFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesCommissionPaymentPayload>
+          }
+          findMany: {
+            args: Prisma.SalesCommissionPaymentFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesCommissionPaymentPayload>[]
+          }
+          create: {
+            args: Prisma.SalesCommissionPaymentCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesCommissionPaymentPayload>
+          }
+          createMany: {
+            args: Prisma.SalesCommissionPaymentCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.SalesCommissionPaymentCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesCommissionPaymentPayload>[]
+          }
+          delete: {
+            args: Prisma.SalesCommissionPaymentDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesCommissionPaymentPayload>
+          }
+          update: {
+            args: Prisma.SalesCommissionPaymentUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesCommissionPaymentPayload>
+          }
+          deleteMany: {
+            args: Prisma.SalesCommissionPaymentDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.SalesCommissionPaymentUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.SalesCommissionPaymentUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesCommissionPaymentPayload>
+          }
+          aggregate: {
+            args: Prisma.SalesCommissionPaymentAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateSalesCommissionPayment>
+          }
+          groupBy: {
+            args: Prisma.SalesCommissionPaymentGroupByArgs<ExtArgs>
+            result: $Utils.Optional<SalesCommissionPaymentGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.SalesCommissionPaymentCountArgs<ExtArgs>
+            result: $Utils.Optional<SalesCommissionPaymentCountAggregateOutputType> | number
+          }
+        }
+      }
       VegPayment: {
         payload: Prisma.$VegPaymentPayload<ExtArgs>
         fields: Prisma.VegPaymentFieldRefs
@@ -4495,6 +4581,7 @@ export namespace Prisma {
     createdDispatches: number
     createdVegPayments: number
     createdVegDiscounts: number
+    createdSalesCommissionPayments: number
     createdBankTransfers: number
     createdBookExpenses: number
     createdTaxExpenses: number
@@ -4512,6 +4599,7 @@ export namespace Prisma {
     createdDispatches?: boolean | StaffCountOutputTypeCountCreatedDispatchesArgs
     createdVegPayments?: boolean | StaffCountOutputTypeCountCreatedVegPaymentsArgs
     createdVegDiscounts?: boolean | StaffCountOutputTypeCountCreatedVegDiscountsArgs
+    createdSalesCommissionPayments?: boolean | StaffCountOutputTypeCountCreatedSalesCommissionPaymentsArgs
     createdBankTransfers?: boolean | StaffCountOutputTypeCountCreatedBankTransfersArgs
     createdBookExpenses?: boolean | StaffCountOutputTypeCountCreatedBookExpensesArgs
     createdTaxExpenses?: boolean | StaffCountOutputTypeCountCreatedTaxExpensesArgs
@@ -4585,6 +4673,13 @@ export namespace Prisma {
    */
   export type StaffCountOutputTypeCountCreatedVegDiscountsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: VegDiscountWhereInput
+  }
+
+  /**
+   * StaffCountOutputType without action
+   */
+  export type StaffCountOutputTypeCountCreatedSalesCommissionPaymentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SalesCommissionPaymentWhereInput
   }
 
   /**
@@ -5660,6 +5755,7 @@ export namespace Prisma {
     createdDispatches?: boolean | Staff$createdDispatchesArgs<ExtArgs>
     createdVegPayments?: boolean | Staff$createdVegPaymentsArgs<ExtArgs>
     createdVegDiscounts?: boolean | Staff$createdVegDiscountsArgs<ExtArgs>
+    createdSalesCommissionPayments?: boolean | Staff$createdSalesCommissionPaymentsArgs<ExtArgs>
     createdBankTransfers?: boolean | Staff$createdBankTransfersArgs<ExtArgs>
     createdBookExpenses?: boolean | Staff$createdBookExpensesArgs<ExtArgs>
     createdTaxExpenses?: boolean | Staff$createdTaxExpensesArgs<ExtArgs>
@@ -5710,6 +5806,7 @@ export namespace Prisma {
     createdDispatches?: boolean | Staff$createdDispatchesArgs<ExtArgs>
     createdVegPayments?: boolean | Staff$createdVegPaymentsArgs<ExtArgs>
     createdVegDiscounts?: boolean | Staff$createdVegDiscountsArgs<ExtArgs>
+    createdSalesCommissionPayments?: boolean | Staff$createdSalesCommissionPaymentsArgs<ExtArgs>
     createdBankTransfers?: boolean | Staff$createdBankTransfersArgs<ExtArgs>
     createdBookExpenses?: boolean | Staff$createdBookExpensesArgs<ExtArgs>
     createdTaxExpenses?: boolean | Staff$createdTaxExpensesArgs<ExtArgs>
@@ -5731,6 +5828,7 @@ export namespace Prisma {
       createdDispatches: Prisma.$DispatchPayload<ExtArgs>[]
       createdVegPayments: Prisma.$VegPaymentPayload<ExtArgs>[]
       createdVegDiscounts: Prisma.$VegDiscountPayload<ExtArgs>[]
+      createdSalesCommissionPayments: Prisma.$SalesCommissionPaymentPayload<ExtArgs>[]
       createdBankTransfers: Prisma.$BankTransferPayload<ExtArgs>[]
       createdBookExpenses: Prisma.$BookExpensePayload<ExtArgs>[]
       createdTaxExpenses: Prisma.$TaxExpensePayload<ExtArgs>[]
@@ -6148,6 +6246,7 @@ export namespace Prisma {
     createdDispatches<T extends Staff$createdDispatchesArgs<ExtArgs> = {}>(args?: Subset<T, Staff$createdDispatchesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DispatchPayload<ExtArgs>, T, "findMany"> | Null>
     createdVegPayments<T extends Staff$createdVegPaymentsArgs<ExtArgs> = {}>(args?: Subset<T, Staff$createdVegPaymentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VegPaymentPayload<ExtArgs>, T, "findMany"> | Null>
     createdVegDiscounts<T extends Staff$createdVegDiscountsArgs<ExtArgs> = {}>(args?: Subset<T, Staff$createdVegDiscountsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VegDiscountPayload<ExtArgs>, T, "findMany"> | Null>
+    createdSalesCommissionPayments<T extends Staff$createdSalesCommissionPaymentsArgs<ExtArgs> = {}>(args?: Subset<T, Staff$createdSalesCommissionPaymentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SalesCommissionPaymentPayload<ExtArgs>, T, "findMany"> | Null>
     createdBankTransfers<T extends Staff$createdBankTransfersArgs<ExtArgs> = {}>(args?: Subset<T, Staff$createdBankTransfersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BankTransferPayload<ExtArgs>, T, "findMany"> | Null>
     createdBookExpenses<T extends Staff$createdBookExpensesArgs<ExtArgs> = {}>(args?: Subset<T, Staff$createdBookExpensesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BookExpensePayload<ExtArgs>, T, "findMany"> | Null>
     createdTaxExpenses<T extends Staff$createdTaxExpensesArgs<ExtArgs> = {}>(args?: Subset<T, Staff$createdTaxExpensesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TaxExpensePayload<ExtArgs>, T, "findMany"> | Null>
@@ -6667,6 +6766,26 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: VegDiscountScalarFieldEnum | VegDiscountScalarFieldEnum[]
+  }
+
+  /**
+   * Staff.createdSalesCommissionPayments
+   */
+  export type Staff$createdSalesCommissionPaymentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesCommissionPayment
+     */
+    select?: SalesCommissionPaymentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesCommissionPaymentInclude<ExtArgs> | null
+    where?: SalesCommissionPaymentWhereInput
+    orderBy?: SalesCommissionPaymentOrderByWithRelationInput | SalesCommissionPaymentOrderByWithRelationInput[]
+    cursor?: SalesCommissionPaymentWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: SalesCommissionPaymentScalarFieldEnum | SalesCommissionPaymentScalarFieldEnum[]
   }
 
   /**
@@ -10765,13 +10884,24 @@ export namespace Prisma {
 
   export type AggregateSaleExecutiveOption = {
     _count: SaleExecutiveOptionCountAggregateOutputType | null
+    _avg: SaleExecutiveOptionAvgAggregateOutputType | null
+    _sum: SaleExecutiveOptionSumAggregateOutputType | null
     _min: SaleExecutiveOptionMinAggregateOutputType | null
     _max: SaleExecutiveOptionMaxAggregateOutputType | null
+  }
+
+  export type SaleExecutiveOptionAvgAggregateOutputType = {
+    commissionPerMt: Decimal | null
+  }
+
+  export type SaleExecutiveOptionSumAggregateOutputType = {
+    commissionPerMt: Decimal | null
   }
 
   export type SaleExecutiveOptionMinAggregateOutputType = {
     id: string | null
     name: string | null
+    commissionPerMt: Decimal | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -10779,6 +10909,7 @@ export namespace Prisma {
   export type SaleExecutiveOptionMaxAggregateOutputType = {
     id: string | null
     name: string | null
+    commissionPerMt: Decimal | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -10786,15 +10917,25 @@ export namespace Prisma {
   export type SaleExecutiveOptionCountAggregateOutputType = {
     id: number
     name: number
+    commissionPerMt: number
     createdAt: number
     updatedAt: number
     _all: number
   }
 
 
+  export type SaleExecutiveOptionAvgAggregateInputType = {
+    commissionPerMt?: true
+  }
+
+  export type SaleExecutiveOptionSumAggregateInputType = {
+    commissionPerMt?: true
+  }
+
   export type SaleExecutiveOptionMinAggregateInputType = {
     id?: true
     name?: true
+    commissionPerMt?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -10802,6 +10943,7 @@ export namespace Prisma {
   export type SaleExecutiveOptionMaxAggregateInputType = {
     id?: true
     name?: true
+    commissionPerMt?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -10809,6 +10951,7 @@ export namespace Prisma {
   export type SaleExecutiveOptionCountAggregateInputType = {
     id?: true
     name?: true
+    commissionPerMt?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -10852,6 +10995,18 @@ export namespace Prisma {
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
+     * Select which fields to average
+    **/
+    _avg?: SaleExecutiveOptionAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: SaleExecutiveOptionSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
      * Select which fields to find the minimum value
     **/
     _min?: SaleExecutiveOptionMinAggregateInputType
@@ -10882,6 +11037,8 @@ export namespace Prisma {
     take?: number
     skip?: number
     _count?: SaleExecutiveOptionCountAggregateInputType | true
+    _avg?: SaleExecutiveOptionAvgAggregateInputType
+    _sum?: SaleExecutiveOptionSumAggregateInputType
     _min?: SaleExecutiveOptionMinAggregateInputType
     _max?: SaleExecutiveOptionMaxAggregateInputType
   }
@@ -10889,9 +11046,12 @@ export namespace Prisma {
   export type SaleExecutiveOptionGroupByOutputType = {
     id: string
     name: string
+    commissionPerMt: Decimal
     createdAt: Date
     updatedAt: Date
     _count: SaleExecutiveOptionCountAggregateOutputType | null
+    _avg: SaleExecutiveOptionAvgAggregateOutputType | null
+    _sum: SaleExecutiveOptionSumAggregateOutputType | null
     _min: SaleExecutiveOptionMinAggregateOutputType | null
     _max: SaleExecutiveOptionMaxAggregateOutputType | null
   }
@@ -10913,6 +11073,7 @@ export namespace Prisma {
   export type SaleExecutiveOptionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     name?: boolean
+    commissionPerMt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }, ExtArgs["result"]["saleExecutiveOption"]>
@@ -10920,6 +11081,7 @@ export namespace Prisma {
   export type SaleExecutiveOptionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     name?: boolean
+    commissionPerMt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }, ExtArgs["result"]["saleExecutiveOption"]>
@@ -10927,6 +11089,7 @@ export namespace Prisma {
   export type SaleExecutiveOptionSelectScalar = {
     id?: boolean
     name?: boolean
+    commissionPerMt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
@@ -10938,6 +11101,10 @@ export namespace Prisma {
     scalars: $Extensions.GetPayloadResult<{
       id: string
       name: string
+      /**
+       * Commission earned per MT dispatched for this executive's customers (Rs/MT).
+       */
+      commissionPerMt: Prisma.Decimal
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["saleExecutiveOption"]>
@@ -11335,6 +11502,7 @@ export namespace Prisma {
   interface SaleExecutiveOptionFieldRefs {
     readonly id: FieldRef<"SaleExecutiveOption", 'String'>
     readonly name: FieldRef<"SaleExecutiveOption", 'String'>
+    readonly commissionPerMt: FieldRef<"SaleExecutiveOption", 'Decimal'>
     readonly createdAt: FieldRef<"SaleExecutiveOption", 'DateTime'>
     readonly updatedAt: FieldRef<"SaleExecutiveOption", 'DateTime'>
   }
@@ -32829,6 +32997,1027 @@ export namespace Prisma {
 
 
   /**
+   * Model SalesCommissionPayment
+   */
+
+  export type AggregateSalesCommissionPayment = {
+    _count: SalesCommissionPaymentCountAggregateOutputType | null
+    _avg: SalesCommissionPaymentAvgAggregateOutputType | null
+    _sum: SalesCommissionPaymentSumAggregateOutputType | null
+    _min: SalesCommissionPaymentMinAggregateOutputType | null
+    _max: SalesCommissionPaymentMaxAggregateOutputType | null
+  }
+
+  export type SalesCommissionPaymentAvgAggregateOutputType = {
+    amount: Decimal | null
+  }
+
+  export type SalesCommissionPaymentSumAggregateOutputType = {
+    amount: Decimal | null
+  }
+
+  export type SalesCommissionPaymentMinAggregateOutputType = {
+    id: string | null
+    date: Date | null
+    saleExecutive: string | null
+    amount: Decimal | null
+    remarks: string | null
+    createdByStaffId: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type SalesCommissionPaymentMaxAggregateOutputType = {
+    id: string | null
+    date: Date | null
+    saleExecutive: string | null
+    amount: Decimal | null
+    remarks: string | null
+    createdByStaffId: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type SalesCommissionPaymentCountAggregateOutputType = {
+    id: number
+    date: number
+    saleExecutive: number
+    amount: number
+    remarks: number
+    createdByStaffId: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type SalesCommissionPaymentAvgAggregateInputType = {
+    amount?: true
+  }
+
+  export type SalesCommissionPaymentSumAggregateInputType = {
+    amount?: true
+  }
+
+  export type SalesCommissionPaymentMinAggregateInputType = {
+    id?: true
+    date?: true
+    saleExecutive?: true
+    amount?: true
+    remarks?: true
+    createdByStaffId?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type SalesCommissionPaymentMaxAggregateInputType = {
+    id?: true
+    date?: true
+    saleExecutive?: true
+    amount?: true
+    remarks?: true
+    createdByStaffId?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type SalesCommissionPaymentCountAggregateInputType = {
+    id?: true
+    date?: true
+    saleExecutive?: true
+    amount?: true
+    remarks?: true
+    createdByStaffId?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type SalesCommissionPaymentAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SalesCommissionPayment to aggregate.
+     */
+    where?: SalesCommissionPaymentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SalesCommissionPayments to fetch.
+     */
+    orderBy?: SalesCommissionPaymentOrderByWithRelationInput | SalesCommissionPaymentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: SalesCommissionPaymentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SalesCommissionPayments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SalesCommissionPayments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned SalesCommissionPayments
+    **/
+    _count?: true | SalesCommissionPaymentCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: SalesCommissionPaymentAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: SalesCommissionPaymentSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: SalesCommissionPaymentMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: SalesCommissionPaymentMaxAggregateInputType
+  }
+
+  export type GetSalesCommissionPaymentAggregateType<T extends SalesCommissionPaymentAggregateArgs> = {
+        [P in keyof T & keyof AggregateSalesCommissionPayment]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateSalesCommissionPayment[P]>
+      : GetScalarType<T[P], AggregateSalesCommissionPayment[P]>
+  }
+
+
+
+
+  export type SalesCommissionPaymentGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SalesCommissionPaymentWhereInput
+    orderBy?: SalesCommissionPaymentOrderByWithAggregationInput | SalesCommissionPaymentOrderByWithAggregationInput[]
+    by: SalesCommissionPaymentScalarFieldEnum[] | SalesCommissionPaymentScalarFieldEnum
+    having?: SalesCommissionPaymentScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: SalesCommissionPaymentCountAggregateInputType | true
+    _avg?: SalesCommissionPaymentAvgAggregateInputType
+    _sum?: SalesCommissionPaymentSumAggregateInputType
+    _min?: SalesCommissionPaymentMinAggregateInputType
+    _max?: SalesCommissionPaymentMaxAggregateInputType
+  }
+
+  export type SalesCommissionPaymentGroupByOutputType = {
+    id: string
+    date: Date
+    saleExecutive: string
+    amount: Decimal
+    remarks: string
+    createdByStaffId: string | null
+    createdAt: Date
+    updatedAt: Date
+    _count: SalesCommissionPaymentCountAggregateOutputType | null
+    _avg: SalesCommissionPaymentAvgAggregateOutputType | null
+    _sum: SalesCommissionPaymentSumAggregateOutputType | null
+    _min: SalesCommissionPaymentMinAggregateOutputType | null
+    _max: SalesCommissionPaymentMaxAggregateOutputType | null
+  }
+
+  type GetSalesCommissionPaymentGroupByPayload<T extends SalesCommissionPaymentGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<SalesCommissionPaymentGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof SalesCommissionPaymentGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], SalesCommissionPaymentGroupByOutputType[P]>
+            : GetScalarType<T[P], SalesCommissionPaymentGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type SalesCommissionPaymentSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    date?: boolean
+    saleExecutive?: boolean
+    amount?: boolean
+    remarks?: boolean
+    createdByStaffId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    createdByStaff?: boolean | SalesCommissionPayment$createdByStaffArgs<ExtArgs>
+  }, ExtArgs["result"]["salesCommissionPayment"]>
+
+  export type SalesCommissionPaymentSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    date?: boolean
+    saleExecutive?: boolean
+    amount?: boolean
+    remarks?: boolean
+    createdByStaffId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    createdByStaff?: boolean | SalesCommissionPayment$createdByStaffArgs<ExtArgs>
+  }, ExtArgs["result"]["salesCommissionPayment"]>
+
+  export type SalesCommissionPaymentSelectScalar = {
+    id?: boolean
+    date?: boolean
+    saleExecutive?: boolean
+    amount?: boolean
+    remarks?: boolean
+    createdByStaffId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type SalesCommissionPaymentInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    createdByStaff?: boolean | SalesCommissionPayment$createdByStaffArgs<ExtArgs>
+  }
+  export type SalesCommissionPaymentIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    createdByStaff?: boolean | SalesCommissionPayment$createdByStaffArgs<ExtArgs>
+  }
+
+  export type $SalesCommissionPaymentPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "SalesCommissionPayment"
+    objects: {
+      createdByStaff: Prisma.$StaffPayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      date: Date
+      /**
+       * Sales executive name (matches Customer.saleExecutive / SaleExecutiveOption.name).
+       */
+      saleExecutive: string
+      amount: Prisma.Decimal
+      remarks: string
+      createdByStaffId: string | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["salesCommissionPayment"]>
+    composites: {}
+  }
+
+  type SalesCommissionPaymentGetPayload<S extends boolean | null | undefined | SalesCommissionPaymentDefaultArgs> = $Result.GetResult<Prisma.$SalesCommissionPaymentPayload, S>
+
+  type SalesCommissionPaymentCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<SalesCommissionPaymentFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: SalesCommissionPaymentCountAggregateInputType | true
+    }
+
+  export interface SalesCommissionPaymentDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['SalesCommissionPayment'], meta: { name: 'SalesCommissionPayment' } }
+    /**
+     * Find zero or one SalesCommissionPayment that matches the filter.
+     * @param {SalesCommissionPaymentFindUniqueArgs} args - Arguments to find a SalesCommissionPayment
+     * @example
+     * // Get one SalesCommissionPayment
+     * const salesCommissionPayment = await prisma.salesCommissionPayment.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends SalesCommissionPaymentFindUniqueArgs>(args: SelectSubset<T, SalesCommissionPaymentFindUniqueArgs<ExtArgs>>): Prisma__SalesCommissionPaymentClient<$Result.GetResult<Prisma.$SalesCommissionPaymentPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one SalesCommissionPayment that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {SalesCommissionPaymentFindUniqueOrThrowArgs} args - Arguments to find a SalesCommissionPayment
+     * @example
+     * // Get one SalesCommissionPayment
+     * const salesCommissionPayment = await prisma.salesCommissionPayment.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends SalesCommissionPaymentFindUniqueOrThrowArgs>(args: SelectSubset<T, SalesCommissionPaymentFindUniqueOrThrowArgs<ExtArgs>>): Prisma__SalesCommissionPaymentClient<$Result.GetResult<Prisma.$SalesCommissionPaymentPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first SalesCommissionPayment that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SalesCommissionPaymentFindFirstArgs} args - Arguments to find a SalesCommissionPayment
+     * @example
+     * // Get one SalesCommissionPayment
+     * const salesCommissionPayment = await prisma.salesCommissionPayment.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends SalesCommissionPaymentFindFirstArgs>(args?: SelectSubset<T, SalesCommissionPaymentFindFirstArgs<ExtArgs>>): Prisma__SalesCommissionPaymentClient<$Result.GetResult<Prisma.$SalesCommissionPaymentPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first SalesCommissionPayment that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SalesCommissionPaymentFindFirstOrThrowArgs} args - Arguments to find a SalesCommissionPayment
+     * @example
+     * // Get one SalesCommissionPayment
+     * const salesCommissionPayment = await prisma.salesCommissionPayment.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends SalesCommissionPaymentFindFirstOrThrowArgs>(args?: SelectSubset<T, SalesCommissionPaymentFindFirstOrThrowArgs<ExtArgs>>): Prisma__SalesCommissionPaymentClient<$Result.GetResult<Prisma.$SalesCommissionPaymentPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more SalesCommissionPayments that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SalesCommissionPaymentFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all SalesCommissionPayments
+     * const salesCommissionPayments = await prisma.salesCommissionPayment.findMany()
+     * 
+     * // Get first 10 SalesCommissionPayments
+     * const salesCommissionPayments = await prisma.salesCommissionPayment.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const salesCommissionPaymentWithIdOnly = await prisma.salesCommissionPayment.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends SalesCommissionPaymentFindManyArgs>(args?: SelectSubset<T, SalesCommissionPaymentFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SalesCommissionPaymentPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a SalesCommissionPayment.
+     * @param {SalesCommissionPaymentCreateArgs} args - Arguments to create a SalesCommissionPayment.
+     * @example
+     * // Create one SalesCommissionPayment
+     * const SalesCommissionPayment = await prisma.salesCommissionPayment.create({
+     *   data: {
+     *     // ... data to create a SalesCommissionPayment
+     *   }
+     * })
+     * 
+     */
+    create<T extends SalesCommissionPaymentCreateArgs>(args: SelectSubset<T, SalesCommissionPaymentCreateArgs<ExtArgs>>): Prisma__SalesCommissionPaymentClient<$Result.GetResult<Prisma.$SalesCommissionPaymentPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many SalesCommissionPayments.
+     * @param {SalesCommissionPaymentCreateManyArgs} args - Arguments to create many SalesCommissionPayments.
+     * @example
+     * // Create many SalesCommissionPayments
+     * const salesCommissionPayment = await prisma.salesCommissionPayment.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends SalesCommissionPaymentCreateManyArgs>(args?: SelectSubset<T, SalesCommissionPaymentCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many SalesCommissionPayments and returns the data saved in the database.
+     * @param {SalesCommissionPaymentCreateManyAndReturnArgs} args - Arguments to create many SalesCommissionPayments.
+     * @example
+     * // Create many SalesCommissionPayments
+     * const salesCommissionPayment = await prisma.salesCommissionPayment.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many SalesCommissionPayments and only return the `id`
+     * const salesCommissionPaymentWithIdOnly = await prisma.salesCommissionPayment.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends SalesCommissionPaymentCreateManyAndReturnArgs>(args?: SelectSubset<T, SalesCommissionPaymentCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SalesCommissionPaymentPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a SalesCommissionPayment.
+     * @param {SalesCommissionPaymentDeleteArgs} args - Arguments to delete one SalesCommissionPayment.
+     * @example
+     * // Delete one SalesCommissionPayment
+     * const SalesCommissionPayment = await prisma.salesCommissionPayment.delete({
+     *   where: {
+     *     // ... filter to delete one SalesCommissionPayment
+     *   }
+     * })
+     * 
+     */
+    delete<T extends SalesCommissionPaymentDeleteArgs>(args: SelectSubset<T, SalesCommissionPaymentDeleteArgs<ExtArgs>>): Prisma__SalesCommissionPaymentClient<$Result.GetResult<Prisma.$SalesCommissionPaymentPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one SalesCommissionPayment.
+     * @param {SalesCommissionPaymentUpdateArgs} args - Arguments to update one SalesCommissionPayment.
+     * @example
+     * // Update one SalesCommissionPayment
+     * const salesCommissionPayment = await prisma.salesCommissionPayment.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends SalesCommissionPaymentUpdateArgs>(args: SelectSubset<T, SalesCommissionPaymentUpdateArgs<ExtArgs>>): Prisma__SalesCommissionPaymentClient<$Result.GetResult<Prisma.$SalesCommissionPaymentPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more SalesCommissionPayments.
+     * @param {SalesCommissionPaymentDeleteManyArgs} args - Arguments to filter SalesCommissionPayments to delete.
+     * @example
+     * // Delete a few SalesCommissionPayments
+     * const { count } = await prisma.salesCommissionPayment.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends SalesCommissionPaymentDeleteManyArgs>(args?: SelectSubset<T, SalesCommissionPaymentDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SalesCommissionPayments.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SalesCommissionPaymentUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many SalesCommissionPayments
+     * const salesCommissionPayment = await prisma.salesCommissionPayment.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends SalesCommissionPaymentUpdateManyArgs>(args: SelectSubset<T, SalesCommissionPaymentUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one SalesCommissionPayment.
+     * @param {SalesCommissionPaymentUpsertArgs} args - Arguments to update or create a SalesCommissionPayment.
+     * @example
+     * // Update or create a SalesCommissionPayment
+     * const salesCommissionPayment = await prisma.salesCommissionPayment.upsert({
+     *   create: {
+     *     // ... data to create a SalesCommissionPayment
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the SalesCommissionPayment we want to update
+     *   }
+     * })
+     */
+    upsert<T extends SalesCommissionPaymentUpsertArgs>(args: SelectSubset<T, SalesCommissionPaymentUpsertArgs<ExtArgs>>): Prisma__SalesCommissionPaymentClient<$Result.GetResult<Prisma.$SalesCommissionPaymentPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of SalesCommissionPayments.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SalesCommissionPaymentCountArgs} args - Arguments to filter SalesCommissionPayments to count.
+     * @example
+     * // Count the number of SalesCommissionPayments
+     * const count = await prisma.salesCommissionPayment.count({
+     *   where: {
+     *     // ... the filter for the SalesCommissionPayments we want to count
+     *   }
+     * })
+    **/
+    count<T extends SalesCommissionPaymentCountArgs>(
+      args?: Subset<T, SalesCommissionPaymentCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], SalesCommissionPaymentCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a SalesCommissionPayment.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SalesCommissionPaymentAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends SalesCommissionPaymentAggregateArgs>(args: Subset<T, SalesCommissionPaymentAggregateArgs>): Prisma.PrismaPromise<GetSalesCommissionPaymentAggregateType<T>>
+
+    /**
+     * Group by SalesCommissionPayment.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SalesCommissionPaymentGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends SalesCommissionPaymentGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: SalesCommissionPaymentGroupByArgs['orderBy'] }
+        : { orderBy?: SalesCommissionPaymentGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, SalesCommissionPaymentGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetSalesCommissionPaymentGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the SalesCommissionPayment model
+   */
+  readonly fields: SalesCommissionPaymentFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for SalesCommissionPayment.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__SalesCommissionPaymentClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    createdByStaff<T extends SalesCommissionPayment$createdByStaffArgs<ExtArgs> = {}>(args?: Subset<T, SalesCommissionPayment$createdByStaffArgs<ExtArgs>>): Prisma__StaffClient<$Result.GetResult<Prisma.$StaffPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the SalesCommissionPayment model
+   */ 
+  interface SalesCommissionPaymentFieldRefs {
+    readonly id: FieldRef<"SalesCommissionPayment", 'String'>
+    readonly date: FieldRef<"SalesCommissionPayment", 'DateTime'>
+    readonly saleExecutive: FieldRef<"SalesCommissionPayment", 'String'>
+    readonly amount: FieldRef<"SalesCommissionPayment", 'Decimal'>
+    readonly remarks: FieldRef<"SalesCommissionPayment", 'String'>
+    readonly createdByStaffId: FieldRef<"SalesCommissionPayment", 'String'>
+    readonly createdAt: FieldRef<"SalesCommissionPayment", 'DateTime'>
+    readonly updatedAt: FieldRef<"SalesCommissionPayment", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * SalesCommissionPayment findUnique
+   */
+  export type SalesCommissionPaymentFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesCommissionPayment
+     */
+    select?: SalesCommissionPaymentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesCommissionPaymentInclude<ExtArgs> | null
+    /**
+     * Filter, which SalesCommissionPayment to fetch.
+     */
+    where: SalesCommissionPaymentWhereUniqueInput
+  }
+
+  /**
+   * SalesCommissionPayment findUniqueOrThrow
+   */
+  export type SalesCommissionPaymentFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesCommissionPayment
+     */
+    select?: SalesCommissionPaymentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesCommissionPaymentInclude<ExtArgs> | null
+    /**
+     * Filter, which SalesCommissionPayment to fetch.
+     */
+    where: SalesCommissionPaymentWhereUniqueInput
+  }
+
+  /**
+   * SalesCommissionPayment findFirst
+   */
+  export type SalesCommissionPaymentFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesCommissionPayment
+     */
+    select?: SalesCommissionPaymentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesCommissionPaymentInclude<ExtArgs> | null
+    /**
+     * Filter, which SalesCommissionPayment to fetch.
+     */
+    where?: SalesCommissionPaymentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SalesCommissionPayments to fetch.
+     */
+    orderBy?: SalesCommissionPaymentOrderByWithRelationInput | SalesCommissionPaymentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SalesCommissionPayments.
+     */
+    cursor?: SalesCommissionPaymentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SalesCommissionPayments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SalesCommissionPayments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SalesCommissionPayments.
+     */
+    distinct?: SalesCommissionPaymentScalarFieldEnum | SalesCommissionPaymentScalarFieldEnum[]
+  }
+
+  /**
+   * SalesCommissionPayment findFirstOrThrow
+   */
+  export type SalesCommissionPaymentFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesCommissionPayment
+     */
+    select?: SalesCommissionPaymentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesCommissionPaymentInclude<ExtArgs> | null
+    /**
+     * Filter, which SalesCommissionPayment to fetch.
+     */
+    where?: SalesCommissionPaymentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SalesCommissionPayments to fetch.
+     */
+    orderBy?: SalesCommissionPaymentOrderByWithRelationInput | SalesCommissionPaymentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SalesCommissionPayments.
+     */
+    cursor?: SalesCommissionPaymentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SalesCommissionPayments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SalesCommissionPayments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SalesCommissionPayments.
+     */
+    distinct?: SalesCommissionPaymentScalarFieldEnum | SalesCommissionPaymentScalarFieldEnum[]
+  }
+
+  /**
+   * SalesCommissionPayment findMany
+   */
+  export type SalesCommissionPaymentFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesCommissionPayment
+     */
+    select?: SalesCommissionPaymentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesCommissionPaymentInclude<ExtArgs> | null
+    /**
+     * Filter, which SalesCommissionPayments to fetch.
+     */
+    where?: SalesCommissionPaymentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SalesCommissionPayments to fetch.
+     */
+    orderBy?: SalesCommissionPaymentOrderByWithRelationInput | SalesCommissionPaymentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing SalesCommissionPayments.
+     */
+    cursor?: SalesCommissionPaymentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SalesCommissionPayments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SalesCommissionPayments.
+     */
+    skip?: number
+    distinct?: SalesCommissionPaymentScalarFieldEnum | SalesCommissionPaymentScalarFieldEnum[]
+  }
+
+  /**
+   * SalesCommissionPayment create
+   */
+  export type SalesCommissionPaymentCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesCommissionPayment
+     */
+    select?: SalesCommissionPaymentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesCommissionPaymentInclude<ExtArgs> | null
+    /**
+     * The data needed to create a SalesCommissionPayment.
+     */
+    data: XOR<SalesCommissionPaymentCreateInput, SalesCommissionPaymentUncheckedCreateInput>
+  }
+
+  /**
+   * SalesCommissionPayment createMany
+   */
+  export type SalesCommissionPaymentCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many SalesCommissionPayments.
+     */
+    data: SalesCommissionPaymentCreateManyInput | SalesCommissionPaymentCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * SalesCommissionPayment createManyAndReturn
+   */
+  export type SalesCommissionPaymentCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesCommissionPayment
+     */
+    select?: SalesCommissionPaymentSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many SalesCommissionPayments.
+     */
+    data: SalesCommissionPaymentCreateManyInput | SalesCommissionPaymentCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesCommissionPaymentIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * SalesCommissionPayment update
+   */
+  export type SalesCommissionPaymentUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesCommissionPayment
+     */
+    select?: SalesCommissionPaymentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesCommissionPaymentInclude<ExtArgs> | null
+    /**
+     * The data needed to update a SalesCommissionPayment.
+     */
+    data: XOR<SalesCommissionPaymentUpdateInput, SalesCommissionPaymentUncheckedUpdateInput>
+    /**
+     * Choose, which SalesCommissionPayment to update.
+     */
+    where: SalesCommissionPaymentWhereUniqueInput
+  }
+
+  /**
+   * SalesCommissionPayment updateMany
+   */
+  export type SalesCommissionPaymentUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update SalesCommissionPayments.
+     */
+    data: XOR<SalesCommissionPaymentUpdateManyMutationInput, SalesCommissionPaymentUncheckedUpdateManyInput>
+    /**
+     * Filter which SalesCommissionPayments to update
+     */
+    where?: SalesCommissionPaymentWhereInput
+  }
+
+  /**
+   * SalesCommissionPayment upsert
+   */
+  export type SalesCommissionPaymentUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesCommissionPayment
+     */
+    select?: SalesCommissionPaymentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesCommissionPaymentInclude<ExtArgs> | null
+    /**
+     * The filter to search for the SalesCommissionPayment to update in case it exists.
+     */
+    where: SalesCommissionPaymentWhereUniqueInput
+    /**
+     * In case the SalesCommissionPayment found by the `where` argument doesn't exist, create a new SalesCommissionPayment with this data.
+     */
+    create: XOR<SalesCommissionPaymentCreateInput, SalesCommissionPaymentUncheckedCreateInput>
+    /**
+     * In case the SalesCommissionPayment was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<SalesCommissionPaymentUpdateInput, SalesCommissionPaymentUncheckedUpdateInput>
+  }
+
+  /**
+   * SalesCommissionPayment delete
+   */
+  export type SalesCommissionPaymentDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesCommissionPayment
+     */
+    select?: SalesCommissionPaymentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesCommissionPaymentInclude<ExtArgs> | null
+    /**
+     * Filter which SalesCommissionPayment to delete.
+     */
+    where: SalesCommissionPaymentWhereUniqueInput
+  }
+
+  /**
+   * SalesCommissionPayment deleteMany
+   */
+  export type SalesCommissionPaymentDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SalesCommissionPayments to delete
+     */
+    where?: SalesCommissionPaymentWhereInput
+  }
+
+  /**
+   * SalesCommissionPayment.createdByStaff
+   */
+  export type SalesCommissionPayment$createdByStaffArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Staff
+     */
+    select?: StaffSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StaffInclude<ExtArgs> | null
+    where?: StaffWhereInput
+  }
+
+  /**
+   * SalesCommissionPayment without action
+   */
+  export type SalesCommissionPaymentDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesCommissionPayment
+     */
+    select?: SalesCommissionPaymentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesCommissionPaymentInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Model VegPayment
    */
 
@@ -48495,6 +49684,7 @@ export namespace Prisma {
   export const SaleExecutiveOptionScalarFieldEnum: {
     id: 'id',
     name: 'name',
+    commissionPerMt: 'commissionPerMt',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -48840,6 +50030,20 @@ export namespace Prisma {
   };
 
   export type DiscountScalarFieldEnum = (typeof DiscountScalarFieldEnum)[keyof typeof DiscountScalarFieldEnum]
+
+
+  export const SalesCommissionPaymentScalarFieldEnum: {
+    id: 'id',
+    date: 'date',
+    saleExecutive: 'saleExecutive',
+    amount: 'amount',
+    remarks: 'remarks',
+    createdByStaffId: 'createdByStaffId',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type SalesCommissionPaymentScalarFieldEnum = (typeof SalesCommissionPaymentScalarFieldEnum)[keyof typeof SalesCommissionPaymentScalarFieldEnum]
 
 
   export const VegPaymentScalarFieldEnum: {
@@ -49449,6 +50653,7 @@ export namespace Prisma {
     createdDispatches?: DispatchListRelationFilter
     createdVegPayments?: VegPaymentListRelationFilter
     createdVegDiscounts?: VegDiscountListRelationFilter
+    createdSalesCommissionPayments?: SalesCommissionPaymentListRelationFilter
     createdBankTransfers?: BankTransferListRelationFilter
     createdBookExpenses?: BookExpenseListRelationFilter
     createdTaxExpenses?: TaxExpenseListRelationFilter
@@ -49479,6 +50684,7 @@ export namespace Prisma {
     createdDispatches?: DispatchOrderByRelationAggregateInput
     createdVegPayments?: VegPaymentOrderByRelationAggregateInput
     createdVegDiscounts?: VegDiscountOrderByRelationAggregateInput
+    createdSalesCommissionPayments?: SalesCommissionPaymentOrderByRelationAggregateInput
     createdBankTransfers?: BankTransferOrderByRelationAggregateInput
     createdBookExpenses?: BookExpenseOrderByRelationAggregateInput
     createdTaxExpenses?: TaxExpenseOrderByRelationAggregateInput
@@ -49512,6 +50718,7 @@ export namespace Prisma {
     createdDispatches?: DispatchListRelationFilter
     createdVegPayments?: VegPaymentListRelationFilter
     createdVegDiscounts?: VegDiscountListRelationFilter
+    createdSalesCommissionPayments?: SalesCommissionPaymentListRelationFilter
     createdBankTransfers?: BankTransferListRelationFilter
     createdBookExpenses?: BookExpenseListRelationFilter
     createdTaxExpenses?: TaxExpenseListRelationFilter
@@ -49815,6 +51022,7 @@ export namespace Prisma {
     NOT?: SaleExecutiveOptionWhereInput | SaleExecutiveOptionWhereInput[]
     id?: StringFilter<"SaleExecutiveOption"> | string
     name?: StringFilter<"SaleExecutiveOption"> | string
+    commissionPerMt?: DecimalFilter<"SaleExecutiveOption"> | Decimal | DecimalJsLike | number | string
     createdAt?: DateTimeFilter<"SaleExecutiveOption"> | Date | string
     updatedAt?: DateTimeFilter<"SaleExecutiveOption"> | Date | string
   }
@@ -49822,6 +51030,7 @@ export namespace Prisma {
   export type SaleExecutiveOptionOrderByWithRelationInput = {
     id?: SortOrder
     name?: SortOrder
+    commissionPerMt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -49832,6 +51041,7 @@ export namespace Prisma {
     AND?: SaleExecutiveOptionWhereInput | SaleExecutiveOptionWhereInput[]
     OR?: SaleExecutiveOptionWhereInput[]
     NOT?: SaleExecutiveOptionWhereInput | SaleExecutiveOptionWhereInput[]
+    commissionPerMt?: DecimalFilter<"SaleExecutiveOption"> | Decimal | DecimalJsLike | number | string
     createdAt?: DateTimeFilter<"SaleExecutiveOption"> | Date | string
     updatedAt?: DateTimeFilter<"SaleExecutiveOption"> | Date | string
   }, "id" | "name">
@@ -49839,11 +51049,14 @@ export namespace Prisma {
   export type SaleExecutiveOptionOrderByWithAggregationInput = {
     id?: SortOrder
     name?: SortOrder
+    commissionPerMt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: SaleExecutiveOptionCountOrderByAggregateInput
+    _avg?: SaleExecutiveOptionAvgOrderByAggregateInput
     _max?: SaleExecutiveOptionMaxOrderByAggregateInput
     _min?: SaleExecutiveOptionMinOrderByAggregateInput
+    _sum?: SaleExecutiveOptionSumOrderByAggregateInput
   }
 
   export type SaleExecutiveOptionScalarWhereWithAggregatesInput = {
@@ -49852,6 +51065,7 @@ export namespace Prisma {
     NOT?: SaleExecutiveOptionScalarWhereWithAggregatesInput | SaleExecutiveOptionScalarWhereWithAggregatesInput[]
     id?: StringWithAggregatesFilter<"SaleExecutiveOption"> | string
     name?: StringWithAggregatesFilter<"SaleExecutiveOption"> | string
+    commissionPerMt?: DecimalWithAggregatesFilter<"SaleExecutiveOption"> | Decimal | DecimalJsLike | number | string
     createdAt?: DateTimeWithAggregatesFilter<"SaleExecutiveOption"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"SaleExecutiveOption"> | Date | string
   }
@@ -51675,6 +52889,78 @@ export namespace Prisma {
     updatedAt?: DateTimeWithAggregatesFilter<"Discount"> | Date | string
   }
 
+  export type SalesCommissionPaymentWhereInput = {
+    AND?: SalesCommissionPaymentWhereInput | SalesCommissionPaymentWhereInput[]
+    OR?: SalesCommissionPaymentWhereInput[]
+    NOT?: SalesCommissionPaymentWhereInput | SalesCommissionPaymentWhereInput[]
+    id?: StringFilter<"SalesCommissionPayment"> | string
+    date?: DateTimeFilter<"SalesCommissionPayment"> | Date | string
+    saleExecutive?: StringFilter<"SalesCommissionPayment"> | string
+    amount?: DecimalFilter<"SalesCommissionPayment"> | Decimal | DecimalJsLike | number | string
+    remarks?: StringFilter<"SalesCommissionPayment"> | string
+    createdByStaffId?: StringNullableFilter<"SalesCommissionPayment"> | string | null
+    createdAt?: DateTimeFilter<"SalesCommissionPayment"> | Date | string
+    updatedAt?: DateTimeFilter<"SalesCommissionPayment"> | Date | string
+    createdByStaff?: XOR<StaffNullableRelationFilter, StaffWhereInput> | null
+  }
+
+  export type SalesCommissionPaymentOrderByWithRelationInput = {
+    id?: SortOrder
+    date?: SortOrder
+    saleExecutive?: SortOrder
+    amount?: SortOrder
+    remarks?: SortOrder
+    createdByStaffId?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    createdByStaff?: StaffOrderByWithRelationInput
+  }
+
+  export type SalesCommissionPaymentWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: SalesCommissionPaymentWhereInput | SalesCommissionPaymentWhereInput[]
+    OR?: SalesCommissionPaymentWhereInput[]
+    NOT?: SalesCommissionPaymentWhereInput | SalesCommissionPaymentWhereInput[]
+    date?: DateTimeFilter<"SalesCommissionPayment"> | Date | string
+    saleExecutive?: StringFilter<"SalesCommissionPayment"> | string
+    amount?: DecimalFilter<"SalesCommissionPayment"> | Decimal | DecimalJsLike | number | string
+    remarks?: StringFilter<"SalesCommissionPayment"> | string
+    createdByStaffId?: StringNullableFilter<"SalesCommissionPayment"> | string | null
+    createdAt?: DateTimeFilter<"SalesCommissionPayment"> | Date | string
+    updatedAt?: DateTimeFilter<"SalesCommissionPayment"> | Date | string
+    createdByStaff?: XOR<StaffNullableRelationFilter, StaffWhereInput> | null
+  }, "id">
+
+  export type SalesCommissionPaymentOrderByWithAggregationInput = {
+    id?: SortOrder
+    date?: SortOrder
+    saleExecutive?: SortOrder
+    amount?: SortOrder
+    remarks?: SortOrder
+    createdByStaffId?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: SalesCommissionPaymentCountOrderByAggregateInput
+    _avg?: SalesCommissionPaymentAvgOrderByAggregateInput
+    _max?: SalesCommissionPaymentMaxOrderByAggregateInput
+    _min?: SalesCommissionPaymentMinOrderByAggregateInput
+    _sum?: SalesCommissionPaymentSumOrderByAggregateInput
+  }
+
+  export type SalesCommissionPaymentScalarWhereWithAggregatesInput = {
+    AND?: SalesCommissionPaymentScalarWhereWithAggregatesInput | SalesCommissionPaymentScalarWhereWithAggregatesInput[]
+    OR?: SalesCommissionPaymentScalarWhereWithAggregatesInput[]
+    NOT?: SalesCommissionPaymentScalarWhereWithAggregatesInput | SalesCommissionPaymentScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"SalesCommissionPayment"> | string
+    date?: DateTimeWithAggregatesFilter<"SalesCommissionPayment"> | Date | string
+    saleExecutive?: StringWithAggregatesFilter<"SalesCommissionPayment"> | string
+    amount?: DecimalWithAggregatesFilter<"SalesCommissionPayment"> | Decimal | DecimalJsLike | number | string
+    remarks?: StringWithAggregatesFilter<"SalesCommissionPayment"> | string
+    createdByStaffId?: StringNullableWithAggregatesFilter<"SalesCommissionPayment"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"SalesCommissionPayment"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"SalesCommissionPayment"> | Date | string
+  }
+
   export type VegPaymentWhereInput = {
     AND?: VegPaymentWhereInput | VegPaymentWhereInput[]
     OR?: VegPaymentWhereInput[]
@@ -52848,6 +54134,7 @@ export namespace Prisma {
     createdDispatches?: DispatchCreateNestedManyWithoutCreatedByStaffInput
     createdVegPayments?: VegPaymentCreateNestedManyWithoutCreatedByStaffInput
     createdVegDiscounts?: VegDiscountCreateNestedManyWithoutCreatedByStaffInput
+    createdSalesCommissionPayments?: SalesCommissionPaymentCreateNestedManyWithoutCreatedByStaffInput
     createdBankTransfers?: BankTransferCreateNestedManyWithoutCreatedByStaffInput
     createdBookExpenses?: BookExpenseCreateNestedManyWithoutCreatedByStaffInput
     createdTaxExpenses?: TaxExpenseCreateNestedManyWithoutCreatedByStaffInput
@@ -52878,6 +54165,7 @@ export namespace Prisma {
     createdDispatches?: DispatchUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdVegPayments?: VegPaymentUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdVegDiscounts?: VegDiscountUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    createdSalesCommissionPayments?: SalesCommissionPaymentUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdBankTransfers?: BankTransferUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdBookExpenses?: BookExpenseUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdTaxExpenses?: TaxExpenseUncheckedCreateNestedManyWithoutCreatedByStaffInput
@@ -52908,6 +54196,7 @@ export namespace Prisma {
     createdDispatches?: DispatchUpdateManyWithoutCreatedByStaffNestedInput
     createdVegPayments?: VegPaymentUpdateManyWithoutCreatedByStaffNestedInput
     createdVegDiscounts?: VegDiscountUpdateManyWithoutCreatedByStaffNestedInput
+    createdSalesCommissionPayments?: SalesCommissionPaymentUpdateManyWithoutCreatedByStaffNestedInput
     createdBankTransfers?: BankTransferUpdateManyWithoutCreatedByStaffNestedInput
     createdBookExpenses?: BookExpenseUpdateManyWithoutCreatedByStaffNestedInput
     createdTaxExpenses?: TaxExpenseUpdateManyWithoutCreatedByStaffNestedInput
@@ -52938,6 +54227,7 @@ export namespace Prisma {
     createdDispatches?: DispatchUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdVegPayments?: VegPaymentUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdVegDiscounts?: VegDiscountUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    createdSalesCommissionPayments?: SalesCommissionPaymentUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdBankTransfers?: BankTransferUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdBookExpenses?: BookExpenseUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdTaxExpenses?: TaxExpenseUncheckedUpdateManyWithoutCreatedByStaffNestedInput
@@ -53277,6 +54567,7 @@ export namespace Prisma {
   export type SaleExecutiveOptionCreateInput = {
     id?: string
     name: string
+    commissionPerMt?: Decimal | DecimalJsLike | number | string
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -53284,6 +54575,7 @@ export namespace Prisma {
   export type SaleExecutiveOptionUncheckedCreateInput = {
     id?: string
     name: string
+    commissionPerMt?: Decimal | DecimalJsLike | number | string
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -53291,6 +54583,7 @@ export namespace Prisma {
   export type SaleExecutiveOptionUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
+    commissionPerMt?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -53298,6 +54591,7 @@ export namespace Prisma {
   export type SaleExecutiveOptionUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
+    commissionPerMt?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -53305,6 +54599,7 @@ export namespace Prisma {
   export type SaleExecutiveOptionCreateManyInput = {
     id?: string
     name: string
+    commissionPerMt?: Decimal | DecimalJsLike | number | string
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -53312,6 +54607,7 @@ export namespace Prisma {
   export type SaleExecutiveOptionUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
+    commissionPerMt?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -53319,6 +54615,7 @@ export namespace Prisma {
   export type SaleExecutiveOptionUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
+    commissionPerMt?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -55334,6 +56631,82 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type SalesCommissionPaymentCreateInput = {
+    id?: string
+    date: Date | string
+    saleExecutive: string
+    amount: Decimal | DecimalJsLike | number | string
+    remarks?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    createdByStaff?: StaffCreateNestedOneWithoutCreatedSalesCommissionPaymentsInput
+  }
+
+  export type SalesCommissionPaymentUncheckedCreateInput = {
+    id?: string
+    date: Date | string
+    saleExecutive: string
+    amount: Decimal | DecimalJsLike | number | string
+    remarks?: string
+    createdByStaffId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type SalesCommissionPaymentUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    saleExecutive?: StringFieldUpdateOperationsInput | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    remarks?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdByStaff?: StaffUpdateOneWithoutCreatedSalesCommissionPaymentsNestedInput
+  }
+
+  export type SalesCommissionPaymentUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    saleExecutive?: StringFieldUpdateOperationsInput | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    remarks?: StringFieldUpdateOperationsInput | string
+    createdByStaffId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SalesCommissionPaymentCreateManyInput = {
+    id?: string
+    date: Date | string
+    saleExecutive: string
+    amount: Decimal | DecimalJsLike | number | string
+    remarks?: string
+    createdByStaffId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type SalesCommissionPaymentUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    saleExecutive?: StringFieldUpdateOperationsInput | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    remarks?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SalesCommissionPaymentUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    saleExecutive?: StringFieldUpdateOperationsInput | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    remarks?: StringFieldUpdateOperationsInput | string
+    createdByStaffId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type VegPaymentCreateInput = {
     id?: string
     date: Date | string
@@ -56626,6 +57999,12 @@ export namespace Prisma {
     none?: VegDiscountWhereInput
   }
 
+  export type SalesCommissionPaymentListRelationFilter = {
+    every?: SalesCommissionPaymentWhereInput
+    some?: SalesCommissionPaymentWhereInput
+    none?: SalesCommissionPaymentWhereInput
+  }
+
   export type BankTransferListRelationFilter = {
     every?: BankTransferWhereInput
     some?: BankTransferWhereInput
@@ -56696,6 +58075,10 @@ export namespace Prisma {
   }
 
   export type VegDiscountOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type SalesCommissionPaymentOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -56973,13 +58356,19 @@ export namespace Prisma {
   export type SaleExecutiveOptionCountOrderByAggregateInput = {
     id?: SortOrder
     name?: SortOrder
+    commissionPerMt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+  }
+
+  export type SaleExecutiveOptionAvgOrderByAggregateInput = {
+    commissionPerMt?: SortOrder
   }
 
   export type SaleExecutiveOptionMaxOrderByAggregateInput = {
     id?: SortOrder
     name?: SortOrder
+    commissionPerMt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -56987,8 +58376,13 @@ export namespace Prisma {
   export type SaleExecutiveOptionMinOrderByAggregateInput = {
     id?: SortOrder
     name?: SortOrder
+    commissionPerMt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+  }
+
+  export type SaleExecutiveOptionSumOrderByAggregateInput = {
+    commissionPerMt?: SortOrder
   }
 
   export type CityOptionCountOrderByAggregateInput = {
@@ -58482,6 +59876,47 @@ export namespace Prisma {
     _max?: NestedEnumCoalOriginNullableFilter<$PrismaModel>
   }
 
+  export type SalesCommissionPaymentCountOrderByAggregateInput = {
+    id?: SortOrder
+    date?: SortOrder
+    saleExecutive?: SortOrder
+    amount?: SortOrder
+    remarks?: SortOrder
+    createdByStaffId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type SalesCommissionPaymentAvgOrderByAggregateInput = {
+    amount?: SortOrder
+  }
+
+  export type SalesCommissionPaymentMaxOrderByAggregateInput = {
+    id?: SortOrder
+    date?: SortOrder
+    saleExecutive?: SortOrder
+    amount?: SortOrder
+    remarks?: SortOrder
+    createdByStaffId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type SalesCommissionPaymentMinOrderByAggregateInput = {
+    id?: SortOrder
+    date?: SortOrder
+    saleExecutive?: SortOrder
+    amount?: SortOrder
+    remarks?: SortOrder
+    createdByStaffId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type SalesCommissionPaymentSumOrderByAggregateInput = {
+    amount?: SortOrder
+  }
+
   export type VegRelationFilter = {
     is?: VegWhereInput
     isNot?: VegWhereInput
@@ -59317,6 +60752,13 @@ export namespace Prisma {
     connect?: VegDiscountWhereUniqueInput | VegDiscountWhereUniqueInput[]
   }
 
+  export type SalesCommissionPaymentCreateNestedManyWithoutCreatedByStaffInput = {
+    create?: XOR<SalesCommissionPaymentCreateWithoutCreatedByStaffInput, SalesCommissionPaymentUncheckedCreateWithoutCreatedByStaffInput> | SalesCommissionPaymentCreateWithoutCreatedByStaffInput[] | SalesCommissionPaymentUncheckedCreateWithoutCreatedByStaffInput[]
+    connectOrCreate?: SalesCommissionPaymentCreateOrConnectWithoutCreatedByStaffInput | SalesCommissionPaymentCreateOrConnectWithoutCreatedByStaffInput[]
+    createMany?: SalesCommissionPaymentCreateManyCreatedByStaffInputEnvelope
+    connect?: SalesCommissionPaymentWhereUniqueInput | SalesCommissionPaymentWhereUniqueInput[]
+  }
+
   export type BankTransferCreateNestedManyWithoutCreatedByStaffInput = {
     create?: XOR<BankTransferCreateWithoutCreatedByStaffInput, BankTransferUncheckedCreateWithoutCreatedByStaffInput> | BankTransferCreateWithoutCreatedByStaffInput[] | BankTransferUncheckedCreateWithoutCreatedByStaffInput[]
     connectOrCreate?: BankTransferCreateOrConnectWithoutCreatedByStaffInput | BankTransferCreateOrConnectWithoutCreatedByStaffInput[]
@@ -59413,6 +60855,13 @@ export namespace Prisma {
     connectOrCreate?: VegDiscountCreateOrConnectWithoutCreatedByStaffInput | VegDiscountCreateOrConnectWithoutCreatedByStaffInput[]
     createMany?: VegDiscountCreateManyCreatedByStaffInputEnvelope
     connect?: VegDiscountWhereUniqueInput | VegDiscountWhereUniqueInput[]
+  }
+
+  export type SalesCommissionPaymentUncheckedCreateNestedManyWithoutCreatedByStaffInput = {
+    create?: XOR<SalesCommissionPaymentCreateWithoutCreatedByStaffInput, SalesCommissionPaymentUncheckedCreateWithoutCreatedByStaffInput> | SalesCommissionPaymentCreateWithoutCreatedByStaffInput[] | SalesCommissionPaymentUncheckedCreateWithoutCreatedByStaffInput[]
+    connectOrCreate?: SalesCommissionPaymentCreateOrConnectWithoutCreatedByStaffInput | SalesCommissionPaymentCreateOrConnectWithoutCreatedByStaffInput[]
+    createMany?: SalesCommissionPaymentCreateManyCreatedByStaffInputEnvelope
+    connect?: SalesCommissionPaymentWhereUniqueInput | SalesCommissionPaymentWhereUniqueInput[]
   }
 
   export type BankTransferUncheckedCreateNestedManyWithoutCreatedByStaffInput = {
@@ -59616,6 +61065,20 @@ export namespace Prisma {
     deleteMany?: VegDiscountScalarWhereInput | VegDiscountScalarWhereInput[]
   }
 
+  export type SalesCommissionPaymentUpdateManyWithoutCreatedByStaffNestedInput = {
+    create?: XOR<SalesCommissionPaymentCreateWithoutCreatedByStaffInput, SalesCommissionPaymentUncheckedCreateWithoutCreatedByStaffInput> | SalesCommissionPaymentCreateWithoutCreatedByStaffInput[] | SalesCommissionPaymentUncheckedCreateWithoutCreatedByStaffInput[]
+    connectOrCreate?: SalesCommissionPaymentCreateOrConnectWithoutCreatedByStaffInput | SalesCommissionPaymentCreateOrConnectWithoutCreatedByStaffInput[]
+    upsert?: SalesCommissionPaymentUpsertWithWhereUniqueWithoutCreatedByStaffInput | SalesCommissionPaymentUpsertWithWhereUniqueWithoutCreatedByStaffInput[]
+    createMany?: SalesCommissionPaymentCreateManyCreatedByStaffInputEnvelope
+    set?: SalesCommissionPaymentWhereUniqueInput | SalesCommissionPaymentWhereUniqueInput[]
+    disconnect?: SalesCommissionPaymentWhereUniqueInput | SalesCommissionPaymentWhereUniqueInput[]
+    delete?: SalesCommissionPaymentWhereUniqueInput | SalesCommissionPaymentWhereUniqueInput[]
+    connect?: SalesCommissionPaymentWhereUniqueInput | SalesCommissionPaymentWhereUniqueInput[]
+    update?: SalesCommissionPaymentUpdateWithWhereUniqueWithoutCreatedByStaffInput | SalesCommissionPaymentUpdateWithWhereUniqueWithoutCreatedByStaffInput[]
+    updateMany?: SalesCommissionPaymentUpdateManyWithWhereWithoutCreatedByStaffInput | SalesCommissionPaymentUpdateManyWithWhereWithoutCreatedByStaffInput[]
+    deleteMany?: SalesCommissionPaymentScalarWhereInput | SalesCommissionPaymentScalarWhereInput[]
+  }
+
   export type BankTransferUpdateManyWithoutCreatedByStaffNestedInput = {
     create?: XOR<BankTransferCreateWithoutCreatedByStaffInput, BankTransferUncheckedCreateWithoutCreatedByStaffInput> | BankTransferCreateWithoutCreatedByStaffInput[] | BankTransferUncheckedCreateWithoutCreatedByStaffInput[]
     connectOrCreate?: BankTransferCreateOrConnectWithoutCreatedByStaffInput | BankTransferCreateOrConnectWithoutCreatedByStaffInput[]
@@ -59810,6 +61273,20 @@ export namespace Prisma {
     update?: VegDiscountUpdateWithWhereUniqueWithoutCreatedByStaffInput | VegDiscountUpdateWithWhereUniqueWithoutCreatedByStaffInput[]
     updateMany?: VegDiscountUpdateManyWithWhereWithoutCreatedByStaffInput | VegDiscountUpdateManyWithWhereWithoutCreatedByStaffInput[]
     deleteMany?: VegDiscountScalarWhereInput | VegDiscountScalarWhereInput[]
+  }
+
+  export type SalesCommissionPaymentUncheckedUpdateManyWithoutCreatedByStaffNestedInput = {
+    create?: XOR<SalesCommissionPaymentCreateWithoutCreatedByStaffInput, SalesCommissionPaymentUncheckedCreateWithoutCreatedByStaffInput> | SalesCommissionPaymentCreateWithoutCreatedByStaffInput[] | SalesCommissionPaymentUncheckedCreateWithoutCreatedByStaffInput[]
+    connectOrCreate?: SalesCommissionPaymentCreateOrConnectWithoutCreatedByStaffInput | SalesCommissionPaymentCreateOrConnectWithoutCreatedByStaffInput[]
+    upsert?: SalesCommissionPaymentUpsertWithWhereUniqueWithoutCreatedByStaffInput | SalesCommissionPaymentUpsertWithWhereUniqueWithoutCreatedByStaffInput[]
+    createMany?: SalesCommissionPaymentCreateManyCreatedByStaffInputEnvelope
+    set?: SalesCommissionPaymentWhereUniqueInput | SalesCommissionPaymentWhereUniqueInput[]
+    disconnect?: SalesCommissionPaymentWhereUniqueInput | SalesCommissionPaymentWhereUniqueInput[]
+    delete?: SalesCommissionPaymentWhereUniqueInput | SalesCommissionPaymentWhereUniqueInput[]
+    connect?: SalesCommissionPaymentWhereUniqueInput | SalesCommissionPaymentWhereUniqueInput[]
+    update?: SalesCommissionPaymentUpdateWithWhereUniqueWithoutCreatedByStaffInput | SalesCommissionPaymentUpdateWithWhereUniqueWithoutCreatedByStaffInput[]
+    updateMany?: SalesCommissionPaymentUpdateManyWithWhereWithoutCreatedByStaffInput | SalesCommissionPaymentUpdateManyWithWhereWithoutCreatedByStaffInput[]
+    deleteMany?: SalesCommissionPaymentScalarWhereInput | SalesCommissionPaymentScalarWhereInput[]
   }
 
   export type BankTransferUncheckedUpdateManyWithoutCreatedByStaffNestedInput = {
@@ -61674,6 +63151,22 @@ export namespace Prisma {
     delete?: StaffWhereInput | boolean
     connect?: StaffWhereUniqueInput
     update?: XOR<XOR<StaffUpdateToOneWithWhereWithoutCreatedDiscountsInput, StaffUpdateWithoutCreatedDiscountsInput>, StaffUncheckedUpdateWithoutCreatedDiscountsInput>
+  }
+
+  export type StaffCreateNestedOneWithoutCreatedSalesCommissionPaymentsInput = {
+    create?: XOR<StaffCreateWithoutCreatedSalesCommissionPaymentsInput, StaffUncheckedCreateWithoutCreatedSalesCommissionPaymentsInput>
+    connectOrCreate?: StaffCreateOrConnectWithoutCreatedSalesCommissionPaymentsInput
+    connect?: StaffWhereUniqueInput
+  }
+
+  export type StaffUpdateOneWithoutCreatedSalesCommissionPaymentsNestedInput = {
+    create?: XOR<StaffCreateWithoutCreatedSalesCommissionPaymentsInput, StaffUncheckedCreateWithoutCreatedSalesCommissionPaymentsInput>
+    connectOrCreate?: StaffCreateOrConnectWithoutCreatedSalesCommissionPaymentsInput
+    upsert?: StaffUpsertWithoutCreatedSalesCommissionPaymentsInput
+    disconnect?: StaffWhereInput | boolean
+    delete?: StaffWhereInput | boolean
+    connect?: StaffWhereUniqueInput
+    update?: XOR<XOR<StaffUpdateToOneWithWhereWithoutCreatedSalesCommissionPaymentsInput, StaffUpdateWithoutCreatedSalesCommissionPaymentsInput>, StaffUncheckedUpdateWithoutCreatedSalesCommissionPaymentsInput>
   }
 
   export type VegCreateNestedOneWithoutPaymentsInput = {
@@ -63625,6 +65118,36 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type SalesCommissionPaymentCreateWithoutCreatedByStaffInput = {
+    id?: string
+    date: Date | string
+    saleExecutive: string
+    amount: Decimal | DecimalJsLike | number | string
+    remarks?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type SalesCommissionPaymentUncheckedCreateWithoutCreatedByStaffInput = {
+    id?: string
+    date: Date | string
+    saleExecutive: string
+    amount: Decimal | DecimalJsLike | number | string
+    remarks?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type SalesCommissionPaymentCreateOrConnectWithoutCreatedByStaffInput = {
+    where: SalesCommissionPaymentWhereUniqueInput
+    create: XOR<SalesCommissionPaymentCreateWithoutCreatedByStaffInput, SalesCommissionPaymentUncheckedCreateWithoutCreatedByStaffInput>
+  }
+
+  export type SalesCommissionPaymentCreateManyCreatedByStaffInputEnvelope = {
+    data: SalesCommissionPaymentCreateManyCreatedByStaffInput | SalesCommissionPaymentCreateManyCreatedByStaffInput[]
+    skipDuplicates?: boolean
+  }
+
   export type BankTransferCreateWithoutCreatedByStaffInput = {
     id?: string
     date: Date | string
@@ -64140,6 +65663,36 @@ export namespace Prisma {
     remarks?: StringFilter<"VegDiscount"> | string
     createdAt?: DateTimeFilter<"VegDiscount"> | Date | string
     updatedAt?: DateTimeFilter<"VegDiscount"> | Date | string
+  }
+
+  export type SalesCommissionPaymentUpsertWithWhereUniqueWithoutCreatedByStaffInput = {
+    where: SalesCommissionPaymentWhereUniqueInput
+    update: XOR<SalesCommissionPaymentUpdateWithoutCreatedByStaffInput, SalesCommissionPaymentUncheckedUpdateWithoutCreatedByStaffInput>
+    create: XOR<SalesCommissionPaymentCreateWithoutCreatedByStaffInput, SalesCommissionPaymentUncheckedCreateWithoutCreatedByStaffInput>
+  }
+
+  export type SalesCommissionPaymentUpdateWithWhereUniqueWithoutCreatedByStaffInput = {
+    where: SalesCommissionPaymentWhereUniqueInput
+    data: XOR<SalesCommissionPaymentUpdateWithoutCreatedByStaffInput, SalesCommissionPaymentUncheckedUpdateWithoutCreatedByStaffInput>
+  }
+
+  export type SalesCommissionPaymentUpdateManyWithWhereWithoutCreatedByStaffInput = {
+    where: SalesCommissionPaymentScalarWhereInput
+    data: XOR<SalesCommissionPaymentUpdateManyMutationInput, SalesCommissionPaymentUncheckedUpdateManyWithoutCreatedByStaffInput>
+  }
+
+  export type SalesCommissionPaymentScalarWhereInput = {
+    AND?: SalesCommissionPaymentScalarWhereInput | SalesCommissionPaymentScalarWhereInput[]
+    OR?: SalesCommissionPaymentScalarWhereInput[]
+    NOT?: SalesCommissionPaymentScalarWhereInput | SalesCommissionPaymentScalarWhereInput[]
+    id?: StringFilter<"SalesCommissionPayment"> | string
+    date?: DateTimeFilter<"SalesCommissionPayment"> | Date | string
+    saleExecutive?: StringFilter<"SalesCommissionPayment"> | string
+    amount?: DecimalFilter<"SalesCommissionPayment"> | Decimal | DecimalJsLike | number | string
+    remarks?: StringFilter<"SalesCommissionPayment"> | string
+    createdByStaffId?: StringNullableFilter<"SalesCommissionPayment"> | string | null
+    createdAt?: DateTimeFilter<"SalesCommissionPayment"> | Date | string
+    updatedAt?: DateTimeFilter<"SalesCommissionPayment"> | Date | string
   }
 
   export type BankTransferUpsertWithWhereUniqueWithoutCreatedByStaffInput = {
@@ -65414,6 +66967,7 @@ export namespace Prisma {
     createdDispatches?: DispatchCreateNestedManyWithoutCreatedByStaffInput
     createdVegPayments?: VegPaymentCreateNestedManyWithoutCreatedByStaffInput
     createdVegDiscounts?: VegDiscountCreateNestedManyWithoutCreatedByStaffInput
+    createdSalesCommissionPayments?: SalesCommissionPaymentCreateNestedManyWithoutCreatedByStaffInput
     createdBankTransfers?: BankTransferCreateNestedManyWithoutCreatedByStaffInput
     createdBookExpenses?: BookExpenseCreateNestedManyWithoutCreatedByStaffInput
     createdTaxExpenses?: TaxExpenseCreateNestedManyWithoutCreatedByStaffInput
@@ -65443,6 +66997,7 @@ export namespace Prisma {
     createdDispatches?: DispatchUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdVegPayments?: VegPaymentUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdVegDiscounts?: VegDiscountUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    createdSalesCommissionPayments?: SalesCommissionPaymentUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdBankTransfers?: BankTransferUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdBookExpenses?: BookExpenseUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdTaxExpenses?: TaxExpenseUncheckedCreateNestedManyWithoutCreatedByStaffInput
@@ -65794,6 +67349,7 @@ export namespace Prisma {
     createdDispatches?: DispatchUpdateManyWithoutCreatedByStaffNestedInput
     createdVegPayments?: VegPaymentUpdateManyWithoutCreatedByStaffNestedInput
     createdVegDiscounts?: VegDiscountUpdateManyWithoutCreatedByStaffNestedInput
+    createdSalesCommissionPayments?: SalesCommissionPaymentUpdateManyWithoutCreatedByStaffNestedInput
     createdBankTransfers?: BankTransferUpdateManyWithoutCreatedByStaffNestedInput
     createdBookExpenses?: BookExpenseUpdateManyWithoutCreatedByStaffNestedInput
     createdTaxExpenses?: TaxExpenseUpdateManyWithoutCreatedByStaffNestedInput
@@ -65823,6 +67379,7 @@ export namespace Prisma {
     createdDispatches?: DispatchUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdVegPayments?: VegPaymentUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdVegDiscounts?: VegDiscountUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    createdSalesCommissionPayments?: SalesCommissionPaymentUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdBankTransfers?: BankTransferUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdBookExpenses?: BookExpenseUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdTaxExpenses?: TaxExpenseUncheckedUpdateManyWithoutCreatedByStaffNestedInput
@@ -66711,6 +68268,7 @@ export namespace Prisma {
     createdDispatches?: DispatchCreateNestedManyWithoutCreatedByStaffInput
     createdVegPayments?: VegPaymentCreateNestedManyWithoutCreatedByStaffInput
     createdVegDiscounts?: VegDiscountCreateNestedManyWithoutCreatedByStaffInput
+    createdSalesCommissionPayments?: SalesCommissionPaymentCreateNestedManyWithoutCreatedByStaffInput
     createdBankTransfers?: BankTransferCreateNestedManyWithoutCreatedByStaffInput
     createdBookExpenses?: BookExpenseCreateNestedManyWithoutCreatedByStaffInput
     createdTaxExpenses?: TaxExpenseCreateNestedManyWithoutCreatedByStaffInput
@@ -66740,6 +68298,7 @@ export namespace Prisma {
     createdDispatches?: DispatchUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdVegPayments?: VegPaymentUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdVegDiscounts?: VegDiscountUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    createdSalesCommissionPayments?: SalesCommissionPaymentUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdBankTransfers?: BankTransferUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdBookExpenses?: BookExpenseUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdTaxExpenses?: TaxExpenseUncheckedCreateNestedManyWithoutCreatedByStaffInput
@@ -67024,6 +68583,7 @@ export namespace Prisma {
     createdDispatches?: DispatchUpdateManyWithoutCreatedByStaffNestedInput
     createdVegPayments?: VegPaymentUpdateManyWithoutCreatedByStaffNestedInput
     createdVegDiscounts?: VegDiscountUpdateManyWithoutCreatedByStaffNestedInput
+    createdSalesCommissionPayments?: SalesCommissionPaymentUpdateManyWithoutCreatedByStaffNestedInput
     createdBankTransfers?: BankTransferUpdateManyWithoutCreatedByStaffNestedInput
     createdBookExpenses?: BookExpenseUpdateManyWithoutCreatedByStaffNestedInput
     createdTaxExpenses?: TaxExpenseUpdateManyWithoutCreatedByStaffNestedInput
@@ -67053,6 +68613,7 @@ export namespace Prisma {
     createdDispatches?: DispatchUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdVegPayments?: VegPaymentUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdVegDiscounts?: VegDiscountUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    createdSalesCommissionPayments?: SalesCommissionPaymentUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdBankTransfers?: BankTransferUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdBookExpenses?: BookExpenseUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdTaxExpenses?: TaxExpenseUncheckedUpdateManyWithoutCreatedByStaffNestedInput
@@ -67863,6 +69424,7 @@ export namespace Prisma {
     createdDiscounts?: DiscountCreateNestedManyWithoutCreatedByStaffInput
     createdVegPayments?: VegPaymentCreateNestedManyWithoutCreatedByStaffInput
     createdVegDiscounts?: VegDiscountCreateNestedManyWithoutCreatedByStaffInput
+    createdSalesCommissionPayments?: SalesCommissionPaymentCreateNestedManyWithoutCreatedByStaffInput
     createdBankTransfers?: BankTransferCreateNestedManyWithoutCreatedByStaffInput
     createdBookExpenses?: BookExpenseCreateNestedManyWithoutCreatedByStaffInput
     createdTaxExpenses?: TaxExpenseCreateNestedManyWithoutCreatedByStaffInput
@@ -67892,6 +69454,7 @@ export namespace Prisma {
     createdDiscounts?: DiscountUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdVegPayments?: VegPaymentUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdVegDiscounts?: VegDiscountUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    createdSalesCommissionPayments?: SalesCommissionPaymentUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdBankTransfers?: BankTransferUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdBookExpenses?: BookExpenseUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdTaxExpenses?: TaxExpenseUncheckedCreateNestedManyWithoutCreatedByStaffInput
@@ -68268,6 +69831,7 @@ export namespace Prisma {
     createdDiscounts?: DiscountUpdateManyWithoutCreatedByStaffNestedInput
     createdVegPayments?: VegPaymentUpdateManyWithoutCreatedByStaffNestedInput
     createdVegDiscounts?: VegDiscountUpdateManyWithoutCreatedByStaffNestedInput
+    createdSalesCommissionPayments?: SalesCommissionPaymentUpdateManyWithoutCreatedByStaffNestedInput
     createdBankTransfers?: BankTransferUpdateManyWithoutCreatedByStaffNestedInput
     createdBookExpenses?: BookExpenseUpdateManyWithoutCreatedByStaffNestedInput
     createdTaxExpenses?: TaxExpenseUpdateManyWithoutCreatedByStaffNestedInput
@@ -68297,6 +69861,7 @@ export namespace Prisma {
     createdDiscounts?: DiscountUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdVegPayments?: VegPaymentUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdVegDiscounts?: VegDiscountUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    createdSalesCommissionPayments?: SalesCommissionPaymentUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdBankTransfers?: BankTransferUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdBookExpenses?: BookExpenseUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdTaxExpenses?: TaxExpenseUncheckedUpdateManyWithoutCreatedByStaffNestedInput
@@ -68416,6 +69981,7 @@ export namespace Prisma {
     createdDispatches?: DispatchCreateNestedManyWithoutCreatedByStaffInput
     createdVegPayments?: VegPaymentCreateNestedManyWithoutCreatedByStaffInput
     createdVegDiscounts?: VegDiscountCreateNestedManyWithoutCreatedByStaffInput
+    createdSalesCommissionPayments?: SalesCommissionPaymentCreateNestedManyWithoutCreatedByStaffInput
     createdBankTransfers?: BankTransferCreateNestedManyWithoutCreatedByStaffInput
     createdBookExpenses?: BookExpenseCreateNestedManyWithoutCreatedByStaffInput
     createdTaxExpenses?: TaxExpenseCreateNestedManyWithoutCreatedByStaffInput
@@ -68445,6 +70011,7 @@ export namespace Prisma {
     createdDispatches?: DispatchUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdVegPayments?: VegPaymentUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdVegDiscounts?: VegDiscountUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    createdSalesCommissionPayments?: SalesCommissionPaymentUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdBankTransfers?: BankTransferUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdBookExpenses?: BookExpenseUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdTaxExpenses?: TaxExpenseUncheckedCreateNestedManyWithoutCreatedByStaffInput
@@ -68569,6 +70136,7 @@ export namespace Prisma {
     createdDispatches?: DispatchUpdateManyWithoutCreatedByStaffNestedInput
     createdVegPayments?: VegPaymentUpdateManyWithoutCreatedByStaffNestedInput
     createdVegDiscounts?: VegDiscountUpdateManyWithoutCreatedByStaffNestedInput
+    createdSalesCommissionPayments?: SalesCommissionPaymentUpdateManyWithoutCreatedByStaffNestedInput
     createdBankTransfers?: BankTransferUpdateManyWithoutCreatedByStaffNestedInput
     createdBookExpenses?: BookExpenseUpdateManyWithoutCreatedByStaffNestedInput
     createdTaxExpenses?: TaxExpenseUpdateManyWithoutCreatedByStaffNestedInput
@@ -68598,6 +70166,7 @@ export namespace Prisma {
     createdDispatches?: DispatchUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdVegPayments?: VegPaymentUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdVegDiscounts?: VegDiscountUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    createdSalesCommissionPayments?: SalesCommissionPaymentUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdBankTransfers?: BankTransferUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdBookExpenses?: BookExpenseUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdTaxExpenses?: TaxExpenseUncheckedUpdateManyWithoutCreatedByStaffNestedInput
@@ -68834,6 +70403,7 @@ export namespace Prisma {
     createdDispatches?: DispatchCreateNestedManyWithoutCreatedByStaffInput
     createdVegPayments?: VegPaymentCreateNestedManyWithoutCreatedByStaffInput
     createdVegDiscounts?: VegDiscountCreateNestedManyWithoutCreatedByStaffInput
+    createdSalesCommissionPayments?: SalesCommissionPaymentCreateNestedManyWithoutCreatedByStaffInput
     createdBankTransfers?: BankTransferCreateNestedManyWithoutCreatedByStaffInput
     createdBookExpenses?: BookExpenseCreateNestedManyWithoutCreatedByStaffInput
     createdTaxExpenses?: TaxExpenseCreateNestedManyWithoutCreatedByStaffInput
@@ -68863,6 +70433,7 @@ export namespace Prisma {
     createdDispatches?: DispatchUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdVegPayments?: VegPaymentUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdVegDiscounts?: VegDiscountUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    createdSalesCommissionPayments?: SalesCommissionPaymentUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdBankTransfers?: BankTransferUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdBookExpenses?: BookExpenseUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdTaxExpenses?: TaxExpenseUncheckedCreateNestedManyWithoutCreatedByStaffInput
@@ -69169,6 +70740,7 @@ export namespace Prisma {
     createdDispatches?: DispatchUpdateManyWithoutCreatedByStaffNestedInput
     createdVegPayments?: VegPaymentUpdateManyWithoutCreatedByStaffNestedInput
     createdVegDiscounts?: VegDiscountUpdateManyWithoutCreatedByStaffNestedInput
+    createdSalesCommissionPayments?: SalesCommissionPaymentUpdateManyWithoutCreatedByStaffNestedInput
     createdBankTransfers?: BankTransferUpdateManyWithoutCreatedByStaffNestedInput
     createdBookExpenses?: BookExpenseUpdateManyWithoutCreatedByStaffNestedInput
     createdTaxExpenses?: TaxExpenseUpdateManyWithoutCreatedByStaffNestedInput
@@ -69198,6 +70770,7 @@ export namespace Prisma {
     createdDispatches?: DispatchUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdVegPayments?: VegPaymentUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdVegDiscounts?: VegDiscountUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    createdSalesCommissionPayments?: SalesCommissionPaymentUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdBankTransfers?: BankTransferUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdBookExpenses?: BookExpenseUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdTaxExpenses?: TaxExpenseUncheckedUpdateManyWithoutCreatedByStaffNestedInput
@@ -69433,6 +71006,7 @@ export namespace Prisma {
     createdDispatches?: DispatchCreateNestedManyWithoutCreatedByStaffInput
     createdVegPayments?: VegPaymentCreateNestedManyWithoutCreatedByStaffInput
     createdVegDiscounts?: VegDiscountCreateNestedManyWithoutCreatedByStaffInput
+    createdSalesCommissionPayments?: SalesCommissionPaymentCreateNestedManyWithoutCreatedByStaffInput
     createdBankTransfers?: BankTransferCreateNestedManyWithoutCreatedByStaffInput
     createdBookExpenses?: BookExpenseCreateNestedManyWithoutCreatedByStaffInput
     createdTaxExpenses?: TaxExpenseCreateNestedManyWithoutCreatedByStaffInput
@@ -69462,6 +71036,7 @@ export namespace Prisma {
     createdDispatches?: DispatchUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdVegPayments?: VegPaymentUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdVegDiscounts?: VegDiscountUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    createdSalesCommissionPayments?: SalesCommissionPaymentUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdBankTransfers?: BankTransferUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdBookExpenses?: BookExpenseUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdTaxExpenses?: TaxExpenseUncheckedCreateNestedManyWithoutCreatedByStaffInput
@@ -69696,6 +71271,7 @@ export namespace Prisma {
     createdDispatches?: DispatchUpdateManyWithoutCreatedByStaffNestedInput
     createdVegPayments?: VegPaymentUpdateManyWithoutCreatedByStaffNestedInput
     createdVegDiscounts?: VegDiscountUpdateManyWithoutCreatedByStaffNestedInput
+    createdSalesCommissionPayments?: SalesCommissionPaymentUpdateManyWithoutCreatedByStaffNestedInput
     createdBankTransfers?: BankTransferUpdateManyWithoutCreatedByStaffNestedInput
     createdBookExpenses?: BookExpenseUpdateManyWithoutCreatedByStaffNestedInput
     createdTaxExpenses?: TaxExpenseUpdateManyWithoutCreatedByStaffNestedInput
@@ -69722,6 +71298,143 @@ export namespace Prisma {
     orders?: OrderUncheckedUpdateManyWithoutOrderByNestedInput
     bills?: BillUncheckedUpdateManyWithoutStaffNestedInput
     createdPayments?: PaymentUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    createdDispatches?: DispatchUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    createdVegPayments?: VegPaymentUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    createdVegDiscounts?: VegDiscountUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    createdSalesCommissionPayments?: SalesCommissionPaymentUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    createdBankTransfers?: BankTransferUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    createdBookExpenses?: BookExpenseUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    createdTaxExpenses?: TaxExpenseUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    createdSavingAccountTxns?: SavingAccountTxnUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    createdCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+  }
+
+  export type StaffCreateWithoutCreatedSalesCommissionPaymentsInput = {
+    id?: string
+    name: string
+    role?: string | null
+    passwordHash?: string | null
+    pageKeys?: StaffCreatepageKeysInput | string[]
+    collectionSalesExecs?: StaffCreatecollectionSalesExecsInput | string[]
+    salesEngineSalesExecs?: StaffCreatesalesEngineSalesExecsInput | string[]
+    saleOrderSalesExecs?: StaffCreatesaleOrderSalesExecsInput | string[]
+    purchaseOrderSalesExecs?: StaffCreatepurchaseOrderSalesExecsInput | string[]
+    ageingReportSalesExecs?: StaffCreateageingReportSalesExecsInput | string[]
+    customerLedgerSalesExecs?: StaffCreatecustomerLedgerSalesExecsInput | string[]
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    dealByCustomers?: CustomerCreateNestedManyWithoutDealByInput
+    orders?: OrderCreateNestedManyWithoutOrderByInput
+    bills?: BillCreateNestedManyWithoutStaffInput
+    createdPayments?: PaymentCreateNestedManyWithoutCreatedByStaffInput
+    createdDiscounts?: DiscountCreateNestedManyWithoutCreatedByStaffInput
+    createdDispatches?: DispatchCreateNestedManyWithoutCreatedByStaffInput
+    createdVegPayments?: VegPaymentCreateNestedManyWithoutCreatedByStaffInput
+    createdVegDiscounts?: VegDiscountCreateNestedManyWithoutCreatedByStaffInput
+    createdBankTransfers?: BankTransferCreateNestedManyWithoutCreatedByStaffInput
+    createdBookExpenses?: BookExpenseCreateNestedManyWithoutCreatedByStaffInput
+    createdTaxExpenses?: TaxExpenseCreateNestedManyWithoutCreatedByStaffInput
+    createdSavingAccountTxns?: SavingAccountTxnCreateNestedManyWithoutCreatedByStaffInput
+    createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnCreateNestedManyWithoutCreatedByStaffInput
+    createdCorrections?: DispatchCorrectionCreateNestedManyWithoutCreatedByStaffInput
+  }
+
+  export type StaffUncheckedCreateWithoutCreatedSalesCommissionPaymentsInput = {
+    id?: string
+    name: string
+    role?: string | null
+    passwordHash?: string | null
+    pageKeys?: StaffCreatepageKeysInput | string[]
+    collectionSalesExecs?: StaffCreatecollectionSalesExecsInput | string[]
+    salesEngineSalesExecs?: StaffCreatesalesEngineSalesExecsInput | string[]
+    saleOrderSalesExecs?: StaffCreatesaleOrderSalesExecsInput | string[]
+    purchaseOrderSalesExecs?: StaffCreatepurchaseOrderSalesExecsInput | string[]
+    ageingReportSalesExecs?: StaffCreateageingReportSalesExecsInput | string[]
+    customerLedgerSalesExecs?: StaffCreatecustomerLedgerSalesExecsInput | string[]
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    dealByCustomers?: CustomerUncheckedCreateNestedManyWithoutDealByInput
+    orders?: OrderUncheckedCreateNestedManyWithoutOrderByInput
+    bills?: BillUncheckedCreateNestedManyWithoutStaffInput
+    createdPayments?: PaymentUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    createdDiscounts?: DiscountUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    createdDispatches?: DispatchUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    createdVegPayments?: VegPaymentUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    createdVegDiscounts?: VegDiscountUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    createdBankTransfers?: BankTransferUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    createdBookExpenses?: BookExpenseUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    createdTaxExpenses?: TaxExpenseUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    createdSavingAccountTxns?: SavingAccountTxnUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    createdCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutCreatedByStaffInput
+  }
+
+  export type StaffCreateOrConnectWithoutCreatedSalesCommissionPaymentsInput = {
+    where: StaffWhereUniqueInput
+    create: XOR<StaffCreateWithoutCreatedSalesCommissionPaymentsInput, StaffUncheckedCreateWithoutCreatedSalesCommissionPaymentsInput>
+  }
+
+  export type StaffUpsertWithoutCreatedSalesCommissionPaymentsInput = {
+    update: XOR<StaffUpdateWithoutCreatedSalesCommissionPaymentsInput, StaffUncheckedUpdateWithoutCreatedSalesCommissionPaymentsInput>
+    create: XOR<StaffCreateWithoutCreatedSalesCommissionPaymentsInput, StaffUncheckedCreateWithoutCreatedSalesCommissionPaymentsInput>
+    where?: StaffWhereInput
+  }
+
+  export type StaffUpdateToOneWithWhereWithoutCreatedSalesCommissionPaymentsInput = {
+    where?: StaffWhereInput
+    data: XOR<StaffUpdateWithoutCreatedSalesCommissionPaymentsInput, StaffUncheckedUpdateWithoutCreatedSalesCommissionPaymentsInput>
+  }
+
+  export type StaffUpdateWithoutCreatedSalesCommissionPaymentsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    role?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    pageKeys?: StaffUpdatepageKeysInput | string[]
+    collectionSalesExecs?: StaffUpdatecollectionSalesExecsInput | string[]
+    salesEngineSalesExecs?: StaffUpdatesalesEngineSalesExecsInput | string[]
+    saleOrderSalesExecs?: StaffUpdatesaleOrderSalesExecsInput | string[]
+    purchaseOrderSalesExecs?: StaffUpdatepurchaseOrderSalesExecsInput | string[]
+    ageingReportSalesExecs?: StaffUpdateageingReportSalesExecsInput | string[]
+    customerLedgerSalesExecs?: StaffUpdatecustomerLedgerSalesExecsInput | string[]
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    dealByCustomers?: CustomerUpdateManyWithoutDealByNestedInput
+    orders?: OrderUpdateManyWithoutOrderByNestedInput
+    bills?: BillUpdateManyWithoutStaffNestedInput
+    createdPayments?: PaymentUpdateManyWithoutCreatedByStaffNestedInput
+    createdDiscounts?: DiscountUpdateManyWithoutCreatedByStaffNestedInput
+    createdDispatches?: DispatchUpdateManyWithoutCreatedByStaffNestedInput
+    createdVegPayments?: VegPaymentUpdateManyWithoutCreatedByStaffNestedInput
+    createdVegDiscounts?: VegDiscountUpdateManyWithoutCreatedByStaffNestedInput
+    createdBankTransfers?: BankTransferUpdateManyWithoutCreatedByStaffNestedInput
+    createdBookExpenses?: BookExpenseUpdateManyWithoutCreatedByStaffNestedInput
+    createdTaxExpenses?: TaxExpenseUpdateManyWithoutCreatedByStaffNestedInput
+    createdSavingAccountTxns?: SavingAccountTxnUpdateManyWithoutCreatedByStaffNestedInput
+    createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUpdateManyWithoutCreatedByStaffNestedInput
+    createdCorrections?: DispatchCorrectionUpdateManyWithoutCreatedByStaffNestedInput
+  }
+
+  export type StaffUncheckedUpdateWithoutCreatedSalesCommissionPaymentsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    role?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    pageKeys?: StaffUpdatepageKeysInput | string[]
+    collectionSalesExecs?: StaffUpdatecollectionSalesExecsInput | string[]
+    salesEngineSalesExecs?: StaffUpdatesalesEngineSalesExecsInput | string[]
+    saleOrderSalesExecs?: StaffUpdatesaleOrderSalesExecsInput | string[]
+    purchaseOrderSalesExecs?: StaffUpdatepurchaseOrderSalesExecsInput | string[]
+    ageingReportSalesExecs?: StaffUpdateageingReportSalesExecsInput | string[]
+    customerLedgerSalesExecs?: StaffUpdatecustomerLedgerSalesExecsInput | string[]
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    dealByCustomers?: CustomerUncheckedUpdateManyWithoutDealByNestedInput
+    orders?: OrderUncheckedUpdateManyWithoutOrderByNestedInput
+    bills?: BillUncheckedUpdateManyWithoutStaffNestedInput
+    createdPayments?: PaymentUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    createdDiscounts?: DiscountUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdDispatches?: DispatchUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdVegPayments?: VegPaymentUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdVegDiscounts?: VegDiscountUncheckedUpdateManyWithoutCreatedByStaffNestedInput
@@ -69791,6 +71504,7 @@ export namespace Prisma {
     createdDiscounts?: DiscountCreateNestedManyWithoutCreatedByStaffInput
     createdDispatches?: DispatchCreateNestedManyWithoutCreatedByStaffInput
     createdVegDiscounts?: VegDiscountCreateNestedManyWithoutCreatedByStaffInput
+    createdSalesCommissionPayments?: SalesCommissionPaymentCreateNestedManyWithoutCreatedByStaffInput
     createdBankTransfers?: BankTransferCreateNestedManyWithoutCreatedByStaffInput
     createdBookExpenses?: BookExpenseCreateNestedManyWithoutCreatedByStaffInput
     createdTaxExpenses?: TaxExpenseCreateNestedManyWithoutCreatedByStaffInput
@@ -69820,6 +71534,7 @@ export namespace Prisma {
     createdDiscounts?: DiscountUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdDispatches?: DispatchUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdVegDiscounts?: VegDiscountUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    createdSalesCommissionPayments?: SalesCommissionPaymentUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdBankTransfers?: BankTransferUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdBookExpenses?: BookExpenseUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdTaxExpenses?: TaxExpenseUncheckedCreateNestedManyWithoutCreatedByStaffInput
@@ -69908,6 +71623,7 @@ export namespace Prisma {
     createdDiscounts?: DiscountUpdateManyWithoutCreatedByStaffNestedInput
     createdDispatches?: DispatchUpdateManyWithoutCreatedByStaffNestedInput
     createdVegDiscounts?: VegDiscountUpdateManyWithoutCreatedByStaffNestedInput
+    createdSalesCommissionPayments?: SalesCommissionPaymentUpdateManyWithoutCreatedByStaffNestedInput
     createdBankTransfers?: BankTransferUpdateManyWithoutCreatedByStaffNestedInput
     createdBookExpenses?: BookExpenseUpdateManyWithoutCreatedByStaffNestedInput
     createdTaxExpenses?: TaxExpenseUpdateManyWithoutCreatedByStaffNestedInput
@@ -69937,6 +71653,7 @@ export namespace Prisma {
     createdDiscounts?: DiscountUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdDispatches?: DispatchUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdVegDiscounts?: VegDiscountUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    createdSalesCommissionPayments?: SalesCommissionPaymentUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdBankTransfers?: BankTransferUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdBookExpenses?: BookExpenseUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdTaxExpenses?: TaxExpenseUncheckedUpdateManyWithoutCreatedByStaffNestedInput
@@ -70003,6 +71720,7 @@ export namespace Prisma {
     createdDiscounts?: DiscountCreateNestedManyWithoutCreatedByStaffInput
     createdDispatches?: DispatchCreateNestedManyWithoutCreatedByStaffInput
     createdVegPayments?: VegPaymentCreateNestedManyWithoutCreatedByStaffInput
+    createdSalesCommissionPayments?: SalesCommissionPaymentCreateNestedManyWithoutCreatedByStaffInput
     createdBankTransfers?: BankTransferCreateNestedManyWithoutCreatedByStaffInput
     createdBookExpenses?: BookExpenseCreateNestedManyWithoutCreatedByStaffInput
     createdTaxExpenses?: TaxExpenseCreateNestedManyWithoutCreatedByStaffInput
@@ -70032,6 +71750,7 @@ export namespace Prisma {
     createdDiscounts?: DiscountUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdDispatches?: DispatchUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdVegPayments?: VegPaymentUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    createdSalesCommissionPayments?: SalesCommissionPaymentUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdBankTransfers?: BankTransferUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdBookExpenses?: BookExpenseUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdTaxExpenses?: TaxExpenseUncheckedCreateNestedManyWithoutCreatedByStaffInput
@@ -70120,6 +71839,7 @@ export namespace Prisma {
     createdDiscounts?: DiscountUpdateManyWithoutCreatedByStaffNestedInput
     createdDispatches?: DispatchUpdateManyWithoutCreatedByStaffNestedInput
     createdVegPayments?: VegPaymentUpdateManyWithoutCreatedByStaffNestedInput
+    createdSalesCommissionPayments?: SalesCommissionPaymentUpdateManyWithoutCreatedByStaffNestedInput
     createdBankTransfers?: BankTransferUpdateManyWithoutCreatedByStaffNestedInput
     createdBookExpenses?: BookExpenseUpdateManyWithoutCreatedByStaffNestedInput
     createdTaxExpenses?: TaxExpenseUpdateManyWithoutCreatedByStaffNestedInput
@@ -70149,6 +71869,7 @@ export namespace Prisma {
     createdDiscounts?: DiscountUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdDispatches?: DispatchUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdVegPayments?: VegPaymentUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    createdSalesCommissionPayments?: SalesCommissionPaymentUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdBankTransfers?: BankTransferUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdBookExpenses?: BookExpenseUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdTaxExpenses?: TaxExpenseUncheckedUpdateManyWithoutCreatedByStaffNestedInput
@@ -70178,6 +71899,7 @@ export namespace Prisma {
     createdDispatches?: DispatchCreateNestedManyWithoutCreatedByStaffInput
     createdVegPayments?: VegPaymentCreateNestedManyWithoutCreatedByStaffInput
     createdVegDiscounts?: VegDiscountCreateNestedManyWithoutCreatedByStaffInput
+    createdSalesCommissionPayments?: SalesCommissionPaymentCreateNestedManyWithoutCreatedByStaffInput
     createdBankTransfers?: BankTransferCreateNestedManyWithoutCreatedByStaffInput
     createdBookExpenses?: BookExpenseCreateNestedManyWithoutCreatedByStaffInput
     createdTaxExpenses?: TaxExpenseCreateNestedManyWithoutCreatedByStaffInput
@@ -70207,6 +71929,7 @@ export namespace Prisma {
     createdDispatches?: DispatchUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdVegPayments?: VegPaymentUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdVegDiscounts?: VegDiscountUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    createdSalesCommissionPayments?: SalesCommissionPaymentUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdBankTransfers?: BankTransferUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdBookExpenses?: BookExpenseUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdTaxExpenses?: TaxExpenseUncheckedCreateNestedManyWithoutCreatedByStaffInput
@@ -70280,6 +72003,7 @@ export namespace Prisma {
     createdDispatches?: DispatchUpdateManyWithoutCreatedByStaffNestedInput
     createdVegPayments?: VegPaymentUpdateManyWithoutCreatedByStaffNestedInput
     createdVegDiscounts?: VegDiscountUpdateManyWithoutCreatedByStaffNestedInput
+    createdSalesCommissionPayments?: SalesCommissionPaymentUpdateManyWithoutCreatedByStaffNestedInput
     createdBankTransfers?: BankTransferUpdateManyWithoutCreatedByStaffNestedInput
     createdBookExpenses?: BookExpenseUpdateManyWithoutCreatedByStaffNestedInput
     createdTaxExpenses?: TaxExpenseUpdateManyWithoutCreatedByStaffNestedInput
@@ -70309,6 +72033,7 @@ export namespace Prisma {
     createdDispatches?: DispatchUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdVegPayments?: VegPaymentUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdVegDiscounts?: VegDiscountUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    createdSalesCommissionPayments?: SalesCommissionPaymentUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdBankTransfers?: BankTransferUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdBookExpenses?: BookExpenseUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdTaxExpenses?: TaxExpenseUncheckedUpdateManyWithoutCreatedByStaffNestedInput
@@ -71437,6 +73162,7 @@ export namespace Prisma {
     createdDispatches?: DispatchCreateNestedManyWithoutCreatedByStaffInput
     createdVegPayments?: VegPaymentCreateNestedManyWithoutCreatedByStaffInput
     createdVegDiscounts?: VegDiscountCreateNestedManyWithoutCreatedByStaffInput
+    createdSalesCommissionPayments?: SalesCommissionPaymentCreateNestedManyWithoutCreatedByStaffInput
     createdBookExpenses?: BookExpenseCreateNestedManyWithoutCreatedByStaffInput
     createdTaxExpenses?: TaxExpenseCreateNestedManyWithoutCreatedByStaffInput
     createdSavingAccountTxns?: SavingAccountTxnCreateNestedManyWithoutCreatedByStaffInput
@@ -71466,6 +73192,7 @@ export namespace Prisma {
     createdDispatches?: DispatchUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdVegPayments?: VegPaymentUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdVegDiscounts?: VegDiscountUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    createdSalesCommissionPayments?: SalesCommissionPaymentUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdBookExpenses?: BookExpenseUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdTaxExpenses?: TaxExpenseUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdSavingAccountTxns?: SavingAccountTxnUncheckedCreateNestedManyWithoutCreatedByStaffInput
@@ -71597,6 +73324,7 @@ export namespace Prisma {
     createdDispatches?: DispatchUpdateManyWithoutCreatedByStaffNestedInput
     createdVegPayments?: VegPaymentUpdateManyWithoutCreatedByStaffNestedInput
     createdVegDiscounts?: VegDiscountUpdateManyWithoutCreatedByStaffNestedInput
+    createdSalesCommissionPayments?: SalesCommissionPaymentUpdateManyWithoutCreatedByStaffNestedInput
     createdBookExpenses?: BookExpenseUpdateManyWithoutCreatedByStaffNestedInput
     createdTaxExpenses?: TaxExpenseUpdateManyWithoutCreatedByStaffNestedInput
     createdSavingAccountTxns?: SavingAccountTxnUpdateManyWithoutCreatedByStaffNestedInput
@@ -71626,6 +73354,7 @@ export namespace Prisma {
     createdDispatches?: DispatchUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdVegPayments?: VegPaymentUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdVegDiscounts?: VegDiscountUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    createdSalesCommissionPayments?: SalesCommissionPaymentUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdBookExpenses?: BookExpenseUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdTaxExpenses?: TaxExpenseUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdSavingAccountTxns?: SavingAccountTxnUncheckedUpdateManyWithoutCreatedByStaffNestedInput
@@ -71711,6 +73440,7 @@ export namespace Prisma {
     createdDispatches?: DispatchCreateNestedManyWithoutCreatedByStaffInput
     createdVegPayments?: VegPaymentCreateNestedManyWithoutCreatedByStaffInput
     createdVegDiscounts?: VegDiscountCreateNestedManyWithoutCreatedByStaffInput
+    createdSalesCommissionPayments?: SalesCommissionPaymentCreateNestedManyWithoutCreatedByStaffInput
     createdBankTransfers?: BankTransferCreateNestedManyWithoutCreatedByStaffInput
     createdTaxExpenses?: TaxExpenseCreateNestedManyWithoutCreatedByStaffInput
     createdSavingAccountTxns?: SavingAccountTxnCreateNestedManyWithoutCreatedByStaffInput
@@ -71740,6 +73470,7 @@ export namespace Prisma {
     createdDispatches?: DispatchUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdVegPayments?: VegPaymentUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdVegDiscounts?: VegDiscountUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    createdSalesCommissionPayments?: SalesCommissionPaymentUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdBankTransfers?: BankTransferUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdTaxExpenses?: TaxExpenseUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdSavingAccountTxns?: SavingAccountTxnUncheckedCreateNestedManyWithoutCreatedByStaffInput
@@ -71853,6 +73584,7 @@ export namespace Prisma {
     createdDispatches?: DispatchUpdateManyWithoutCreatedByStaffNestedInput
     createdVegPayments?: VegPaymentUpdateManyWithoutCreatedByStaffNestedInput
     createdVegDiscounts?: VegDiscountUpdateManyWithoutCreatedByStaffNestedInput
+    createdSalesCommissionPayments?: SalesCommissionPaymentUpdateManyWithoutCreatedByStaffNestedInput
     createdBankTransfers?: BankTransferUpdateManyWithoutCreatedByStaffNestedInput
     createdTaxExpenses?: TaxExpenseUpdateManyWithoutCreatedByStaffNestedInput
     createdSavingAccountTxns?: SavingAccountTxnUpdateManyWithoutCreatedByStaffNestedInput
@@ -71882,6 +73614,7 @@ export namespace Prisma {
     createdDispatches?: DispatchUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdVegPayments?: VegPaymentUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdVegDiscounts?: VegDiscountUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    createdSalesCommissionPayments?: SalesCommissionPaymentUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdBankTransfers?: BankTransferUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdTaxExpenses?: TaxExpenseUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdSavingAccountTxns?: SavingAccountTxnUncheckedUpdateManyWithoutCreatedByStaffNestedInput
@@ -71967,6 +73700,7 @@ export namespace Prisma {
     createdDispatches?: DispatchCreateNestedManyWithoutCreatedByStaffInput
     createdVegPayments?: VegPaymentCreateNestedManyWithoutCreatedByStaffInput
     createdVegDiscounts?: VegDiscountCreateNestedManyWithoutCreatedByStaffInput
+    createdSalesCommissionPayments?: SalesCommissionPaymentCreateNestedManyWithoutCreatedByStaffInput
     createdBankTransfers?: BankTransferCreateNestedManyWithoutCreatedByStaffInput
     createdBookExpenses?: BookExpenseCreateNestedManyWithoutCreatedByStaffInput
     createdSavingAccountTxns?: SavingAccountTxnCreateNestedManyWithoutCreatedByStaffInput
@@ -71996,6 +73730,7 @@ export namespace Prisma {
     createdDispatches?: DispatchUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdVegPayments?: VegPaymentUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdVegDiscounts?: VegDiscountUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    createdSalesCommissionPayments?: SalesCommissionPaymentUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdBankTransfers?: BankTransferUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdBookExpenses?: BookExpenseUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdSavingAccountTxns?: SavingAccountTxnUncheckedCreateNestedManyWithoutCreatedByStaffInput
@@ -72109,6 +73844,7 @@ export namespace Prisma {
     createdDispatches?: DispatchUpdateManyWithoutCreatedByStaffNestedInput
     createdVegPayments?: VegPaymentUpdateManyWithoutCreatedByStaffNestedInput
     createdVegDiscounts?: VegDiscountUpdateManyWithoutCreatedByStaffNestedInput
+    createdSalesCommissionPayments?: SalesCommissionPaymentUpdateManyWithoutCreatedByStaffNestedInput
     createdBankTransfers?: BankTransferUpdateManyWithoutCreatedByStaffNestedInput
     createdBookExpenses?: BookExpenseUpdateManyWithoutCreatedByStaffNestedInput
     createdSavingAccountTxns?: SavingAccountTxnUpdateManyWithoutCreatedByStaffNestedInput
@@ -72138,6 +73874,7 @@ export namespace Prisma {
     createdDispatches?: DispatchUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdVegPayments?: VegPaymentUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdVegDiscounts?: VegDiscountUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    createdSalesCommissionPayments?: SalesCommissionPaymentUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdBankTransfers?: BankTransferUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdBookExpenses?: BookExpenseUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdSavingAccountTxns?: SavingAccountTxnUncheckedUpdateManyWithoutCreatedByStaffNestedInput
@@ -72204,6 +73941,7 @@ export namespace Prisma {
     createdDispatches?: DispatchCreateNestedManyWithoutCreatedByStaffInput
     createdVegPayments?: VegPaymentCreateNestedManyWithoutCreatedByStaffInput
     createdVegDiscounts?: VegDiscountCreateNestedManyWithoutCreatedByStaffInput
+    createdSalesCommissionPayments?: SalesCommissionPaymentCreateNestedManyWithoutCreatedByStaffInput
     createdBankTransfers?: BankTransferCreateNestedManyWithoutCreatedByStaffInput
     createdBookExpenses?: BookExpenseCreateNestedManyWithoutCreatedByStaffInput
     createdTaxExpenses?: TaxExpenseCreateNestedManyWithoutCreatedByStaffInput
@@ -72233,6 +73971,7 @@ export namespace Prisma {
     createdDispatches?: DispatchUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdVegPayments?: VegPaymentUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdVegDiscounts?: VegDiscountUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    createdSalesCommissionPayments?: SalesCommissionPaymentUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdBankTransfers?: BankTransferUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdBookExpenses?: BookExpenseUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdTaxExpenses?: TaxExpenseUncheckedCreateNestedManyWithoutCreatedByStaffInput
@@ -72321,6 +74060,7 @@ export namespace Prisma {
     createdDispatches?: DispatchUpdateManyWithoutCreatedByStaffNestedInput
     createdVegPayments?: VegPaymentUpdateManyWithoutCreatedByStaffNestedInput
     createdVegDiscounts?: VegDiscountUpdateManyWithoutCreatedByStaffNestedInput
+    createdSalesCommissionPayments?: SalesCommissionPaymentUpdateManyWithoutCreatedByStaffNestedInput
     createdBankTransfers?: BankTransferUpdateManyWithoutCreatedByStaffNestedInput
     createdBookExpenses?: BookExpenseUpdateManyWithoutCreatedByStaffNestedInput
     createdTaxExpenses?: TaxExpenseUpdateManyWithoutCreatedByStaffNestedInput
@@ -72350,6 +74090,7 @@ export namespace Prisma {
     createdDispatches?: DispatchUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdVegPayments?: VegPaymentUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdVegDiscounts?: VegDiscountUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    createdSalesCommissionPayments?: SalesCommissionPaymentUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdBankTransfers?: BankTransferUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdBookExpenses?: BookExpenseUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdTaxExpenses?: TaxExpenseUncheckedUpdateManyWithoutCreatedByStaffNestedInput
@@ -72416,6 +74157,7 @@ export namespace Prisma {
     createdDispatches?: DispatchCreateNestedManyWithoutCreatedByStaffInput
     createdVegPayments?: VegPaymentCreateNestedManyWithoutCreatedByStaffInput
     createdVegDiscounts?: VegDiscountCreateNestedManyWithoutCreatedByStaffInput
+    createdSalesCommissionPayments?: SalesCommissionPaymentCreateNestedManyWithoutCreatedByStaffInput
     createdBankTransfers?: BankTransferCreateNestedManyWithoutCreatedByStaffInput
     createdBookExpenses?: BookExpenseCreateNestedManyWithoutCreatedByStaffInput
     createdTaxExpenses?: TaxExpenseCreateNestedManyWithoutCreatedByStaffInput
@@ -72445,6 +74187,7 @@ export namespace Prisma {
     createdDispatches?: DispatchUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdVegPayments?: VegPaymentUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdVegDiscounts?: VegDiscountUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    createdSalesCommissionPayments?: SalesCommissionPaymentUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdBankTransfers?: BankTransferUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdBookExpenses?: BookExpenseUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdTaxExpenses?: TaxExpenseUncheckedCreateNestedManyWithoutCreatedByStaffInput
@@ -72533,6 +74276,7 @@ export namespace Prisma {
     createdDispatches?: DispatchUpdateManyWithoutCreatedByStaffNestedInput
     createdVegPayments?: VegPaymentUpdateManyWithoutCreatedByStaffNestedInput
     createdVegDiscounts?: VegDiscountUpdateManyWithoutCreatedByStaffNestedInput
+    createdSalesCommissionPayments?: SalesCommissionPaymentUpdateManyWithoutCreatedByStaffNestedInput
     createdBankTransfers?: BankTransferUpdateManyWithoutCreatedByStaffNestedInput
     createdBookExpenses?: BookExpenseUpdateManyWithoutCreatedByStaffNestedInput
     createdTaxExpenses?: TaxExpenseUpdateManyWithoutCreatedByStaffNestedInput
@@ -72562,6 +74306,7 @@ export namespace Prisma {
     createdDispatches?: DispatchUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdVegPayments?: VegPaymentUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdVegDiscounts?: VegDiscountUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    createdSalesCommissionPayments?: SalesCommissionPaymentUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdBankTransfers?: BankTransferUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdBookExpenses?: BookExpenseUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdTaxExpenses?: TaxExpenseUncheckedUpdateManyWithoutCreatedByStaffNestedInput
@@ -72726,6 +74471,16 @@ export namespace Prisma {
     date: Date | string
     vegId: string
     status: $Enums.DiscountStatus
+    amount: Decimal | DecimalJsLike | number | string
+    remarks?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type SalesCommissionPaymentCreateManyCreatedByStaffInput = {
+    id?: string
+    date: Date | string
+    saleExecutive: string
     amount: Decimal | DecimalJsLike | number | string
     remarks?: string
     createdAt?: Date | string
@@ -73300,6 +75055,36 @@ export namespace Prisma {
     date?: DateTimeFieldUpdateOperationsInput | Date | string
     vegId?: StringFieldUpdateOperationsInput | string
     status?: EnumDiscountStatusFieldUpdateOperationsInput | $Enums.DiscountStatus
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    remarks?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SalesCommissionPaymentUpdateWithoutCreatedByStaffInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    saleExecutive?: StringFieldUpdateOperationsInput | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    remarks?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SalesCommissionPaymentUncheckedUpdateWithoutCreatedByStaffInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    saleExecutive?: StringFieldUpdateOperationsInput | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    remarks?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SalesCommissionPaymentUncheckedUpdateManyWithoutCreatedByStaffInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    saleExecutive?: StringFieldUpdateOperationsInput | string
     amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     remarks?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -76348,6 +78133,10 @@ export namespace Prisma {
      * @deprecated Use DiscountDefaultArgs instead
      */
     export type DiscountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = DiscountDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use SalesCommissionPaymentDefaultArgs instead
+     */
+    export type SalesCommissionPaymentArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = SalesCommissionPaymentDefaultArgs<ExtArgs>
     /**
      * @deprecated Use VegPaymentDefaultArgs instead
      */

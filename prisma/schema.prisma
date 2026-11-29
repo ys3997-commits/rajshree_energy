@@ -133,6 +133,7 @@ model Staff {
   createdDispatches    Dispatch[]     @relation("DispatchCreatedBy")
   createdVegPayments   VegPayment[]   @relation("VegPaymentCreatedBy")
   createdVegDiscounts  VegDiscount[]  @relation("VegDiscountCreatedBy")
+  createdSalesCommissionPayments SalesCommissionPayment[] @relation("SalesCommissionPaymentCreatedBy")
   createdBankTransfers     BankTransfer[]     @relation("BankTransferCreatedBy")
   createdBookExpenses      BookExpense[]      @relation("BookExpenseCreatedBy")
   createdTaxExpenses       TaxExpense[]       @relation("TaxExpenseCreatedBy")
@@ -196,10 +197,12 @@ model PortOption {
 
 /// Managed list of sales executives (suggested on customers; stored as text).
 model SaleExecutiveOption {
-  id        String   @id @default(cuid())
-  name      String   @unique
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id              String   @id @default(cuid())
+  name            String   @unique
+  /// Commission earned per MT dispatched for this executive's customers (Rs/MT).
+  commissionPerMt Decimal  @default(0) @db.Decimal(18, 3)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
 }
 
 /// Managed list of cities (suggested on customers/transporters; stored as text).
@@ -674,6 +677,25 @@ model Discount {
   @@index([customerId])
   @@index([transporterId])
   @@index([investmentCompanyId])
+  @@index([createdByStaffId])
+  @@index([date])
+}
+
+/// Commission payout to a sales executive (Report → Sales → Commission on Sales).
+model SalesCommissionPayment {
+  id               String   @id @default(cuid())
+  date             DateTime
+  /// Sales executive name (matches Customer.saleExecutive / SaleExecutiveOption.name).
+  saleExecutive    String
+  amount           Decimal  @db.Decimal(18, 2)
+  remarks          String   @default("")
+  createdByStaffId String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  createdByStaff Staff? @relation("SalesCommissionPaymentCreatedBy", fields: [createdByStaffId], references: [id], onDelete: SetNull)
+
+  @@index([saleExecutive])
   @@index([createdByStaffId])
   @@index([date])
 }

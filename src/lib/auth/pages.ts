@@ -381,6 +381,13 @@ export const REPORT_SUB_PAGES = [
     reportSubPage: true,
   },
   {
+    key: "reports-sales-commission",
+    href: "/reports/sales/commission",
+    label: "Commission on Sales",
+    group: "Reports" as const,
+    reportSubPage: true,
+  },
+  {
     key: "reports-transport-engine",
     href: "/reports/transport",
     label: "Transport Engine Report",
@@ -515,7 +522,10 @@ export const REPORT_ACCESS_GROUPS: ReportAccessGroup[] = [
   {
     id: "sales",
     label: "Sales",
-    pages: [{ key: "reports-sales-engine", label: "Sales Engine Report" }],
+    pages: [
+      { key: "reports-sales-engine", label: "Sales Engine Report" },
+      { key: "reports-sales-commission", label: "Commission on Sales" },
+    ],
   },
   {
     id: "transport",

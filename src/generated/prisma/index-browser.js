@@ -177,6 +177,7 @@ exports.Prisma.PortOptionScalarFieldEnum = {
 exports.Prisma.SaleExecutiveOptionScalarFieldEnum = {
   id: 'id',
   name: 'name',
+  commissionPerMt: 'commissionPerMt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -457,6 +458,17 @@ exports.Prisma.DiscountScalarFieldEnum = {
   amount: 'amount',
   coalOrigin: 'coalOrigin',
   remarks: 'remarks',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.SalesCommissionPaymentScalarFieldEnum = {
+  id: 'id',
+  date: 'date',
+  saleExecutive: 'saleExecutive',
+  amount: 'amount',
+  remarks: 'remarks',
+  createdByStaffId: 'createdByStaffId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -763,6 +775,7 @@ exports.Prisma.ModelName = {
   DispatchCorrection: 'DispatchCorrection',
   Payment: 'Payment',
   Discount: 'Discount',
+  SalesCommissionPayment: 'SalesCommissionPayment',
   VegPayment: 'VegPayment',
   VegDiscount: 'VegDiscount',
   Bill: 'Bill',

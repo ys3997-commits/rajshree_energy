@@ -96,7 +96,8 @@ export type HomeTodayKpis = {
 /**
  * Yesterday's KPIs for the Home strip. "Yesterday" is the previous India
  * calendar day; dispatch/payment rows use that UTC date (same window as reports).
- * `todayDate` is India today (used for the overdue tile).
+ * Fund received is Debtors & Creditors customer receipts only (excludes
+ * transporter / investment). `todayDate` is India today (overdue tile).
  */
 export async function getHomeTodayKpis(): Promise<HomeTodayKpis> {
   const todayDate = homeBusinessDayKey();
@@ -118,6 +119,7 @@ export async function getHomeTodayKpis(): Promise<HomeTodayKpis> {
       prisma.payment.aggregate({
         where: {
           direction: "RECEIVED",
+          customerId: { not: null },
           date: range,
         },
         _sum: { amount: true },
@@ -501,7 +503,8 @@ export async function getHomeDispatchCharts(): Promise<{
 }
 
 /**
- * Home fund chart: last 15 days of fund received only.
+ * Home fund chart: last 15 days of fund received from Debtors & Creditors
+ * (customer parties only — excludes transporter / investment receipts).
  * Bucket field `domestic` holds received amount; `imported` is always 0.
  */
 export async function getHomeFundCharts(): Promise<{
@@ -515,6 +518,7 @@ export async function getHomeFundCharts(): Promise<{
   const rows = await prisma.payment.findMany({
     where: {
       direction: "RECEIVED",
+      customerId: { not: null },
       date: {
         gte: utcDayRange(dayStartKey).gte,
         lt: utcDayRange(dayEndKey).gte,

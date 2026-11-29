@@ -30,6 +30,10 @@ describe("pageForPath", () => {
       "reports-veg-discount",
     );
     expect(pageForPath("/reports/veg/ledger")?.key).toBe("reports-veg-ledger");
+    expect(pageForPath("/reports/sales")?.key).toBe("reports-sales-engine");
+    expect(pageForPath("/reports/sales/commission")?.key).toBe(
+      "reports-sales-commission",
+    );
     expect(pageForPath("/reports/investments")?.key).toBe(
       "reports-investments",
     );
