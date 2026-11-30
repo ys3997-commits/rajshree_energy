@@ -2,7 +2,7 @@
 
 import { PaymentDirection } from "@/generated/prisma";
 import { requirePage } from "@/lib/auth/access";
-import { toDecimal } from "@/lib/domain/computations";
+import { toDecimal, type DecimalLike } from "@/lib/domain/computations";
 import { todayIsoDayIst, utcDayRange } from "@/lib/domain/dateRange";
 import { formatBankAccountLabel } from "@/lib/domain/format";
 import { prisma } from "@/lib/prisma";
@@ -61,10 +61,7 @@ export type ExpensesAnalysisDetail = {
 
 type DecimalValue = ReturnType<typeof toDecimal>;
 
-function signedAmount(
-  amount: { toString(): string },
-  direction: PaymentDirection,
-) {
+function signedAmount(amount: DecimalLike, direction: PaymentDirection) {
   const value = toDecimal(amount);
   return direction === PaymentDirection.RECEIVED ? value.negated() : value;
 }
@@ -128,7 +125,7 @@ async function appLifetimeFilters(): Promise<ExpensesAnalysisFilters> {
 
 function aggregateExpensesByCategory(
   rows: {
-    amount: { toString(): string };
+    amount: DecimalLike;
     direction: PaymentDirection;
     indirectExpense: { id: string; name: string };
   }[],
