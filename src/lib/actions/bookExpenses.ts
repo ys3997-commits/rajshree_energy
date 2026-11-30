@@ -165,6 +165,7 @@ function revalidateExpensePaths() {
   revalidatePath("/payments");
   revalidatePath("/reports/bank-statement");
   revalidatePath("/reports/bank-balances");
+  revalidatePath("/reports/expenses-analysis");
 }
 
 export async function listBookExpenses(): Promise<BookExpenseRow[]> {

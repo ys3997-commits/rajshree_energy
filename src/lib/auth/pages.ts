@@ -297,6 +297,13 @@ export const REPORT_SUB_PAGES = [
     reportSubPage: true,
   },
   {
+    key: "reports-expenses-analysis",
+    href: "/reports/expenses-analysis",
+    label: "Expenses Analysis",
+    group: "Reports" as const,
+    reportSubPage: true,
+  },
+  {
     key: "reports-profit-analysis",
     href: "/reports/profit-analysis",
     label: "Profit Analysis",
@@ -487,6 +494,7 @@ export const REPORT_ACCESS_GROUPS: ReportAccessGroup[] = [
     pages: [
       { key: "reports-ageing", label: "Ageing Report" },
       { key: "reports-customer-analysis", label: "Customer Analysis" },
+      { key: "reports-expenses-analysis", label: "Expenses Analysis" },
       { key: "reports-profit-analysis", label: "Profit Analysis" },
       { key: "reports-purchase-sale", label: "Purchase / Sale" },
       { key: "reports-sale-analysis", label: "Sale Analysis" },

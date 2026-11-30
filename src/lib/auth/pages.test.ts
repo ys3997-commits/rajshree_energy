@@ -49,6 +49,12 @@ describe("pageForPath", () => {
     expect(pageForPath("/reports/bank-balances")?.key).toBe(
       "reports-bank-balances",
     );
+    expect(pageForPath("/reports/expenses-analysis")?.key).toBe(
+      "reports-expenses-analysis",
+    );
+    expect(pageForPath("/reports/expenses-analysis/abc")?.key).toBe(
+      "reports-expenses-analysis",
+    );
   });
 
   it("maps old report URLs to current pages", () => {

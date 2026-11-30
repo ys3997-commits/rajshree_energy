@@ -9822,3 +9822,69 @@ table.data tfoot td {
     grid-template-columns: 1fr;
   }
 }
+
+/* Expenses Analysis */
+.expenses-preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.expenses-preset-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm, 6px);
+  background: #fff;
+  color: var(--ink);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+  line-height: 1.2;
+}
+
+.expenses-preset-chip:hover {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+  color: var(--accent);
+}
+
+.expenses-preset-chip.is-active {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, #fff);
+  color: var(--accent);
+}
+
+table.data.expenses-analysis-table tbody tr:hover td {
+  background: #f8fafb !important;
+  background-color: #f8fafb !important;
+}
+
+table.data.expenses-analysis-table tfoot td,
+table.data.expenses-analysis-table tfoot td.cell-num,
+table.data.expenses-analysis-table tfoot strong {
+  font-weight: 700 !important;
+}
+
+table.data.expenses-analysis-table tfoot td {
+  padding-top: 0.42rem;
+  padding-bottom: 0.42rem;
+  vertical-align: middle;
+  font-size: 0.875rem;
+  color: #102033;
+  background: #f3f6f8 !important;
+  background-color: #f3f6f8 !important;
+  border-top: 1px solid #c9d4de;
+}
+
+table.data.expenses-analysis-table tfoot td:first-child {
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+}
+
+table.data.expenses-analysis-table tfoot td.cell-num {
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}

@@ -18,3 +18,55 @@ export function utcDayRange(
 export function hasDateFilter(dateFrom?: string, dateTo?: string): boolean {
   return Boolean(dateFrom?.trim() || dateTo?.trim());
 }
+
+/** India calendar day (YYYY-MM-DD). */
+export function todayIsoDayIst(now = new Date()): string {
+  return now.toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
+}
+
+/** First day of the current India calendar month. */
+export function currentMonthStartIst(now = new Date()): string {
+  const today = todayIsoDayIst(now);
+  return `${today.slice(0, 7)}-01`;
+}
+
+/** Last day of the current India calendar month. */
+export function currentMonthEndIst(now = new Date()): string {
+  return monthEndFromStart(currentMonthStartIst(now));
+}
+
+/** Last day for a month start YYYY-MM-01. */
+export function monthEndFromStart(monthStart: string): string {
+  const [year, month] = monthStart.split("-").map(Number);
+  const lastDay = new Date(Date.UTC(year, month, 0)).getUTCDate();
+  return `${year}-${String(month).padStart(2, "0")}-${String(lastDay).padStart(2, "0")}`;
+}
+
+/** Shift a month-start YYYY-MM-01 by `deltaMonths`. */
+export function shiftMonthStart(monthStart: string, deltaMonths: number): string {
+  const [year, month] = monthStart.split("-").map(Number);
+  const shifted = new Date(Date.UTC(year, month - 1 + deltaMonths, 1));
+  return `${shifted.getUTCFullYear()}-${String(shifted.getUTCMonth() + 1).padStart(2, "0")}-01`;
+}
+
+export function lastMonthStartIst(now = new Date()): string {
+  return shiftMonthStart(currentMonthStartIst(now), -1);
+}
+
+export function lastMonthEndIst(now = new Date()): string {
+  return monthEndFromStart(lastMonthStartIst(now));
+}
+
+/** Indian financial year (1 Apr – 31 Mar). */
+export function currentFinancialYearRangeIst(now = new Date()): {
+  from: string;
+  to: string;
+} {
+  const today = todayIsoDayIst(now);
+  const year = Number(today.slice(0, 4));
+  const month = Number(today.slice(5, 7));
+  if (month >= 4) {
+    return { from: `${year}-04-01`, to: `${year + 1}-03-31` };
+  }
+  return { from: `${year - 1}-04-01`, to: `${year}-03-31` };
+}

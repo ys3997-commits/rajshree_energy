@@ -37,6 +37,11 @@ const reports = [
     desc: "Customer-level orders, payments, and balance analysis.",
   },
   {
+    href: "/reports/expenses-analysis",
+    title: "Expenses Analysis",
+    desc: "Indirect expenses from Bank → Expenses, summarised by category with drill-down.",
+  },
+  {
     href: "/reports/dispatch-analysis",
     title: "Dispatch Analysis",
     desc: "Purchase, sale, freight, and basic-rate profit for every dispatch.",
