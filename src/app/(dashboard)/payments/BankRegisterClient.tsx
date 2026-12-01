@@ -117,6 +117,26 @@ function particularText(row: BankRegisterRow) {
   return toTitleCase(row.particular) || "—";
 }
 
+function rowAccountIds(row: BankRegisterRow): string[] {
+  return [row.bankAccountId, row.paidAccountId, row.receivedAccountId].filter(
+    (id): id is string => Boolean(id),
+  );
+}
+
+function distinctTrimmed(values: Array<string | null | undefined>): string[] {
+  const names = new Set<string>();
+  for (const value of values) {
+    if (value?.trim()) names.add(value.trim());
+  }
+  return [...names].sort((a, b) => a.localeCompare(b));
+}
+
+function accountOptionLabel(account: BankAccountBalanceRow): string {
+  return account.bankName
+    ? `${account.accountName} (${account.bankName})`
+    : account.accountName;
+}
+
 function showBalanceCard(account: BankAccountBalanceRow) {
   if (!isCurrentOrCcAccountType(account.accountTypeName)) return false;
   const name = account.accountName.trim().toLowerCase();
@@ -248,6 +268,9 @@ export function BankRegisterClient({
   const [view, setView] = useState<BankRegisterKind | "all">("all");
   const [dateFrom, setDateFrom] = useState("");
   const [dateTo, setDateTo] = useState("");
+  const [partyFilter, setPartyFilter] = useState("");
+  const [accountTypeFilter, setAccountTypeFilter] = useState("");
+  const [accountIdFilter, setAccountIdFilter] = useState("");
   const [page, setPage] = useState(1);
   const [editing, setEditing] = useState<EditState | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -269,6 +292,41 @@ export function BankRegisterClient({
     [parties],
   );
 
+  const accountTypeOptions = useMemo(
+    () => distinctTrimmed(accounts.map((account) => account.accountTypeName)),
+    [accounts],
+  );
+
+  const accountNameOptions = useMemo(() => {
+    const list = accountTypeFilter
+      ? accounts.filter(
+          (account) =>
+            (account.accountTypeName?.trim() ?? "") === accountTypeFilter,
+        )
+      : accounts;
+    return [...list].sort((a, b) =>
+      a.accountName.localeCompare(b.accountName, undefined, {
+        sensitivity: "base",
+      }),
+    );
+  }, [accounts, accountTypeFilter]);
+
+  const accountIdsByType = useMemo(() => {
+    if (!accountTypeFilter) return null;
+    return new Set(
+      accounts
+        .filter(
+          (account) =>
+            (account.accountTypeName?.trim() ?? "") === accountTypeFilter,
+        )
+        .map((account) => account.id),
+    );
+  }, [accounts, accountTypeFilter]);
+
+  const hasListFilters = Boolean(
+    partyFilter || accountTypeFilter || accountIdFilter,
+  );
+
   const filtered = useMemo(() => {
     return rows.filter((row) => {
       const isActiveEdit =
@@ -277,9 +335,32 @@ export function BankRegisterClient({
       if (!isActiveEdit && view !== "all" && row.kind !== view) return false;
       if (dateFrom && row.date < dateFrom) return false;
       if (dateTo && row.date > dateTo) return false;
+      if (!isActiveEdit && partyFilter && row.partyId !== partyFilter) {
+        return false;
+      }
+      const ids = rowAccountIds(row);
+      if (!isActiveEdit && accountIdFilter && !ids.includes(accountIdFilter)) {
+        return false;
+      }
+      if (
+        !isActiveEdit &&
+        accountIdsByType &&
+        !ids.some((id) => accountIdsByType.has(id))
+      ) {
+        return false;
+      }
       return true;
     });
-  }, [rows, view, dateFrom, dateTo, editing]);
+  }, [
+    rows,
+    view,
+    dateFrom,
+    dateTo,
+    editing,
+    partyFilter,
+    accountIdFilter,
+    accountIdsByType,
+  ]);
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const currentPage = Math.min(page, totalPages);
@@ -686,6 +767,101 @@ export function BankRegisterClient({
             />
           </label>
         </div>
+      </div>
+
+      <div className="bank-register-filters">
+        <label className="customers-filter-field">
+          Customer
+          <select
+            className="field-input"
+            aria-label="Customer"
+            value={partyFilter}
+            onChange={(event) => {
+              setPartyFilter(event.target.value);
+              setPage(1);
+            }}
+          >
+            <option value="">All</option>
+            {parties.map((party) => {
+              const value = partyKey(party.kind, party.id);
+              const name = capitalizeName(party.name) ?? party.name;
+              const label = partyOptionLabel({
+                kind: party.kind,
+                name,
+                categoryLabel: party.category
+                  ? formatCustomerCategory(party.category)
+                  : undefined,
+              });
+              return (
+                <option key={value} value={value}>
+                  {label}
+                </option>
+              );
+            })}
+          </select>
+        </label>
+        <label className="customers-filter-field">
+          Account Type
+          <select
+            className="field-input"
+            aria-label="Account Type"
+            value={accountTypeFilter}
+            onChange={(event) => {
+              const nextType = event.target.value;
+              setAccountTypeFilter(nextType);
+              if (accountIdFilter) {
+                const stillValid = accounts.some(
+                  (account) =>
+                    account.id === accountIdFilter &&
+                    (!nextType ||
+                      (account.accountTypeName?.trim() ?? "") === nextType),
+                );
+                if (!stillValid) setAccountIdFilter("");
+              }
+              setPage(1);
+            }}
+          >
+            <option value="">All</option>
+            {accountTypeOptions.map((name) => (
+              <option key={name} value={name}>
+                {name}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="customers-filter-field">
+          Account Name
+          <select
+            className="field-input"
+            aria-label="Account Name"
+            value={accountIdFilter}
+            onChange={(event) => {
+              setAccountIdFilter(event.target.value);
+              setPage(1);
+            }}
+          >
+            <option value="">All</option>
+            {accountNameOptions.map((account) => (
+              <option key={account.id} value={account.id}>
+                {accountOptionLabel(account)}
+              </option>
+            ))}
+          </select>
+        </label>
+        {hasListFilters ? (
+          <button
+            type="button"
+            className="btn btn-secondary"
+            onClick={() => {
+              setPartyFilter("");
+              setAccountTypeFilter("");
+              setAccountIdFilter("");
+              setPage(1);
+            }}
+          >
+            Clear
+          </button>
+        ) : null}
       </div>
 
       {error ? (

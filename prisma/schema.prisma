@@ -199,10 +199,28 @@ model PortOption {
 model SaleExecutiveOption {
   id              String   @id @default(cuid())
   name            String   @unique
-  /// Commission earned per MT dispatched for this executive's customers (Rs/MT).
+  /// Current commission rate cache (latest period with effectiveFrom ≤ today).
   commissionPerMt Decimal  @default(0) @db.Decimal(18, 3)
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt
+
+  commissionRates SaleExecutiveCommissionRate[]
+}
+
+/// Dated commission rate for a sales executive (Rs/MT from effectiveFrom onward).
+model SaleExecutiveCommissionRate {
+  id                    String   @id @default(cuid())
+  saleExecutiveOptionId String
+  /// Inclusive start date (UTC midnight). Applies until the next period.
+  effectiveFrom         DateTime
+  commissionPerMt       Decimal  @db.Decimal(18, 3)
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+
+  saleExecutiveOption SaleExecutiveOption @relation(fields: [saleExecutiveOptionId], references: [id], onDelete: Cascade)
+
+  @@unique([saleExecutiveOptionId, effectiveFrom])
+  @@index([saleExecutiveOptionId, effectiveFrom])
 }
 
 /// Managed list of cities (suggested on customers/transporters; stored as text).

@@ -3,17 +3,28 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FormEvent, useEffect, useMemo, useState, useTransition } from "react";
+import { Modal } from "@/components/Modal";
 import { TableDownloadButtons } from "@/components/TableDownloadButtons";
 import {
   createSalesCommissionPayment,
   deleteSalesCommissionPayment,
+  deleteSalesCommissionRatePeriod,
   updateSalesCommissionPayment,
   updateSalesCommissionRate,
+  updateSalesCommissionRatePeriod,
   type SalesCommissionExecutiveRow,
   type SalesCommissionPaymentRow,
   type SalesCommissionProductFilter,
+  type SalesCommissionRateHistoryRow,
   type SalesCommissionReport,
 } from "@/lib/actions/salesCommission";
+import {
+  currentFinancialYearRangeIst,
+  currentMonthEndIst,
+  currentMonthStartIst,
+  lastMonthEndIst,
+  lastMonthStartIst,
+} from "@/lib/domain/dateRange";
 import {
   capitalizeName,
   formatIndianAmountTyping,
@@ -21,6 +32,39 @@ import {
   formatRs,
   parseAmountInput,
 } from "@/lib/domain/format";
+
+type DatePresetId = "this-month" | "last-month" | "this-fy";
+
+type DatePreset = {
+  id: DatePresetId;
+  label: string;
+  dateFrom: string;
+  dateTo: string;
+};
+
+function commissionDatePresets(now = new Date()): DatePreset[] {
+  const fy = currentFinancialYearRangeIst(now);
+  return [
+    {
+      id: "this-month",
+      label: "This month",
+      dateFrom: currentMonthStartIst(now),
+      dateTo: currentMonthEndIst(now),
+    },
+    {
+      id: "last-month",
+      label: "Last month",
+      dateFrom: lastMonthStartIst(now),
+      dateTo: lastMonthEndIst(now),
+    },
+    {
+      id: "this-fy",
+      label: "This FY",
+      dateFrom: fy.from,
+      dateTo: fy.to,
+    },
+  ];
+}
 
 type ViewTab = "executives" | "dispatches" | "payments";
 
@@ -77,6 +121,247 @@ function numeric(value: string): number {
   return Number.isFinite(n) ? n : 0;
 }
 
+function formatPeriodRange(
+  from: string,
+  to: string | null,
+): string {
+  const start = formatDateDdMmYyyy(from);
+  if (!to) return `${start} onwards`;
+  return `${start} – ${formatDateDdMmYyyy(to)}`;
+}
+
+function RateEditorBody({
+  rateEditor,
+  rateDraft,
+  rateFromDraft,
+  rateError,
+  pending,
+  onRateDraftChange,
+  onRateFromDraftChange,
+  onClose,
+  onSave,
+  onEditPeriod,
+  onDeletePeriod,
+}: {
+  rateEditor: SalesCommissionExecutiveRow;
+  rateDraft: string;
+  rateFromDraft: string;
+  rateError: string | null;
+  pending: boolean;
+  onRateDraftChange: (value: string) => void;
+  onRateFromDraftChange: (value: string) => void;
+  onClose: () => void;
+  onSave: () => void;
+  onEditPeriod: (
+    period: SalesCommissionRateHistoryRow,
+    draft: { rate: string; from: string },
+  ) => void;
+  onDeletePeriod: (period: SalesCommissionRateHistoryRow) => void;
+}) {
+  const history = rateEditor.rateHistory;
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [editRate, setEditRate] = useState("");
+  const [editFrom, setEditFrom] = useState("");
+
+  useEffect(() => {
+    setEditingId(null);
+    setEditRate("");
+    setEditFrom("");
+  }, [rateEditor.rateHistory]);
+
+  function startEdit(period: SalesCommissionRateHistoryRow) {
+    setEditingId(period.id);
+    setEditRate(period.commissionPerMt);
+    setEditFrom(period.effectiveFrom);
+  }
+
+  function cancelEdit() {
+    setEditingId(null);
+    setEditRate("");
+    setEditFrom("");
+  }
+
+  return (
+    <div className="sales-commission-rate-modal">
+      <div className="sales-commission-rate-modal-current">
+        <span className="sales-commission-rate-modal-label">Now earning</span>
+        <p>
+          <strong>{formatRs(rateEditor.commissionPerMt)}</strong>
+          <span> per MT</span>
+        </p>
+        {rateEditor.rateEffectiveFrom ? (
+          <p className="sales-commission-rate-modal-sub">
+            Started on {formatDateDdMmYyyy(rateEditor.rateEffectiveFrom)}
+          </p>
+        ) : null}
+      </div>
+
+      <div className="sales-commission-rate-modal-fields">
+        <label>
+          New rate (₹ per MT)
+          <input
+            type="text"
+            inputMode="decimal"
+            autoFocus
+            value={formatIndianAmountTyping(rateDraft, 3)}
+            onChange={(e) => {
+              const raw = parseAmountInput(e.target.value).replace(
+                /[^\d.]/g,
+                "",
+              );
+              if (raw !== "" && !/^\d*\.?\d{0,3}$/.test(raw)) return;
+              onRateDraftChange(raw);
+            }}
+          />
+        </label>
+        <label>
+          Applies from date
+          <input
+            type="date"
+            value={rateFromDraft}
+            onChange={(e) => onRateFromDraftChange(e.target.value)}
+          />
+        </label>
+      </div>
+
+      {rateError ? (
+        <div className="error-box" role="alert">
+          {rateError}
+        </div>
+      ) : null}
+
+      {history.length > 0 ? (
+        <div className="sales-commission-rate-history">
+          <h3>Rate history</h3>
+          <table className="sales-commission-rate-history-table">
+            <thead>
+              <tr>
+                <th>Period</th>
+                <th className="cell-num">Rate</th>
+                <th />
+              </tr>
+            </thead>
+            <tbody>
+              {history.map((period) =>
+                editingId === period.id ? (
+                  <tr key={period.id} className="is-editing">
+                    <td>
+                      <input
+                        type="date"
+                        aria-label="Start date"
+                        value={editFrom}
+                        onChange={(e) => setEditFrom(e.target.value)}
+                      />
+                    </td>
+                    <td className="cell-num">
+                      <input
+                        type="text"
+                        inputMode="decimal"
+                        aria-label="Rate ₹ per MT"
+                        value={formatIndianAmountTyping(editRate, 3)}
+                        onChange={(e) => {
+                          const raw = parseAmountInput(e.target.value).replace(
+                            /[^\d.]/g,
+                            "",
+                          );
+                          if (raw !== "" && !/^\d*\.?\d{0,3}$/.test(raw)) {
+                            return;
+                          }
+                          setEditRate(raw);
+                        }}
+                      />
+                    </td>
+                    <td className="sales-commission-row-actions">
+                      <button
+                        type="button"
+                        className="btn btn-sm btn-primary"
+                        disabled={pending}
+                        onClick={() =>
+                          onEditPeriod(period, {
+                            rate: editRate,
+                            from: editFrom,
+                          })
+                        }
+                      >
+                        Save
+                      </button>
+                      <button
+                        type="button"
+                        className="btn btn-sm"
+                        disabled={pending}
+                        onClick={cancelEdit}
+                      >
+                        Cancel
+                      </button>
+                    </td>
+                  </tr>
+                ) : (
+                  <tr
+                    key={period.id}
+                    className={period.isCurrent ? "is-current" : undefined}
+                  >
+                    <td>
+                      {formatPeriodRange(
+                        period.effectiveFrom,
+                        period.effectiveTo,
+                      )}
+                      {period.isCurrent ? (
+                        <span className="sales-commission-rate-current-tag">
+                          Current
+                        </span>
+                      ) : null}
+                    </td>
+                    <td className="cell-num">
+                      {formatRs(period.commissionPerMt)} / MT
+                    </td>
+                    <td className="sales-commission-row-actions">
+                      <button
+                        type="button"
+                        className="btn btn-sm"
+                        disabled={pending}
+                        onClick={() => startEdit(period)}
+                      >
+                        Edit
+                      </button>
+                      <button
+                        type="button"
+                        className="btn btn-sm btn-danger"
+                        disabled={pending}
+                        onClick={() => onDeletePeriod(period)}
+                      >
+                        Delete
+                      </button>
+                    </td>
+                  </tr>
+                ),
+              )}
+            </tbody>
+          </table>
+        </div>
+      ) : null}
+
+      <div className="modal-actions">
+        <button
+          type="button"
+          className="btn"
+          disabled={pending}
+          onClick={onClose}
+        >
+          Cancel
+        </button>
+        <button
+          type="button"
+          className="btn btn-primary"
+          disabled={pending}
+          onClick={onSave}
+        >
+          {pending ? "Saving…" : "Save rate"}
+        </button>
+      </div>
+    </div>
+  );
+}
+
 export function SalesCommissionClient({
   report,
   dateFrom,
@@ -100,14 +385,11 @@ export function SalesCommissionClient({
   const [filterProduct, setFilterProduct] =
     useState<SalesCommissionProductFilter>(product);
 
-  const [rateDrafts, setRateDrafts] = useState<Record<string, string>>(() => {
-    const drafts: Record<string, string> = {};
-    for (const row of report.executives) {
-      if (row.optionId) drafts[row.optionId] = row.commissionPerMt;
-    }
-    return drafts;
-  });
-  const [savingRateId, setSavingRateId] = useState<string | null>(null);
+  const [rateEditor, setRateEditor] =
+    useState<SalesCommissionExecutiveRow | null>(null);
+  const [rateDraft, setRateDraft] = useState("");
+  const [rateFromDraft, setRateFromDraft] = useState(todayLocal());
+  const [rateError, setRateError] = useState<string | null>(null);
 
   const [paymentForm, setPaymentForm] = useState<PaymentForm>(() =>
     emptyPaymentForm(saleExecutive),
@@ -125,12 +407,12 @@ export function SalesCommissionClient({
   }, [dateFrom, dateTo, saleExecutive, product]);
 
   useEffect(() => {
-    const drafts: Record<string, string> = {};
-    for (const row of report.executives) {
-      if (row.optionId) drafts[row.optionId] = row.commissionPerMt;
-    }
-    setRateDrafts(drafts);
-  }, [report.executives]);
+    if (!rateEditor?.optionId) return;
+    const fresh = report.executives.find(
+      (row) => row.optionId === rateEditor.optionId,
+    );
+    if (fresh) setRateEditor(fresh);
+  }, [report.executives, rateEditor?.optionId]);
 
   const execNames = useMemo(() => {
     const names = new Set<string>();
@@ -204,6 +486,27 @@ export function SalesCommissionClient({
     [customerDispatchRows],
   );
 
+  const datePresets = useMemo(() => commissionDatePresets(), []);
+  const activeDatePreset =
+    datePresets.find(
+      (preset) =>
+        preset.dateFrom === filterFrom && preset.dateTo === filterTo,
+    )?.id ?? null;
+
+  function applyPreset(preset: DatePreset) {
+    setFilterFrom(preset.dateFrom);
+    setFilterTo(preset.dateTo);
+    router.push(
+      commissionHref({
+        dateFrom: preset.dateFrom,
+        dateTo: preset.dateTo,
+        exec: filterExec || undefined,
+        product: filterProduct || undefined,
+      }),
+    );
+    router.refresh();
+  }
+
   function applyFilters(e: FormEvent) {
     e.preventDefault();
     router.push(
@@ -227,27 +530,97 @@ export function SalesCommissionClient({
     return { ...form, amount: raw };
   }
 
-  function saveRate(row: SalesCommissionExecutiveRow) {
+  function openRateEditor(row: SalesCommissionExecutiveRow) {
     if (!row.optionId) {
       setError("Add this executive under Options → Sales executives first.");
       return;
     }
-    const draft = rateDrafts[row.optionId] ?? row.commissionPerMt;
-    const cleaned = parseAmountInput(draft).replace(/[^\d.]/g, "");
+    setError(null);
+    setRateError(null);
+    setRateEditor(row);
+    setRateDraft(row.commissionPerMt);
+    setRateFromDraft(todayLocal());
+  }
+
+  function closeRateEditor() {
+    if (pending) return;
+    setRateEditor(null);
+    setRateError(null);
+  }
+
+  function saveRate() {
+    if (!rateEditor?.optionId) return;
+    const cleaned = parseAmountInput(rateDraft).replace(/[^\d.]/g, "");
     if (cleaned === "" || Number(cleaned) < 0) {
-      setError("Commission rate must be zero or greater");
+      setRateError("Enter a rate of zero or more");
       return;
     }
-    setError(null);
-    setSavingRateId(row.optionId);
+    const effectiveFrom = rateFromDraft.trim() || todayLocal();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(effectiveFrom)) {
+      setRateError("Choose the start date for this rate");
+      return;
+    }
+    setRateError(null);
     startTransition(async () => {
       try {
-        await updateSalesCommissionRate(row.optionId!, cleaned);
+        await updateSalesCommissionRate(
+          rateEditor.optionId!,
+          cleaned,
+          effectiveFrom,
+        );
+        setRateDraft(cleaned);
+        setRateFromDraft(todayLocal());
         router.refresh();
       } catch (err) {
-        setError(err instanceof Error ? err.message : "Could not save rate");
-      } finally {
-        setSavingRateId(null);
+        setRateError(
+          err instanceof Error ? err.message : "Could not save rate",
+        );
+      }
+    });
+  }
+
+  function saveRatePeriod(
+    period: SalesCommissionRateHistoryRow,
+    draft: { rate: string; from: string },
+  ) {
+    const cleaned = parseAmountInput(draft.rate).replace(/[^\d.]/g, "");
+    if (cleaned === "" || Number(cleaned) < 0) {
+      setRateError("Enter a rate of zero or more");
+      return;
+    }
+    const effectiveFrom = draft.from.trim();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(effectiveFrom)) {
+      setRateError("Choose the start date for this rate");
+      return;
+    }
+    setRateError(null);
+    startTransition(async () => {
+      try {
+        await updateSalesCommissionRatePeriod(period.id, {
+          commissionPerMt: cleaned,
+          effectiveFrom,
+        });
+        router.refresh();
+      } catch (err) {
+        setRateError(
+          err instanceof Error ? err.message : "Could not update rate",
+        );
+      }
+    });
+  }
+
+  function removeRatePeriod(period: SalesCommissionRateHistoryRow) {
+    const label = formatPeriodRange(period.effectiveFrom, period.effectiveTo);
+    if (!window.confirm(`Delete rate for ${label}?`)) return;
+    setRateError(null);
+    startTransition(async () => {
+      try {
+        await deleteSalesCommissionRatePeriod(period.id);
+        router.refresh();
+      } catch (err) {
+        setRateError(
+          err instanceof Error ? err.message : "Could not delete rate",
+        );
       }
     });
   }
@@ -373,69 +746,92 @@ export function SalesCommissionClient({
         </div>
       </div>
 
-      <form className="filters sales-commission-filters" onSubmit={applyFilters}>
-        <label>
-          From
-          <input
-            type="date"
-            value={filterFrom}
-            onChange={(e) => setFilterFrom(e.target.value)}
-          />
-        </label>
-        <label>
-          To
-          <input
-            type="date"
-            value={filterTo}
-            onChange={(e) => setFilterTo(e.target.value)}
-          />
-        </label>
-        <label>
-          Sales executive
-          <select
-            value={filterExec}
-            onChange={(e) => setFilterExec(e.target.value)}
-          >
-            <option value="">All</option>
-            {execNames.map((name) => (
-              <option key={name} value={name}>
-                {capitalizeName(name) ?? name}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label>
-          Product
-          <select
-            value={filterProduct}
-            onChange={(e) =>
-              setFilterProduct(e.target.value as SalesCommissionProductFilter)
-            }
-          >
-            <option value="">All</option>
-            <option value="domestic">Domestic Coal</option>
-            <option value="imported">Imported Coal</option>
-          </select>
-        </label>
-        <button type="submit" className="btn btn-primary" disabled={pending}>
-          Apply
-        </button>
-        {saleExecutive || product ? (
-          <Link
-            href={commissionHref({
-              dateFrom,
-              dateTo,
-            })}
-            className="btn btn-secondary"
-            onClick={() => {
-              setFilterExec("");
-              setFilterProduct("");
-            }}
-          >
-            Clear filters
-          </Link>
-        ) : null}
-      </form>
+      <div className="sales-commission-filter-block">
+        <div
+          className="expenses-preset-row"
+          role="group"
+          aria-label="Date presets"
+        >
+          {datePresets.map((preset) => (
+            <button
+              key={preset.id}
+              type="button"
+              className={`expenses-preset-chip${
+                activeDatePreset === preset.id ? " is-active" : ""
+              }`}
+              onClick={() => applyPreset(preset)}
+            >
+              {preset.label}
+            </button>
+          ))}
+        </div>
+        <form
+          className="filters sales-commission-filters"
+          onSubmit={applyFilters}
+        >
+          <label>
+            From
+            <input
+              type="date"
+              value={filterFrom}
+              onChange={(e) => setFilterFrom(e.target.value)}
+            />
+          </label>
+          <label>
+            To
+            <input
+              type="date"
+              value={filterTo}
+              onChange={(e) => setFilterTo(e.target.value)}
+            />
+          </label>
+          <label>
+            Sales executive
+            <select
+              value={filterExec}
+              onChange={(e) => setFilterExec(e.target.value)}
+            >
+              <option value="">All</option>
+              {execNames.map((name) => (
+                <option key={name} value={name}>
+                  {capitalizeName(name) ?? name}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label>
+            Product
+            <select
+              value={filterProduct}
+              onChange={(e) =>
+                setFilterProduct(e.target.value as SalesCommissionProductFilter)
+              }
+            >
+              <option value="">All</option>
+              <option value="domestic">Domestic Coal</option>
+              <option value="imported">Imported Coal</option>
+            </select>
+          </label>
+          <button type="submit" className="btn btn-primary" disabled={pending}>
+            Apply
+          </button>
+          {saleExecutive || product ? (
+            <Link
+              href={commissionHref({
+                dateFrom,
+                dateTo,
+              })}
+              className="btn btn-secondary"
+              onClick={() => {
+                setFilterExec("");
+                setFilterProduct("");
+              }}
+            >
+              Clear filters
+            </Link>
+          ) : null}
+        </form>
+      </div>
 
       {error ? <div className="error-box">{error}</div> : null}
 
@@ -478,11 +874,7 @@ export function SalesCommissionClient({
       {tab === "executives" ? (
         <section className="sales-commission-panel">
           <div className="sales-commission-panel-head">
-            <div>
-              <h2 className="sales-commission-panel-title">
-                Executive earnings
-              </h2>
-            </div>
+            <div />
             <TableDownloadButtons
               title="Commission by executive"
               filenameBase="commission-by-executive"
@@ -505,7 +897,7 @@ export function SalesCommissionClient({
               <thead>
                 <tr>
                   <th>Sales executive</th>
-                  <th className="cell-num">Rate ₹/MT</th>
+                  <th className="cell-num">Current rate</th>
                   <th className="cell-num">Sold MT</th>
                   <th className="cell-num">Sale value</th>
                   <th className="cell-num">Earned</th>
@@ -525,13 +917,6 @@ export function SalesCommissionClient({
                   </tr>
                 ) : (
                   report.executives.map((row) => {
-                    const draft = row.optionId
-                      ? (rateDrafts[row.optionId] ?? row.commissionPerMt)
-                      : row.commissionPerMt;
-                    const rateDirty =
-                      row.optionId != null &&
-                      parseAmountInput(draft) !==
-                        parseAmountInput(row.commissionPerMt);
                     const bal = numeric(row.balance);
                     return (
                       <tr key={row.saleExecutive}>
@@ -544,46 +929,17 @@ export function SalesCommissionClient({
                           </span>
                         </td>
                         <td className="cell-num">
-                          {row.optionId ? (
-                            <div className="sales-commission-rate-edit">
-                              <input
-                                type="text"
-                                inputMode="decimal"
-                                aria-label={`Commission rate for ${row.saleExecutive}`}
-                                value={formatIndianAmountTyping(draft, 3)}
-                                onChange={(e) => {
-                                  const raw = parseAmountInput(e.target.value)
-                                    .replace(/[^\d.]/g, "");
-                                  if (
-                                    raw !== "" &&
-                                    !/^\d*\.?\d{0,3}$/.test(raw)
-                                  ) {
-                                    return;
-                                  }
-                                  setRateDrafts((prev) => ({
-                                    ...prev,
-                                    [row.optionId!]: raw,
-                                  }));
-                                }}
-                              />
-                              <button
-                                type="button"
-                                className="btn btn-sm"
-                                disabled={
-                                  pending ||
-                                  !rateDirty ||
-                                  savingRateId === row.optionId
-                                }
-                                onClick={() => saveRate(row)}
-                              >
-                                Save
-                              </button>
-                            </div>
-                          ) : (
-                            <span title="Create this name under Options → Sales executives to set a rate">
-                              {formatRs(row.commissionPerMt)}
+                          <div className="sales-commission-rate-cell">
+                            <strong>{formatRs(row.commissionPerMt)}</strong>
+                            <span className="sales-commission-rate-unit">
+                              / MT
                             </span>
-                          )}
+                            {row.rateEffectiveFrom ? (
+                              <span className="sales-commission-rate-since">
+                                from {formatDateDdMmYyyy(row.rateEffectiveFrom)}
+                              </span>
+                            ) : null}
+                          </div>
                         </td>
                         <td className="cell-num">{formatMt(row.soldMt)}</td>
                         <td className="cell-num">{formatRs(row.saleValue)}</td>
@@ -599,6 +955,22 @@ export function SalesCommissionClient({
                           {formatRs(row.balance)}
                         </td>
                         <td className="sales-commission-row-actions">
+                          {row.optionId ? (
+                            <button
+                              type="button"
+                              className="btn btn-sm"
+                              onClick={() => openRateEditor(row)}
+                            >
+                              Change rate
+                            </button>
+                          ) : (
+                            <span
+                              className="sales-commission-muted"
+                              title="Create this name under Options → Sales executives to set a rate"
+                            >
+                              Add in Options
+                            </span>
+                          )}
                           <button
                             type="button"
                             className="btn btn-sm"
@@ -897,6 +1269,32 @@ export function SalesCommissionClient({
           </div>
         </section>
       ) : null}
+
+      <Modal
+        open={rateEditor != null}
+        title={
+          rateEditor
+            ? `Commission rate — ${capitalizeName(rateEditor.saleExecutive) ?? rateEditor.saleExecutive}`
+            : "Commission rate"
+        }
+        onClose={closeRateEditor}
+      >
+        {rateEditor ? (
+          <RateEditorBody
+            rateEditor={rateEditor}
+            rateDraft={rateDraft}
+            rateFromDraft={rateFromDraft}
+            rateError={rateError}
+            pending={pending}
+            onRateDraftChange={setRateDraft}
+            onRateFromDraftChange={setRateFromDraft}
+            onClose={closeRateEditor}
+            onSave={saveRate}
+            onEditPeriod={saveRatePeriod}
+            onDeletePeriod={removeRatePeriod}
+          />
+        ) : null}
+      </Modal>
     </div>
   );
 }

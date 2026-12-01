@@ -9,12 +9,16 @@ import {
   canModifySameDayEntry,
 } from "@/lib/auth/sameDayEntryModify";
 import { toDecimal } from "@/lib/domain/computations";
-import { utcDayRange } from "@/lib/domain/dateRange";
+import { todayIsoDayIst, utcDayRange } from "@/lib/domain/dateRange";
 import { capitalizeName } from "@/lib/domain/format";
 import {
   commissionAmount,
+  commissionRateDisplayPeriods,
   displayExecutiveName,
   normalizeExecutiveKey,
+  resolveCommissionRate,
+  resolveCommissionRateEffectiveFrom,
+  type CommissionRatePeriod,
 } from "@/lib/domain/salesCommission";
 import { forgetMemo } from "@/lib/memoryCache";
 import { prisma } from "@/lib/prisma";
@@ -44,10 +48,24 @@ export type SalesCommissionDispatchRow = {
   commission: string;
 };
 
+export type SalesCommissionRateHistoryRow = {
+  id: string;
+  effectiveFrom: string;
+  /** Inclusive end day, or null while still open. */
+  effectiveTo: string | null;
+  commissionPerMt: string;
+  isCurrent: boolean;
+};
+
 export type SalesCommissionExecutiveRow = {
   saleExecutive: string;
   optionId: string | null;
+  /** Current rate as of today (for editing). */
   commissionPerMt: string;
+  /** Effective-from of the current rate, if any. */
+  rateEffectiveFrom: string | null;
+  /** Newest-first history for the change-rate dialog. */
+  rateHistory: SalesCommissionRateHistoryRow[];
   soldMt: string;
   saleValue: string;
   earned: string;
@@ -116,6 +134,35 @@ function moneyString(value: Decimal): string {
   return value.toDecimalPlaces(2).toFixed(2);
 }
 
+function periodsFromRows(
+  rows: { id?: string; effectiveFrom: Date; commissionPerMt: Decimal }[],
+): CommissionRatePeriod[] {
+  return rows.map((row) => ({
+    id: row.id,
+    effectiveFrom: row.effectiveFrom.toISOString().slice(0, 10),
+    commissionPerMt: row.commissionPerMt,
+  }));
+}
+
+async function syncCachedCommissionRate(
+  tx: Prisma.TransactionClient,
+  optionId: string,
+) {
+  const periods = await tx.saleExecutiveCommissionRate.findMany({
+    where: { saleExecutiveOptionId: optionId },
+    select: { id: true, effectiveFrom: true, commissionPerMt: true },
+    orderBy: { effectiveFrom: "asc" },
+  });
+  const current = resolveCommissionRate(
+    periodsFromRows(periods),
+    todayIsoDayIst(),
+  );
+  await tx.saleExecutiveOption.update({
+    where: { id: optionId },
+    data: { commissionPerMt: current.toDecimalPlaces(3) },
+  });
+}
+
 export async function getSalesCommissionReport(
   filter: SalesCommissionFilter = {},
 ): Promise<SalesCommissionReport> {
@@ -129,6 +176,7 @@ export async function getSalesCommissionReport(
       ? filter.product
       : "";
   const dateRange = utcDayRange(dateFrom, dateTo);
+  const today = todayIsoDayIst();
 
   const dispatchWhere: Prisma.DispatchWhereInput = {};
   if (dateRange) dispatchWhere.dispatchDate = dateRange;
@@ -184,16 +232,44 @@ export async function getSalesCommissionReport(
     }),
     prisma.saleExecutiveOption.findMany({
       orderBy: { name: "asc" },
-      select: { id: true, name: true, commissionPerMt: true },
+      select: {
+        id: true,
+        name: true,
+        commissionPerMt: true,
+        commissionRates: {
+          orderBy: { effectiveFrom: "asc" },
+          select: { id: true, effectiveFrom: true, commissionPerMt: true },
+        },
+      },
     }),
   ]);
 
-  const rateByExec = new Map<string, { id: string; rate: Decimal; name: string }>();
+  const rateByExec = new Map<
+    string,
+    {
+      id: string;
+      name: string;
+      fallbackRate: Decimal;
+      periods: CommissionRatePeriod[];
+    }
+  >();
   for (const option of options) {
+    const periods = periodsFromRows(option.commissionRates);
+    // Until history is backfilled, fall back to the cached option rate.
+    const effectivePeriods =
+      periods.length > 0
+        ? periods
+        : [
+            {
+              effectiveFrom: "1970-01-01",
+              commissionPerMt: option.commissionPerMt,
+            },
+          ];
     rateByExec.set(normalizeExecutiveKey(option.name), {
       id: option.id,
-      rate: option.commissionPerMt,
       name: option.name,
+      fallbackRate: option.commissionPerMt,
+      periods: effectivePeriods,
     });
   }
 
@@ -201,6 +277,8 @@ export async function getSalesCommissionReport(
     saleExecutive: string;
     optionId: string | null;
     commissionPerMt: Decimal;
+    rateEffectiveFrom: string | null;
+    periods: CommissionRatePeriod[];
     soldMt: Decimal;
     saleValue: Decimal;
     earned: Decimal;
@@ -216,10 +294,21 @@ export async function getSalesCommissionReport(
     const existing = byExec.get(key);
     if (existing) return existing;
     const option = rateByExec.get(normalizeExecutiveKey(rawName));
+    const periods = option?.periods ?? [];
+    const currentRate =
+      periods.length > 0
+        ? resolveCommissionRate(periods, today)
+        : (option?.fallbackRate ?? new Decimal(0));
+    const effectiveFromRaw = resolveCommissionRateEffectiveFrom(periods, today);
     const created: Agg = {
       saleExecutive: option?.name ?? display,
       optionId: option?.id ?? null,
-      commissionPerMt: option?.rate ?? new Decimal(0),
+      commissionPerMt: currentRate,
+      rateEffectiveFrom:
+        effectiveFromRaw && effectiveFromRaw !== "1970-01-01"
+          ? effectiveFromRaw
+          : null,
+      periods,
       soldMt: new Decimal(0),
       saleValue: new Decimal(0),
       earned: new Decimal(0),
@@ -250,7 +339,12 @@ export async function getSalesCommissionReport(
     const saleRate = row.order.finalRate ?? row.order.rate;
     const saleValue =
       saleRate != null ? qty.mul(saleRate).toDecimalPlaces(2) : new Decimal(0);
-    const commission = commissionAmount(qty, agg.commissionPerMt);
+    const dispatchDay = row.dispatchDate.toISOString().slice(0, 10);
+    const rateForDispatch =
+      agg.periods.length > 0
+        ? resolveCommissionRate(agg.periods, dispatchDay)
+        : agg.commissionPerMt;
+    const commission = commissionAmount(qty, rateForDispatch);
 
     agg.soldMt = agg.soldMt.plus(qty);
     agg.saleValue = agg.saleValue.plus(saleValue);
@@ -259,7 +353,7 @@ export async function getSalesCommissionReport(
 
     dispatchRows.push({
       id: row.id,
-      dispatchDate: row.dispatchDate.toISOString().slice(0, 10),
+      dispatchDate: dispatchDay,
       dispatchNumber: row.dispatchNumber,
       poNumber: row.poNumber,
       customerName: row.order.customer.name,
@@ -267,7 +361,7 @@ export async function getSalesCommissionReport(
       quantity: decimalString(qty),
       saleRate: saleRate != null ? decimalString(saleRate) : null,
       saleValue: moneyString(saleValue),
-      commissionPerMt: decimalString(agg.commissionPerMt),
+      commissionPerMt: decimalString(rateForDispatch),
       commission: moneyString(commission),
     });
   }
@@ -282,6 +376,21 @@ export async function getSalesCommissionReport(
       saleExecutive: agg.saleExecutive,
       optionId: agg.optionId,
       commissionPerMt: decimalString(agg.commissionPerMt),
+      rateEffectiveFrom: agg.rateEffectiveFrom,
+      rateHistory: commissionRateDisplayPeriods(
+        agg.periods.filter(
+          (period) =>
+            period.effectiveFrom.slice(0, 10) !== "1970-01-01" &&
+            Boolean(period.id),
+        ),
+        today,
+      ).map((period) => ({
+        id: period.id!,
+        effectiveFrom: period.effectiveFrom,
+        effectiveTo: period.effectiveTo,
+        commissionPerMt: decimalString(toDecimal(period.commissionPerMt)),
+        isCurrent: period.isCurrent,
+      })),
       soldMt: decimalString(agg.soldMt),
       saleValue: moneyString(agg.saleValue),
       earned: moneyString(agg.earned),
@@ -338,17 +447,32 @@ export async function getSalesCommissionReport(
       balance: moneyString(totals.earned.minus(totals.paid)),
       dispatchCount: totals.dispatchCount,
     },
-    executiveOptions: options.map((option) => ({
-      id: option.id,
-      name: option.name,
-      commissionPerMt: decimalString(option.commissionPerMt),
-    })),
+    executiveOptions: options.map((option) => {
+      const periods = periodsFromRows(option.commissionRates);
+      const effectivePeriods =
+        periods.length > 0
+          ? periods
+          : [
+              {
+                effectiveFrom: "1970-01-01",
+                commissionPerMt: option.commissionPerMt,
+              },
+            ];
+      return {
+        id: option.id,
+        name: option.name,
+        commissionPerMt: decimalString(
+          resolveCommissionRate(effectivePeriods, today),
+        ),
+      };
+    }),
   };
 }
 
 export async function updateSalesCommissionRate(
   optionId: string,
   commissionPerMt: string | number,
+  effectiveFrom?: string,
 ) {
   await requirePage(SALES_COMMISSION_PAGE_KEY);
   const id = optionId.trim();
@@ -359,9 +483,103 @@ export async function updateSalesCommissionRate(
     throw new Error("Commission rate must be zero or greater");
   }
 
-  await prisma.saleExecutiveOption.update({
+  const fromDay = (effectiveFrom?.trim() || todayIsoDayIst()).slice(0, 10);
+  const fromDate = parseDate(fromDay);
+  const rounded = rate.toDecimalPlaces(3);
+
+  const option = await prisma.saleExecutiveOption.findUnique({
     where: { id },
-    data: { commissionPerMt: rate.toDecimalPlaces(3) },
+    select: { id: true },
+  });
+  if (!option) throw new Error("Sales executive not found");
+
+  await prisma.$transaction(async (tx) => {
+    await tx.saleExecutiveCommissionRate.upsert({
+      where: {
+        saleExecutiveOptionId_effectiveFrom: {
+          saleExecutiveOptionId: id,
+          effectiveFrom: fromDate,
+        },
+      },
+      create: {
+        saleExecutiveOptionId: id,
+        effectiveFrom: fromDate,
+        commissionPerMt: rounded,
+      },
+      update: {
+        commissionPerMt: rounded,
+      },
+    });
+    await syncCachedCommissionRate(tx, id);
+  });
+
+  revalidateCommissionPaths();
+  return { ok: true as const };
+}
+
+export async function updateSalesCommissionRatePeriod(
+  rateId: string,
+  input: { commissionPerMt: string | number; effectiveFrom: string },
+) {
+  await requirePage(SALES_COMMISSION_PAGE_KEY);
+  const id = rateId.trim();
+  if (!id) throw new Error("Rate entry is required");
+
+  const rate = toDecimal(input.commissionPerMt);
+  if (!rate.isFinite() || rate.lt(0)) {
+    throw new Error("Commission rate must be zero or greater");
+  }
+  const fromDay = input.effectiveFrom.trim().slice(0, 10);
+  const fromDate = parseDate(fromDay);
+  const rounded = rate.toDecimalPlaces(3);
+
+  const existing = await prisma.saleExecutiveCommissionRate.findUnique({
+    where: { id },
+    select: { id: true, saleExecutiveOptionId: true },
+  });
+  if (!existing) throw new Error("Rate entry not found");
+
+  const clash = await prisma.saleExecutiveCommissionRate.findFirst({
+    where: {
+      saleExecutiveOptionId: existing.saleExecutiveOptionId,
+      effectiveFrom: fromDate,
+      NOT: { id },
+    },
+    select: { id: true },
+  });
+  if (clash) {
+    throw new Error("A rate already exists for that start date");
+  }
+
+  await prisma.$transaction(async (tx) => {
+    await tx.saleExecutiveCommissionRate.update({
+      where: { id },
+      data: {
+        effectiveFrom: fromDate,
+        commissionPerMt: rounded,
+      },
+    });
+    await syncCachedCommissionRate(tx, existing.saleExecutiveOptionId);
+  });
+
+  revalidateCommissionPaths();
+  return { ok: true as const };
+}
+
+export async function deleteSalesCommissionRatePeriod(rateId: string) {
+  await requirePage(SALES_COMMISSION_PAGE_KEY);
+  const id = rateId.trim();
+  if (!id) throw new Error("Rate entry is required");
+
+  const existing = await prisma.saleExecutiveCommissionRate.findUnique({
+    where: { id },
+    select: { id: true, saleExecutiveOptionId: true },
+  });
+  if (!existing) throw new Error("Rate entry not found");
+
+  await prisma.$transaction(async (tx) => {
+    await tx.saleExecutiveCommissionRate.delete({ where: { id } });
+    await syncCachedCommissionRate(tx, existing.saleExecutiveOptionId);
   });
 
   revalidateCommissionPaths();

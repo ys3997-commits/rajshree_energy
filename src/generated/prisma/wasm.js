@@ -182,6 +182,15 @@ exports.Prisma.SaleExecutiveOptionScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
+exports.Prisma.SaleExecutiveCommissionRateScalarFieldEnum = {
+  id: 'id',
+  saleExecutiveOptionId: 'saleExecutiveOptionId',
+  effectiveFrom: 'effectiveFrom',
+  commissionPerMt: 'commissionPerMt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
 exports.Prisma.CityOptionScalarFieldEnum = {
   id: 'id',
   name: 'name',
@@ -755,6 +764,7 @@ exports.Prisma.ModelName = {
   QualityOption: 'QualityOption',
   PortOption: 'PortOption',
   SaleExecutiveOption: 'SaleExecutiveOption',
+  SaleExecutiveCommissionRate: 'SaleExecutiveCommissionRate',
   CityOption: 'CityOption',
   StateOption: 'StateOption',
   SectorOption: 'SectorOption',

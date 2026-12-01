@@ -44,6 +44,11 @@ export type PortOption = $Result.DefaultSelection<Prisma.$PortOptionPayload>
  */
 export type SaleExecutiveOption = $Result.DefaultSelection<Prisma.$SaleExecutiveOptionPayload>
 /**
+ * Model SaleExecutiveCommissionRate
+ * Dated commission rate for a sales executive (Rs/MT from effectiveFrom onward).
+ */
+export type SaleExecutiveCommissionRate = $Result.DefaultSelection<Prisma.$SaleExecutiveCommissionRatePayload>
+/**
  * Model CityOption
  * Managed list of cities (suggested on customers/transporters; stored as text).
  */
@@ -610,6 +615,16 @@ export class PrismaClient<
     * ```
     */
   get saleExecutiveOption(): Prisma.SaleExecutiveOptionDelegate<ExtArgs>;
+
+  /**
+   * `prisma.saleExecutiveCommissionRate`: Exposes CRUD operations for the **SaleExecutiveCommissionRate** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more SaleExecutiveCommissionRates
+    * const saleExecutiveCommissionRates = await prisma.saleExecutiveCommissionRate.findMany()
+    * ```
+    */
+  get saleExecutiveCommissionRate(): Prisma.SaleExecutiveCommissionRateDelegate<ExtArgs>;
 
   /**
    * `prisma.cityOption`: Exposes CRUD operations for the **CityOption** model.
@@ -1417,6 +1432,7 @@ export namespace Prisma {
     QualityOption: 'QualityOption',
     PortOption: 'PortOption',
     SaleExecutiveOption: 'SaleExecutiveOption',
+    SaleExecutiveCommissionRate: 'SaleExecutiveCommissionRate',
     CityOption: 'CityOption',
     StateOption: 'StateOption',
     SectorOption: 'SectorOption',
@@ -1468,7 +1484,7 @@ export namespace Prisma {
 
   export type TypeMap<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, ClientOptions = {}> = {
     meta: {
-      modelProps: "staff" | "transporter" | "originOption" | "qualityOption" | "portOption" | "saleExecutiveOption" | "cityOption" | "stateOption" | "sectorOption" | "dealingCompanyOption" | "indirectExpenseOption" | "governmentTaxOption" | "documentOption" | "documentEntry" | "memberDocument" | "ownerOption" | "qualityClass" | "customer" | "veg" | "vessel" | "order" | "purchaseOrder" | "dispatch" | "dispatchCorrection" | "payment" | "discount" | "salesCommissionPayment" | "vegPayment" | "vegDiscount" | "bill" | "billFile" | "investmentCompany" | "investmentOpenDue" | "investmentPeriod" | "investmentPeriodValue" | "bankAccountTypeOption" | "bankAccount" | "bankTransfer" | "bookExpense" | "taxExpense" | "savingAccountTxn" | "unallocatedReceiptTxn"
+      modelProps: "staff" | "transporter" | "originOption" | "qualityOption" | "portOption" | "saleExecutiveOption" | "saleExecutiveCommissionRate" | "cityOption" | "stateOption" | "sectorOption" | "dealingCompanyOption" | "indirectExpenseOption" | "governmentTaxOption" | "documentOption" | "documentEntry" | "memberDocument" | "ownerOption" | "qualityClass" | "customer" | "veg" | "vessel" | "order" | "purchaseOrder" | "dispatch" | "dispatchCorrection" | "payment" | "discount" | "salesCommissionPayment" | "vegPayment" | "vegDiscount" | "bill" | "billFile" | "investmentCompany" | "investmentOpenDue" | "investmentPeriod" | "investmentPeriodValue" | "bankAccountTypeOption" | "bankAccount" | "bankTransfer" | "bookExpense" | "taxExpense" | "savingAccountTxn" | "unallocatedReceiptTxn"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1889,6 +1905,76 @@ export namespace Prisma {
           count: {
             args: Prisma.SaleExecutiveOptionCountArgs<ExtArgs>
             result: $Utils.Optional<SaleExecutiveOptionCountAggregateOutputType> | number
+          }
+        }
+      }
+      SaleExecutiveCommissionRate: {
+        payload: Prisma.$SaleExecutiveCommissionRatePayload<ExtArgs>
+        fields: Prisma.SaleExecutiveCommissionRateFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.SaleExecutiveCommissionRateFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SaleExecutiveCommissionRatePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.SaleExecutiveCommissionRateFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SaleExecutiveCommissionRatePayload>
+          }
+          findFirst: {
+            args: Prisma.SaleExecutiveCommissionRateFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SaleExecutiveCommissionRatePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.SaleExecutiveCommissionRateFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SaleExecutiveCommissionRatePayload>
+          }
+          findMany: {
+            args: Prisma.SaleExecutiveCommissionRateFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SaleExecutiveCommissionRatePayload>[]
+          }
+          create: {
+            args: Prisma.SaleExecutiveCommissionRateCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SaleExecutiveCommissionRatePayload>
+          }
+          createMany: {
+            args: Prisma.SaleExecutiveCommissionRateCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.SaleExecutiveCommissionRateCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SaleExecutiveCommissionRatePayload>[]
+          }
+          delete: {
+            args: Prisma.SaleExecutiveCommissionRateDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SaleExecutiveCommissionRatePayload>
+          }
+          update: {
+            args: Prisma.SaleExecutiveCommissionRateUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SaleExecutiveCommissionRatePayload>
+          }
+          deleteMany: {
+            args: Prisma.SaleExecutiveCommissionRateDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.SaleExecutiveCommissionRateUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.SaleExecutiveCommissionRateUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SaleExecutiveCommissionRatePayload>
+          }
+          aggregate: {
+            args: Prisma.SaleExecutiveCommissionRateAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateSaleExecutiveCommissionRate>
+          }
+          groupBy: {
+            args: Prisma.SaleExecutiveCommissionRateGroupByArgs<ExtArgs>
+            result: $Utils.Optional<SaleExecutiveCommissionRateGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.SaleExecutiveCommissionRateCountArgs<ExtArgs>
+            result: $Utils.Optional<SaleExecutiveCommissionRateCountAggregateOutputType> | number
           }
         }
       }
@@ -4873,6 +4959,37 @@ export namespace Prisma {
    */
   export type PortOptionCountOutputTypeCountOrdersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: OrderWhereInput
+  }
+
+
+  /**
+   * Count Type SaleExecutiveOptionCountOutputType
+   */
+
+  export type SaleExecutiveOptionCountOutputType = {
+    commissionRates: number
+  }
+
+  export type SaleExecutiveOptionCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    commissionRates?: boolean | SaleExecutiveOptionCountOutputTypeCountCommissionRatesArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * SaleExecutiveOptionCountOutputType without action
+   */
+  export type SaleExecutiveOptionCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SaleExecutiveOptionCountOutputType
+     */
+    select?: SaleExecutiveOptionCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * SaleExecutiveOptionCountOutputType without action
+   */
+  export type SaleExecutiveOptionCountOutputTypeCountCommissionRatesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SaleExecutiveCommissionRateWhereInput
   }
 
 
@@ -11076,6 +11193,8 @@ export namespace Prisma {
     commissionPerMt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    commissionRates?: boolean | SaleExecutiveOption$commissionRatesArgs<ExtArgs>
+    _count?: boolean | SaleExecutiveOptionCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["saleExecutiveOption"]>
 
   export type SaleExecutiveOptionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -11094,15 +11213,22 @@ export namespace Prisma {
     updatedAt?: boolean
   }
 
+  export type SaleExecutiveOptionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    commissionRates?: boolean | SaleExecutiveOption$commissionRatesArgs<ExtArgs>
+    _count?: boolean | SaleExecutiveOptionCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type SaleExecutiveOptionIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
 
   export type $SaleExecutiveOptionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "SaleExecutiveOption"
-    objects: {}
+    objects: {
+      commissionRates: Prisma.$SaleExecutiveCommissionRatePayload<ExtArgs>[]
+    }
     scalars: $Extensions.GetPayloadResult<{
       id: string
       name: string
       /**
-       * Commission earned per MT dispatched for this executive's customers (Rs/MT).
+       * Current commission rate cache (latest period with effectiveFrom ≤ today).
        */
       commissionPerMt: Prisma.Decimal
       createdAt: Date
@@ -11471,6 +11597,7 @@ export namespace Prisma {
    */
   export interface Prisma__SaleExecutiveOptionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
+    commissionRates<T extends SaleExecutiveOption$commissionRatesArgs<ExtArgs> = {}>(args?: Subset<T, SaleExecutiveOption$commissionRatesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SaleExecutiveCommissionRatePayload<ExtArgs>, T, "findMany"> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -11518,6 +11645,10 @@ export namespace Prisma {
      */
     select?: SaleExecutiveOptionSelect<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SaleExecutiveOptionInclude<ExtArgs> | null
+    /**
      * Filter, which SaleExecutiveOption to fetch.
      */
     where: SaleExecutiveOptionWhereUniqueInput
@@ -11532,6 +11663,10 @@ export namespace Prisma {
      */
     select?: SaleExecutiveOptionSelect<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SaleExecutiveOptionInclude<ExtArgs> | null
+    /**
      * Filter, which SaleExecutiveOption to fetch.
      */
     where: SaleExecutiveOptionWhereUniqueInput
@@ -11545,6 +11680,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the SaleExecutiveOption
      */
     select?: SaleExecutiveOptionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SaleExecutiveOptionInclude<ExtArgs> | null
     /**
      * Filter, which SaleExecutiveOption to fetch.
      */
@@ -11590,6 +11729,10 @@ export namespace Prisma {
      */
     select?: SaleExecutiveOptionSelect<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SaleExecutiveOptionInclude<ExtArgs> | null
+    /**
      * Filter, which SaleExecutiveOption to fetch.
      */
     where?: SaleExecutiveOptionWhereInput
@@ -11634,6 +11777,10 @@ export namespace Prisma {
      */
     select?: SaleExecutiveOptionSelect<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SaleExecutiveOptionInclude<ExtArgs> | null
+    /**
      * Filter, which SaleExecutiveOptions to fetch.
      */
     where?: SaleExecutiveOptionWhereInput
@@ -11672,6 +11819,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the SaleExecutiveOption
      */
     select?: SaleExecutiveOptionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SaleExecutiveOptionInclude<ExtArgs> | null
     /**
      * The data needed to create a SaleExecutiveOption.
      */
@@ -11713,6 +11864,10 @@ export namespace Prisma {
      */
     select?: SaleExecutiveOptionSelect<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SaleExecutiveOptionInclude<ExtArgs> | null
+    /**
      * The data needed to update a SaleExecutiveOption.
      */
     data: XOR<SaleExecutiveOptionUpdateInput, SaleExecutiveOptionUncheckedUpdateInput>
@@ -11745,6 +11900,10 @@ export namespace Prisma {
      */
     select?: SaleExecutiveOptionSelect<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SaleExecutiveOptionInclude<ExtArgs> | null
+    /**
      * The filter to search for the SaleExecutiveOption to update in case it exists.
      */
     where: SaleExecutiveOptionWhereUniqueInput
@@ -11767,6 +11926,10 @@ export namespace Prisma {
      */
     select?: SaleExecutiveOptionSelect<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SaleExecutiveOptionInclude<ExtArgs> | null
+    /**
      * Filter which SaleExecutiveOption to delete.
      */
     where: SaleExecutiveOptionWhereUniqueInput
@@ -11783,6 +11946,26 @@ export namespace Prisma {
   }
 
   /**
+   * SaleExecutiveOption.commissionRates
+   */
+  export type SaleExecutiveOption$commissionRatesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SaleExecutiveCommissionRate
+     */
+    select?: SaleExecutiveCommissionRateSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SaleExecutiveCommissionRateInclude<ExtArgs> | null
+    where?: SaleExecutiveCommissionRateWhereInput
+    orderBy?: SaleExecutiveCommissionRateOrderByWithRelationInput | SaleExecutiveCommissionRateOrderByWithRelationInput[]
+    cursor?: SaleExecutiveCommissionRateWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: SaleExecutiveCommissionRateScalarFieldEnum | SaleExecutiveCommissionRateScalarFieldEnum[]
+  }
+
+  /**
    * SaleExecutiveOption without action
    */
   export type SaleExecutiveOptionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -11790,6 +11973,992 @@ export namespace Prisma {
      * Select specific fields to fetch from the SaleExecutiveOption
      */
     select?: SaleExecutiveOptionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SaleExecutiveOptionInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model SaleExecutiveCommissionRate
+   */
+
+  export type AggregateSaleExecutiveCommissionRate = {
+    _count: SaleExecutiveCommissionRateCountAggregateOutputType | null
+    _avg: SaleExecutiveCommissionRateAvgAggregateOutputType | null
+    _sum: SaleExecutiveCommissionRateSumAggregateOutputType | null
+    _min: SaleExecutiveCommissionRateMinAggregateOutputType | null
+    _max: SaleExecutiveCommissionRateMaxAggregateOutputType | null
+  }
+
+  export type SaleExecutiveCommissionRateAvgAggregateOutputType = {
+    commissionPerMt: Decimal | null
+  }
+
+  export type SaleExecutiveCommissionRateSumAggregateOutputType = {
+    commissionPerMt: Decimal | null
+  }
+
+  export type SaleExecutiveCommissionRateMinAggregateOutputType = {
+    id: string | null
+    saleExecutiveOptionId: string | null
+    effectiveFrom: Date | null
+    commissionPerMt: Decimal | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type SaleExecutiveCommissionRateMaxAggregateOutputType = {
+    id: string | null
+    saleExecutiveOptionId: string | null
+    effectiveFrom: Date | null
+    commissionPerMt: Decimal | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type SaleExecutiveCommissionRateCountAggregateOutputType = {
+    id: number
+    saleExecutiveOptionId: number
+    effectiveFrom: number
+    commissionPerMt: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type SaleExecutiveCommissionRateAvgAggregateInputType = {
+    commissionPerMt?: true
+  }
+
+  export type SaleExecutiveCommissionRateSumAggregateInputType = {
+    commissionPerMt?: true
+  }
+
+  export type SaleExecutiveCommissionRateMinAggregateInputType = {
+    id?: true
+    saleExecutiveOptionId?: true
+    effectiveFrom?: true
+    commissionPerMt?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type SaleExecutiveCommissionRateMaxAggregateInputType = {
+    id?: true
+    saleExecutiveOptionId?: true
+    effectiveFrom?: true
+    commissionPerMt?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type SaleExecutiveCommissionRateCountAggregateInputType = {
+    id?: true
+    saleExecutiveOptionId?: true
+    effectiveFrom?: true
+    commissionPerMt?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type SaleExecutiveCommissionRateAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SaleExecutiveCommissionRate to aggregate.
+     */
+    where?: SaleExecutiveCommissionRateWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SaleExecutiveCommissionRates to fetch.
+     */
+    orderBy?: SaleExecutiveCommissionRateOrderByWithRelationInput | SaleExecutiveCommissionRateOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: SaleExecutiveCommissionRateWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SaleExecutiveCommissionRates from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SaleExecutiveCommissionRates.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned SaleExecutiveCommissionRates
+    **/
+    _count?: true | SaleExecutiveCommissionRateCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: SaleExecutiveCommissionRateAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: SaleExecutiveCommissionRateSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: SaleExecutiveCommissionRateMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: SaleExecutiveCommissionRateMaxAggregateInputType
+  }
+
+  export type GetSaleExecutiveCommissionRateAggregateType<T extends SaleExecutiveCommissionRateAggregateArgs> = {
+        [P in keyof T & keyof AggregateSaleExecutiveCommissionRate]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateSaleExecutiveCommissionRate[P]>
+      : GetScalarType<T[P], AggregateSaleExecutiveCommissionRate[P]>
+  }
+
+
+
+
+  export type SaleExecutiveCommissionRateGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SaleExecutiveCommissionRateWhereInput
+    orderBy?: SaleExecutiveCommissionRateOrderByWithAggregationInput | SaleExecutiveCommissionRateOrderByWithAggregationInput[]
+    by: SaleExecutiveCommissionRateScalarFieldEnum[] | SaleExecutiveCommissionRateScalarFieldEnum
+    having?: SaleExecutiveCommissionRateScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: SaleExecutiveCommissionRateCountAggregateInputType | true
+    _avg?: SaleExecutiveCommissionRateAvgAggregateInputType
+    _sum?: SaleExecutiveCommissionRateSumAggregateInputType
+    _min?: SaleExecutiveCommissionRateMinAggregateInputType
+    _max?: SaleExecutiveCommissionRateMaxAggregateInputType
+  }
+
+  export type SaleExecutiveCommissionRateGroupByOutputType = {
+    id: string
+    saleExecutiveOptionId: string
+    effectiveFrom: Date
+    commissionPerMt: Decimal
+    createdAt: Date
+    updatedAt: Date
+    _count: SaleExecutiveCommissionRateCountAggregateOutputType | null
+    _avg: SaleExecutiveCommissionRateAvgAggregateOutputType | null
+    _sum: SaleExecutiveCommissionRateSumAggregateOutputType | null
+    _min: SaleExecutiveCommissionRateMinAggregateOutputType | null
+    _max: SaleExecutiveCommissionRateMaxAggregateOutputType | null
+  }
+
+  type GetSaleExecutiveCommissionRateGroupByPayload<T extends SaleExecutiveCommissionRateGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<SaleExecutiveCommissionRateGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof SaleExecutiveCommissionRateGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], SaleExecutiveCommissionRateGroupByOutputType[P]>
+            : GetScalarType<T[P], SaleExecutiveCommissionRateGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type SaleExecutiveCommissionRateSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    saleExecutiveOptionId?: boolean
+    effectiveFrom?: boolean
+    commissionPerMt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    saleExecutiveOption?: boolean | SaleExecutiveOptionDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["saleExecutiveCommissionRate"]>
+
+  export type SaleExecutiveCommissionRateSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    saleExecutiveOptionId?: boolean
+    effectiveFrom?: boolean
+    commissionPerMt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    saleExecutiveOption?: boolean | SaleExecutiveOptionDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["saleExecutiveCommissionRate"]>
+
+  export type SaleExecutiveCommissionRateSelectScalar = {
+    id?: boolean
+    saleExecutiveOptionId?: boolean
+    effectiveFrom?: boolean
+    commissionPerMt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type SaleExecutiveCommissionRateInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    saleExecutiveOption?: boolean | SaleExecutiveOptionDefaultArgs<ExtArgs>
+  }
+  export type SaleExecutiveCommissionRateIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    saleExecutiveOption?: boolean | SaleExecutiveOptionDefaultArgs<ExtArgs>
+  }
+
+  export type $SaleExecutiveCommissionRatePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "SaleExecutiveCommissionRate"
+    objects: {
+      saleExecutiveOption: Prisma.$SaleExecutiveOptionPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      saleExecutiveOptionId: string
+      /**
+       * Inclusive start date (UTC midnight). Applies until the next period.
+       */
+      effectiveFrom: Date
+      commissionPerMt: Prisma.Decimal
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["saleExecutiveCommissionRate"]>
+    composites: {}
+  }
+
+  type SaleExecutiveCommissionRateGetPayload<S extends boolean | null | undefined | SaleExecutiveCommissionRateDefaultArgs> = $Result.GetResult<Prisma.$SaleExecutiveCommissionRatePayload, S>
+
+  type SaleExecutiveCommissionRateCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<SaleExecutiveCommissionRateFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: SaleExecutiveCommissionRateCountAggregateInputType | true
+    }
+
+  export interface SaleExecutiveCommissionRateDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['SaleExecutiveCommissionRate'], meta: { name: 'SaleExecutiveCommissionRate' } }
+    /**
+     * Find zero or one SaleExecutiveCommissionRate that matches the filter.
+     * @param {SaleExecutiveCommissionRateFindUniqueArgs} args - Arguments to find a SaleExecutiveCommissionRate
+     * @example
+     * // Get one SaleExecutiveCommissionRate
+     * const saleExecutiveCommissionRate = await prisma.saleExecutiveCommissionRate.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends SaleExecutiveCommissionRateFindUniqueArgs>(args: SelectSubset<T, SaleExecutiveCommissionRateFindUniqueArgs<ExtArgs>>): Prisma__SaleExecutiveCommissionRateClient<$Result.GetResult<Prisma.$SaleExecutiveCommissionRatePayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one SaleExecutiveCommissionRate that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {SaleExecutiveCommissionRateFindUniqueOrThrowArgs} args - Arguments to find a SaleExecutiveCommissionRate
+     * @example
+     * // Get one SaleExecutiveCommissionRate
+     * const saleExecutiveCommissionRate = await prisma.saleExecutiveCommissionRate.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends SaleExecutiveCommissionRateFindUniqueOrThrowArgs>(args: SelectSubset<T, SaleExecutiveCommissionRateFindUniqueOrThrowArgs<ExtArgs>>): Prisma__SaleExecutiveCommissionRateClient<$Result.GetResult<Prisma.$SaleExecutiveCommissionRatePayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first SaleExecutiveCommissionRate that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SaleExecutiveCommissionRateFindFirstArgs} args - Arguments to find a SaleExecutiveCommissionRate
+     * @example
+     * // Get one SaleExecutiveCommissionRate
+     * const saleExecutiveCommissionRate = await prisma.saleExecutiveCommissionRate.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends SaleExecutiveCommissionRateFindFirstArgs>(args?: SelectSubset<T, SaleExecutiveCommissionRateFindFirstArgs<ExtArgs>>): Prisma__SaleExecutiveCommissionRateClient<$Result.GetResult<Prisma.$SaleExecutiveCommissionRatePayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first SaleExecutiveCommissionRate that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SaleExecutiveCommissionRateFindFirstOrThrowArgs} args - Arguments to find a SaleExecutiveCommissionRate
+     * @example
+     * // Get one SaleExecutiveCommissionRate
+     * const saleExecutiveCommissionRate = await prisma.saleExecutiveCommissionRate.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends SaleExecutiveCommissionRateFindFirstOrThrowArgs>(args?: SelectSubset<T, SaleExecutiveCommissionRateFindFirstOrThrowArgs<ExtArgs>>): Prisma__SaleExecutiveCommissionRateClient<$Result.GetResult<Prisma.$SaleExecutiveCommissionRatePayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more SaleExecutiveCommissionRates that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SaleExecutiveCommissionRateFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all SaleExecutiveCommissionRates
+     * const saleExecutiveCommissionRates = await prisma.saleExecutiveCommissionRate.findMany()
+     * 
+     * // Get first 10 SaleExecutiveCommissionRates
+     * const saleExecutiveCommissionRates = await prisma.saleExecutiveCommissionRate.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const saleExecutiveCommissionRateWithIdOnly = await prisma.saleExecutiveCommissionRate.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends SaleExecutiveCommissionRateFindManyArgs>(args?: SelectSubset<T, SaleExecutiveCommissionRateFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SaleExecutiveCommissionRatePayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a SaleExecutiveCommissionRate.
+     * @param {SaleExecutiveCommissionRateCreateArgs} args - Arguments to create a SaleExecutiveCommissionRate.
+     * @example
+     * // Create one SaleExecutiveCommissionRate
+     * const SaleExecutiveCommissionRate = await prisma.saleExecutiveCommissionRate.create({
+     *   data: {
+     *     // ... data to create a SaleExecutiveCommissionRate
+     *   }
+     * })
+     * 
+     */
+    create<T extends SaleExecutiveCommissionRateCreateArgs>(args: SelectSubset<T, SaleExecutiveCommissionRateCreateArgs<ExtArgs>>): Prisma__SaleExecutiveCommissionRateClient<$Result.GetResult<Prisma.$SaleExecutiveCommissionRatePayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many SaleExecutiveCommissionRates.
+     * @param {SaleExecutiveCommissionRateCreateManyArgs} args - Arguments to create many SaleExecutiveCommissionRates.
+     * @example
+     * // Create many SaleExecutiveCommissionRates
+     * const saleExecutiveCommissionRate = await prisma.saleExecutiveCommissionRate.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends SaleExecutiveCommissionRateCreateManyArgs>(args?: SelectSubset<T, SaleExecutiveCommissionRateCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many SaleExecutiveCommissionRates and returns the data saved in the database.
+     * @param {SaleExecutiveCommissionRateCreateManyAndReturnArgs} args - Arguments to create many SaleExecutiveCommissionRates.
+     * @example
+     * // Create many SaleExecutiveCommissionRates
+     * const saleExecutiveCommissionRate = await prisma.saleExecutiveCommissionRate.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many SaleExecutiveCommissionRates and only return the `id`
+     * const saleExecutiveCommissionRateWithIdOnly = await prisma.saleExecutiveCommissionRate.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends SaleExecutiveCommissionRateCreateManyAndReturnArgs>(args?: SelectSubset<T, SaleExecutiveCommissionRateCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SaleExecutiveCommissionRatePayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a SaleExecutiveCommissionRate.
+     * @param {SaleExecutiveCommissionRateDeleteArgs} args - Arguments to delete one SaleExecutiveCommissionRate.
+     * @example
+     * // Delete one SaleExecutiveCommissionRate
+     * const SaleExecutiveCommissionRate = await prisma.saleExecutiveCommissionRate.delete({
+     *   where: {
+     *     // ... filter to delete one SaleExecutiveCommissionRate
+     *   }
+     * })
+     * 
+     */
+    delete<T extends SaleExecutiveCommissionRateDeleteArgs>(args: SelectSubset<T, SaleExecutiveCommissionRateDeleteArgs<ExtArgs>>): Prisma__SaleExecutiveCommissionRateClient<$Result.GetResult<Prisma.$SaleExecutiveCommissionRatePayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one SaleExecutiveCommissionRate.
+     * @param {SaleExecutiveCommissionRateUpdateArgs} args - Arguments to update one SaleExecutiveCommissionRate.
+     * @example
+     * // Update one SaleExecutiveCommissionRate
+     * const saleExecutiveCommissionRate = await prisma.saleExecutiveCommissionRate.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends SaleExecutiveCommissionRateUpdateArgs>(args: SelectSubset<T, SaleExecutiveCommissionRateUpdateArgs<ExtArgs>>): Prisma__SaleExecutiveCommissionRateClient<$Result.GetResult<Prisma.$SaleExecutiveCommissionRatePayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more SaleExecutiveCommissionRates.
+     * @param {SaleExecutiveCommissionRateDeleteManyArgs} args - Arguments to filter SaleExecutiveCommissionRates to delete.
+     * @example
+     * // Delete a few SaleExecutiveCommissionRates
+     * const { count } = await prisma.saleExecutiveCommissionRate.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends SaleExecutiveCommissionRateDeleteManyArgs>(args?: SelectSubset<T, SaleExecutiveCommissionRateDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SaleExecutiveCommissionRates.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SaleExecutiveCommissionRateUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many SaleExecutiveCommissionRates
+     * const saleExecutiveCommissionRate = await prisma.saleExecutiveCommissionRate.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends SaleExecutiveCommissionRateUpdateManyArgs>(args: SelectSubset<T, SaleExecutiveCommissionRateUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one SaleExecutiveCommissionRate.
+     * @param {SaleExecutiveCommissionRateUpsertArgs} args - Arguments to update or create a SaleExecutiveCommissionRate.
+     * @example
+     * // Update or create a SaleExecutiveCommissionRate
+     * const saleExecutiveCommissionRate = await prisma.saleExecutiveCommissionRate.upsert({
+     *   create: {
+     *     // ... data to create a SaleExecutiveCommissionRate
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the SaleExecutiveCommissionRate we want to update
+     *   }
+     * })
+     */
+    upsert<T extends SaleExecutiveCommissionRateUpsertArgs>(args: SelectSubset<T, SaleExecutiveCommissionRateUpsertArgs<ExtArgs>>): Prisma__SaleExecutiveCommissionRateClient<$Result.GetResult<Prisma.$SaleExecutiveCommissionRatePayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of SaleExecutiveCommissionRates.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SaleExecutiveCommissionRateCountArgs} args - Arguments to filter SaleExecutiveCommissionRates to count.
+     * @example
+     * // Count the number of SaleExecutiveCommissionRates
+     * const count = await prisma.saleExecutiveCommissionRate.count({
+     *   where: {
+     *     // ... the filter for the SaleExecutiveCommissionRates we want to count
+     *   }
+     * })
+    **/
+    count<T extends SaleExecutiveCommissionRateCountArgs>(
+      args?: Subset<T, SaleExecutiveCommissionRateCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], SaleExecutiveCommissionRateCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a SaleExecutiveCommissionRate.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SaleExecutiveCommissionRateAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends SaleExecutiveCommissionRateAggregateArgs>(args: Subset<T, SaleExecutiveCommissionRateAggregateArgs>): Prisma.PrismaPromise<GetSaleExecutiveCommissionRateAggregateType<T>>
+
+    /**
+     * Group by SaleExecutiveCommissionRate.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SaleExecutiveCommissionRateGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends SaleExecutiveCommissionRateGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: SaleExecutiveCommissionRateGroupByArgs['orderBy'] }
+        : { orderBy?: SaleExecutiveCommissionRateGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, SaleExecutiveCommissionRateGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetSaleExecutiveCommissionRateGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the SaleExecutiveCommissionRate model
+   */
+  readonly fields: SaleExecutiveCommissionRateFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for SaleExecutiveCommissionRate.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__SaleExecutiveCommissionRateClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    saleExecutiveOption<T extends SaleExecutiveOptionDefaultArgs<ExtArgs> = {}>(args?: Subset<T, SaleExecutiveOptionDefaultArgs<ExtArgs>>): Prisma__SaleExecutiveOptionClient<$Result.GetResult<Prisma.$SaleExecutiveOptionPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the SaleExecutiveCommissionRate model
+   */ 
+  interface SaleExecutiveCommissionRateFieldRefs {
+    readonly id: FieldRef<"SaleExecutiveCommissionRate", 'String'>
+    readonly saleExecutiveOptionId: FieldRef<"SaleExecutiveCommissionRate", 'String'>
+    readonly effectiveFrom: FieldRef<"SaleExecutiveCommissionRate", 'DateTime'>
+    readonly commissionPerMt: FieldRef<"SaleExecutiveCommissionRate", 'Decimal'>
+    readonly createdAt: FieldRef<"SaleExecutiveCommissionRate", 'DateTime'>
+    readonly updatedAt: FieldRef<"SaleExecutiveCommissionRate", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * SaleExecutiveCommissionRate findUnique
+   */
+  export type SaleExecutiveCommissionRateFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SaleExecutiveCommissionRate
+     */
+    select?: SaleExecutiveCommissionRateSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SaleExecutiveCommissionRateInclude<ExtArgs> | null
+    /**
+     * Filter, which SaleExecutiveCommissionRate to fetch.
+     */
+    where: SaleExecutiveCommissionRateWhereUniqueInput
+  }
+
+  /**
+   * SaleExecutiveCommissionRate findUniqueOrThrow
+   */
+  export type SaleExecutiveCommissionRateFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SaleExecutiveCommissionRate
+     */
+    select?: SaleExecutiveCommissionRateSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SaleExecutiveCommissionRateInclude<ExtArgs> | null
+    /**
+     * Filter, which SaleExecutiveCommissionRate to fetch.
+     */
+    where: SaleExecutiveCommissionRateWhereUniqueInput
+  }
+
+  /**
+   * SaleExecutiveCommissionRate findFirst
+   */
+  export type SaleExecutiveCommissionRateFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SaleExecutiveCommissionRate
+     */
+    select?: SaleExecutiveCommissionRateSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SaleExecutiveCommissionRateInclude<ExtArgs> | null
+    /**
+     * Filter, which SaleExecutiveCommissionRate to fetch.
+     */
+    where?: SaleExecutiveCommissionRateWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SaleExecutiveCommissionRates to fetch.
+     */
+    orderBy?: SaleExecutiveCommissionRateOrderByWithRelationInput | SaleExecutiveCommissionRateOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SaleExecutiveCommissionRates.
+     */
+    cursor?: SaleExecutiveCommissionRateWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SaleExecutiveCommissionRates from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SaleExecutiveCommissionRates.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SaleExecutiveCommissionRates.
+     */
+    distinct?: SaleExecutiveCommissionRateScalarFieldEnum | SaleExecutiveCommissionRateScalarFieldEnum[]
+  }
+
+  /**
+   * SaleExecutiveCommissionRate findFirstOrThrow
+   */
+  export type SaleExecutiveCommissionRateFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SaleExecutiveCommissionRate
+     */
+    select?: SaleExecutiveCommissionRateSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SaleExecutiveCommissionRateInclude<ExtArgs> | null
+    /**
+     * Filter, which SaleExecutiveCommissionRate to fetch.
+     */
+    where?: SaleExecutiveCommissionRateWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SaleExecutiveCommissionRates to fetch.
+     */
+    orderBy?: SaleExecutiveCommissionRateOrderByWithRelationInput | SaleExecutiveCommissionRateOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SaleExecutiveCommissionRates.
+     */
+    cursor?: SaleExecutiveCommissionRateWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SaleExecutiveCommissionRates from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SaleExecutiveCommissionRates.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SaleExecutiveCommissionRates.
+     */
+    distinct?: SaleExecutiveCommissionRateScalarFieldEnum | SaleExecutiveCommissionRateScalarFieldEnum[]
+  }
+
+  /**
+   * SaleExecutiveCommissionRate findMany
+   */
+  export type SaleExecutiveCommissionRateFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SaleExecutiveCommissionRate
+     */
+    select?: SaleExecutiveCommissionRateSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SaleExecutiveCommissionRateInclude<ExtArgs> | null
+    /**
+     * Filter, which SaleExecutiveCommissionRates to fetch.
+     */
+    where?: SaleExecutiveCommissionRateWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SaleExecutiveCommissionRates to fetch.
+     */
+    orderBy?: SaleExecutiveCommissionRateOrderByWithRelationInput | SaleExecutiveCommissionRateOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing SaleExecutiveCommissionRates.
+     */
+    cursor?: SaleExecutiveCommissionRateWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SaleExecutiveCommissionRates from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SaleExecutiveCommissionRates.
+     */
+    skip?: number
+    distinct?: SaleExecutiveCommissionRateScalarFieldEnum | SaleExecutiveCommissionRateScalarFieldEnum[]
+  }
+
+  /**
+   * SaleExecutiveCommissionRate create
+   */
+  export type SaleExecutiveCommissionRateCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SaleExecutiveCommissionRate
+     */
+    select?: SaleExecutiveCommissionRateSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SaleExecutiveCommissionRateInclude<ExtArgs> | null
+    /**
+     * The data needed to create a SaleExecutiveCommissionRate.
+     */
+    data: XOR<SaleExecutiveCommissionRateCreateInput, SaleExecutiveCommissionRateUncheckedCreateInput>
+  }
+
+  /**
+   * SaleExecutiveCommissionRate createMany
+   */
+  export type SaleExecutiveCommissionRateCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many SaleExecutiveCommissionRates.
+     */
+    data: SaleExecutiveCommissionRateCreateManyInput | SaleExecutiveCommissionRateCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * SaleExecutiveCommissionRate createManyAndReturn
+   */
+  export type SaleExecutiveCommissionRateCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SaleExecutiveCommissionRate
+     */
+    select?: SaleExecutiveCommissionRateSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many SaleExecutiveCommissionRates.
+     */
+    data: SaleExecutiveCommissionRateCreateManyInput | SaleExecutiveCommissionRateCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SaleExecutiveCommissionRateIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * SaleExecutiveCommissionRate update
+   */
+  export type SaleExecutiveCommissionRateUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SaleExecutiveCommissionRate
+     */
+    select?: SaleExecutiveCommissionRateSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SaleExecutiveCommissionRateInclude<ExtArgs> | null
+    /**
+     * The data needed to update a SaleExecutiveCommissionRate.
+     */
+    data: XOR<SaleExecutiveCommissionRateUpdateInput, SaleExecutiveCommissionRateUncheckedUpdateInput>
+    /**
+     * Choose, which SaleExecutiveCommissionRate to update.
+     */
+    where: SaleExecutiveCommissionRateWhereUniqueInput
+  }
+
+  /**
+   * SaleExecutiveCommissionRate updateMany
+   */
+  export type SaleExecutiveCommissionRateUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update SaleExecutiveCommissionRates.
+     */
+    data: XOR<SaleExecutiveCommissionRateUpdateManyMutationInput, SaleExecutiveCommissionRateUncheckedUpdateManyInput>
+    /**
+     * Filter which SaleExecutiveCommissionRates to update
+     */
+    where?: SaleExecutiveCommissionRateWhereInput
+  }
+
+  /**
+   * SaleExecutiveCommissionRate upsert
+   */
+  export type SaleExecutiveCommissionRateUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SaleExecutiveCommissionRate
+     */
+    select?: SaleExecutiveCommissionRateSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SaleExecutiveCommissionRateInclude<ExtArgs> | null
+    /**
+     * The filter to search for the SaleExecutiveCommissionRate to update in case it exists.
+     */
+    where: SaleExecutiveCommissionRateWhereUniqueInput
+    /**
+     * In case the SaleExecutiveCommissionRate found by the `where` argument doesn't exist, create a new SaleExecutiveCommissionRate with this data.
+     */
+    create: XOR<SaleExecutiveCommissionRateCreateInput, SaleExecutiveCommissionRateUncheckedCreateInput>
+    /**
+     * In case the SaleExecutiveCommissionRate was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<SaleExecutiveCommissionRateUpdateInput, SaleExecutiveCommissionRateUncheckedUpdateInput>
+  }
+
+  /**
+   * SaleExecutiveCommissionRate delete
+   */
+  export type SaleExecutiveCommissionRateDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SaleExecutiveCommissionRate
+     */
+    select?: SaleExecutiveCommissionRateSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SaleExecutiveCommissionRateInclude<ExtArgs> | null
+    /**
+     * Filter which SaleExecutiveCommissionRate to delete.
+     */
+    where: SaleExecutiveCommissionRateWhereUniqueInput
+  }
+
+  /**
+   * SaleExecutiveCommissionRate deleteMany
+   */
+  export type SaleExecutiveCommissionRateDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SaleExecutiveCommissionRates to delete
+     */
+    where?: SaleExecutiveCommissionRateWhereInput
+  }
+
+  /**
+   * SaleExecutiveCommissionRate without action
+   */
+  export type SaleExecutiveCommissionRateDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SaleExecutiveCommissionRate
+     */
+    select?: SaleExecutiveCommissionRateSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SaleExecutiveCommissionRateInclude<ExtArgs> | null
   }
 
 
@@ -49692,6 +50861,18 @@ export namespace Prisma {
   export type SaleExecutiveOptionScalarFieldEnum = (typeof SaleExecutiveOptionScalarFieldEnum)[keyof typeof SaleExecutiveOptionScalarFieldEnum]
 
 
+  export const SaleExecutiveCommissionRateScalarFieldEnum: {
+    id: 'id',
+    saleExecutiveOptionId: 'saleExecutiveOptionId',
+    effectiveFrom: 'effectiveFrom',
+    commissionPerMt: 'commissionPerMt',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type SaleExecutiveCommissionRateScalarFieldEnum = (typeof SaleExecutiveCommissionRateScalarFieldEnum)[keyof typeof SaleExecutiveCommissionRateScalarFieldEnum]
+
+
   export const CityOptionScalarFieldEnum: {
     id: 'id',
     name: 'name',
@@ -51025,6 +52206,7 @@ export namespace Prisma {
     commissionPerMt?: DecimalFilter<"SaleExecutiveOption"> | Decimal | DecimalJsLike | number | string
     createdAt?: DateTimeFilter<"SaleExecutiveOption"> | Date | string
     updatedAt?: DateTimeFilter<"SaleExecutiveOption"> | Date | string
+    commissionRates?: SaleExecutiveCommissionRateListRelationFilter
   }
 
   export type SaleExecutiveOptionOrderByWithRelationInput = {
@@ -51033,6 +52215,7 @@ export namespace Prisma {
     commissionPerMt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    commissionRates?: SaleExecutiveCommissionRateOrderByRelationAggregateInput
   }
 
   export type SaleExecutiveOptionWhereUniqueInput = Prisma.AtLeast<{
@@ -51044,6 +52227,7 @@ export namespace Prisma {
     commissionPerMt?: DecimalFilter<"SaleExecutiveOption"> | Decimal | DecimalJsLike | number | string
     createdAt?: DateTimeFilter<"SaleExecutiveOption"> | Date | string
     updatedAt?: DateTimeFilter<"SaleExecutiveOption"> | Date | string
+    commissionRates?: SaleExecutiveCommissionRateListRelationFilter
   }, "id" | "name">
 
   export type SaleExecutiveOptionOrderByWithAggregationInput = {
@@ -51068,6 +52252,69 @@ export namespace Prisma {
     commissionPerMt?: DecimalWithAggregatesFilter<"SaleExecutiveOption"> | Decimal | DecimalJsLike | number | string
     createdAt?: DateTimeWithAggregatesFilter<"SaleExecutiveOption"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"SaleExecutiveOption"> | Date | string
+  }
+
+  export type SaleExecutiveCommissionRateWhereInput = {
+    AND?: SaleExecutiveCommissionRateWhereInput | SaleExecutiveCommissionRateWhereInput[]
+    OR?: SaleExecutiveCommissionRateWhereInput[]
+    NOT?: SaleExecutiveCommissionRateWhereInput | SaleExecutiveCommissionRateWhereInput[]
+    id?: StringFilter<"SaleExecutiveCommissionRate"> | string
+    saleExecutiveOptionId?: StringFilter<"SaleExecutiveCommissionRate"> | string
+    effectiveFrom?: DateTimeFilter<"SaleExecutiveCommissionRate"> | Date | string
+    commissionPerMt?: DecimalFilter<"SaleExecutiveCommissionRate"> | Decimal | DecimalJsLike | number | string
+    createdAt?: DateTimeFilter<"SaleExecutiveCommissionRate"> | Date | string
+    updatedAt?: DateTimeFilter<"SaleExecutiveCommissionRate"> | Date | string
+    saleExecutiveOption?: XOR<SaleExecutiveOptionRelationFilter, SaleExecutiveOptionWhereInput>
+  }
+
+  export type SaleExecutiveCommissionRateOrderByWithRelationInput = {
+    id?: SortOrder
+    saleExecutiveOptionId?: SortOrder
+    effectiveFrom?: SortOrder
+    commissionPerMt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    saleExecutiveOption?: SaleExecutiveOptionOrderByWithRelationInput
+  }
+
+  export type SaleExecutiveCommissionRateWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    saleExecutiveOptionId_effectiveFrom?: SaleExecutiveCommissionRateSaleExecutiveOptionIdEffectiveFromCompoundUniqueInput
+    AND?: SaleExecutiveCommissionRateWhereInput | SaleExecutiveCommissionRateWhereInput[]
+    OR?: SaleExecutiveCommissionRateWhereInput[]
+    NOT?: SaleExecutiveCommissionRateWhereInput | SaleExecutiveCommissionRateWhereInput[]
+    saleExecutiveOptionId?: StringFilter<"SaleExecutiveCommissionRate"> | string
+    effectiveFrom?: DateTimeFilter<"SaleExecutiveCommissionRate"> | Date | string
+    commissionPerMt?: DecimalFilter<"SaleExecutiveCommissionRate"> | Decimal | DecimalJsLike | number | string
+    createdAt?: DateTimeFilter<"SaleExecutiveCommissionRate"> | Date | string
+    updatedAt?: DateTimeFilter<"SaleExecutiveCommissionRate"> | Date | string
+    saleExecutiveOption?: XOR<SaleExecutiveOptionRelationFilter, SaleExecutiveOptionWhereInput>
+  }, "id" | "saleExecutiveOptionId_effectiveFrom">
+
+  export type SaleExecutiveCommissionRateOrderByWithAggregationInput = {
+    id?: SortOrder
+    saleExecutiveOptionId?: SortOrder
+    effectiveFrom?: SortOrder
+    commissionPerMt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: SaleExecutiveCommissionRateCountOrderByAggregateInput
+    _avg?: SaleExecutiveCommissionRateAvgOrderByAggregateInput
+    _max?: SaleExecutiveCommissionRateMaxOrderByAggregateInput
+    _min?: SaleExecutiveCommissionRateMinOrderByAggregateInput
+    _sum?: SaleExecutiveCommissionRateSumOrderByAggregateInput
+  }
+
+  export type SaleExecutiveCommissionRateScalarWhereWithAggregatesInput = {
+    AND?: SaleExecutiveCommissionRateScalarWhereWithAggregatesInput | SaleExecutiveCommissionRateScalarWhereWithAggregatesInput[]
+    OR?: SaleExecutiveCommissionRateScalarWhereWithAggregatesInput[]
+    NOT?: SaleExecutiveCommissionRateScalarWhereWithAggregatesInput | SaleExecutiveCommissionRateScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"SaleExecutiveCommissionRate"> | string
+    saleExecutiveOptionId?: StringWithAggregatesFilter<"SaleExecutiveCommissionRate"> | string
+    effectiveFrom?: DateTimeWithAggregatesFilter<"SaleExecutiveCommissionRate"> | Date | string
+    commissionPerMt?: DecimalWithAggregatesFilter<"SaleExecutiveCommissionRate"> | Decimal | DecimalJsLike | number | string
+    createdAt?: DateTimeWithAggregatesFilter<"SaleExecutiveCommissionRate"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"SaleExecutiveCommissionRate"> | Date | string
   }
 
   export type CityOptionWhereInput = {
@@ -54570,6 +55817,7 @@ export namespace Prisma {
     commissionPerMt?: Decimal | DecimalJsLike | number | string
     createdAt?: Date | string
     updatedAt?: Date | string
+    commissionRates?: SaleExecutiveCommissionRateCreateNestedManyWithoutSaleExecutiveOptionInput
   }
 
   export type SaleExecutiveOptionUncheckedCreateInput = {
@@ -54578,6 +55826,7 @@ export namespace Prisma {
     commissionPerMt?: Decimal | DecimalJsLike | number | string
     createdAt?: Date | string
     updatedAt?: Date | string
+    commissionRates?: SaleExecutiveCommissionRateUncheckedCreateNestedManyWithoutSaleExecutiveOptionInput
   }
 
   export type SaleExecutiveOptionUpdateInput = {
@@ -54586,6 +55835,7 @@ export namespace Prisma {
     commissionPerMt?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    commissionRates?: SaleExecutiveCommissionRateUpdateManyWithoutSaleExecutiveOptionNestedInput
   }
 
   export type SaleExecutiveOptionUncheckedUpdateInput = {
@@ -54594,6 +55844,7 @@ export namespace Prisma {
     commissionPerMt?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    commissionRates?: SaleExecutiveCommissionRateUncheckedUpdateManyWithoutSaleExecutiveOptionNestedInput
   }
 
   export type SaleExecutiveOptionCreateManyInput = {
@@ -54615,6 +55866,68 @@ export namespace Prisma {
   export type SaleExecutiveOptionUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
+    commissionPerMt?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SaleExecutiveCommissionRateCreateInput = {
+    id?: string
+    effectiveFrom: Date | string
+    commissionPerMt: Decimal | DecimalJsLike | number | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    saleExecutiveOption: SaleExecutiveOptionCreateNestedOneWithoutCommissionRatesInput
+  }
+
+  export type SaleExecutiveCommissionRateUncheckedCreateInput = {
+    id?: string
+    saleExecutiveOptionId: string
+    effectiveFrom: Date | string
+    commissionPerMt: Decimal | DecimalJsLike | number | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type SaleExecutiveCommissionRateUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    effectiveFrom?: DateTimeFieldUpdateOperationsInput | Date | string
+    commissionPerMt?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    saleExecutiveOption?: SaleExecutiveOptionUpdateOneRequiredWithoutCommissionRatesNestedInput
+  }
+
+  export type SaleExecutiveCommissionRateUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    saleExecutiveOptionId?: StringFieldUpdateOperationsInput | string
+    effectiveFrom?: DateTimeFieldUpdateOperationsInput | Date | string
+    commissionPerMt?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SaleExecutiveCommissionRateCreateManyInput = {
+    id?: string
+    saleExecutiveOptionId: string
+    effectiveFrom: Date | string
+    commissionPerMt: Decimal | DecimalJsLike | number | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type SaleExecutiveCommissionRateUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    effectiveFrom?: DateTimeFieldUpdateOperationsInput | Date | string
+    commissionPerMt?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SaleExecutiveCommissionRateUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    saleExecutiveOptionId?: StringFieldUpdateOperationsInput | string
+    effectiveFrom?: DateTimeFieldUpdateOperationsInput | Date | string
     commissionPerMt?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -58353,6 +59666,16 @@ export namespace Prisma {
     updatedAt?: SortOrder
   }
 
+  export type SaleExecutiveCommissionRateListRelationFilter = {
+    every?: SaleExecutiveCommissionRateWhereInput
+    some?: SaleExecutiveCommissionRateWhereInput
+    none?: SaleExecutiveCommissionRateWhereInput
+  }
+
+  export type SaleExecutiveCommissionRateOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
   export type SaleExecutiveOptionCountOrderByAggregateInput = {
     id?: SortOrder
     name?: SortOrder
@@ -58382,6 +59705,51 @@ export namespace Prisma {
   }
 
   export type SaleExecutiveOptionSumOrderByAggregateInput = {
+    commissionPerMt?: SortOrder
+  }
+
+  export type SaleExecutiveOptionRelationFilter = {
+    is?: SaleExecutiveOptionWhereInput
+    isNot?: SaleExecutiveOptionWhereInput
+  }
+
+  export type SaleExecutiveCommissionRateSaleExecutiveOptionIdEffectiveFromCompoundUniqueInput = {
+    saleExecutiveOptionId: string
+    effectiveFrom: Date | string
+  }
+
+  export type SaleExecutiveCommissionRateCountOrderByAggregateInput = {
+    id?: SortOrder
+    saleExecutiveOptionId?: SortOrder
+    effectiveFrom?: SortOrder
+    commissionPerMt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type SaleExecutiveCommissionRateAvgOrderByAggregateInput = {
+    commissionPerMt?: SortOrder
+  }
+
+  export type SaleExecutiveCommissionRateMaxOrderByAggregateInput = {
+    id?: SortOrder
+    saleExecutiveOptionId?: SortOrder
+    effectiveFrom?: SortOrder
+    commissionPerMt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type SaleExecutiveCommissionRateMinOrderByAggregateInput = {
+    id?: SortOrder
+    saleExecutiveOptionId?: SortOrder
+    effectiveFrom?: SortOrder
+    commissionPerMt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type SaleExecutiveCommissionRateSumOrderByAggregateInput = {
     commissionPerMt?: SortOrder
   }
 
@@ -61673,6 +63041,62 @@ export namespace Prisma {
     update?: OrderUpdateWithWhereUniqueWithoutPortInput | OrderUpdateWithWhereUniqueWithoutPortInput[]
     updateMany?: OrderUpdateManyWithWhereWithoutPortInput | OrderUpdateManyWithWhereWithoutPortInput[]
     deleteMany?: OrderScalarWhereInput | OrderScalarWhereInput[]
+  }
+
+  export type SaleExecutiveCommissionRateCreateNestedManyWithoutSaleExecutiveOptionInput = {
+    create?: XOR<SaleExecutiveCommissionRateCreateWithoutSaleExecutiveOptionInput, SaleExecutiveCommissionRateUncheckedCreateWithoutSaleExecutiveOptionInput> | SaleExecutiveCommissionRateCreateWithoutSaleExecutiveOptionInput[] | SaleExecutiveCommissionRateUncheckedCreateWithoutSaleExecutiveOptionInput[]
+    connectOrCreate?: SaleExecutiveCommissionRateCreateOrConnectWithoutSaleExecutiveOptionInput | SaleExecutiveCommissionRateCreateOrConnectWithoutSaleExecutiveOptionInput[]
+    createMany?: SaleExecutiveCommissionRateCreateManySaleExecutiveOptionInputEnvelope
+    connect?: SaleExecutiveCommissionRateWhereUniqueInput | SaleExecutiveCommissionRateWhereUniqueInput[]
+  }
+
+  export type SaleExecutiveCommissionRateUncheckedCreateNestedManyWithoutSaleExecutiveOptionInput = {
+    create?: XOR<SaleExecutiveCommissionRateCreateWithoutSaleExecutiveOptionInput, SaleExecutiveCommissionRateUncheckedCreateWithoutSaleExecutiveOptionInput> | SaleExecutiveCommissionRateCreateWithoutSaleExecutiveOptionInput[] | SaleExecutiveCommissionRateUncheckedCreateWithoutSaleExecutiveOptionInput[]
+    connectOrCreate?: SaleExecutiveCommissionRateCreateOrConnectWithoutSaleExecutiveOptionInput | SaleExecutiveCommissionRateCreateOrConnectWithoutSaleExecutiveOptionInput[]
+    createMany?: SaleExecutiveCommissionRateCreateManySaleExecutiveOptionInputEnvelope
+    connect?: SaleExecutiveCommissionRateWhereUniqueInput | SaleExecutiveCommissionRateWhereUniqueInput[]
+  }
+
+  export type SaleExecutiveCommissionRateUpdateManyWithoutSaleExecutiveOptionNestedInput = {
+    create?: XOR<SaleExecutiveCommissionRateCreateWithoutSaleExecutiveOptionInput, SaleExecutiveCommissionRateUncheckedCreateWithoutSaleExecutiveOptionInput> | SaleExecutiveCommissionRateCreateWithoutSaleExecutiveOptionInput[] | SaleExecutiveCommissionRateUncheckedCreateWithoutSaleExecutiveOptionInput[]
+    connectOrCreate?: SaleExecutiveCommissionRateCreateOrConnectWithoutSaleExecutiveOptionInput | SaleExecutiveCommissionRateCreateOrConnectWithoutSaleExecutiveOptionInput[]
+    upsert?: SaleExecutiveCommissionRateUpsertWithWhereUniqueWithoutSaleExecutiveOptionInput | SaleExecutiveCommissionRateUpsertWithWhereUniqueWithoutSaleExecutiveOptionInput[]
+    createMany?: SaleExecutiveCommissionRateCreateManySaleExecutiveOptionInputEnvelope
+    set?: SaleExecutiveCommissionRateWhereUniqueInput | SaleExecutiveCommissionRateWhereUniqueInput[]
+    disconnect?: SaleExecutiveCommissionRateWhereUniqueInput | SaleExecutiveCommissionRateWhereUniqueInput[]
+    delete?: SaleExecutiveCommissionRateWhereUniqueInput | SaleExecutiveCommissionRateWhereUniqueInput[]
+    connect?: SaleExecutiveCommissionRateWhereUniqueInput | SaleExecutiveCommissionRateWhereUniqueInput[]
+    update?: SaleExecutiveCommissionRateUpdateWithWhereUniqueWithoutSaleExecutiveOptionInput | SaleExecutiveCommissionRateUpdateWithWhereUniqueWithoutSaleExecutiveOptionInput[]
+    updateMany?: SaleExecutiveCommissionRateUpdateManyWithWhereWithoutSaleExecutiveOptionInput | SaleExecutiveCommissionRateUpdateManyWithWhereWithoutSaleExecutiveOptionInput[]
+    deleteMany?: SaleExecutiveCommissionRateScalarWhereInput | SaleExecutiveCommissionRateScalarWhereInput[]
+  }
+
+  export type SaleExecutiveCommissionRateUncheckedUpdateManyWithoutSaleExecutiveOptionNestedInput = {
+    create?: XOR<SaleExecutiveCommissionRateCreateWithoutSaleExecutiveOptionInput, SaleExecutiveCommissionRateUncheckedCreateWithoutSaleExecutiveOptionInput> | SaleExecutiveCommissionRateCreateWithoutSaleExecutiveOptionInput[] | SaleExecutiveCommissionRateUncheckedCreateWithoutSaleExecutiveOptionInput[]
+    connectOrCreate?: SaleExecutiveCommissionRateCreateOrConnectWithoutSaleExecutiveOptionInput | SaleExecutiveCommissionRateCreateOrConnectWithoutSaleExecutiveOptionInput[]
+    upsert?: SaleExecutiveCommissionRateUpsertWithWhereUniqueWithoutSaleExecutiveOptionInput | SaleExecutiveCommissionRateUpsertWithWhereUniqueWithoutSaleExecutiveOptionInput[]
+    createMany?: SaleExecutiveCommissionRateCreateManySaleExecutiveOptionInputEnvelope
+    set?: SaleExecutiveCommissionRateWhereUniqueInput | SaleExecutiveCommissionRateWhereUniqueInput[]
+    disconnect?: SaleExecutiveCommissionRateWhereUniqueInput | SaleExecutiveCommissionRateWhereUniqueInput[]
+    delete?: SaleExecutiveCommissionRateWhereUniqueInput | SaleExecutiveCommissionRateWhereUniqueInput[]
+    connect?: SaleExecutiveCommissionRateWhereUniqueInput | SaleExecutiveCommissionRateWhereUniqueInput[]
+    update?: SaleExecutiveCommissionRateUpdateWithWhereUniqueWithoutSaleExecutiveOptionInput | SaleExecutiveCommissionRateUpdateWithWhereUniqueWithoutSaleExecutiveOptionInput[]
+    updateMany?: SaleExecutiveCommissionRateUpdateManyWithWhereWithoutSaleExecutiveOptionInput | SaleExecutiveCommissionRateUpdateManyWithWhereWithoutSaleExecutiveOptionInput[]
+    deleteMany?: SaleExecutiveCommissionRateScalarWhereInput | SaleExecutiveCommissionRateScalarWhereInput[]
+  }
+
+  export type SaleExecutiveOptionCreateNestedOneWithoutCommissionRatesInput = {
+    create?: XOR<SaleExecutiveOptionCreateWithoutCommissionRatesInput, SaleExecutiveOptionUncheckedCreateWithoutCommissionRatesInput>
+    connectOrCreate?: SaleExecutiveOptionCreateOrConnectWithoutCommissionRatesInput
+    connect?: SaleExecutiveOptionWhereUniqueInput
+  }
+
+  export type SaleExecutiveOptionUpdateOneRequiredWithoutCommissionRatesNestedInput = {
+    create?: XOR<SaleExecutiveOptionCreateWithoutCommissionRatesInput, SaleExecutiveOptionUncheckedCreateWithoutCommissionRatesInput>
+    connectOrCreate?: SaleExecutiveOptionCreateOrConnectWithoutCommissionRatesInput
+    upsert?: SaleExecutiveOptionUpsertWithoutCommissionRatesInput
+    connect?: SaleExecutiveOptionWhereUniqueInput
+    update?: XOR<XOR<SaleExecutiveOptionUpdateToOneWithWhereWithoutCommissionRatesInput, SaleExecutiveOptionUpdateWithoutCommissionRatesInput>, SaleExecutiveOptionUncheckedUpdateWithoutCommissionRatesInput>
   }
 
   export type BookExpenseCreateNestedManyWithoutIndirectExpenseInput = {
@@ -66325,6 +67749,108 @@ export namespace Prisma {
   export type OrderUpdateManyWithWhereWithoutPortInput = {
     where: OrderScalarWhereInput
     data: XOR<OrderUpdateManyMutationInput, OrderUncheckedUpdateManyWithoutPortInput>
+  }
+
+  export type SaleExecutiveCommissionRateCreateWithoutSaleExecutiveOptionInput = {
+    id?: string
+    effectiveFrom: Date | string
+    commissionPerMt: Decimal | DecimalJsLike | number | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type SaleExecutiveCommissionRateUncheckedCreateWithoutSaleExecutiveOptionInput = {
+    id?: string
+    effectiveFrom: Date | string
+    commissionPerMt: Decimal | DecimalJsLike | number | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type SaleExecutiveCommissionRateCreateOrConnectWithoutSaleExecutiveOptionInput = {
+    where: SaleExecutiveCommissionRateWhereUniqueInput
+    create: XOR<SaleExecutiveCommissionRateCreateWithoutSaleExecutiveOptionInput, SaleExecutiveCommissionRateUncheckedCreateWithoutSaleExecutiveOptionInput>
+  }
+
+  export type SaleExecutiveCommissionRateCreateManySaleExecutiveOptionInputEnvelope = {
+    data: SaleExecutiveCommissionRateCreateManySaleExecutiveOptionInput | SaleExecutiveCommissionRateCreateManySaleExecutiveOptionInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type SaleExecutiveCommissionRateUpsertWithWhereUniqueWithoutSaleExecutiveOptionInput = {
+    where: SaleExecutiveCommissionRateWhereUniqueInput
+    update: XOR<SaleExecutiveCommissionRateUpdateWithoutSaleExecutiveOptionInput, SaleExecutiveCommissionRateUncheckedUpdateWithoutSaleExecutiveOptionInput>
+    create: XOR<SaleExecutiveCommissionRateCreateWithoutSaleExecutiveOptionInput, SaleExecutiveCommissionRateUncheckedCreateWithoutSaleExecutiveOptionInput>
+  }
+
+  export type SaleExecutiveCommissionRateUpdateWithWhereUniqueWithoutSaleExecutiveOptionInput = {
+    where: SaleExecutiveCommissionRateWhereUniqueInput
+    data: XOR<SaleExecutiveCommissionRateUpdateWithoutSaleExecutiveOptionInput, SaleExecutiveCommissionRateUncheckedUpdateWithoutSaleExecutiveOptionInput>
+  }
+
+  export type SaleExecutiveCommissionRateUpdateManyWithWhereWithoutSaleExecutiveOptionInput = {
+    where: SaleExecutiveCommissionRateScalarWhereInput
+    data: XOR<SaleExecutiveCommissionRateUpdateManyMutationInput, SaleExecutiveCommissionRateUncheckedUpdateManyWithoutSaleExecutiveOptionInput>
+  }
+
+  export type SaleExecutiveCommissionRateScalarWhereInput = {
+    AND?: SaleExecutiveCommissionRateScalarWhereInput | SaleExecutiveCommissionRateScalarWhereInput[]
+    OR?: SaleExecutiveCommissionRateScalarWhereInput[]
+    NOT?: SaleExecutiveCommissionRateScalarWhereInput | SaleExecutiveCommissionRateScalarWhereInput[]
+    id?: StringFilter<"SaleExecutiveCommissionRate"> | string
+    saleExecutiveOptionId?: StringFilter<"SaleExecutiveCommissionRate"> | string
+    effectiveFrom?: DateTimeFilter<"SaleExecutiveCommissionRate"> | Date | string
+    commissionPerMt?: DecimalFilter<"SaleExecutiveCommissionRate"> | Decimal | DecimalJsLike | number | string
+    createdAt?: DateTimeFilter<"SaleExecutiveCommissionRate"> | Date | string
+    updatedAt?: DateTimeFilter<"SaleExecutiveCommissionRate"> | Date | string
+  }
+
+  export type SaleExecutiveOptionCreateWithoutCommissionRatesInput = {
+    id?: string
+    name: string
+    commissionPerMt?: Decimal | DecimalJsLike | number | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type SaleExecutiveOptionUncheckedCreateWithoutCommissionRatesInput = {
+    id?: string
+    name: string
+    commissionPerMt?: Decimal | DecimalJsLike | number | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type SaleExecutiveOptionCreateOrConnectWithoutCommissionRatesInput = {
+    where: SaleExecutiveOptionWhereUniqueInput
+    create: XOR<SaleExecutiveOptionCreateWithoutCommissionRatesInput, SaleExecutiveOptionUncheckedCreateWithoutCommissionRatesInput>
+  }
+
+  export type SaleExecutiveOptionUpsertWithoutCommissionRatesInput = {
+    update: XOR<SaleExecutiveOptionUpdateWithoutCommissionRatesInput, SaleExecutiveOptionUncheckedUpdateWithoutCommissionRatesInput>
+    create: XOR<SaleExecutiveOptionCreateWithoutCommissionRatesInput, SaleExecutiveOptionUncheckedCreateWithoutCommissionRatesInput>
+    where?: SaleExecutiveOptionWhereInput
+  }
+
+  export type SaleExecutiveOptionUpdateToOneWithWhereWithoutCommissionRatesInput = {
+    where?: SaleExecutiveOptionWhereInput
+    data: XOR<SaleExecutiveOptionUpdateWithoutCommissionRatesInput, SaleExecutiveOptionUncheckedUpdateWithoutCommissionRatesInput>
+  }
+
+  export type SaleExecutiveOptionUpdateWithoutCommissionRatesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    commissionPerMt?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SaleExecutiveOptionUncheckedUpdateWithoutCommissionRatesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    commissionPerMt?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type BookExpenseCreateWithoutIndirectExpenseInput = {
@@ -75746,6 +77272,38 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type SaleExecutiveCommissionRateCreateManySaleExecutiveOptionInput = {
+    id?: string
+    effectiveFrom: Date | string
+    commissionPerMt: Decimal | DecimalJsLike | number | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type SaleExecutiveCommissionRateUpdateWithoutSaleExecutiveOptionInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    effectiveFrom?: DateTimeFieldUpdateOperationsInput | Date | string
+    commissionPerMt?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SaleExecutiveCommissionRateUncheckedUpdateWithoutSaleExecutiveOptionInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    effectiveFrom?: DateTimeFieldUpdateOperationsInput | Date | string
+    commissionPerMt?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SaleExecutiveCommissionRateUncheckedUpdateManyWithoutSaleExecutiveOptionInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    effectiveFrom?: DateTimeFieldUpdateOperationsInput | Date | string
+    commissionPerMt?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type BookExpenseCreateManyIndirectExpenseInput = {
     id?: string
     date: Date | string
@@ -77966,6 +79524,10 @@ export namespace Prisma {
      */
     export type PortOptionCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = PortOptionCountOutputTypeDefaultArgs<ExtArgs>
     /**
+     * @deprecated Use SaleExecutiveOptionCountOutputTypeDefaultArgs instead
+     */
+    export type SaleExecutiveOptionCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = SaleExecutiveOptionCountOutputTypeDefaultArgs<ExtArgs>
+    /**
      * @deprecated Use IndirectExpenseOptionCountOutputTypeDefaultArgs instead
      */
     export type IndirectExpenseOptionCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = IndirectExpenseOptionCountOutputTypeDefaultArgs<ExtArgs>
@@ -78053,6 +79615,10 @@ export namespace Prisma {
      * @deprecated Use SaleExecutiveOptionDefaultArgs instead
      */
     export type SaleExecutiveOptionArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = SaleExecutiveOptionDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use SaleExecutiveCommissionRateDefaultArgs instead
+     */
+    export type SaleExecutiveCommissionRateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = SaleExecutiveCommissionRateDefaultArgs<ExtArgs>
     /**
      * @deprecated Use CityOptionDefaultArgs instead
      */

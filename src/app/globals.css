@@ -1657,6 +1657,18 @@ table.data.bank-balances-table tbody td {
   min-height: 2.3rem;
 }
 
+.bank-register-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem;
+  margin: 0 0 0.9rem;
+}
+
+.bank-register-filters .btn {
+  align-self: flex-end;
+}
+
 .bank-kind {
   display: inline-block;
   max-width: 16rem;
@@ -9005,6 +9017,7 @@ table.data tfoot td {
 
   .filters,
   .customers-table-toolbar,
+  .bank-register-filters,
   .sale-analysis-date-form {
     flex-direction: column;
     align-items: stretch;
@@ -9599,8 +9612,16 @@ table.data tfoot td {
   color: var(--muted);
 }
 
+.sales-commission-filter-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-bottom: 1rem;
+}
+
 .sales-commission-filters {
   align-items: end;
+  margin-bottom: 0;
 }
 
 .sales-commission-tabs {
@@ -9713,17 +9734,183 @@ table.data tfoot td {
   color: var(--muted);
 }
 
-.sales-commission-rate-edit {
-  display: inline-flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 0.4rem;
+.sales-commission-panel-hint {
+  margin: 0.25rem 0 0;
+  max-width: 36rem;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  color: var(--muted);
+  font-weight: 500;
 }
 
-.sales-commission-rate-edit input {
-  width: 5.5rem;
+.sales-commission-rate-cell {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 0.2rem 0.35rem;
+}
+
+.sales-commission-rate-unit {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.sales-commission-rate-since {
+  flex-basis: 100%;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--muted);
   text-align: right;
-  padding: 0.35rem 0.5rem;
+}
+
+.sales-commission-rate-modal {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.sales-commission-rate-modal-current {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-sm);
+  background: #f7f8f7;
+  border: 1px solid var(--line);
+}
+
+.sales-commission-rate-modal-label {
+  display: block;
+  margin-bottom: 0.2rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.sales-commission-rate-modal-current p {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--ink);
+}
+
+.sales-commission-rate-modal-sub {
+  margin-top: 0.2rem !important;
+  font-size: 0.82rem !important;
+  color: var(--muted) !important;
+}
+
+.sales-commission-rate-modal-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem;
+}
+
+.sales-commission-rate-modal-fields label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.sales-commission-rate-modal-fields input {
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--ink);
+  padding: 0.55rem 0.65rem;
+}
+
+.sales-commission-rate-modal-help {
+  margin: 0;
+  padding: 0.75rem 0.85rem;
+  border-radius: var(--radius-sm);
+  background: rgba(31, 92, 85, 0.06);
+  border: 1px solid rgba(31, 92, 85, 0.14);
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.sales-commission-rate-history {
+  border-top: 1px solid var(--line);
+  padding-top: 0.85rem;
+}
+
+.sales-commission-rate-history h3 {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.sales-commission-rate-history-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  margin-top: 0.55rem;
+}
+
+.sales-commission-rate-history-table input[type="text"],
+.sales-commission-rate-history-table input[type="date"] {
+  width: 100%;
+  max-width: 9.5rem;
+  padding: 0.35rem 0.45rem;
+  font: inherit;
+  font-size: 0.85rem;
+}
+
+.sales-commission-rate-history-table .cell-num input[type="text"] {
+  text-align: right;
+}
+
+.sales-commission-rate-history-table th,
+.sales-commission-rate-history-table td {
+  padding: 0.55rem 0.35rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.sales-commission-rate-history-table th {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.sales-commission-rate-history-table .cell-num {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.sales-commission-rate-history-table tr.is-current td {
+  background: rgba(31, 92, 85, 0.05);
+  font-weight: 600;
+}
+
+.sales-commission-rate-current-tag {
+  display: inline-block;
+  margin-left: 0.45rem;
+  padding: 0.1rem 0.4rem;
+  border-radius: 999px;
+  background: rgba(31, 92, 85, 0.12);
+  color: var(--accent);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  vertical-align: middle;
 }
 
 .sales-commission-earned {
@@ -9807,13 +9994,14 @@ table.data tfoot td {
     grid-template-columns: 1fr;
   }
 
-  .sales-commission-rate-edit {
-    flex-direction: column;
-    align-items: stretch;
+  .sales-commission-rate-cell,
+  .sales-commission-rate-since {
+    justify-content: flex-start;
+    text-align: left;
   }
 
-  .sales-commission-rate-edit input {
-    width: 100%;
+  .sales-commission-rate-modal-fields {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -9839,10 +10027,12 @@ table.data tfoot td {
   border-radius: var(--radius-sm, 6px);
   background: #fff;
   color: var(--ink);
+  font: inherit;
   font-size: 0.78rem;
   font-weight: 600;
   text-decoration: none;
   line-height: 1.2;
+  cursor: pointer;
 }
 
 .expenses-preset-chip:hover {

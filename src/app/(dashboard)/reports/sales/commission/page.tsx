@@ -4,6 +4,10 @@ import {
   getSalesCommissionReport,
   type SalesCommissionProductFilter,
 } from "@/lib/actions/salesCommission";
+import {
+  currentMonthEndIst,
+  currentMonthStartIst,
+} from "@/lib/domain/dateRange";
 import { SalesCommissionClient } from "./SalesCommissionClient";
 
 type SearchParams = Promise<{
@@ -19,21 +23,6 @@ function parseProduct(value: string | undefined): SalesCommissionProductFilter {
   return "";
 }
 
-function monthStartLocal(): string {
-  const d = new Date();
-  const y = d.getFullYear();
-  const m = String(d.getMonth() + 1).padStart(2, "0");
-  return `${y}-${m}-01`;
-}
-
-function monthEndLocal(): string {
-  const d = new Date();
-  const y = d.getFullYear();
-  const m = d.getMonth();
-  const last = new Date(y, m + 1, 0).getDate();
-  return `${y}-${String(m + 1).padStart(2, "0")}-${String(last).padStart(2, "0")}`;
-}
-
 export default async function SalesCommissionPage({
   searchParams,
 }: {
@@ -41,8 +30,8 @@ export default async function SalesCommissionPage({
 }) {
   await requirePage("reports-sales-commission");
   const sp = await searchParams;
-  const dateFrom = sp.dateFrom?.trim() || monthStartLocal();
-  const dateTo = sp.dateTo?.trim() || monthEndLocal();
+  const dateFrom = sp.dateFrom?.trim() || currentMonthStartIst();
+  const dateTo = sp.dateTo?.trim() || currentMonthEndIst();
   const saleExecutive = sp.exec?.trim() || "";
   const product = parseProduct(sp.product);
 
