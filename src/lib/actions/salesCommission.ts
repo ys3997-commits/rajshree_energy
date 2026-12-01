@@ -21,7 +21,7 @@ import {
   type CommissionRatePeriod,
 } from "@/lib/domain/salesCommission";
 import { forgetMemo } from "@/lib/memoryCache";
-import { prisma } from "@/lib/prisma";
+import { prisma, type PrismaTx } from "@/lib/prisma";
 
 const SALES_COMMISSION_PAGE_KEY = "reports-sales-commission";
 
@@ -144,10 +144,7 @@ function periodsFromRows(
   }));
 }
 
-async function syncCachedCommissionRate(
-  tx: Prisma.TransactionClient,
-  optionId: string,
-) {
+async function syncCachedCommissionRate(tx: PrismaTx, optionId: string) {
   const periods = await tx.saleExecutiveCommissionRate.findMany({
     where: { saleExecutiveOptionId: optionId },
     select: { id: true, effectiveFrom: true, commissionPerMt: true },
