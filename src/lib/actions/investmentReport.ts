@@ -12,6 +12,7 @@ import {
 } from "@/lib/domain/investmentPeriodReturn";
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
+import { requirePage } from "@/lib/auth/access";
 
 export type InvestmentPeriodColumn = {
   id: string;
@@ -114,6 +115,7 @@ async function orderedInvestmentPeriods() {
 }
 
 export async function listInvestmentPeriods(): Promise<InvestmentPeriodColumn[]> {
+  await requirePage("reports-investments");
   const rows = await orderedInvestmentPeriods();
   return rows.map((row) => ({
     id: row.id,
@@ -124,6 +126,7 @@ export async function listInvestmentPeriods(): Promise<InvestmentPeriodColumn[]>
 }
 
 export async function listInvestmentReportRows(): Promise<InvestmentReportRow[]> {
+  await requirePage("reports-investments");
   const [companies, periods, payments, discounts, values] = await Promise.all([
     prisma.investmentCompany.findMany({
       select: { id: true, name: true, openingDue: true },
@@ -255,6 +258,7 @@ export async function listInvestmentReportRows(): Promise<InvestmentReportRow[]>
 }
 
 export async function createInvestmentPeriod(input: InvestmentPeriodInput) {
+  await requirePage("reports-investments");
   const name = input.name.trim();
   if (!name) throw new Error("Period name is required");
   const startDate = parseDate(input.startDate, "Start date");
@@ -282,6 +286,7 @@ export async function updateInvestmentPeriod(
   id: string,
   input: InvestmentPeriodInput,
 ) {
+  await requirePage("reports-investments");
   const name = input.name.trim();
   if (!name) throw new Error("Period name is required");
   const startDate = parseDate(input.startDate, "Start date");
@@ -298,6 +303,7 @@ export async function updateInvestmentPeriod(
 }
 
 export async function deleteInvestmentPeriod(id: string) {
+  await requirePage("reports-investments");
   await prisma.investmentPeriod.delete({ where: { id } });
   revalidateInvestmentReport();
 }
@@ -307,6 +313,7 @@ export async function moveInvestmentPeriod(
   id: string,
   direction: "left" | "right",
 ) {
+  await requirePage("reports-investments");
   const periods = await orderedInvestmentPeriods();
   const index = periods.findIndex((period) => period.id === id);
   if (index < 0) throw new Error("Period not found");
@@ -332,6 +339,7 @@ export async function moveInvestmentPeriod(
 export async function saveInvestmentPeriodValues(
   input: InvestmentPeriodValuesInput,
 ) {
+  await requirePage("reports-investments");
   const companyId = input.companyId.trim();
   if (!companyId) throw new Error("Investment company is required");
 
@@ -373,6 +381,7 @@ export async function saveInvestmentPeriodValues(
 }
 
 export async function deleteInvestmentPeriodValuesForCompany(companyId: string) {
+  await requirePage("reports-investments");
   await prisma.investmentPeriodValue.deleteMany({ where: { companyId } });
   revalidateInvestmentReport();
 }

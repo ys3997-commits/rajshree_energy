@@ -9,6 +9,7 @@ import {
 import { toDecimal } from "@/lib/domain/computations";
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
+import { requirePage } from "@/lib/auth/access";
 
 export type InvestmentOpenDueListRow = {
   id: string;
@@ -82,6 +83,7 @@ function revalidateOpenDuePaths() {
 export async function listInvestmentOpenDues(): Promise<
   InvestmentOpenDueListRow[]
 > {
+  await requirePage("investments");
   const rows = await prisma.investmentOpenDue.findMany({
     orderBy: [{ dueDate: "asc" }, { createdAt: "desc" }],
     select: {
@@ -106,6 +108,7 @@ export async function listInvestmentOpenDues(): Promise<
 export async function createInvestmentOpenDue(
   input: InvestmentOpenDueInput,
 ): Promise<ActionResult> {
+  await requirePage("investments");
   const data = toOpenDueData(input);
   if (typeof data === "string") return actionFail(data);
   await prisma.investmentOpenDue.create({
@@ -120,6 +123,7 @@ export async function updateInvestmentOpenDue(
   id: string,
   input: InvestmentOpenDueInput,
 ): Promise<ActionResult> {
+  await requirePage("investments");
   const data = toOpenDueData(input);
   if (typeof data === "string") return actionFail(data);
   await prisma.investmentOpenDue.update({
@@ -134,6 +138,7 @@ export async function updateInvestmentOpenDue(
 export async function deleteInvestmentOpenDue(
   id: string,
 ): Promise<ActionResult> {
+  await requirePage("investments");
   await prisma.investmentOpenDue.delete({ where: { id } });
   revalidateOpenDuePaths();
   return actionOk();

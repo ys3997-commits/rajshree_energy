@@ -103,43 +103,43 @@ enum VegPaymentBasis {
 }
 
 model Staff {
-  id                       String   @id @default(cuid())
-  name                     String
-  role                     String?
+  id           String   @id @default(cuid())
+  name         String
+  role         String?
   /// Set when this person may log in. Owner uses Supabase instead.
-  passwordHash             String?
+  passwordHash String?
   /// Page keys this person may open. Ignored for the owner account.
-  pageKeys                 String[] @default([])
+  pageKeys     String[] @default([])
   /// Sales executives visible in Collection Engine. ["*"] = all; else executive names.
-  collectionSalesExecs     String[] @default([])
+  collectionSalesExecs String[] @default([])
   /// Sales executives visible in Sales Engine Report. ["*"] = all; else executive names.
-  salesEngineSalesExecs    String[] @default([])
+  salesEngineSalesExecs String[] @default([])
   /// Sales executives visible on Sale orders. ["*"] = all; else executive names.
-  saleOrderSalesExecs      String[] @default([])
+  saleOrderSalesExecs String[] @default([])
   /// Sales executives visible on Purchase orders. ["*"] = all; else executive names.
-  purchaseOrderSalesExecs  String[] @default([])
+  purchaseOrderSalesExecs String[] @default([])
   /// Sales executives visible in Ageing Report. ["*"] = all; else executive names.
-  ageingReportSalesExecs   String[] @default([])
+  ageingReportSalesExecs String[] @default([])
   /// Sales executives visible in Customer Ledger. ["*"] = all; else executive names.
   customerLedgerSalesExecs String[] @default([])
-  createdAt                DateTime @default(now())
-  updatedAt                DateTime @updatedAt
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
 
-  dealByCustomers                Customer[]               @relation("DealBy")
-  orders                         Order[]
-  bills                          Bill[]
-  createdPayments                Payment[]                @relation("PaymentCreatedBy")
-  createdDiscounts               Discount[]               @relation("DiscountCreatedBy")
-  createdDispatches              Dispatch[]               @relation("DispatchCreatedBy")
-  createdVegPayments             VegPayment[]             @relation("VegPaymentCreatedBy")
-  createdVegDiscounts            VegDiscount[]            @relation("VegDiscountCreatedBy")
+  dealByCustomers Customer[] @relation("DealBy")
+  orders          Order[]
+  bills           Bill[]
+  createdPayments      Payment[]      @relation("PaymentCreatedBy")
+  createdDiscounts     Discount[]     @relation("DiscountCreatedBy")
+  createdDispatches    Dispatch[]     @relation("DispatchCreatedBy")
+  createdVegPayments   VegPayment[]   @relation("VegPaymentCreatedBy")
+  createdVegDiscounts  VegDiscount[]  @relation("VegDiscountCreatedBy")
   createdSalesCommissionPayments SalesCommissionPayment[] @relation("SalesCommissionPaymentCreatedBy")
-  createdBankTransfers           BankTransfer[]           @relation("BankTransferCreatedBy")
-  createdBookExpenses            BookExpense[]            @relation("BookExpenseCreatedBy")
-  createdTaxExpenses             TaxExpense[]             @relation("TaxExpenseCreatedBy")
-  createdSavingAccountTxns       SavingAccountTxn[]       @relation("SavingAccountTxnCreatedBy")
-  createdUnallocatedReceiptTxns  UnallocatedReceiptTxn[]  @relation("UnallocatedReceiptTxnCreatedBy")
-  createdCorrections             DispatchCorrection[]     @relation("CorrectionCreatedBy")
+  createdBankTransfers     BankTransfer[]     @relation("BankTransferCreatedBy")
+  createdBookExpenses      BookExpense[]      @relation("BookExpenseCreatedBy")
+  createdTaxExpenses       TaxExpense[]       @relation("TaxExpenseCreatedBy")
+  createdSavingAccountTxns SavingAccountTxn[] @relation("SavingAccountTxnCreatedBy")
+  createdUnallocatedReceiptTxns UnallocatedReceiptTxn[] @relation("UnallocatedReceiptTxnCreatedBy")
+  createdCorrections       DispatchCorrection[] @relation("CorrectionCreatedBy")
 }
 
 model Transporter {
@@ -354,37 +354,37 @@ model QualityClass {
 }
 
 model Customer {
-  id                        String             @id @default(cuid())
-  name                      String
-  category                  CustomerCategory
-  active                    Boolean            @default(true)
-  ownerName                 String?
-  ownerContact              String?
-  purchaserName             String?
-  purchaserContact          String?
-  purchaserRole             String?
-  paymentInChargeName       String?
-  paymentInChargeContact    String?
-  paymentInChargeRole       String?
-  accountantName            String?
-  accountantContact         String?
-  factoryContactName        String?
-  factoryContactContact     String?
-  factoryContactRole        String?
-  email                     String?
-  city                      String?
-  state                     String?
-  creditDays                Int?
-  sector                    String?
-  saleExecutive             String?
-  dealById                  String?
-  approachForFunds          String?
+  id                       String           @id @default(cuid())
+  name                     String
+  category                 CustomerCategory
+  active                   Boolean          @default(true)
+  ownerName                String?
+  ownerContact             String?
+  purchaserName            String?
+  purchaserContact         String?
+  purchaserRole            String?
+  paymentInChargeName      String?
+  paymentInChargeContact   String?
+  paymentInChargeRole      String?
+  accountantName           String?
+  accountantContact        String?
+  factoryContactName       String?
+  factoryContactContact    String?
+  factoryContactRole       String?
+  email                    String?
+  city                     String?
+  state                    String?
+  creditDays               Int?
+  sector                   String?
+  saleExecutive            String?
+  dealById                 String?
+  approachForFunds         String?
   /// Suggested dealing company name (from Options list; stored as text).
-  dealingCompany            String?
+  dealingCompany           String?
   /// Carry-forward balance from before this system (manual). Included in `due`.
-  openingDue                Decimal            @default(0) @db.Decimal(18, 2)
+  openingDue               Decimal          @default(0) @db.Decimal(18, 2)
   /// Net amount owed by the customer to Rajshree (openingDue + sales − purchases − received + sent − discount paid + discount received).
-  due                       Decimal            @default(0) @db.Decimal(18, 2)
+  due                      Decimal          @default(0) @db.Decimal(18, 2)
   /// Next planned collection phone call date (calendar day).
   plannedCollectionCallDate DateTime?
   /// Earlier planned collection dates, oldest first. A date moves here only
@@ -396,29 +396,29 @@ model Customer {
   /// How the next collection follow-up will be made.
   collectionThrough         CollectionThrough?
   /// Next planned sales call date (calendar day) — separate from collection.
-  plannedSaleCallDate       DateTime?
+  plannedSaleCallDate      DateTime?
   /// Earlier planned sales dates, oldest first. A date moves here only when
   /// the planned call is changed on or after that planned day. Cleared when
   /// the customer's order in hand is above 0 MT.
-  saleFollowUp1             DateTime?
-  saleFollowUp2             DateTime?
-  saleFollowUp3             DateTime?
+  saleFollowUp1            DateTime?
+  saleFollowUp2            DateTime?
+  saleFollowUp3            DateTime?
   /// Latest offer price (Rs/MT) noted on Sales Engine.
-  offerPrice                Decimal?           @db.Decimal(18, 3)
+  offerPrice               Decimal?         @db.Decimal(18, 3)
   /// Latest offer freight (Rs/MT) noted on Sales Engine.
-  offerFreight              Decimal?           @db.Decimal(18, 3)
+  offerFreight             Decimal?         @db.Decimal(18, 3)
   /// SMS template type for Sales Engine follow-up.
-  smsType                   SalesSmsType?
-  createdAt                 DateTime           @default(now())
-  updatedAt                 DateTime           @updatedAt
+  smsType                  SalesSmsType?
+  createdAt                DateTime         @default(now())
+  updatedAt                DateTime         @updatedAt
 
-  dealBy         Staff?          @relation("DealBy", fields: [dealById], references: [id])
-  orders         Order[]
-  purchaseOrders PurchaseOrder[]
-  dispatches     Dispatch[]      @relation("DispatchImporter")
-  payments       Payment[]
-  discounts      Discount[]
-  vegs           Veg[]
+  dealBy           Staff?          @relation("DealBy", fields: [dealById], references: [id])
+  orders           Order[]
+  purchaseOrders   PurchaseOrder[]
+  dispatches       Dispatch[]      @relation("DispatchImporter")
+  payments  Payment[]
+  discounts Discount[]
+  vegs      Veg[]
 
   @@index([category])
   @@index([active])
@@ -444,8 +444,8 @@ model Veg {
   createdAt    DateTime        @default(now())
   updatedAt    DateTime        @updatedAt
 
-  customer  Customer      @relation(fields: [customerId], references: [id])
-  payments  VegPayment[]
+  customer Customer @relation(fields: [customerId], references: [id])
+  payments VegPayment[]
   discounts VegDiscount[]
 
   @@unique([customerId, name])
@@ -462,8 +462,8 @@ model Vessel {
   createdAt      DateTime @default(now())
   updatedAt      DateTime @updatedAt
 
-  qualityClass   QualityClass?   @relation(fields: [qualityClassId], references: [id])
-  port           PortOption?     @relation(fields: [portId], references: [id])
+  qualityClass   QualityClass?    @relation(fields: [qualityClassId], references: [id])
+  port           PortOption?      @relation(fields: [portId], references: [id])
   purchaseOrders PurchaseOrder[]
   dispatches     Dispatch[]
   doPayments     Payment[]
@@ -471,32 +471,32 @@ model Vessel {
 
 /// Sale order (customer PO / selling side).
 model Order {
-  id              String         @id @default(cuid())
-  poNumber        String         @unique
-  orderType       OrderType      @default(REGULAR)
-  customerId      String
-  orderDate       DateTime?
-  portId          String?
-  creditDays      Int?
-  qualityClassId  String?
+  id             String      @id @default(cuid())
+  poNumber       String      @unique
+  orderType      OrderType   @default(REGULAR)
+  customerId     String
+  orderDate      DateTime?
+  portId         String?
+  creditDays     Int?
+  qualityClassId String?
   /// Base sale rate entered by user (Rs/MT), before GST/TCS.
-  rate            Decimal?       @db.Decimal(18, 3)
+  rate           Decimal?    @db.Decimal(18, 3)
   /// All-in sale rate: rate + GST(18%); traders also add TCS(2% of rate+GST).
-  finalRate       Decimal?       @db.Decimal(18, 3)
+  finalRate      Decimal?    @db.Decimal(18, 3)
   /// Null for open orders until completeOpenOrder fills it in.
-  quantity        Decimal?       @db.Decimal(18, 3)
+  quantity       Decimal?    @db.Decimal(18, 3)
   /// Optional planned lorry count entered at order creation.
   numberOfLorries Int?
   /// Sale delivery terms (FOR / Ex-Port). Independent of dispatch terms. Null until set.
-  deliveryTerms   DispatchTerms?
-  orderById       String?
+  deliveryTerms  DispatchTerms?
+  orderById      String?
   /// Accumulated by dispatch transactions only — never write from forms.
-  dispatchedOrder Decimal        @default(0) @db.Decimal(18, 3)
+  dispatchedOrder Decimal    @default(0) @db.Decimal(18, 3)
   /// Undispatchable remainder written off via "close quantity"; zeros balance.
-  closingQuantity Decimal?       @db.Decimal(18, 3)
-  orderStatus     OrderStatus    @default(RUNNING)
-  createdAt       DateTime       @default(now())
-  updatedAt       DateTime       @updatedAt
+  closingQuantity Decimal?   @db.Decimal(18, 3)
+  orderStatus    OrderStatus @default(RUNNING)
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
 
   customer     Customer      @relation(fields: [customerId], references: [id])
   orderBy      Staff?        @relation(fields: [orderById], references: [id])
@@ -512,39 +512,40 @@ model Order {
 
 /// Purchase order (vendor / costing side). Linked to a vessel.
 model PurchaseOrder {
-  id                 String              @id @default(cuid())
-  poNumber           String              @unique
-  orderType          OrderType           @default(REGULAR)
-  importerId         String
-  vesselId           String
-  orderDate          DateTime?
-  qualityClassId     String?
+  id         String      @id @default(cuid())
+  poNumber   String      @unique
+  orderType  OrderType   @default(REGULAR)
+  importerId String
+  vesselId   String
+  orderDate      DateTime?
+  qualityClassId String?
   /// Base cost rate entered by user (Rs/MT), before GST/TCS.
-  rate               Decimal?            @db.Decimal(18, 3)
+  rate           Decimal?    @db.Decimal(18, 3)
   /// All-in cost: rate + GST(18%) + TCS(2% of rate+GST).
-  finalRate          Decimal?            @db.Decimal(18, 3)
+  finalRate      Decimal?    @db.Decimal(18, 3)
   /// How DO rate is calculated from basic / final / handling.
   doCalculationAsPer DoCalculationAsPer?
   /// Handling charge (Rs) — used when doCalculationAsPer is BASIC_MINUS_HANDLING.
-  handlingCharge     Decimal?            @db.Decimal(18, 3)
+  handlingCharge     Decimal?    @db.Decimal(18, 3)
   /// Resolved DO rate after applying doCalculationAsPer.
-  doRate             Decimal?            @db.Decimal(18, 3)
+  doRate             Decimal?    @db.Decimal(18, 3)
   /// Block / advance amount; required for BASIC_MINUS_HANDLING and BASIC_PRICE.
-  blockAmount        Decimal?            @db.Decimal(18, 3)
+  blockAmount        Decimal?    @db.Decimal(18, 3)
   /// Null for open purchase orders until completed.
-  quantity           Decimal?            @db.Decimal(18, 3)
+  quantity       Decimal?    @db.Decimal(18, 3)
   /// Accumulated by dispatch transactions only — never write from forms.
-  dispatchedOrder    Decimal             @default(0) @db.Decimal(18, 3)
+  dispatchedOrder Decimal     @default(0) @db.Decimal(18, 3)
   /// Undispatchable remainder written off via "close quantity"; zeros balance.
-  closingQuantity    Decimal?            @db.Decimal(18, 3)
-  orderStatus        PurchaseOrderStatus @default(RUNNING)
-  createdAt          DateTime            @default(now())
-  updatedAt          DateTime            @updatedAt
+  closingQuantity Decimal?    @db.Decimal(18, 3)
+  orderStatus     PurchaseOrderStatus @default(RUNNING)
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
 
   importer     Customer      @relation(fields: [importerId], references: [id])
   vessel       Vessel        @relation(fields: [vesselId], references: [id])
   qualityClass QualityClass? @relation(fields: [qualityClassId], references: [id])
   dispatches   Dispatch[]
+  doPayments   Payment[]     @relation("PaymentDoPurchaseOrder")
 
   @@index([importerId])
   @@index([vesselId])
@@ -553,54 +554,54 @@ model PurchaseOrder {
 }
 
 model Dispatch {
-  id                            String        @id @default(cuid())
+  id                  String        @id @default(cuid())
   /// Sequential serial (DN 0001, DN 0002, …), assigned from the first dispatch.
-  dispatchNumber                String?       @unique
-  poNumber                      String
-  purchasePoNumber              String
-  vesselId                      String
-  dispatchDate                  DateTime
-  dispatchedQuantity            Decimal       @db.Decimal(18, 3)
-  lorryNumber                   String?
-  dispatchTerms                 DispatchTerms @default(EX_PORT)
+  dispatchNumber      String?       @unique
+  poNumber            String
+  purchasePoNumber    String
+  vesselId            String
+  dispatchDate        DateTime
+  dispatchedQuantity  Decimal       @db.Decimal(18, 3)
+  lorryNumber         String?
+  dispatchTerms       DispatchTerms @default(EX_PORT)
   /// Freight per MT (Rs/MT) — required for FOR; stripped from sale rate for profit.
-  freight                       Decimal?      @db.Decimal(18, 3)
-  transporterId                 String?
-  importerId                    String?
-  receivingQuantity             Decimal?      @db.Decimal(18, 3)
-  receiptDate                   DateTime?
-  receiptStatus                 ReceiptStatus @default(PENDING)
-  softCopyStatus                Boolean       @default(false)
+  freight             Decimal?      @db.Decimal(18, 3)
+  transporterId       String?
+  importerId          String?
+  receivingQuantity   Decimal?      @db.Decimal(18, 3)
+  receiptDate         DateTime?
+  receiptStatus       ReceiptStatus @default(PENDING)
+  softCopyStatus      Boolean       @default(false)
   /// Purchase checklist — purchase invoice recorded in Tally accounting software.
-  entryInTally                  Boolean       @default(false)
+  entryInTally        Boolean       @default(false)
   /// Reconciliation checklist — dispatch marked reconciled.
-  reconciled                    Boolean       @default(false)
+  reconciled          Boolean       @default(false)
   /// Transport checklist — bilty (goods receipt) hard copy received.
-  biltyHardCopy                 Boolean       @default(false)
+  biltyHardCopy       Boolean       @default(false)
   /// Transport checklist — transporter invoice number.
-  transportInvoiceNo            String?
+  transportInvoiceNo  String?
   /// Transport checklist — sale/transport invoice hard copy received.
-  invoiceHardCopy               Boolean       @default(false)
+  invoiceHardCopy     Boolean       @default(false)
   /// Transport checklist — transport invoice recorded in Tally accounting software.
-  transportEntryInTally         Boolean       @default(false)
+  transportEntryInTally Boolean     @default(false)
   /// Sale (customer) invoice number — often filled after dispatch.
-  saleInvoiceNumber             String?
+  saleInvoiceNumber     String?
   /// Purchase (supplier) invoice number — often filled after dispatch.
-  purchaseInvoiceNumber         String?
-  purchaseChecklistCompletedAt  DateTime?
-  saleChecklistCompletedAt      DateTime?
+  purchaseInvoiceNumber String?
+  purchaseChecklistCompletedAt DateTime?
+  saleChecklistCompletedAt     DateTime?
   transportChecklistCompletedAt DateTime?
-  reconciliationCompletedAt     DateTime?
-  createdByStaffId              String?
-  createdAt                     DateTime      @default(now())
-  updatedAt                     DateTime      @updatedAt
+  reconciliationCompletedAt DateTime?
+  createdByStaffId      String?
+  createdAt             DateTime      @default(now())
+  updatedAt             DateTime      @updatedAt
 
-  order          Order                @relation(fields: [poNumber], references: [poNumber], onUpdate: Cascade)
-  purchaseOrder  PurchaseOrder        @relation(fields: [purchasePoNumber], references: [poNumber], onUpdate: Cascade)
-  vessel         Vessel               @relation(fields: [vesselId], references: [id])
-  transporter    Transporter?         @relation(fields: [transporterId], references: [id])
-  importer       Customer?            @relation("DispatchImporter", fields: [importerId], references: [id])
-  createdByStaff Staff?               @relation("DispatchCreatedBy", fields: [createdByStaffId], references: [id], onDelete: SetNull)
+  order          Order         @relation(fields: [poNumber], references: [poNumber], onUpdate: Cascade)
+  purchaseOrder  PurchaseOrder @relation(fields: [purchasePoNumber], references: [poNumber], onUpdate: Cascade)
+  vessel         Vessel        @relation(fields: [vesselId], references: [id])
+  transporter    Transporter?  @relation(fields: [transporterId], references: [id])
+  importer       Customer?     @relation("DispatchImporter", fields: [importerId], references: [id])
+  createdByStaff Staff?        @relation("DispatchCreatedBy", fields: [createdByStaffId], references: [id], onDelete: SetNull)
   corrections    DispatchCorrection[]
 
   @@index([receiptStatus])
@@ -637,28 +638,31 @@ model DispatchCorrection {
 
 /// Money received from or sent to a customer, transporter, or investment company.
 model Payment {
-  id                  String           @id @default(cuid())
-  date                DateTime
-  customerId          String?
-  transporterId       String?
-  investmentCompanyId String?
-  bankAccountId       String?
-  createdByStaffId    String?
-  direction           PaymentDirection
-  amount              Decimal          @db.Decimal(18, 2)
+  id                   String           @id @default(cuid())
+  date                 DateTime
+  customerId           String?
+  transporterId        String?
+  investmentCompanyId  String?
+  bankAccountId        String?
+  createdByStaffId     String?
+  direction            PaymentDirection
+  amount               Decimal          @db.Decimal(18, 2)
   /// Vessel assigned for Delivery Order tracking (Report → DO in Hand).
-  doVesselId          String?
+  doVesselId           String?
+  /// Purchase order this fund is adjusted to. Same vessel can have several orders.
+  doPurchaseOrderId    String?
   /// Pending until DO is marked in hand; then Completed.
-  doStatus            DoStatus         @default(PENDING)
-  createdAt           DateTime         @default(now())
-  updatedAt           DateTime         @updatedAt
+  doStatus             DoStatus         @default(PENDING)
+  createdAt            DateTime         @default(now())
+  updatedAt            DateTime         @updatedAt
 
-  customer          Customer?          @relation(fields: [customerId], references: [id])
-  transporter       Transporter?       @relation(fields: [transporterId], references: [id])
-  investmentCompany InvestmentCompany? @relation(fields: [investmentCompanyId], references: [id])
-  bankAccount       BankAccount?       @relation(fields: [bankAccountId], references: [id], onDelete: Restrict)
-  createdByStaff    Staff?             @relation("PaymentCreatedBy", fields: [createdByStaffId], references: [id], onDelete: SetNull)
-  doVessel          Vessel?            @relation(fields: [doVesselId], references: [id], onDelete: SetNull)
+  customer           Customer?           @relation(fields: [customerId], references: [id])
+  transporter        Transporter?        @relation(fields: [transporterId], references: [id])
+  investmentCompany  InvestmentCompany?  @relation(fields: [investmentCompanyId], references: [id])
+  bankAccount        BankAccount?        @relation(fields: [bankAccountId], references: [id], onDelete: Restrict)
+  createdByStaff     Staff?              @relation("PaymentCreatedBy", fields: [createdByStaffId], references: [id], onDelete: SetNull)
+  doVessel           Vessel?             @relation(fields: [doVesselId], references: [id], onDelete: SetNull)
+  doPurchaseOrder    PurchaseOrder?      @relation("PaymentDoPurchaseOrder", fields: [doPurchaseOrderId], references: [id], onDelete: SetNull)
 
   @@index([customerId])
   @@index([transporterId])
@@ -666,6 +670,7 @@ model Payment {
   @@index([bankAccountId])
   @@index([createdByStaffId])
   @@index([doVesselId])
+  @@index([doPurchaseOrderId])
   @@index([doStatus])
   @@index([date])
   @@index([direction, date])
@@ -673,24 +678,24 @@ model Payment {
 
 /// Discount received from or paid to a customer, transporter, or investment company.
 model Discount {
-  id                  String         @id @default(cuid())
-  date                DateTime
-  customerId          String?
-  transporterId       String?
-  investmentCompanyId String?
-  createdByStaffId    String?
-  status              DiscountStatus
-  amount              Decimal        @db.Decimal(18, 2)
+  id                   String         @id @default(cuid())
+  date                 DateTime
+  customerId           String?
+  transporterId        String?
+  investmentCompanyId  String?
+  createdByStaffId     String?
+  status               DiscountStatus
+  amount               Decimal        @db.Decimal(18, 2)
   /// Domestic coal vs imported coal. Null on older rows.
-  coalOrigin          CoalOrigin?
-  remarks             String         @default("")
-  createdAt           DateTime       @default(now())
-  updatedAt           DateTime       @updatedAt
+  coalOrigin           CoalOrigin?
+  remarks              String         @default("")
+  createdAt            DateTime       @default(now())
+  updatedAt            DateTime       @updatedAt
 
-  customer          Customer?          @relation(fields: [customerId], references: [id])
-  transporter       Transporter?       @relation(fields: [transporterId], references: [id])
-  investmentCompany InvestmentCompany? @relation(fields: [investmentCompanyId], references: [id])
-  createdByStaff    Staff?             @relation("DiscountCreatedBy", fields: [createdByStaffId], references: [id], onDelete: SetNull)
+  customer           Customer?           @relation(fields: [customerId], references: [id])
+  transporter        Transporter?        @relation(fields: [transporterId], references: [id])
+  investmentCompany  InvestmentCompany?  @relation(fields: [investmentCompanyId], references: [id])
+  createdByStaff     Staff?              @relation("DiscountCreatedBy", fields: [createdByStaffId], references: [id], onDelete: SetNull)
 
   @@index([customerId])
   @@index([transporterId])
@@ -758,27 +763,27 @@ model VegDiscount {
 
 /// Staff-uploaded bill awaiting owner approval.
 model Bill {
-  id               String     @id @default(cuid())
+  id           String     @id @default(cuid())
   /// Year-based approval reference (AN 2025-0001).
-  approvalNo       String?    @unique
-  date             DateTime
+  approvalNo   String?    @unique
+  date         DateTime
   /// Who issued the invoice (vendor / party name).
-  invoiceIssuedBy  String     @default("")
+  invoiceIssuedBy String @default("")
   /// Invoice total in rupees.
-  invoiceAmount    Decimal?   @db.Decimal(18, 2)
+  invoiceAmount   Decimal? @db.Decimal(18, 2)
   /// Owner option name selected as the bill approver.
-  approverName     String     @default("")
+  approverName    String   @default("")
   /// Staff remark written at upload.
-  remark           String
-  status           BillStatus @default(PENDING)
+  remark       String
+  status       BillStatus @default(PENDING)
   /// Owner remark written when approving or rejecting.
-  reviewRemark     String     @default("")
+  reviewRemark String     @default("")
   /// Tally / accounts voucher reference entered after approval.
-  accountVoucherNo String     @default("")
-  reviewedAt       DateTime?
-  staffId          String
-  createdAt        DateTime   @default(now())
-  updatedAt        DateTime   @updatedAt
+  accountVoucherNo String @default("")
+  reviewedAt   DateTime?
+  staffId      String
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
 
   staff Staff      @relation(fields: [staffId], references: [id], onDelete: Cascade)
   files BillFile[]
@@ -889,14 +894,14 @@ model BankAccount {
   createdAt      DateTime @default(now())
   updatedAt      DateTime @updatedAt
 
-  accountType            BankAccountTypeOption?  @relation(fields: [accountTypeId], references: [id], onDelete: Restrict)
-  payments               Payment[]
-  transfersPaid          BankTransfer[]          @relation("TransferPaid")
-  transfersReceived      BankTransfer[]          @relation("TransferReceived")
-  bookExpenses           BookExpense[]
-  taxExpenses            TaxExpense[]
-  savingAccountTxns      SavingAccountTxn[]
-  unallocatedReceiptTxns UnallocatedReceiptTxn[]
+  accountType         BankAccountTypeOption? @relation(fields: [accountTypeId], references: [id], onDelete: Restrict)
+  payments            Payment[]
+  transfersPaid       BankTransfer[] @relation("TransferPaid")
+  transfersReceived   BankTransfer[] @relation("TransferReceived")
+  bookExpenses              BookExpense[]
+  taxExpenses               TaxExpense[]
+  savingAccountTxns         SavingAccountTxn[]
+  unallocatedReceiptTxns    UnallocatedReceiptTxn[]
 
   @@unique([accountName, bankName])
   @@index([bankName])
@@ -934,8 +939,8 @@ model BookExpense {
   amount            Decimal          @db.Decimal(18, 2)
   particular        String
   createdByStaffId  String?
-  createdAt         DateTime         @default(now())
-  updatedAt         DateTime         @updatedAt
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
 
   paidAccount     BankAccount           @relation(fields: [paidAccountId], references: [id], onDelete: Restrict)
   indirectExpense IndirectExpenseOption @relation(fields: [indirectExpenseId], references: [id], onDelete: Restrict)
@@ -957,12 +962,12 @@ model TaxExpense {
   amount           Decimal          @db.Decimal(18, 2)
   particular       String
   createdByStaffId String?
-  createdAt        DateTime         @default(now())
-  updatedAt        DateTime         @updatedAt
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
 
-  paidAccount    BankAccount         @relation(fields: [paidAccountId], references: [id], onDelete: Restrict)
-  governmentTax  GovernmentTaxOption @relation(fields: [governmentTaxId], references: [id], onDelete: Restrict)
-  createdByStaff Staff?              @relation("TaxExpenseCreatedBy", fields: [createdByStaffId], references: [id], onDelete: SetNull)
+  paidAccount     BankAccount         @relation(fields: [paidAccountId], references: [id], onDelete: Restrict)
+  governmentTax   GovernmentTaxOption @relation(fields: [governmentTaxId], references: [id], onDelete: Restrict)
+  createdByStaff  Staff?              @relation("TaxExpenseCreatedBy", fields: [createdByStaffId], references: [id], onDelete: SetNull)
 
   @@index([date])
   @@index([paidAccountId])
@@ -992,15 +997,15 @@ model SavingAccountTxn {
 
 /// Unallocated bank receipts (Bank → Unallocated Receipt A/c). Same shape as SavingAccountTxn.
 model UnallocatedReceiptTxn {
-  id               String           @id @default(cuid())
-  date             DateTime
-  bankAccountId    String?
-  createdByStaffId String?
-  direction        PaymentDirection
-  receiptName      String
-  amount           Decimal          @db.Decimal(18, 2)
-  createdAt        DateTime         @default(now())
-  updatedAt        DateTime         @updatedAt
+  id                String           @id @default(cuid())
+  date              DateTime
+  bankAccountId     String?
+  createdByStaffId  String?
+  direction         PaymentDirection
+  receiptName       String
+  amount            Decimal          @db.Decimal(18, 2)
+  createdAt         DateTime         @default(now())
+  updatedAt         DateTime         @updatedAt
 
   bankAccount    BankAccount? @relation(fields: [bankAccountId], references: [id], onDelete: Restrict)
   createdByStaff Staff?       @relation("UnallocatedReceiptTxnCreatedBy", fields: [createdByStaffId], references: [id], onDelete: SetNull)

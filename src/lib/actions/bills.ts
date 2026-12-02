@@ -8,7 +8,7 @@ import {
 import {
   AccessDeniedError,
   requireOwner,
-  requireSignedIn,
+  requireSignedIn, requirePage,
 } from "@/lib/auth/access";
 import { hasFullPower } from "@/lib/auth/fullPower";
 import { toDecimal } from "@/lib/domain/computations";
@@ -229,6 +229,7 @@ async function allocateApprovalNumber(tx: BillTx, year: number): Promise<string>
 
 /** Suggest the next approval number for the bill date year (AN 2025-0001). */
 export async function suggestNextApprovalNumber(dateIso: string): Promise<string> {
+  await requireSignedIn();
   await ensureBillApprovalNumbers();
   const year = approvalYearFromIsoDay(dateIso);
   const rows = await prisma.bill.findMany({
@@ -249,6 +250,7 @@ export async function listBills(options?: {
   approver?: string | null;
   sentBy?: string | null;
 }): Promise<BillListResult> {
+  await requirePage("bills");
   const access = await requireBillsAccess();
   await ensureBillApprovalNumbers();
   const pageSize = BILLS_PAGE_SIZE;
@@ -307,6 +309,7 @@ export async function listBills(options?: {
 }
 
 export async function createBill(formData: FormData): Promise<BillRow> {
+  await requirePage("bills");
   const access = await requireBillsAccess();
   if (!canUploadBill(access) || access.kind !== "staff") {
     throw new AccessDeniedError("Only staff can upload bills");
@@ -419,6 +422,7 @@ export async function updateBillAccountVoucherNo(
   id: string,
   accountVoucherNo: string,
 ): Promise<BillRow> {
+  await requirePage("bills");
   const access = await requireBillsAccess();
   const existing = await prisma.bill.findUnique({
     where: { id },
@@ -449,6 +453,7 @@ export async function getBillFile(id: string): Promise<{
   fileMime: string;
   fileData: Uint8Array;
 }> {
+  await requirePage("bills");
   const access = await requireBillsAccess();
   const row = await prisma.billFile.findUnique({
     where: { id },

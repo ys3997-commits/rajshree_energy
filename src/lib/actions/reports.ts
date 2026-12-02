@@ -28,6 +28,7 @@ import {
   averageFundRecoveryDays,
   type FundRecoveryMovement,
 } from "@/lib/domain/fundRecovery";
+import { requirePage } from "@/lib/auth/access";
 
 const qualityClassInclude = {
   origin: { select: { id: true, name: true } },
@@ -47,6 +48,7 @@ export type MasterDispatchReportFilters = {
 export async function listMasterDispatchReport(
   filters: MasterDispatchReportFilters = {},
 ) {
+  await requirePage("reports-dispatch");
   const where: Prisma.DispatchWhereInput = {};
 
   if (filters.customerId) {
@@ -212,6 +214,7 @@ function addFundRecoveryMovement(
 export async function listCustomerAnalysisReport(
   filters: CustomerAnalysisFilters = {},
 ): Promise<CustomerAnalysisListRow[]> {
+  await requirePage("reports-customer-analysis");
   const customers = await prisma.customer.findMany({
     where: {
       category: {
@@ -469,6 +472,7 @@ export async function listCustomerAnalysisReport(
 export async function listVendorAnalysisReport(
   filters: CustomerAnalysisFilters = {},
 ): Promise<CustomerAnalysisListRow[]> {
+  await requirePage("reports-vendor-analysis");
   const vendors = await prisma.customer.findMany({
     where: { category: CustomerCategory.SUPPLIER },
     orderBy: { name: "asc" },
@@ -794,6 +798,7 @@ export async function getCustomerAnalysis(
   customerId: string,
   filters: CustomerAnalysisFilters = {},
 ) {
+  await requirePage("reports-customer-analysis");
   const customer = await prisma.customer.findUnique({
     where: { id: customerId },
   });
@@ -1010,6 +1015,7 @@ function displayBalanceValue(order: {
 }
 
 export async function listVesselReport(): Promise<VesselReportListRow[]> {
+  await requirePage("reports-vessel");
   const vessels = await prisma.vessel.findMany({
     include: {
       qualityClass: { include: qualityClassInclude },
@@ -1045,6 +1051,7 @@ export async function listVesselReport(): Promise<VesselReportListRow[]> {
 }
 
 export async function getVesselReport(vesselId: string) {
+  await requirePage("reports-vessel");
   const vessel = await prisma.vessel.findUnique({
     where: { id: vesselId },
     include: {
@@ -1115,6 +1122,7 @@ export type VesselSuppliedListRow = {
 export async function listVesselSuppliedReport(): Promise<
   VesselSuppliedListRow[]
 > {
+  await requirePage("reports-vessel-supplied");
   const vessels = await prisma.vessel.findMany({
     include: {
       qualityClass: { include: qualityClassInclude },
@@ -1189,6 +1197,7 @@ export type VesselSuppliedTotals = {
 };
 
 export async function getVesselSuppliedReport(vesselId: string) {
+  await requirePage("reports-vessel-supplied");
   const vessel = await prisma.vessel.findUnique({
     where: { id: vesselId },
     include: {
@@ -1329,6 +1338,7 @@ const orderBalanceSelect = {
 } as const;
 
 export async function listQualityReport(): Promise<QualityReportListRow[]> {
+  await requirePage("reports-quality");
   const classes = await prisma.qualityClass.findMany({
     include: {
       ...qualityClassInclude,
@@ -1384,6 +1394,7 @@ function formatQualityClassLabel(qc: {
 }
 
 export async function getQualityReport(qualityClassId: string) {
+  await requirePage("reports-quality");
   const qualityClass = await prisma.qualityClass.findUnique({
     where: { id: qualityClassId },
     include: {
@@ -1532,6 +1543,7 @@ function pctOf(part: Decimal, whole: Decimal): string {
 export async function listSaleGeoAnalysisReport(
   filters: SaleGeoAnalysisFilters = {},
 ): Promise<SaleGeoAnalysisReport> {
+  await requirePage("reports-sale-analysis");
   const where: Prisma.DispatchWhereInput = {};
   if (filters.dateFrom || filters.dateTo) {
     where.dispatchDate = {};
@@ -1781,6 +1793,7 @@ function emptyProfitDay() {
 export async function listProfitAnalysisReport(
   filters: CustomerAnalysisFilters = {},
 ): Promise<ProfitAnalysisRow[]> {
+  await requirePage("reports-profit-analysis");
   const dateFilter = dispatchDateWhere(filters);
   const [dispatches, discounts] = await Promise.all([
     prisma.dispatch.findMany({
@@ -1890,6 +1903,7 @@ export async function listProfitAnalysisReport(
 export async function listProfitAnalysisMonthReport(
   filters: CustomerAnalysisFilters = {},
 ): Promise<ProfitAnalysisRow[]> {
+  await requirePage("reports-profit-analysis");
   const dailyRows = await listProfitAnalysisReport(filters);
   const byMonth = new Map<string, ReturnType<typeof emptyProfitDay>>();
 
@@ -1964,6 +1978,7 @@ function toPurchaseSaleRow(
 export async function listPurchaseSaleReport(
   filters: CustomerAnalysisFilters = {},
 ): Promise<PurchaseSaleRow[]> {
+  await requirePage("reports-purchase-sale");
   const dateFilter = dispatchDateWhere(filters);
   const dispatches = await prisma.dispatch.findMany({
     where: dateFilter ? { dispatchDate: dateFilter } : undefined,
@@ -2023,6 +2038,7 @@ export async function listPurchaseSaleReport(
 export async function listPurchaseSaleMonthReport(
   filters: CustomerAnalysisFilters = {},
 ): Promise<PurchaseSaleRow[]> {
+  await requirePage("reports-purchase-sale");
   const dailyRows = await listPurchaseSaleReport(filters);
   const byMonth = new Map<string, ReturnType<typeof emptyPurchaseSale>>();
 

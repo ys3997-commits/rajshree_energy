@@ -238,6 +238,7 @@ export async function HomeChartsSection() {
   const currentMonthDispatch = monthlyDispatches.filter((b) => b.isCurrent);
   const dailyDispatches = dispatchCharts.days;
   const monthlyProfit = dispatchCharts.profitMonths;
+  const monthlyNetProfit = dispatchCharts.profitMonthsNet;
   const currentMonthProfit = monthlyProfit.filter((b) => b.isCurrent);
   const dailyProfit = dispatchCharts.profitDays;
   const monthlyProfitDiscount = dispatchCharts.profitMonthDiscount;
@@ -266,14 +267,14 @@ export async function HomeChartsSection() {
 
       <div className="home-dispatch-grid">
         <HomeDispatchSplitChart
-          eyebrow="Last 6 months · totals this month · basic-rate margin"
+          eyebrow="Last 6 months · totals this month · net of discount"
           title="Monthly Profit"
-          buckets={monthlyProfit}
+          buckets={monthlyNetProfit}
           statsBuckets={currentMonthProfit}
           valueKind="rupees"
           discountSplit={monthlyProfitDiscount}
           statsDiscountSplit={currentMonthProfitDiscount}
-          ariaLabel="Month-wise domestic and imported profit totals for the last six months"
+          ariaLabel="Month-wise domestic and imported net profit totals for the last six months"
         />
         <HomeDispatchSplitChart
           eyebrow="Last 7 days · basic-rate margin"

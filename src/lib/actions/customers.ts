@@ -19,8 +19,10 @@ import { Decimal } from "@prisma/client/runtime/library";
 import { memoize } from "@/lib/memoryCache";
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
+import { requireSignedIn, requirePage } from "@/lib/auth/access";
 
 export async function listCustomers(options?: { activeOnly?: boolean }) {
+  await requireSignedIn();
   return prisma.customer.findMany({
     where: options?.activeOnly ? { active: true } : undefined,
     orderBy: { name: "asc" },
@@ -65,6 +67,7 @@ export async function listCustomers(options?: { activeOnly?: boolean }) {
 export async function listCustomersForSelect(options?: {
   activeOnly?: boolean;
 }) {
+  await requireSignedIn();
   const activeOnly = options?.activeOnly === true;
   return memoize(
     `opts:customers-select:${activeOnly ? "1" : "0"}`,
@@ -138,6 +141,7 @@ export async function listCustomersPage(options?: {
   category?: string;
   sector?: string;
 }): Promise<CustomerListResult> {
+  await requireSignedIn();
   const pageSize = Math.max(
     1,
     Math.min(100, options?.pageSize ?? CUSTOMERS_PAGE_SIZE),
@@ -273,6 +277,7 @@ export type CustomerDueRow = {
 
 /** Customers whose total due shows as a non-zero rupee amount, highest due first. */
 export async function listCustomersWithDue(): Promise<CustomerDueRow[]> {
+  await requireSignedIn();
   const customers = await prisma.customer.findMany({
     where: {
       OR: [{ due: { gte: "0.5" } }, { due: { lt: "-0.5" } }],
@@ -456,6 +461,7 @@ export async function listCustomersWithDue(): Promise<CustomerDueRow[]> {
 
 /** Lightweight lookup for sale-order form auto-fill. */
 export async function getCustomerOrderDefaults(customerId: string) {
+  await requireSignedIn();
   const customer = await prisma.customer.findUnique({
     where: { id: customerId },
     select: { id: true, category: true, creditDays: true, active: true },
@@ -569,6 +575,7 @@ function toCustomerData(input: CustomerInput) {
 }
 
 export async function createCustomer(input: CustomerInput) {
+  await requirePage("customers");
   await assertUniqueCustomerName(input.name);
   const openingDue = parseOpeningDue(input.openingDue);
   await prisma.customer.create({
@@ -584,6 +591,7 @@ export async function createCustomer(input: CustomerInput) {
 }
 
 export async function updateCustomer(id: string, input: CustomerInput) {
+  await requirePage("customers");
   await assertUniqueCustomerName(input.name, { excludeId: id });
   const openingDue = parseOpeningDue(input.openingDue);
   await prisma.$transaction(async (tx) => {
@@ -607,6 +615,7 @@ export async function updateCustomer(id: string, input: CustomerInput) {
 }
 
 export async function deleteCustomer(id: string) {
+  await requirePage("customers");
   await prisma.customer.delete({ where: { id }, select: { id: true } });
   revalidatePath("/customers");
 }

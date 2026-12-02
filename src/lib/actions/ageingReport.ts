@@ -24,6 +24,7 @@ import {
   sumSalesSuppliedInCreditWindow,
 } from "@/lib/domain/customerDue";
 import { prisma } from "@/lib/prisma";
+import { requirePage } from "@/lib/auth/access";
 
 function addMovement(
   byCustomer: Map<string, AgeingMovement[]>,
@@ -38,6 +39,7 @@ function addMovement(
 }
 
 export async function listCustomerAgeingReport(): Promise<AgeingReportRow[]> {
+  await requirePage("reports-ageing");
   const customers = await prisma.customer.findMany({
     where: {
       category: {

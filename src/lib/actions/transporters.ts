@@ -6,6 +6,7 @@ import { toDecimal } from "@/lib/domain/computations";
 import { memoize } from "@/lib/memoryCache";
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
+import { requireSignedIn, requirePage } from "@/lib/auth/access";
 
 export type TransporterListRow = {
   id: string;
@@ -20,6 +21,7 @@ export type TransporterListRow = {
 };
 
 export async function listTransporters(): Promise<TransporterListRow[]> {
+  await requireSignedIn();
   return memoize("opts:transporters", 30_000, async () => {
     const rows = await prisma.transporter.findMany({
       orderBy: { name: "asc" },
@@ -43,6 +45,7 @@ export async function listTransporters(): Promise<TransporterListRow[]> {
 }
 
 export async function getTransporter(id: string) {
+  await requireSignedIn();
   return prisma.transporter.findUnique({
     where: { id },
     include: {
@@ -118,6 +121,7 @@ function toTransporterData(input: TransporterInput) {
 }
 
 export async function createTransporter(input: TransporterInput) {
+  await requirePage("transporters");
   await prisma.transporter.create({
     data: toTransporterData(input),
     select: { id: true },
@@ -128,6 +132,7 @@ export async function createTransporter(input: TransporterInput) {
 }
 
 export async function updateTransporter(id: string, input: TransporterInput) {
+  await requirePage("transporters");
   await prisma.transporter.update({
     where: { id },
     data: toTransporterData(input),
@@ -140,6 +145,7 @@ export async function updateTransporter(id: string, input: TransporterInput) {
 }
 
 export async function deleteTransporter(id: string) {
+  await requirePage("transporters");
   const [dispatchCount, paymentCount, discountCount] = await Promise.all([
     prisma.dispatch.count({ where: { transporterId: id } }),
     prisma.payment.count({ where: { transporterId: id } }),

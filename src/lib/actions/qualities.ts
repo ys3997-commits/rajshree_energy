@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { capitalizeName, formatQualityClass } from "@/lib/domain/format";
 import { memoize } from "@/lib/memoryCache";
 import { prisma } from "@/lib/prisma";
+import { requireSignedIn, requirePage } from "@/lib/auth/access";
 
 const qualityClassInclude = {
   origin: { select: { id: true, name: true } },
@@ -17,14 +18,17 @@ function normalizeOptionName(name: string, label: string) {
 }
 
 export async function listOriginOptions() {
+  await requireSignedIn();
   return prisma.originOption.findMany({ orderBy: { name: "asc" } });
 }
 
 export async function listQualityOptions() {
+  await requireSignedIn();
   return prisma.qualityOption.findMany({ orderBy: { name: "asc" } });
 }
 
 export async function listQualityClasses() {
+  await requireSignedIn();
   return memoize("opts:quality-classes", 30_000, async () => {
     const rows = await prisma.qualityClass.findMany({
       include: qualityClassInclude,
@@ -36,6 +40,7 @@ export async function listQualityClasses() {
 }
 
 export async function createOriginOption(name: string) {
+  await requirePage("qualities");
   const trimmed = normalizeOptionName(name, "Origin name");
   const row = await prisma.originOption.create({ data: { name: trimmed } });
   revalidatePath("/qualities");
@@ -44,6 +49,7 @@ export async function createOriginOption(name: string) {
 }
 
 export async function updateOriginOption(id: string, name: string) {
+  await requirePage("qualities");
   const trimmed = normalizeOptionName(name, "Origin name");
   const row = await prisma.originOption.update({
     where: { id },
@@ -58,6 +64,7 @@ export async function updateOriginOption(id: string, name: string) {
 }
 
 export async function deleteOriginOption(id: string) {
+  await requirePage("qualities");
   const used = await prisma.qualityClass.count({ where: { originId: id } });
   if (used > 0) {
     throw new Error(
@@ -70,6 +77,7 @@ export async function deleteOriginOption(id: string) {
 }
 
 export async function createQualityOption(name: string) {
+  await requirePage("qualities");
   const trimmed = normalizeOptionName(name, "Quality name");
   const row = await prisma.qualityOption.create({ data: { name: trimmed } });
   revalidatePath("/qualities");
@@ -78,6 +86,7 @@ export async function createQualityOption(name: string) {
 }
 
 export async function updateQualityOption(id: string, name: string) {
+  await requirePage("qualities");
   const trimmed = normalizeOptionName(name, "Quality name");
   const row = await prisma.qualityOption.update({
     where: { id },
@@ -92,6 +101,7 @@ export async function updateQualityOption(id: string, name: string) {
 }
 
 export async function deleteQualityOption(id: string) {
+  await requirePage("qualities");
   const used = await prisma.qualityClass.count({
     where: { qualityOptionId: id },
   });
@@ -112,6 +122,7 @@ export type QualityClassInput = {
 };
 
 export async function createQualityClass(input: QualityClassInput) {
+  await requirePage("qualities");
   if (!input.originId) throw new Error("Origin is required");
   if (!input.qualityOptionId) throw new Error("Quality is required");
 
@@ -131,6 +142,7 @@ export async function createQualityClass(input: QualityClassInput) {
 }
 
 export async function updateQualityClass(id: string, input: QualityClassInput) {
+  await requirePage("qualities");
   if (!input.originId) throw new Error("Origin is required");
   if (!input.qualityOptionId) throw new Error("Quality is required");
 
@@ -151,6 +163,7 @@ export async function updateQualityClass(id: string, input: QualityClassInput) {
 }
 
 export async function deleteQualityClass(id: string) {
+  await requirePage("qualities");
   const [vessels, orders, purchases] = await Promise.all([
     prisma.vessel.count({ where: { qualityClassId: id } }),
     prisma.order.count({ where: { qualityClassId: id } }),

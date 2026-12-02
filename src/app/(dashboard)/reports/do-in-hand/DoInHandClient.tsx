@@ -3,9 +3,10 @@
 import { useEffect, useMemo, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import {
+  updateDoInHandPurchaseOrder,
   updateDoInHandStatus,
-  updateDoInHandVessel,
   type DoInHandFundRow,
+  type DoInHandPurchaseOrderOption,
   type DoInHandPurchaseOrderRow,
 } from "@/lib/actions/doInHand";
 import { TableDownloadButtons } from "@/components/TableDownloadButtons";
@@ -14,10 +15,6 @@ type Props = {
   purchaseOrders: DoInHandPurchaseOrderRow[];
   funds: DoInHandFundRow[];
 };
-
-/** Sentinel select value: fund adjusted without tying to a vessel. */
-const NON_VESSEL_ADJUSTMENT = "__NON_VESSEL_ADJUSTMENT__";
-const NON_VESSEL_LABEL = "Non-Vessel Adjustment";
 
 type FundSortKey =
   | "date"
@@ -76,9 +73,21 @@ function sortIndicator(active: boolean, dir: SortDir): string {
 }
 
 function fundVesselLabel(row: DoInHandFundRow): string {
-  if (row.doVesselName) return row.doVesselName;
-  if (row.doStatus === "COMPLETED") return NON_VESSEL_LABEL;
+  if (row.doPurchaseOrderLabel) return row.doPurchaseOrderLabel;
+  if (row.doPurchaseOrderId) {
+    const match = row.purchaseOrders.find(
+      (order) => order.id === row.doPurchaseOrderId,
+    );
+    if (match) return match.label;
+  }
   return "";
+}
+
+function ordersForVendor(
+  orders: DoInHandPurchaseOrderOption[],
+  vendorId: string,
+): DoInHandPurchaseOrderOption[] {
+  return orders.filter((order) => order.vendorId === vendorId);
 }
 
 export function DoInHandClient({ purchaseOrders, funds }: Props) {
@@ -92,6 +101,10 @@ export function DoInHandClient({ purchaseOrders, funds }: Props) {
 
   const [fundSortKey, setFundSortKey] = useState<FundSortKey | null>(null);
   const [fundSortDir, setFundSortDir] = useState<SortDir>("desc");
+  const [vendorFilter, setVendorFilter] = useState("");
+  const [purchaseOrderFilter, setPurchaseOrderFilter] = useState("");
+  const [poVendorFilter, setPoVendorFilter] = useState("");
+  const [poVesselFilter, setPoVesselFilter] = useState("");
   const [poSortKey, setPoSortKey] = useState<PoSortKey | null>(null);
   const [poSortDir, setPoSortDir] = useState<SortDir>("desc");
 
@@ -119,12 +132,46 @@ export function DoInHandClient({ purchaseOrders, funds }: Props) {
     );
   }
 
+  const vendorOptions = useMemo(() => {
+    const byId = new Map<string, string>();
+    for (const row of rows) {
+      if (!byId.has(row.vendorId)) byId.set(row.vendorId, row.vendorName);
+    }
+    return [...byId.entries()]
+      .map(([id, name]) => ({ id, name }))
+      .sort((a, b) => compareText(a.name, b.name));
+  }, [rows]);
+
+  const purchaseOrderOptions = useMemo(() => {
+    const byId = new Map<string, DoInHandPurchaseOrderOption>();
+    for (const row of rows) {
+      if (vendorFilter && row.vendorId !== vendorFilter) continue;
+      for (const order of ordersForVendor(row.purchaseOrders, row.vendorId)) {
+        if (!byId.has(order.id)) byId.set(order.id, order);
+      }
+    }
+    return [...byId.values()].sort((a, b) => {
+      const byDate = b.dateIso.localeCompare(a.dateIso);
+      if (byDate !== 0) return byDate;
+      return compareText(a.label, b.label);
+    });
+  }, [rows, vendorFilter]);
+
   const sortedRows = useMemo(() => {
-    const next = [...rows];
+    const next = rows.filter((row) => {
+      if (vendorFilter && row.vendorId !== vendorFilter) return false;
+      if (
+        purchaseOrderFilter &&
+        row.doPurchaseOrderId !== purchaseOrderFilter
+      ) {
+        return false;
+      }
+      return true;
+    });
     if (!fundSortKey) {
       return next.sort((a, b) => {
-        if (a.doStatus !== b.doStatus) {
-          return a.doStatus === "PENDING" ? -1 : 1;
+        if (a.needsPurchaseOrder !== b.needsPurchaseOrder) {
+          return a.needsPurchaseOrder ? -1 : 1;
         }
         return b.dateIso.localeCompare(a.dateIso);
       });
@@ -143,12 +190,32 @@ export function DoInHandClient({ purchaseOrders, funds }: Props) {
       }
       return compareText(a[fundSortKey], b[fundSortKey]) * dir;
     });
-  }, [rows, fundSortKey, fundSortDir]);
+  }, [rows, fundSortKey, fundSortDir, vendorFilter, purchaseOrderFilter]);
+
+  const poVendorOptions = useMemo(() => {
+    return [...new Set(purchaseOrders.map((row) => row.vendor))].sort((a, b) =>
+      compareText(a, b),
+    );
+  }, [purchaseOrders]);
+
+  const poVesselOptions = useMemo(() => {
+    const source = poVendorFilter
+      ? purchaseOrders.filter((row) => row.vendor === poVendorFilter)
+      : purchaseOrders;
+    return [...new Set(source.map((row) => row.vessel))].sort((a, b) =>
+      compareText(a, b),
+    );
+  }, [purchaseOrders, poVendorFilter]);
 
   const sortedPurchaseOrders = useMemo(() => {
-    if (!poSortKey) return purchaseOrders;
+    const next = purchaseOrders.filter((row) => {
+      if (poVendorFilter && row.vendor !== poVendorFilter) return false;
+      if (poVesselFilter && row.vessel !== poVesselFilter) return false;
+      return true;
+    });
+    if (!poSortKey) return next;
     const dir = poSortDir === "asc" ? 1 : -1;
-    return [...purchaseOrders].sort((a, b) => {
+    return [...next].sort((a, b) => {
       if (poSortKey === "date") {
         return a.dateIso.localeCompare(b.dateIso) * dir;
       }
@@ -159,12 +226,12 @@ export function DoInHandClient({ purchaseOrders, funds }: Props) {
       }
       return compareText(a[poSortKey], b[poSortKey]) * dir;
     });
-  }, [purchaseOrders, poSortKey, poSortDir]);
+  }, [purchaseOrders, poSortKey, poSortDir, poVendorFilter, poVesselFilter]);
 
   const poExportColumns = [
     { key: "date", header: "Date" },
     { key: "vendor", header: "Vendor" },
-    { key: "vessel", header: "Vessel" },
+    { key: "vessel", header: "Vessel : PO date" },
     { key: "qualityClass", header: "Quality class" },
     { key: "quantity", header: "Quantity", align: "right" as const },
     { key: "dispatched", header: "Dispatched", align: "right" as const },
@@ -186,7 +253,7 @@ export function DoInHandClient({ purchaseOrders, funds }: Props) {
     { key: "accountName", header: "Our current a/c" },
     { key: "amount", header: "Amount", align: "right" as const },
     { key: "directionLabel", header: "Type" },
-    { key: "doVesselName", header: "Vessel name" },
+    { key: "doVesselName", header: "Purchase order" },
     { key: "doStatus", header: "Status" },
   ];
 
@@ -204,15 +271,18 @@ export function DoInHandClient({ purchaseOrders, funds }: Props) {
     setRows((prev) => prev.map((row) => (row.id === updated.id ? updated : row)));
   }
 
-  function selectedVesselId(row: DoInHandFundRow): string {
+  function selectedPurchaseOrderId(row: DoInHandFundRow): string {
     if (draftVessel[row.id] !== undefined) return draftVessel[row.id];
-    if (row.doVesselId) return row.doVesselId;
-    if (row.doStatus === "COMPLETED") return NON_VESSEL_ADJUSTMENT;
+    if (row.doPurchaseOrderId) return row.doPurchaseOrderId;
     return "";
   }
 
   function vesselEditable(row: DoInHandFundRow): boolean {
-    return row.doStatus === "PENDING" || !!unlockedIds[row.id];
+    return (
+      row.doStatus === "PENDING" ||
+      row.needsPurchaseOrder ||
+      !!unlockedIds[row.id]
+    );
   }
 
   function beginEdit(row: DoInHandFundRow) {
@@ -220,11 +290,7 @@ export function DoInHandClient({ purchaseOrders, funds }: Props) {
     setUnlockedIds((prev) => ({ ...prev, [row.id]: true }));
     setDraftVessel((prev) => ({
       ...prev,
-      [row.id]: row.doVesselId
-        ? row.doVesselId
-        : row.doStatus === "COMPLETED"
-          ? NON_VESSEL_ADJUSTMENT
-          : "",
+      [row.id]: row.doPurchaseOrderId ?? "",
     }));
   }
 
@@ -244,7 +310,11 @@ export function DoInHandClient({ purchaseOrders, funds }: Props) {
   function onSave(row: DoInHandFundRow) {
     setError(null);
 
-    if (row.doStatus === "COMPLETED" && !unlockedIds[row.id]) {
+    if (
+      row.doStatus === "COMPLETED" &&
+      !unlockedIds[row.id] &&
+      !row.needsPurchaseOrder
+    ) {
       setBusyId(row.id);
       startTransition(async () => {
         try {
@@ -263,23 +333,22 @@ export function DoInHandClient({ purchaseOrders, funds }: Props) {
       return;
     }
 
-    const rawSelection = selectedVesselId(row).trim();
+    const rawSelection = selectedPurchaseOrderId(row).trim();
     if (!rawSelection) {
-      setError("Select a vessel or Non-Vessel Adjustment before saving");
+      setError("Select the purchase order for this payment");
       return;
     }
 
-    const isNonVessel = rawSelection === NON_VESSEL_ADJUSTMENT;
-    const vesselId = isNonVessel ? null : rawSelection;
+    const purchaseOrderId = rawSelection;
 
     setBusyId(row.id);
     startTransition(async () => {
       try {
         let updated = row;
-        if (vesselId !== row.doVesselId) {
-          updated = await updateDoInHandVessel({
+        if (purchaseOrderId !== row.doPurchaseOrderId) {
+          updated = await updateDoInHandPurchaseOrder({
             paymentId: row.id,
-            vesselId,
+            purchaseOrderId,
           });
         }
         if (updated.doStatus !== "COMPLETED") {
@@ -313,6 +382,47 @@ export function DoInHandClient({ purchaseOrders, funds }: Props) {
       <section className="do-in-hand-panel">
         <div className="do-in-hand-panel-head">
           <h2 className="do-in-hand-panel-title">Running purchase orders</h2>
+          <div className="do-in-hand-filters">
+            <label>
+              Vendor
+              <select
+                className="field-input"
+                value={poVendorFilter}
+                onChange={(e) => {
+                  const nextVendor = e.target.value;
+                  setPoVendorFilter(nextVendor);
+                  if (!nextVendor || !poVesselFilter) return;
+                  const stillListed = purchaseOrders.some(
+                    (row) =>
+                      row.vendor === nextVendor && row.vessel === poVesselFilter,
+                  );
+                  if (!stillListed) setPoVesselFilter("");
+                }}
+              >
+                <option value="">All</option>
+                {poVendorOptions.map((name) => (
+                  <option key={name} value={name}>
+                    {name}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Vessel : PO date
+              <select
+                className="field-input"
+                value={poVesselFilter}
+                onChange={(e) => setPoVesselFilter(e.target.value)}
+              >
+                <option value="">All</option>
+                {poVesselOptions.map((name) => (
+                  <option key={name} value={name}>
+                    {name}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
           <TableDownloadButtons
             title="Running purchase orders"
             filenameBase="do-in-hand-running-pos"
@@ -350,7 +460,7 @@ export function DoInHandClient({ purchaseOrders, funds }: Props) {
                     className="th-sort"
                     onClick={() => togglePoSort("vessel")}
                   >
-                    Vessel
+                    Vessel : PO date
                     {sortIndicator(poSortKey === "vessel", poSortDir)}
                   </button>
                 </th>
@@ -452,7 +562,11 @@ export function DoInHandClient({ purchaseOrders, funds }: Props) {
             <tbody>
               {sortedPurchaseOrders.length === 0 ? (
                 <tr>
-                  <td colSpan={12}>No purchase orders with balance.</td>
+                  <td colSpan={12}>
+                    {purchaseOrders.length === 0
+                      ? "No purchase orders with balance."
+                      : "No purchase orders match these filters."}
+                  </td>
                 </tr>
               ) : (
                 sortedPurchaseOrders.map((row) => (
@@ -480,6 +594,50 @@ export function DoInHandClient({ purchaseOrders, funds }: Props) {
       <section className="do-in-hand-panel">
         <div className="do-in-hand-panel-head">
           <h2 className="do-in-hand-panel-title">Vendor funds</h2>
+          <div className="do-in-hand-filters">
+            <label>
+              Vendor name
+              <select
+                className="field-input"
+                value={vendorFilter}
+                onChange={(e) => {
+                  const nextVendor = e.target.value;
+                  setVendorFilter(nextVendor);
+                  if (!nextVendor || !purchaseOrderFilter) return;
+                  const belongsToVendor = rows.some(
+                    (row) =>
+                      row.vendorId === nextVendor &&
+                      row.purchaseOrders.some(
+                        (order) => order.id === purchaseOrderFilter,
+                      ),
+                  );
+                  if (!belongsToVendor) setPurchaseOrderFilter("");
+                }}
+              >
+                <option value="">All</option>
+                {vendorOptions.map((vendor) => (
+                  <option key={vendor.id} value={vendor.id}>
+                    {vendor.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Purchase order
+              <select
+                className="field-input"
+                value={purchaseOrderFilter}
+                onChange={(e) => setPurchaseOrderFilter(e.target.value)}
+              >
+                <option value="">All</option>
+                {purchaseOrderOptions.map((order) => (
+                  <option key={order.id} value={order.id}>
+                    {order.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
           <TableDownloadButtons
             title="Vendor funds"
             filenameBase="do-in-hand-funds"
@@ -540,7 +698,7 @@ export function DoInHandClient({ purchaseOrders, funds }: Props) {
                     className="th-sort"
                     onClick={() => toggleFundSort("doVesselName")}
                   >
-                    Vessel name
+                    Purchase order
                     {sortIndicator(fundSortKey === "doVesselName", fundSortDir)}
                   </button>
                 </th>
@@ -552,8 +710,9 @@ export function DoInHandClient({ purchaseOrders, funds }: Props) {
               {sortedRows.length === 0 ? (
                 <tr>
                   <td colSpan={7}>
-                    No fund paid or fund received for vendors with open balance
-                    purchase orders.
+                    {rows.length === 0
+                      ? "No fund paid or fund received for vendors with open balance purchase orders."
+                      : "No vendor funds match these filters."}
                   </td>
                 </tr>
               ) : (
@@ -562,11 +721,16 @@ export function DoInHandClient({ purchaseOrders, funds }: Props) {
                   const editable = vesselEditable(row);
                   const pendingDo = row.doStatus === "PENDING";
                   const unlocked = !!unlockedIds[row.id];
+                  const needsChoice = row.needsPurchaseOrder;
+                  const sameVendorOrders = ordersForVendor(
+                    row.purchaseOrders,
+                    row.vendorId,
+                  );
                   return (
                     <tr
                       key={row.id}
                       className={
-                        pendingDo
+                        pendingDo || needsChoice
                           ? "do-in-hand-row-pending"
                           : "do-in-hand-row-completed"
                       }
@@ -591,7 +755,7 @@ export function DoInHandClient({ purchaseOrders, funds }: Props) {
                       <td>
                         <select
                           className="do-in-hand-vessel-select"
-                          value={selectedVesselId(row)}
+                          value={selectedPurchaseOrderId(row)}
                           onChange={(e) =>
                             setDraftVessel((prev) => ({
                               ...prev,
@@ -599,15 +763,13 @@ export function DoInHandClient({ purchaseOrders, funds }: Props) {
                             }))
                           }
                           disabled={busy || !editable}
-                          aria-label={`Vessel for ${row.vendorName}`}
+                          aria-label={`Purchase order for ${row.vendorName}`}
+                          title={fundVesselLabel(row) || "Select a purchase order"}
                         >
-                          <option value="">Select vessel</option>
-                          <option value={NON_VESSEL_ADJUSTMENT}>
-                            {NON_VESSEL_LABEL}
-                          </option>
-                          {row.vessels.map((vessel) => (
-                            <option key={vessel.id} value={vessel.id}>
-                              {vessel.name}
+                          <option value="">Select purchase order</option>
+                          {sameVendorOrders.map((order) => (
+                            <option key={order.id} value={order.id}>
+                              {order.label}
                             </option>
                           ))}
                         </select>
@@ -616,21 +778,21 @@ export function DoInHandClient({ purchaseOrders, funds }: Props) {
                         <button
                           type="button"
                           className={
-                            pendingDo || unlocked
+                            pendingDo || unlocked || needsChoice
                               ? "btn btn-sm btn-checklist-pending"
                               : "btn btn-sm btn-checklist-complete"
                           }
                           onClick={() => onSave(row)}
                           disabled={busy}
                           title={
-                            pendingDo || unlocked
-                              ? "Save vessel and mark completed"
+                            pendingDo || unlocked || needsChoice
+                              ? "Save this purchase order and mark completed"
                               : "Mark pending again"
                           }
                         >
                           {busy
                             ? "…"
-                            : pendingDo || unlocked
+                            : pendingDo || unlocked || needsChoice
                               ? "Save"
                               : "Completed"}
                         </button>
@@ -642,13 +804,13 @@ export function DoInHandClient({ purchaseOrders, funds }: Props) {
                           onClick={() =>
                             unlocked ? cancelEdit(row) : beginEdit(row)
                           }
-                          disabled={busy || pendingDo}
+                          disabled={busy || pendingDo || needsChoice}
                           title={
-                            pendingDo
-                              ? "Vessel can be changed directly while pending"
+                            pendingDo || needsChoice
+                              ? "Choose the purchase order, then save"
                               : unlocked
-                                ? "Cancel vessel edit"
-                                : "Edit vessel"
+                                ? "Cancel purchase order edit"
+                                : "Edit purchase order"
                           }
                         >
                           {unlocked ? "Cancel" : "Edit"}

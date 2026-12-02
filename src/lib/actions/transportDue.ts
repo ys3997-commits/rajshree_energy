@@ -8,6 +8,7 @@ import {
   freightBilledAmount,
 } from "@/lib/domain/transporterDue";
 import { prisma } from "@/lib/prisma";
+import { requirePage } from "@/lib/auth/access";
 
 export type TransportDueRow = {
   id: string;
@@ -49,6 +50,7 @@ function inDateRange(
 export async function listTransportDueRows(
   range: TransportDueDateRange = {},
 ): Promise<TransportDueRow[]> {
+  await requirePage("reports-transport-due");
   const dateStart = range.dateStart?.trim() || undefined;
   const dateEnd = range.dateEnd?.trim() || undefined;
 

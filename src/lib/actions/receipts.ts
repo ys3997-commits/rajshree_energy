@@ -8,7 +8,7 @@ import {
   toDecimal,
 } from "@/lib/domain/computations";
 import { ensureDispatchNumbers } from "@/lib/actions/dispatch";
-import { getCurrentAccess } from "@/lib/auth/access";
+import { getCurrentAccess, requireSignedIn, requirePage } from "@/lib/auth/access";
 import {
   canEditPurchaseChecklist,
   canEditReconciliationChecklist,
@@ -60,6 +60,7 @@ function appendWhereAnd(
 }
 
 export async function listDispatches(filters: DispatchFilters = {}) {
+  await requireSignedIn();
   await ensureDispatchNumbers();
   const access = await getCurrentAccess();
   if (access.kind === "none") return [];
@@ -291,6 +292,7 @@ export async function listDispatches(filters: DispatchFilters = {}) {
 }
 
 export async function listPendingReceipts() {
+  await requireSignedIn();
   return prisma.dispatch.findMany({
     where: { receiptStatus: ReceiptStatus.PENDING },
     include: {
@@ -304,6 +306,7 @@ export async function listPendingReceipts() {
 }
 
 export async function listReconciliation() {
+  await requirePage("dispatches-reconciliation");
   const rows = await prisma.dispatch.findMany({
     where: { receiptStatus: ReceiptStatus.RECEIVED },
     include: {

@@ -4,6 +4,7 @@ import { capitalizeName } from "@/lib/domain/format";
 import { memoize } from "@/lib/memoryCache";
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
+import { requireSignedIn, requireOwner } from "@/lib/auth/access";
 
 /** Map existing port names to GST state (case-insensitive). */
 const PORT_STATE_BY_NAME: Record<string, string> = {
@@ -31,12 +32,14 @@ function portStateForName(name: string): string {
 }
 
 export async function listPortOptions() {
+  await requireSignedIn();
   return memoize("opts:ports", 60_000, () =>
     prisma.portOption.findMany({ orderBy: { name: "asc" } }),
   );
 }
 
 export async function createPortOption(name: string, state: string) {
+  await requireOwner();
   const trimmed = capitalizeName(name);
   if (!trimmed) throw new Error("Port name is required");
   const row = await prisma.portOption.create({
@@ -56,6 +59,7 @@ export async function updatePortOption(
   name: string,
   state: string,
 ) {
+  await requireOwner();
   const trimmed = capitalizeName(name);
   if (!trimmed) throw new Error("Port name is required");
   const row = await prisma.portOption.update({
@@ -74,6 +78,7 @@ export async function updatePortOption(
 }
 
 export async function deletePortOption(id: string) {
+  await requireOwner();
   const [vesselCount, orderCount] = await Promise.all([
     prisma.vessel.count({ where: { portId: id } }),
     prisma.order.count({ where: { portId: id } }),
@@ -90,6 +95,7 @@ export async function deletePortOption(id: string) {
 
 /** One-off backfill for ports created before state was required. */
 export async function backfillPortStates() {
+  await requireOwner();
   const ports = await prisma.portOption.findMany();
   let updated = 0;
   for (const port of ports) {

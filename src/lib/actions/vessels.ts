@@ -4,6 +4,7 @@ import { capitalizeName } from "@/lib/domain/format";
 import { memoize } from "@/lib/memoryCache";
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
+import { requireSignedIn, requirePage } from "@/lib/auth/access";
 
 const qualityClassInclude = {
   origin: { select: { id: true, name: true } },
@@ -11,6 +12,7 @@ const qualityClassInclude = {
 } as const;
 
 export async function listVessels(options?: { activeOnly?: boolean }) {
+  await requireSignedIn();
   const activeOnly = options?.activeOnly === true;
   return memoize(`opts:vessels:${activeOnly ? "1" : "0"}`, 30_000, () =>
     prisma.vessel.findMany({
@@ -47,6 +49,7 @@ function vesselRelationData(input: VesselInput) {
 }
 
 export async function createVessel(input: VesselInput) {
+  await requirePage("options-indirect-expenses");
   validateVesselInput(input);
 
   const row = await prisma.vessel.create({
@@ -57,6 +60,7 @@ export async function createVessel(input: VesselInput) {
 }
 
 export async function updateVessel(id: string, input: VesselInput) {
+  await requirePage("options-indirect-expenses");
   validateVesselInput(input);
 
   const existing = await prisma.vessel.findUnique({ where: { id } });
@@ -71,6 +75,7 @@ export async function updateVessel(id: string, input: VesselInput) {
 }
 
 export async function updateVesselActive(id: string, active: boolean) {
+  await requirePage("options-indirect-expenses");
   const existing = await prisma.vessel.findUnique({ where: { id } });
   if (!existing) throw new Error("Vessel not found");
 
@@ -82,6 +87,7 @@ export async function updateVesselActive(id: string, active: boolean) {
 }
 
 export async function deleteVessel(id: string) {
+  await requirePage("options-indirect-expenses");
   const [purchaseOrders, dispatches] = await Promise.all([
     prisma.purchaseOrder.count({ where: { vesselId: id } }),
     prisma.dispatch.count({ where: { vesselId: id } }),

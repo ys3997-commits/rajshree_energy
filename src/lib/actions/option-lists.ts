@@ -14,6 +14,7 @@ import { INDIAN_STATES_AND_UTS } from "@/lib/domain/indianStates";
 import { forgetMemo, memoize } from "@/lib/memoryCache";
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
+import { requireSignedIn, requireOwner, requirePage } from "@/lib/auth/access";
 
 const OPTION_PATHS = [
   "/options",
@@ -39,12 +40,14 @@ function trimName(name: string, label: string) {
 }
 
 export async function listSaleExecutiveOptions() {
+  await requireSignedIn();
   return memoize("opts:sale-executives", 60_000, () =>
     prisma.saleExecutiveOption.findMany({ orderBy: { name: "asc" } }),
   );
 }
 
 export async function createSaleExecutiveOption(name: string) {
+  await requireOwner();
   const row = await prisma.saleExecutiveOption.create({
     data: { name: trimName(name, "Name") },
   });
@@ -53,6 +56,7 @@ export async function createSaleExecutiveOption(name: string) {
 }
 
 export async function updateSaleExecutiveOption(id: string, name: string) {
+  await requireOwner();
   const row = await prisma.saleExecutiveOption.update({
     where: { id },
     data: { name: trimName(name, "Name") },
@@ -62,6 +66,7 @@ export async function updateSaleExecutiveOption(id: string, name: string) {
 }
 
 export async function deleteSaleExecutiveOption(id: string) {
+  await requireOwner();
   await prisma.saleExecutiveOption.delete({ where: { id } });
   revalidateOptionPaths();
 }
@@ -76,10 +81,12 @@ function trimState(state: string, label = "State") {
 }
 
 export async function listCityOptions() {
+  await requireSignedIn();
   return prisma.cityOption.findMany({ orderBy: { name: "asc" } });
 }
 
 export async function createCityOption(name: string, state: string) {
+  await requireOwner();
   const row = await prisma.cityOption.create({
     data: {
       name: trimName(name, "Name"),
@@ -91,6 +98,7 @@ export async function createCityOption(name: string, state: string) {
 }
 
 export async function updateCityOption(id: string, name: string, state: string) {
+  await requireOwner();
   const row = await prisma.cityOption.update({
     where: { id },
     data: {
@@ -103,15 +111,18 @@ export async function updateCityOption(id: string, name: string, state: string) 
 }
 
 export async function deleteCityOption(id: string) {
+  await requireOwner();
   await prisma.cityOption.delete({ where: { id } });
   revalidateOptionPaths();
 }
 
 export async function listStateOptions() {
+  await requireSignedIn();
   return prisma.stateOption.findMany({ orderBy: { name: "asc" } });
 }
 
 export async function createStateOption(name: string) {
+  await requireOwner();
   const row = await prisma.stateOption.create({
     data: { name: trimName(name, "Name") },
   });
@@ -120,6 +131,7 @@ export async function createStateOption(name: string) {
 }
 
 export async function updateStateOption(id: string, name: string) {
+  await requireOwner();
   const row = await prisma.stateOption.update({
     where: { id },
     data: { name: trimName(name, "Name") },
@@ -129,15 +141,18 @@ export async function updateStateOption(id: string, name: string) {
 }
 
 export async function deleteStateOption(id: string) {
+  await requireOwner();
   await prisma.stateOption.delete({ where: { id } });
   revalidateOptionPaths();
 }
 
 export async function listSectorOptions() {
+  await requireSignedIn();
   return prisma.sectorOption.findMany({ orderBy: { name: "asc" } });
 }
 
 export async function createSectorOption(name: string) {
+  await requireOwner();
   const row = await prisma.sectorOption.create({
     data: { name: trimName(name, "Name") },
   });
@@ -146,6 +161,7 @@ export async function createSectorOption(name: string) {
 }
 
 export async function updateSectorOption(id: string, name: string) {
+  await requireOwner();
   const row = await prisma.sectorOption.update({
     where: { id },
     data: { name: trimName(name, "Name") },
@@ -155,15 +171,18 @@ export async function updateSectorOption(id: string, name: string) {
 }
 
 export async function deleteSectorOption(id: string) {
+  await requireOwner();
   await prisma.sectorOption.delete({ where: { id } });
   revalidateOptionPaths();
 }
 
 export async function listDealingCompanyOptions() {
+  await requireSignedIn();
   return prisma.dealingCompanyOption.findMany({ orderBy: { name: "asc" } });
 }
 
 export async function createDealingCompanyOption(name: string) {
+  await requireOwner();
   const row = await prisma.dealingCompanyOption.create({
     data: { name: trimName(name, "Name") },
   });
@@ -172,6 +191,7 @@ export async function createDealingCompanyOption(name: string) {
 }
 
 export async function updateDealingCompanyOption(id: string, name: string) {
+  await requireOwner();
   const row = await prisma.dealingCompanyOption.update({
     where: { id },
     data: { name: trimName(name, "Name") },
@@ -181,17 +201,20 @@ export async function updateDealingCompanyOption(id: string, name: string) {
 }
 
 export async function deleteDealingCompanyOption(id: string) {
+  await requireOwner();
   await prisma.dealingCompanyOption.delete({ where: { id } });
   revalidateOptionPaths();
 }
 
 export async function listIndirectExpenseOptions() {
+  await requireSignedIn();
   return memoize("opts:indirect-expenses", 60_000, () =>
     prisma.indirectExpenseOption.findMany({ orderBy: { name: "asc" } }),
   );
 }
 
 export async function createIndirectExpenseOption(name: string) {
+  await requireOwner();
   const row = await prisma.indirectExpenseOption.create({
     data: { name: trimName(name, "Name") },
   });
@@ -200,6 +223,7 @@ export async function createIndirectExpenseOption(name: string) {
 }
 
 export async function updateIndirectExpenseOption(id: string, name: string) {
+  await requireOwner();
   const row = await prisma.indirectExpenseOption.update({
     where: { id },
     data: { name: trimName(name, "Name") },
@@ -209,17 +233,20 @@ export async function updateIndirectExpenseOption(id: string, name: string) {
 }
 
 export async function deleteIndirectExpenseOption(id: string) {
+  await requireOwner();
   await prisma.indirectExpenseOption.delete({ where: { id } });
   revalidateOptionPaths();
 }
 
 export async function listGovernmentTaxOptions() {
+  await requireSignedIn();
   return memoize("opts:government-taxes", 60_000, () =>
     prisma.governmentTaxOption.findMany({ orderBy: { name: "asc" } }),
   );
 }
 
 export async function createGovernmentTaxOption(name: string) {
+  await requireOwner();
   const row = await prisma.governmentTaxOption.create({
     data: { name: trimName(name, "Name") },
   });
@@ -228,6 +255,7 @@ export async function createGovernmentTaxOption(name: string) {
 }
 
 export async function updateGovernmentTaxOption(id: string, name: string) {
+  await requireOwner();
   const row = await prisma.governmentTaxOption.update({
     where: { id },
     data: { name: trimName(name, "Name") },
@@ -237,6 +265,7 @@ export async function updateGovernmentTaxOption(id: string, name: string) {
 }
 
 export async function deleteGovernmentTaxOption(id: string) {
+  await requireOwner();
   await prisma.governmentTaxOption.delete({ where: { id } });
   revalidateOptionPaths();
 }
@@ -269,12 +298,14 @@ async function uniqueDocumentSlug(base: string): Promise<string> {
 }
 
 export async function listDocumentOptions() {
+  await requireSignedIn();
   return prisma.documentOption.findMany({
     orderBy: [{ kind: "asc" }, { name: "asc" }],
   });
 }
 
 export async function listDocumentGroups(): Promise<DocumentGroup[]> {
+  await requireSignedIn();
   const rows = await listDocumentOptions();
   const entities: DocumentEntity[] = rows.map((row) => ({
     slug: row.slug,
@@ -291,6 +322,7 @@ function revalidateDocumentPaths() {
 }
 
 export async function createDocumentOption(name: string, kind: string) {
+  await requirePage("documents");
   const trimmed = trimName(name, "Name");
   const documentKind = trimDocumentKind(kind);
   const slug = await uniqueDocumentSlug(slugFromDocumentName(trimmed));
@@ -310,6 +342,7 @@ export async function updateDocumentOption(
   name: string,
   kind: string,
 ) {
+  await requirePage("documents");
   const trimmed = trimName(name, "Name");
   const documentKind = trimDocumentKind(kind);
   try {
@@ -325,6 +358,7 @@ export async function updateDocumentOption(
 }
 
 export async function deleteDocumentOption(id: string) {
+  await requirePage("documents");
   const used = await prisma.memberDocument.count({ where: { memberId: id } });
   if (used > 0) {
     throw new Error("Cannot delete: this member has uploaded documents");
@@ -340,6 +374,7 @@ export type DocumentEntryRow = {
 };
 
 export async function listDocumentEntries(): Promise<DocumentEntryRow[]> {
+  await requireSignedIn();
   const rows = await prisma.documentEntry.findMany({
     orderBy: [{ name: "asc" }],
   });
@@ -351,6 +386,7 @@ export async function listDocumentEntries(): Promise<DocumentEntryRow[]> {
 }
 
 export async function createDocumentEntry(name: string, kind: string) {
+  await requirePage("documents");
   const trimmed = trimName(name, "Document name");
   const documentKind = trimDocumentKind(kind);
   try {
@@ -375,6 +411,7 @@ export async function updateDocumentEntry(
   name: string,
   kind: string,
 ) {
+  await requirePage("documents");
   const trimmed = trimName(name, "Document name");
   const documentKind = trimDocumentKind(kind);
   try {
@@ -396,6 +433,7 @@ export async function updateDocumentEntry(
 }
 
 export async function deleteDocumentEntry(id: string) {
+  await requirePage("documents");
   const used = await prisma.memberDocument.count({
     where: { documentEntryId: id },
   });
@@ -413,10 +451,12 @@ function revalidateLeadershipPaths() {
 }
 
 export async function listOwnerOptions() {
+  await requireSignedIn();
   return prisma.ownerOption.findMany({ orderBy: { name: "asc" } });
 }
 
 export async function createOwnerOption(name: string) {
+  await requireOwner();
   const row = await prisma.ownerOption.create({
     data: { name: trimName(name, "Name") },
   });
@@ -425,6 +465,7 @@ export async function createOwnerOption(name: string) {
 }
 
 export async function updateOwnerOption(id: string, name: string) {
+  await requireOwner();
   const row = await prisma.ownerOption.update({
     where: { id },
     data: { name: trimName(name, "Name") },
@@ -434,6 +475,7 @@ export async function updateOwnerOption(id: string, name: string) {
 }
 
 export async function deleteOwnerOption(id: string) {
+  await requireOwner();
   await prisma.ownerOption.delete({ where: { id } });
   revalidateLeadershipPaths();
 }

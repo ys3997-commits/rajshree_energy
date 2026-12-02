@@ -10,6 +10,7 @@ import {
 } from "@/lib/domain/transporterDue";
 import { prisma } from "@/lib/prisma";
 import { Decimal } from "@prisma/client/runtime/library";
+import { requirePage } from "@/lib/auth/access";
 
 export type TransportLedgerTransporterOption = {
   id: string;
@@ -104,6 +105,7 @@ function sumReceived(rows: TransportLedgerRow[]): Decimal {
 export async function listTransportLedgerTransporters(): Promise<
   TransportLedgerTransporterOption[]
 > {
+  await requirePage("reports-transport-ledger");
   const rows = await prisma.transporter.findMany({
     orderBy: { name: "asc" },
     select: { id: true, name: true },
@@ -116,6 +118,7 @@ export async function getTransportLedger(
   transporterId: string,
   range: TransportLedgerRange = {},
 ): Promise<TransportLedgerResult | null> {
+  await requirePage("reports-transport-ledger");
   if (!transporterId) return null;
 
   const transporter = await prisma.transporter.findUnique({

@@ -13,7 +13,7 @@ import {
   nextChecklistCompletedAt,
 } from "@/lib/domain/dispatchChecklist";
 import { prisma } from "@/lib/prisma";
-import { getCurrentAccess, requireSignedIn } from "@/lib/auth/access";
+import { getCurrentAccess, requirePage, requireSignedIn } from "@/lib/auth/access";
 import {
   assertCanEditTransportChecklist,
   canEditTransportChecklist,
@@ -53,6 +53,7 @@ export type TransportChecklistInput = {
 
 /** Dispatch-wise rows for the transport checklist / freight report. */
 export async function listTransportEngineRows(): Promise<TransportEngineRow[]> {
+  await requirePage("reports-transport-engine");
   const access = await getCurrentAccess();
   if (access.kind === "none") return [];
 

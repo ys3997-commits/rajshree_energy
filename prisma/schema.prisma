@@ -545,6 +545,7 @@ model PurchaseOrder {
   vessel       Vessel        @relation(fields: [vesselId], references: [id])
   qualityClass QualityClass? @relation(fields: [qualityClassId], references: [id])
   dispatches   Dispatch[]
+  doPayments   Payment[]     @relation("PaymentDoPurchaseOrder")
 
   @@index([importerId])
   @@index([vesselId])
@@ -648,6 +649,8 @@ model Payment {
   amount               Decimal          @db.Decimal(18, 2)
   /// Vessel assigned for Delivery Order tracking (Report → DO in Hand).
   doVesselId           String?
+  /// Purchase order this fund is adjusted to. Same vessel can have several orders.
+  doPurchaseOrderId    String?
   /// Pending until DO is marked in hand; then Completed.
   doStatus             DoStatus         @default(PENDING)
   createdAt            DateTime         @default(now())
@@ -659,6 +662,7 @@ model Payment {
   bankAccount        BankAccount?        @relation(fields: [bankAccountId], references: [id], onDelete: Restrict)
   createdByStaff     Staff?              @relation("PaymentCreatedBy", fields: [createdByStaffId], references: [id], onDelete: SetNull)
   doVessel           Vessel?             @relation(fields: [doVesselId], references: [id], onDelete: SetNull)
+  doPurchaseOrder    PurchaseOrder?      @relation("PaymentDoPurchaseOrder", fields: [doPurchaseOrderId], references: [id], onDelete: SetNull)
 
   @@index([customerId])
   @@index([transporterId])
@@ -666,6 +670,7 @@ model Payment {
   @@index([bankAccountId])
   @@index([createdByStaffId])
   @@index([doVesselId])
+  @@index([doPurchaseOrderId])
   @@index([doStatus])
   @@index([date])
   @@index([direction, date])

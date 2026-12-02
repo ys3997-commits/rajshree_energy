@@ -34,6 +34,7 @@ import {
   listVesselSuppliedReport,
 } from "@/lib/actions/reports";
 import { memoize } from "@/lib/memoryCache";
+import { requireSignedIn } from "@/lib/auth/access";
 
 const HOME_CACHE_TTL_MS = 20_000;
 
@@ -100,6 +101,7 @@ export type HomeTodayKpis = {
  * transporter / investment). `todayDate` is India today (overdue tile).
  */
 export async function getHomeTodayKpis(): Promise<HomeTodayKpis> {
+  await requireSignedIn();
   const todayDate = homeBusinessDayKey();
   return memoize(`home:today-kpis:${todayDate}`, HOME_CACHE_TTL_MS, async () => {
     const date = addCalendarDays(todayDate, -1);
@@ -159,6 +161,7 @@ export type HomePendingBillOwner = {
 export async function getHomePendingBillsByOwner(): Promise<
   HomePendingBillOwner[]
 > {
+  await requireSignedIn();
   return memoize("home:pending-bills", HOME_CACHE_TTL_MS, async () => {
   const [owners, grouped] = await Promise.all([
     prisma.ownerOption.findMany({
@@ -197,6 +200,7 @@ export type HomeLatestActivity = {
 
 /** Latest calendar dates entered for dispatch, bank, and discount. */
 export async function getHomeLatestActivity(): Promise<HomeLatestActivity> {
+  await requireSignedIn();
   return memoize("home:latest-activity", HOME_CACHE_TTL_MS, async () => {
     const [dispatchAgg, paymentAgg, discountAgg] = await Promise.all([
       prisma.dispatch.aggregate({ _max: { dispatchDate: true } }),
@@ -378,11 +382,14 @@ export async function getHomeDispatchCharts(): Promise<{
   months: DispatchSplitBucket[];
   days: DispatchSplitBucket[];
   profitMonths: DispatchSplitBucket[];
+  /** Per month: basic-rate profit + discount (net profit). */
+  profitMonthsNet: DispatchSplitBucket[];
   profitDays: DispatchSplitBucket[];
   profitMonthDiscount: ProfitDiscountSplit;
   profitCurrentMonthDiscount: ProfitDiscountSplit;
   profitDayDiscount: ProfitDiscountSplit;
 }> {
+  await requireSignedIn();
   const todayKey = homeBusinessDayKey();
   return memoize(`home:dispatch-charts:${todayKey}`, HOME_CACHE_TTL_MS, async () => {
   const today = startOfLocalDay(new Date());
@@ -490,10 +497,20 @@ export async function getHomeDispatchCharts(): Promise<{
 
   const currentMonthKeys = monthKeys.filter((k) => k.isCurrent);
 
+  const monthNetProfit = new Map<string, SplitTotals>();
+  for (const [key, profit] of monthProfit) {
+    const discount = monthDiscount.get(key) ?? emptySplit();
+    monthNetProfit.set(key, {
+      domestic: profit.domestic.plus(discount.domestic),
+      imported: profit.imported.plus(discount.imported),
+    });
+  }
+
   return {
     months: buildBuckets(monthQty, monthKeys),
     days: buildBuckets(dayQty, dayKeys),
     profitMonths: buildBuckets(monthProfit, monthKeys),
+    profitMonthsNet: buildBuckets(monthNetProfit, monthKeys),
     profitDays: buildBuckets(dayProfit, dayKeys),
     profitMonthDiscount: sumSplit(monthDiscount, monthKeys),
     profitCurrentMonthDiscount: sumSplit(monthDiscount, currentMonthKeys),
@@ -510,6 +527,7 @@ export async function getHomeDispatchCharts(): Promise<{
 export async function getHomeFundCharts(): Promise<{
   days: DispatchSplitBucket[];
 }> {
+  await requireSignedIn();
   const todayKey = homeBusinessDayKey();
   return memoize(`home:fund-charts:${todayKey}`, HOME_CACHE_TTL_MS, async () => {
   const dayStartKey = addCalendarDays(todayKey, -14);
@@ -628,6 +646,7 @@ const loadHomeLedger = cache(async () =>
 export async function getHomeOverdueCharts(): Promise<{
   days: DispatchSplitBucket[];
 }> {
+  await requireSignedIn();
   const todayKey = homeBusinessDayKey();
   const dayStartKey = addCalendarDays(todayKey, -14);
 
@@ -784,6 +803,7 @@ function saleCoalOrigin(
  * split by domestic vs imported coal. Opening due counts as imported.
  */
 export async function getHomeDebtorDueByCoal(): Promise<HomeDebtorDueByCoal> {
+  await requireSignedIn();
   const empty: HomeDebtorDueByCoal = {
     domestic: "0",
     imported: "0",
@@ -930,6 +950,7 @@ function addCustomerVolume(
 export async function getTopCustomersByCoalOrigin(limit = 7): Promise<{
   last30: { domestic: TopCustomerVolume[]; imported: TopCustomerVolume[] };
 }> {
+  await requireSignedIn();
   return memoize(`home:top-customers:${limit}`, HOME_CACHE_TTL_MS, async () => {
     const since30 = addDays(startOfLocalDay(new Date()), -30);
 
@@ -992,6 +1013,7 @@ export async function getHomeQualityStockLists(): Promise<{
   domestic: HomeQualityStockRow[];
   imported: HomeQualityStockRow[];
 }> {
+  await requireSignedIn();
   return memoize("home:quality-stock", HOME_CACHE_TTL_MS, async () => {
     const rows = await listQualityReport();
 
@@ -1049,6 +1071,7 @@ export async function getHomeVesselStockLists(): Promise<{
   domestic: HomeVesselStockRow[];
   imported: HomeVesselStockRow[];
 }> {
+  await requireSignedIn();
   return memoize("home:vessel-stock", HOME_CACHE_TTL_MS, async () => {
     const rows = await listVesselSuppliedReport();
 
@@ -1111,6 +1134,7 @@ export type HomeVendorBalances = {
  * - advance: due > 0 (paid ahead / vendor owes us)
  */
 export async function getHomeVendorBalances(): Promise<HomeVendorBalances> {
+  await requireSignedIn();
   return memoize("home:vendor-balances", HOME_CACHE_TTL_MS, async () => {
     const empty: HomeVendorBalances = {
       payable: [],

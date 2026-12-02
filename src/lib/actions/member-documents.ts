@@ -1,6 +1,6 @@
 "use server";
 
-import { AccessDeniedError, requireOwner, requireSignedIn } from "@/lib/auth/access";
+import { AccessDeniedError, requireOwner, requireSignedIn, requirePage } from "@/lib/auth/access";
 import { canAccessPath, hasDocumentKindAccess } from "@/lib/auth/pages";
 import { isDocumentKind } from "@/app/(dashboard)/documents/documentEntities";
 import { MAX_MEMBER_DOCUMENT_BYTES, validateBillFile } from "@/lib/domain/bills";
@@ -80,6 +80,7 @@ export async function listMemberDocuments(
 }
 
 export async function createMemberDocument(formData: FormData) {
+  await requirePage("documents");
   const memberId = String(formData.get("memberId") ?? "");
   const documentEntryId = String(formData.get("documentEntryId") ?? "");
   const remarks = String(formData.get("remarks") ?? "").trim();
@@ -190,6 +191,7 @@ export async function deleteMemberDocument(id: string) {
 }
 
 export async function getMemberDocumentFile(id: string) {
+  await requireSignedIn();
   const row = await prisma.memberDocument.findUnique({
     where: { id },
     select: {

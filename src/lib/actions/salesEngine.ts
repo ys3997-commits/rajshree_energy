@@ -129,6 +129,7 @@ function sumOrderInHand(
 
 /** Active trader/industry customers for the sales call / follow-up report. */
 export async function listSalesEngineRows(): Promise<SalesEngineRow[]> {
+  await requirePage("reports-sales-engine");
   const customers = await prisma.customer.findMany({
     where: {
       active: true,
@@ -357,6 +358,7 @@ export async function updatePlannedSaleCall(
   customerId: string,
   date: string | null,
 ): Promise<PlannedSaleCallResult> {
+  await requirePage("reports-sales-engine");
   if (!customerId) throw new Error("Customer is required");
 
   await assertSalesEngineCustomerAccess(customerId);
@@ -429,6 +431,7 @@ export async function updateSalesOfferPrice(
   customerId: string,
   value: string | null,
 ): Promise<{ offerPrice: string | null }> {
+  await requirePage("reports-sales-engine");
   if (!customerId) throw new Error("Customer is required");
 
   await assertSalesEngineCustomerAccess(customerId);
@@ -451,6 +454,7 @@ export async function updateSalesOfferFreight(
   customerId: string,
   value: string | null,
 ): Promise<{ offerFreight: string | null }> {
+  await requirePage("reports-sales-engine");
   if (!customerId) throw new Error("Customer is required");
 
   await assertSalesEngineCustomerAccess(customerId);
@@ -473,6 +477,7 @@ export async function updateSalesSmsType(
   customerId: string,
   value: string | null,
 ): Promise<{ smsType: "DELIVERED" | "EX_PORT" | "REQUIREMENT" | null }> {
+  await requirePage("reports-sales-engine");
   if (!customerId) throw new Error("Customer is required");
 
   await assertSalesEngineCustomerAccess(customerId);

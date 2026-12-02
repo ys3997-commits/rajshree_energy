@@ -8,6 +8,7 @@ import { toDecimal } from "@/lib/domain/computations";
 import { forgetMemo, memoize } from "@/lib/memoryCache";
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
+import { requireSignedIn, requirePage } from "@/lib/auth/access";
 
 export type BankAccountListRow = {
   id: string;
@@ -81,6 +82,7 @@ function asUniqueAccountError(error: unknown): never {
 }
 
 export async function listBankAccounts(): Promise<BankAccountListRow[]> {
+  await requireSignedIn();
   const rows = await prisma.bankAccount.findMany({
     orderBy: [{ bankName: "asc" }, { accountName: "asc" }],
     select: {
@@ -106,6 +108,7 @@ export async function listBankAccounts(): Promise<BankAccountListRow[]> {
 export async function listBankAccountsForNav(): Promise<
   { id: string; accountName: string }[]
 > {
+  await requireSignedIn();
   return memoize("nav:bank-accounts", 20_000, () =>
     prisma.bankAccount.findMany({
       orderBy: [{ bankName: "asc" }, { accountName: "asc" }],
@@ -128,6 +131,7 @@ function movementFor(
 
 /** Opening balance plus fund received, minus fund paid, for each bank account. */
 export async function listBankAccountBalances(): Promise<BankAccountBalanceRow[]> {
+  await requirePage("reports-bank-balances");
   return memoize("bank:account-balances", 15_000, () => loadBankAccountBalances());
 }
 
@@ -269,6 +273,7 @@ async function loadBankAccountBalances(): Promise<BankAccountBalanceRow[]> {
 }
 
 export async function createBankAccount(input: BankAccountInput) {
+  await requirePage("bank-accounts");
   try {
     await prisma.bankAccount.create({
       data: await toBankAccountData(input),
@@ -291,6 +296,7 @@ export async function createBankAccount(input: BankAccountInput) {
 }
 
 export async function updateBankAccount(id: string, input: BankAccountInput) {
+  await requirePage("bank-accounts");
   try {
     await prisma.bankAccount.update({
       where: { id },
@@ -314,6 +320,7 @@ export async function updateBankAccount(id: string, input: BankAccountInput) {
 }
 
 export async function deleteBankAccount(id: string) {
+  await requirePage("bank-accounts");
   try {
     await prisma.bankAccount.delete({ where: { id } });
   } catch (error) {

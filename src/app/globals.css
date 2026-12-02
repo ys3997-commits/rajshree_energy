@@ -9421,8 +9421,8 @@ table.data tfoot td {
 .app-main:has(.do-in-hand-shell) .app-main-inner {
   height: 100%;
   min-height: 0;
-  padding-top: 1rem;
-  padding-bottom: 1rem;
+  padding-top: 0.35rem;
+  padding-bottom: 0.35rem;
   box-sizing: border-box;
   overflow: hidden;
 }
@@ -9436,20 +9436,10 @@ table.data tfoot td {
 .do-in-hand-shell {
   display: flex;
   flex-direction: column;
-  height: calc(100dvh - var(--app-header-height) - 2rem);
-  max-height: calc(100dvh - var(--app-header-height) - 2rem);
+  height: calc(100dvh - var(--app-header-height) - 0.7rem);
+  max-height: calc(100dvh - var(--app-header-height) - 0.7rem);
   min-height: 0;
   overflow: hidden;
-}
-
-.do-in-hand-header {
-  flex: 0 0 auto;
-  margin-bottom: 0.5rem;
-}
-
-.do-in-hand-header .page-title {
-  margin-bottom: 0;
-  font-size: 1.35rem;
 }
 
 .do-in-hand-page {
@@ -9457,7 +9447,7 @@ table.data tfoot td {
   min-height: 0;
   display: grid;
   grid-template-rows: 1fr 1fr;
-  gap: 0.75rem;
+  gap: 0.4rem;
   overflow: hidden;
 }
 
@@ -9474,19 +9464,65 @@ table.data tfoot td {
 
 .do-in-hand-panel-head {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem 1rem;
-  padding: 0.5rem 0.85rem;
+  gap: 0.35rem 0.75rem;
+  padding: 0.2rem 0.7rem;
   border-bottom: 1px solid var(--line);
   flex: 0 0 auto;
+  min-height: 0;
 }
 
 .do-in-hand-panel-title {
   margin: 0;
-  font-size: 0.95rem;
+  flex-shrink: 0;
+  font-size: 0.8rem;
   font-weight: 650;
+  line-height: 1.2;
+}
+
+.do-in-hand-filters {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: nowrap;
+  gap: 0.45rem 0.85rem;
+  align-items: center;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+
+.do-in-hand-filters label {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ink-soft, #5c6b73);
+}
+
+.do-in-hand-filters .field-input {
+  width: 12rem;
+  min-width: 0;
+  padding: 0.22rem 0.45rem;
+  text-transform: none;
+  letter-spacing: normal;
+  font-weight: 500;
+}
+
+.do-in-hand-filters label:last-child {
+  flex: 1 1 auto;
+}
+
+.do-in-hand-filters label:last-child .field-input {
+  width: 100%;
+  max-width: 28rem;
 }
 
 .do-in-hand-table-wrap {
@@ -9505,7 +9541,10 @@ table.data tfoot td {
   position: sticky;
   top: 0;
   z-index: 2;
-  background: var(--surface, #fff);
+  background: #f8fafb;
+  padding: 0.22rem 0.5rem;
+  line-height: 1.15;
+  font-size: 0.68rem;
 }
 
 .do-in-hand-error {
@@ -9526,8 +9565,13 @@ table.data tfoot td {
 }
 
 .do-in-hand-vessel-select {
-  min-width: 10rem;
-  max-width: 16rem;
+  min-width: 26rem;
+  max-width: 40rem;
+  width: 100%;
+}
+
+.do-in-hand-row-pending td:first-child {
+  box-shadow: inset 3px 0 0 #c47b2b;
 }
 
 .do-in-hand-row-completed td {

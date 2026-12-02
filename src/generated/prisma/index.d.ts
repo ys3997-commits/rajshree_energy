@@ -5368,10 +5368,12 @@ export namespace Prisma {
 
   export type PurchaseOrderCountOutputType = {
     dispatches: number
+    doPayments: number
   }
 
   export type PurchaseOrderCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     dispatches?: boolean | PurchaseOrderCountOutputTypeCountDispatchesArgs
+    doPayments?: boolean | PurchaseOrderCountOutputTypeCountDoPaymentsArgs
   }
 
   // Custom InputTypes
@@ -5390,6 +5392,13 @@ export namespace Prisma {
    */
   export type PurchaseOrderCountOutputTypeCountDispatchesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: DispatchWhereInput
+  }
+
+  /**
+   * PurchaseOrderCountOutputType without action
+   */
+  export type PurchaseOrderCountOutputTypeCountDoPaymentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PaymentWhereInput
   }
 
 
@@ -28524,6 +28533,7 @@ export namespace Prisma {
     vessel?: boolean | VesselDefaultArgs<ExtArgs>
     qualityClass?: boolean | PurchaseOrder$qualityClassArgs<ExtArgs>
     dispatches?: boolean | PurchaseOrder$dispatchesArgs<ExtArgs>
+    doPayments?: boolean | PurchaseOrder$doPaymentsArgs<ExtArgs>
     _count?: boolean | PurchaseOrderCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["purchaseOrder"]>
 
@@ -28579,6 +28589,7 @@ export namespace Prisma {
     vessel?: boolean | VesselDefaultArgs<ExtArgs>
     qualityClass?: boolean | PurchaseOrder$qualityClassArgs<ExtArgs>
     dispatches?: boolean | PurchaseOrder$dispatchesArgs<ExtArgs>
+    doPayments?: boolean | PurchaseOrder$doPaymentsArgs<ExtArgs>
     _count?: boolean | PurchaseOrderCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type PurchaseOrderIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -28594,6 +28605,7 @@ export namespace Prisma {
       vessel: Prisma.$VesselPayload<ExtArgs>
       qualityClass: Prisma.$QualityClassPayload<ExtArgs> | null
       dispatches: Prisma.$DispatchPayload<ExtArgs>[]
+      doPayments: Prisma.$PaymentPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -29010,6 +29022,7 @@ export namespace Prisma {
     vessel<T extends VesselDefaultArgs<ExtArgs> = {}>(args?: Subset<T, VesselDefaultArgs<ExtArgs>>): Prisma__VesselClient<$Result.GetResult<Prisma.$VesselPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
     qualityClass<T extends PurchaseOrder$qualityClassArgs<ExtArgs> = {}>(args?: Subset<T, PurchaseOrder$qualityClassArgs<ExtArgs>>): Prisma__QualityClassClient<$Result.GetResult<Prisma.$QualityClassPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
     dispatches<T extends PurchaseOrder$dispatchesArgs<ExtArgs> = {}>(args?: Subset<T, PurchaseOrder$dispatchesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DispatchPayload<ExtArgs>, T, "findMany"> | Null>
+    doPayments<T extends PurchaseOrder$doPaymentsArgs<ExtArgs> = {}>(args?: Subset<T, PurchaseOrder$doPaymentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findMany"> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -29408,6 +29421,26 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: DispatchScalarFieldEnum | DispatchScalarFieldEnum[]
+  }
+
+  /**
+   * PurchaseOrder.doPayments
+   */
+  export type PurchaseOrder$doPaymentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Payment
+     */
+    select?: PaymentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PaymentInclude<ExtArgs> | null
+    where?: PaymentWhereInput
+    orderBy?: PaymentOrderByWithRelationInput | PaymentOrderByWithRelationInput[]
+    cursor?: PaymentWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: PaymentScalarFieldEnum | PaymentScalarFieldEnum[]
   }
 
   /**
@@ -31875,6 +31908,7 @@ export namespace Prisma {
     direction: $Enums.PaymentDirection | null
     amount: Decimal | null
     doVesselId: string | null
+    doPurchaseOrderId: string | null
     doStatus: $Enums.DoStatus | null
     createdAt: Date | null
     updatedAt: Date | null
@@ -31891,6 +31925,7 @@ export namespace Prisma {
     direction: $Enums.PaymentDirection | null
     amount: Decimal | null
     doVesselId: string | null
+    doPurchaseOrderId: string | null
     doStatus: $Enums.DoStatus | null
     createdAt: Date | null
     updatedAt: Date | null
@@ -31907,6 +31942,7 @@ export namespace Prisma {
     direction: number
     amount: number
     doVesselId: number
+    doPurchaseOrderId: number
     doStatus: number
     createdAt: number
     updatedAt: number
@@ -31933,6 +31969,7 @@ export namespace Prisma {
     direction?: true
     amount?: true
     doVesselId?: true
+    doPurchaseOrderId?: true
     doStatus?: true
     createdAt?: true
     updatedAt?: true
@@ -31949,6 +31986,7 @@ export namespace Prisma {
     direction?: true
     amount?: true
     doVesselId?: true
+    doPurchaseOrderId?: true
     doStatus?: true
     createdAt?: true
     updatedAt?: true
@@ -31965,6 +32003,7 @@ export namespace Prisma {
     direction?: true
     amount?: true
     doVesselId?: true
+    doPurchaseOrderId?: true
     doStatus?: true
     createdAt?: true
     updatedAt?: true
@@ -32068,6 +32107,7 @@ export namespace Prisma {
     direction: $Enums.PaymentDirection
     amount: Decimal
     doVesselId: string | null
+    doPurchaseOrderId: string | null
     doStatus: $Enums.DoStatus
     createdAt: Date
     updatedAt: Date
@@ -32103,6 +32143,7 @@ export namespace Prisma {
     direction?: boolean
     amount?: boolean
     doVesselId?: boolean
+    doPurchaseOrderId?: boolean
     doStatus?: boolean
     createdAt?: boolean
     updatedAt?: boolean
@@ -32112,6 +32153,7 @@ export namespace Prisma {
     bankAccount?: boolean | Payment$bankAccountArgs<ExtArgs>
     createdByStaff?: boolean | Payment$createdByStaffArgs<ExtArgs>
     doVessel?: boolean | Payment$doVesselArgs<ExtArgs>
+    doPurchaseOrder?: boolean | Payment$doPurchaseOrderArgs<ExtArgs>
   }, ExtArgs["result"]["payment"]>
 
   export type PaymentSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -32125,6 +32167,7 @@ export namespace Prisma {
     direction?: boolean
     amount?: boolean
     doVesselId?: boolean
+    doPurchaseOrderId?: boolean
     doStatus?: boolean
     createdAt?: boolean
     updatedAt?: boolean
@@ -32134,6 +32177,7 @@ export namespace Prisma {
     bankAccount?: boolean | Payment$bankAccountArgs<ExtArgs>
     createdByStaff?: boolean | Payment$createdByStaffArgs<ExtArgs>
     doVessel?: boolean | Payment$doVesselArgs<ExtArgs>
+    doPurchaseOrder?: boolean | Payment$doPurchaseOrderArgs<ExtArgs>
   }, ExtArgs["result"]["payment"]>
 
   export type PaymentSelectScalar = {
@@ -32147,6 +32191,7 @@ export namespace Prisma {
     direction?: boolean
     amount?: boolean
     doVesselId?: boolean
+    doPurchaseOrderId?: boolean
     doStatus?: boolean
     createdAt?: boolean
     updatedAt?: boolean
@@ -32159,6 +32204,7 @@ export namespace Prisma {
     bankAccount?: boolean | Payment$bankAccountArgs<ExtArgs>
     createdByStaff?: boolean | Payment$createdByStaffArgs<ExtArgs>
     doVessel?: boolean | Payment$doVesselArgs<ExtArgs>
+    doPurchaseOrder?: boolean | Payment$doPurchaseOrderArgs<ExtArgs>
   }
   export type PaymentIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     customer?: boolean | Payment$customerArgs<ExtArgs>
@@ -32167,6 +32213,7 @@ export namespace Prisma {
     bankAccount?: boolean | Payment$bankAccountArgs<ExtArgs>
     createdByStaff?: boolean | Payment$createdByStaffArgs<ExtArgs>
     doVessel?: boolean | Payment$doVesselArgs<ExtArgs>
+    doPurchaseOrder?: boolean | Payment$doPurchaseOrderArgs<ExtArgs>
   }
 
   export type $PaymentPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -32178,6 +32225,7 @@ export namespace Prisma {
       bankAccount: Prisma.$BankAccountPayload<ExtArgs> | null
       createdByStaff: Prisma.$StaffPayload<ExtArgs> | null
       doVessel: Prisma.$VesselPayload<ExtArgs> | null
+      doPurchaseOrder: Prisma.$PurchaseOrderPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -32193,6 +32241,10 @@ export namespace Prisma {
        * Vessel assigned for Delivery Order tracking (Report → DO in Hand).
        */
       doVesselId: string | null
+      /**
+       * Purchase order this fund is adjusted to. Same vessel can have several orders.
+       */
+      doPurchaseOrderId: string | null
       /**
        * Pending until DO is marked in hand; then Completed.
        */
@@ -32569,6 +32621,7 @@ export namespace Prisma {
     bankAccount<T extends Payment$bankAccountArgs<ExtArgs> = {}>(args?: Subset<T, Payment$bankAccountArgs<ExtArgs>>): Prisma__BankAccountClient<$Result.GetResult<Prisma.$BankAccountPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
     createdByStaff<T extends Payment$createdByStaffArgs<ExtArgs> = {}>(args?: Subset<T, Payment$createdByStaffArgs<ExtArgs>>): Prisma__StaffClient<$Result.GetResult<Prisma.$StaffPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
     doVessel<T extends Payment$doVesselArgs<ExtArgs> = {}>(args?: Subset<T, Payment$doVesselArgs<ExtArgs>>): Prisma__VesselClient<$Result.GetResult<Prisma.$VesselPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
+    doPurchaseOrder<T extends Payment$doPurchaseOrderArgs<ExtArgs> = {}>(args?: Subset<T, Payment$doPurchaseOrderArgs<ExtArgs>>): Prisma__PurchaseOrderClient<$Result.GetResult<Prisma.$PurchaseOrderPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -32608,6 +32661,7 @@ export namespace Prisma {
     readonly direction: FieldRef<"Payment", 'PaymentDirection'>
     readonly amount: FieldRef<"Payment", 'Decimal'>
     readonly doVesselId: FieldRef<"Payment", 'String'>
+    readonly doPurchaseOrderId: FieldRef<"Payment", 'String'>
     readonly doStatus: FieldRef<"Payment", 'DoStatus'>
     readonly createdAt: FieldRef<"Payment", 'DateTime'>
     readonly updatedAt: FieldRef<"Payment", 'DateTime'>
@@ -33016,6 +33070,21 @@ export namespace Prisma {
      */
     include?: VesselInclude<ExtArgs> | null
     where?: VesselWhereInput
+  }
+
+  /**
+   * Payment.doPurchaseOrder
+   */
+  export type Payment$doPurchaseOrderArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchaseOrder
+     */
+    select?: PurchaseOrderSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchaseOrderInclude<ExtArgs> | null
+    where?: PurchaseOrderWhereInput
   }
 
   /**
@@ -51187,6 +51256,7 @@ export namespace Prisma {
     direction: 'direction',
     amount: 'amount',
     doVesselId: 'doVesselId',
+    doPurchaseOrderId: 'doPurchaseOrderId',
     doStatus: 'doStatus',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
@@ -53531,6 +53601,7 @@ export namespace Prisma {
     vessel?: XOR<VesselRelationFilter, VesselWhereInput>
     qualityClass?: XOR<QualityClassNullableRelationFilter, QualityClassWhereInput> | null
     dispatches?: DispatchListRelationFilter
+    doPayments?: PaymentListRelationFilter
   }
 
   export type PurchaseOrderOrderByWithRelationInput = {
@@ -53557,6 +53628,7 @@ export namespace Prisma {
     vessel?: VesselOrderByWithRelationInput
     qualityClass?: QualityClassOrderByWithRelationInput
     dispatches?: DispatchOrderByRelationAggregateInput
+    doPayments?: PaymentOrderByRelationAggregateInput
   }
 
   export type PurchaseOrderWhereUniqueInput = Prisma.AtLeast<{
@@ -53586,6 +53658,7 @@ export namespace Prisma {
     vessel?: XOR<VesselRelationFilter, VesselWhereInput>
     qualityClass?: XOR<QualityClassNullableRelationFilter, QualityClassWhereInput> | null
     dispatches?: DispatchListRelationFilter
+    doPayments?: PaymentListRelationFilter
   }, "id" | "poNumber">
 
   export type PurchaseOrderOrderByWithAggregationInput = {
@@ -53937,6 +54010,7 @@ export namespace Prisma {
     direction?: EnumPaymentDirectionFilter<"Payment"> | $Enums.PaymentDirection
     amount?: DecimalFilter<"Payment"> | Decimal | DecimalJsLike | number | string
     doVesselId?: StringNullableFilter<"Payment"> | string | null
+    doPurchaseOrderId?: StringNullableFilter<"Payment"> | string | null
     doStatus?: EnumDoStatusFilter<"Payment"> | $Enums.DoStatus
     createdAt?: DateTimeFilter<"Payment"> | Date | string
     updatedAt?: DateTimeFilter<"Payment"> | Date | string
@@ -53946,6 +54020,7 @@ export namespace Prisma {
     bankAccount?: XOR<BankAccountNullableRelationFilter, BankAccountWhereInput> | null
     createdByStaff?: XOR<StaffNullableRelationFilter, StaffWhereInput> | null
     doVessel?: XOR<VesselNullableRelationFilter, VesselWhereInput> | null
+    doPurchaseOrder?: XOR<PurchaseOrderNullableRelationFilter, PurchaseOrderWhereInput> | null
   }
 
   export type PaymentOrderByWithRelationInput = {
@@ -53959,6 +54034,7 @@ export namespace Prisma {
     direction?: SortOrder
     amount?: SortOrder
     doVesselId?: SortOrderInput | SortOrder
+    doPurchaseOrderId?: SortOrderInput | SortOrder
     doStatus?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -53968,6 +54044,7 @@ export namespace Prisma {
     bankAccount?: BankAccountOrderByWithRelationInput
     createdByStaff?: StaffOrderByWithRelationInput
     doVessel?: VesselOrderByWithRelationInput
+    doPurchaseOrder?: PurchaseOrderOrderByWithRelationInput
   }
 
   export type PaymentWhereUniqueInput = Prisma.AtLeast<{
@@ -53984,6 +54061,7 @@ export namespace Prisma {
     direction?: EnumPaymentDirectionFilter<"Payment"> | $Enums.PaymentDirection
     amount?: DecimalFilter<"Payment"> | Decimal | DecimalJsLike | number | string
     doVesselId?: StringNullableFilter<"Payment"> | string | null
+    doPurchaseOrderId?: StringNullableFilter<"Payment"> | string | null
     doStatus?: EnumDoStatusFilter<"Payment"> | $Enums.DoStatus
     createdAt?: DateTimeFilter<"Payment"> | Date | string
     updatedAt?: DateTimeFilter<"Payment"> | Date | string
@@ -53993,6 +54071,7 @@ export namespace Prisma {
     bankAccount?: XOR<BankAccountNullableRelationFilter, BankAccountWhereInput> | null
     createdByStaff?: XOR<StaffNullableRelationFilter, StaffWhereInput> | null
     doVessel?: XOR<VesselNullableRelationFilter, VesselWhereInput> | null
+    doPurchaseOrder?: XOR<PurchaseOrderNullableRelationFilter, PurchaseOrderWhereInput> | null
   }, "id">
 
   export type PaymentOrderByWithAggregationInput = {
@@ -54006,6 +54085,7 @@ export namespace Prisma {
     direction?: SortOrder
     amount?: SortOrder
     doVesselId?: SortOrderInput | SortOrder
+    doPurchaseOrderId?: SortOrderInput | SortOrder
     doStatus?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -54030,6 +54110,7 @@ export namespace Prisma {
     direction?: EnumPaymentDirectionWithAggregatesFilter<"Payment"> | $Enums.PaymentDirection
     amount?: DecimalWithAggregatesFilter<"Payment"> | Decimal | DecimalJsLike | number | string
     doVesselId?: StringNullableWithAggregatesFilter<"Payment"> | string | null
+    doPurchaseOrderId?: StringNullableWithAggregatesFilter<"Payment"> | string | null
     doStatus?: EnumDoStatusWithAggregatesFilter<"Payment"> | $Enums.DoStatus
     createdAt?: DateTimeWithAggregatesFilter<"Payment"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Payment"> | Date | string
@@ -57285,6 +57366,7 @@ export namespace Prisma {
     vessel: VesselCreateNestedOneWithoutPurchaseOrdersInput
     qualityClass?: QualityClassCreateNestedOneWithoutPurchaseOrdersInput
     dispatches?: DispatchCreateNestedManyWithoutPurchaseOrderInput
+    doPayments?: PaymentCreateNestedManyWithoutDoPurchaseOrderInput
   }
 
   export type PurchaseOrderUncheckedCreateInput = {
@@ -57308,6 +57390,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     dispatches?: DispatchUncheckedCreateNestedManyWithoutPurchaseOrderInput
+    doPayments?: PaymentUncheckedCreateNestedManyWithoutDoPurchaseOrderInput
   }
 
   export type PurchaseOrderUpdateInput = {
@@ -57331,6 +57414,7 @@ export namespace Prisma {
     vessel?: VesselUpdateOneRequiredWithoutPurchaseOrdersNestedInput
     qualityClass?: QualityClassUpdateOneWithoutPurchaseOrdersNestedInput
     dispatches?: DispatchUpdateManyWithoutPurchaseOrderNestedInput
+    doPayments?: PaymentUpdateManyWithoutDoPurchaseOrderNestedInput
   }
 
   export type PurchaseOrderUncheckedUpdateInput = {
@@ -57354,6 +57438,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     dispatches?: DispatchUncheckedUpdateManyWithoutPurchaseOrderNestedInput
+    doPayments?: PaymentUncheckedUpdateManyWithoutDoPurchaseOrderNestedInput
   }
 
   export type PurchaseOrderCreateManyInput = {
@@ -57751,6 +57836,7 @@ export namespace Prisma {
     bankAccount?: BankAccountCreateNestedOneWithoutPaymentsInput
     createdByStaff?: StaffCreateNestedOneWithoutCreatedPaymentsInput
     doVessel?: VesselCreateNestedOneWithoutDoPaymentsInput
+    doPurchaseOrder?: PurchaseOrderCreateNestedOneWithoutDoPaymentsInput
   }
 
   export type PaymentUncheckedCreateInput = {
@@ -57764,6 +57850,7 @@ export namespace Prisma {
     direction: $Enums.PaymentDirection
     amount: Decimal | DecimalJsLike | number | string
     doVesselId?: string | null
+    doPurchaseOrderId?: string | null
     doStatus?: $Enums.DoStatus
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -57783,6 +57870,7 @@ export namespace Prisma {
     bankAccount?: BankAccountUpdateOneWithoutPaymentsNestedInput
     createdByStaff?: StaffUpdateOneWithoutCreatedPaymentsNestedInput
     doVessel?: VesselUpdateOneWithoutDoPaymentsNestedInput
+    doPurchaseOrder?: PurchaseOrderUpdateOneWithoutDoPaymentsNestedInput
   }
 
   export type PaymentUncheckedUpdateInput = {
@@ -57796,6 +57884,7 @@ export namespace Prisma {
     direction?: EnumPaymentDirectionFieldUpdateOperationsInput | $Enums.PaymentDirection
     amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     doVesselId?: NullableStringFieldUpdateOperationsInput | string | null
+    doPurchaseOrderId?: NullableStringFieldUpdateOperationsInput | string | null
     doStatus?: EnumDoStatusFieldUpdateOperationsInput | $Enums.DoStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -57812,6 +57901,7 @@ export namespace Prisma {
     direction: $Enums.PaymentDirection
     amount: Decimal | DecimalJsLike | number | string
     doVesselId?: string | null
+    doPurchaseOrderId?: string | null
     doStatus?: $Enums.DoStatus
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -57838,6 +57928,7 @@ export namespace Prisma {
     direction?: EnumPaymentDirectionFieldUpdateOperationsInput | $Enums.PaymentDirection
     amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     doVesselId?: NullableStringFieldUpdateOperationsInput | string | null
+    doPurchaseOrderId?: NullableStringFieldUpdateOperationsInput | string | null
     doStatus?: EnumDoStatusFieldUpdateOperationsInput | $Enums.DoStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -61081,6 +61172,11 @@ export namespace Prisma {
     isNot?: VesselWhereInput | null
   }
 
+  export type PurchaseOrderNullableRelationFilter = {
+    is?: PurchaseOrderWhereInput | null
+    isNot?: PurchaseOrderWhereInput | null
+  }
+
   export type PaymentCountOrderByAggregateInput = {
     id?: SortOrder
     date?: SortOrder
@@ -61092,6 +61188,7 @@ export namespace Prisma {
     direction?: SortOrder
     amount?: SortOrder
     doVesselId?: SortOrder
+    doPurchaseOrderId?: SortOrder
     doStatus?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -61112,6 +61209,7 @@ export namespace Prisma {
     direction?: SortOrder
     amount?: SortOrder
     doVesselId?: SortOrder
+    doPurchaseOrderId?: SortOrder
     doStatus?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -61128,6 +61226,7 @@ export namespace Prisma {
     direction?: SortOrder
     amount?: SortOrder
     doVesselId?: SortOrder
+    doPurchaseOrderId?: SortOrder
     doStatus?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -64158,11 +64257,25 @@ export namespace Prisma {
     connect?: DispatchWhereUniqueInput | DispatchWhereUniqueInput[]
   }
 
+  export type PaymentCreateNestedManyWithoutDoPurchaseOrderInput = {
+    create?: XOR<PaymentCreateWithoutDoPurchaseOrderInput, PaymentUncheckedCreateWithoutDoPurchaseOrderInput> | PaymentCreateWithoutDoPurchaseOrderInput[] | PaymentUncheckedCreateWithoutDoPurchaseOrderInput[]
+    connectOrCreate?: PaymentCreateOrConnectWithoutDoPurchaseOrderInput | PaymentCreateOrConnectWithoutDoPurchaseOrderInput[]
+    createMany?: PaymentCreateManyDoPurchaseOrderInputEnvelope
+    connect?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+  }
+
   export type DispatchUncheckedCreateNestedManyWithoutPurchaseOrderInput = {
     create?: XOR<DispatchCreateWithoutPurchaseOrderInput, DispatchUncheckedCreateWithoutPurchaseOrderInput> | DispatchCreateWithoutPurchaseOrderInput[] | DispatchUncheckedCreateWithoutPurchaseOrderInput[]
     connectOrCreate?: DispatchCreateOrConnectWithoutPurchaseOrderInput | DispatchCreateOrConnectWithoutPurchaseOrderInput[]
     createMany?: DispatchCreateManyPurchaseOrderInputEnvelope
     connect?: DispatchWhereUniqueInput | DispatchWhereUniqueInput[]
+  }
+
+  export type PaymentUncheckedCreateNestedManyWithoutDoPurchaseOrderInput = {
+    create?: XOR<PaymentCreateWithoutDoPurchaseOrderInput, PaymentUncheckedCreateWithoutDoPurchaseOrderInput> | PaymentCreateWithoutDoPurchaseOrderInput[] | PaymentUncheckedCreateWithoutDoPurchaseOrderInput[]
+    connectOrCreate?: PaymentCreateOrConnectWithoutDoPurchaseOrderInput | PaymentCreateOrConnectWithoutDoPurchaseOrderInput[]
+    createMany?: PaymentCreateManyDoPurchaseOrderInputEnvelope
+    connect?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
   }
 
   export type NullableEnumDoCalculationAsPerFieldUpdateOperationsInput = {
@@ -64213,6 +64326,20 @@ export namespace Prisma {
     deleteMany?: DispatchScalarWhereInput | DispatchScalarWhereInput[]
   }
 
+  export type PaymentUpdateManyWithoutDoPurchaseOrderNestedInput = {
+    create?: XOR<PaymentCreateWithoutDoPurchaseOrderInput, PaymentUncheckedCreateWithoutDoPurchaseOrderInput> | PaymentCreateWithoutDoPurchaseOrderInput[] | PaymentUncheckedCreateWithoutDoPurchaseOrderInput[]
+    connectOrCreate?: PaymentCreateOrConnectWithoutDoPurchaseOrderInput | PaymentCreateOrConnectWithoutDoPurchaseOrderInput[]
+    upsert?: PaymentUpsertWithWhereUniqueWithoutDoPurchaseOrderInput | PaymentUpsertWithWhereUniqueWithoutDoPurchaseOrderInput[]
+    createMany?: PaymentCreateManyDoPurchaseOrderInputEnvelope
+    set?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+    disconnect?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+    delete?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+    connect?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+    update?: PaymentUpdateWithWhereUniqueWithoutDoPurchaseOrderInput | PaymentUpdateWithWhereUniqueWithoutDoPurchaseOrderInput[]
+    updateMany?: PaymentUpdateManyWithWhereWithoutDoPurchaseOrderInput | PaymentUpdateManyWithWhereWithoutDoPurchaseOrderInput[]
+    deleteMany?: PaymentScalarWhereInput | PaymentScalarWhereInput[]
+  }
+
   export type DispatchUncheckedUpdateManyWithoutPurchaseOrderNestedInput = {
     create?: XOR<DispatchCreateWithoutPurchaseOrderInput, DispatchUncheckedCreateWithoutPurchaseOrderInput> | DispatchCreateWithoutPurchaseOrderInput[] | DispatchUncheckedCreateWithoutPurchaseOrderInput[]
     connectOrCreate?: DispatchCreateOrConnectWithoutPurchaseOrderInput | DispatchCreateOrConnectWithoutPurchaseOrderInput[]
@@ -64225,6 +64352,20 @@ export namespace Prisma {
     update?: DispatchUpdateWithWhereUniqueWithoutPurchaseOrderInput | DispatchUpdateWithWhereUniqueWithoutPurchaseOrderInput[]
     updateMany?: DispatchUpdateManyWithWhereWithoutPurchaseOrderInput | DispatchUpdateManyWithWhereWithoutPurchaseOrderInput[]
     deleteMany?: DispatchScalarWhereInput | DispatchScalarWhereInput[]
+  }
+
+  export type PaymentUncheckedUpdateManyWithoutDoPurchaseOrderNestedInput = {
+    create?: XOR<PaymentCreateWithoutDoPurchaseOrderInput, PaymentUncheckedCreateWithoutDoPurchaseOrderInput> | PaymentCreateWithoutDoPurchaseOrderInput[] | PaymentUncheckedCreateWithoutDoPurchaseOrderInput[]
+    connectOrCreate?: PaymentCreateOrConnectWithoutDoPurchaseOrderInput | PaymentCreateOrConnectWithoutDoPurchaseOrderInput[]
+    upsert?: PaymentUpsertWithWhereUniqueWithoutDoPurchaseOrderInput | PaymentUpsertWithWhereUniqueWithoutDoPurchaseOrderInput[]
+    createMany?: PaymentCreateManyDoPurchaseOrderInputEnvelope
+    set?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+    disconnect?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+    delete?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+    connect?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+    update?: PaymentUpdateWithWhereUniqueWithoutDoPurchaseOrderInput | PaymentUpdateWithWhereUniqueWithoutDoPurchaseOrderInput[]
+    updateMany?: PaymentUpdateManyWithWhereWithoutDoPurchaseOrderInput | PaymentUpdateManyWithWhereWithoutDoPurchaseOrderInput[]
+    deleteMany?: PaymentScalarWhereInput | PaymentScalarWhereInput[]
   }
 
   export type OrderCreateNestedOneWithoutDispatchesInput = {
@@ -64437,6 +64578,12 @@ export namespace Prisma {
     connect?: VesselWhereUniqueInput
   }
 
+  export type PurchaseOrderCreateNestedOneWithoutDoPaymentsInput = {
+    create?: XOR<PurchaseOrderCreateWithoutDoPaymentsInput, PurchaseOrderUncheckedCreateWithoutDoPaymentsInput>
+    connectOrCreate?: PurchaseOrderCreateOrConnectWithoutDoPaymentsInput
+    connect?: PurchaseOrderWhereUniqueInput
+  }
+
   export type EnumPaymentDirectionFieldUpdateOperationsInput = {
     set?: $Enums.PaymentDirection
   }
@@ -64503,6 +64650,16 @@ export namespace Prisma {
     delete?: VesselWhereInput | boolean
     connect?: VesselWhereUniqueInput
     update?: XOR<XOR<VesselUpdateToOneWithWhereWithoutDoPaymentsInput, VesselUpdateWithoutDoPaymentsInput>, VesselUncheckedUpdateWithoutDoPaymentsInput>
+  }
+
+  export type PurchaseOrderUpdateOneWithoutDoPaymentsNestedInput = {
+    create?: XOR<PurchaseOrderCreateWithoutDoPaymentsInput, PurchaseOrderUncheckedCreateWithoutDoPaymentsInput>
+    connectOrCreate?: PurchaseOrderCreateOrConnectWithoutDoPaymentsInput
+    upsert?: PurchaseOrderUpsertWithoutDoPaymentsInput
+    disconnect?: PurchaseOrderWhereInput | boolean
+    delete?: PurchaseOrderWhereInput | boolean
+    connect?: PurchaseOrderWhereUniqueInput
+    update?: XOR<XOR<PurchaseOrderUpdateToOneWithWhereWithoutDoPaymentsInput, PurchaseOrderUpdateWithoutDoPaymentsInput>, PurchaseOrderUncheckedUpdateWithoutDoPaymentsInput>
   }
 
   export type CustomerCreateNestedOneWithoutDiscountsInput = {
@@ -66339,6 +66496,7 @@ export namespace Prisma {
     investmentCompany?: InvestmentCompanyCreateNestedOneWithoutPaymentsInput
     bankAccount?: BankAccountCreateNestedOneWithoutPaymentsInput
     doVessel?: VesselCreateNestedOneWithoutDoPaymentsInput
+    doPurchaseOrder?: PurchaseOrderCreateNestedOneWithoutDoPaymentsInput
   }
 
   export type PaymentUncheckedCreateWithoutCreatedByStaffInput = {
@@ -66351,6 +66509,7 @@ export namespace Prisma {
     direction: $Enums.PaymentDirection
     amount: Decimal | DecimalJsLike | number | string
     doVesselId?: string | null
+    doPurchaseOrderId?: string | null
     doStatus?: $Enums.DoStatus
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -66937,6 +67096,7 @@ export namespace Prisma {
     direction?: EnumPaymentDirectionFilter<"Payment"> | $Enums.PaymentDirection
     amount?: DecimalFilter<"Payment"> | Decimal | DecimalJsLike | number | string
     doVesselId?: StringNullableFilter<"Payment"> | string | null
+    doPurchaseOrderId?: StringNullableFilter<"Payment"> | string | null
     doStatus?: EnumDoStatusFilter<"Payment"> | $Enums.DoStatus
     createdAt?: DateTimeFilter<"Payment"> | Date | string
     updatedAt?: DateTimeFilter<"Payment"> | Date | string
@@ -67397,6 +67557,7 @@ export namespace Prisma {
     bankAccount?: BankAccountCreateNestedOneWithoutPaymentsInput
     createdByStaff?: StaffCreateNestedOneWithoutCreatedPaymentsInput
     doVessel?: VesselCreateNestedOneWithoutDoPaymentsInput
+    doPurchaseOrder?: PurchaseOrderCreateNestedOneWithoutDoPaymentsInput
   }
 
   export type PaymentUncheckedCreateWithoutTransporterInput = {
@@ -67409,6 +67570,7 @@ export namespace Prisma {
     direction: $Enums.PaymentDirection
     amount: Decimal | DecimalJsLike | number | string
     doVesselId?: string | null
+    doPurchaseOrderId?: string | null
     doStatus?: $Enums.DoStatus
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -68315,6 +68477,7 @@ export namespace Prisma {
     importer: CustomerCreateNestedOneWithoutPurchaseOrdersInput
     vessel: VesselCreateNestedOneWithoutPurchaseOrdersInput
     dispatches?: DispatchCreateNestedManyWithoutPurchaseOrderInput
+    doPayments?: PaymentCreateNestedManyWithoutDoPurchaseOrderInput
   }
 
   export type PurchaseOrderUncheckedCreateWithoutQualityClassInput = {
@@ -68337,6 +68500,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     dispatches?: DispatchUncheckedCreateNestedManyWithoutPurchaseOrderInput
+    doPayments?: PaymentUncheckedCreateNestedManyWithoutDoPurchaseOrderInput
   }
 
   export type PurchaseOrderCreateOrConnectWithoutQualityClassInput = {
@@ -68611,6 +68775,7 @@ export namespace Prisma {
     vessel: VesselCreateNestedOneWithoutPurchaseOrdersInput
     qualityClass?: QualityClassCreateNestedOneWithoutPurchaseOrdersInput
     dispatches?: DispatchCreateNestedManyWithoutPurchaseOrderInput
+    doPayments?: PaymentCreateNestedManyWithoutDoPurchaseOrderInput
   }
 
   export type PurchaseOrderUncheckedCreateWithoutImporterInput = {
@@ -68633,6 +68798,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     dispatches?: DispatchUncheckedCreateNestedManyWithoutPurchaseOrderInput
+    doPayments?: PaymentUncheckedCreateNestedManyWithoutDoPurchaseOrderInput
   }
 
   export type PurchaseOrderCreateOrConnectWithoutImporterInput = {
@@ -68736,6 +68902,7 @@ export namespace Prisma {
     bankAccount?: BankAccountCreateNestedOneWithoutPaymentsInput
     createdByStaff?: StaffCreateNestedOneWithoutCreatedPaymentsInput
     doVessel?: VesselCreateNestedOneWithoutDoPaymentsInput
+    doPurchaseOrder?: PurchaseOrderCreateNestedOneWithoutDoPaymentsInput
   }
 
   export type PaymentUncheckedCreateWithoutCustomerInput = {
@@ -68748,6 +68915,7 @@ export namespace Prisma {
     direction: $Enums.PaymentDirection
     amount: Decimal | DecimalJsLike | number | string
     doVesselId?: string | null
+    doPurchaseOrderId?: string | null
     doStatus?: $Enums.DoStatus
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -69406,6 +69574,7 @@ export namespace Prisma {
     importer: CustomerCreateNestedOneWithoutPurchaseOrdersInput
     qualityClass?: QualityClassCreateNestedOneWithoutPurchaseOrdersInput
     dispatches?: DispatchCreateNestedManyWithoutPurchaseOrderInput
+    doPayments?: PaymentCreateNestedManyWithoutDoPurchaseOrderInput
   }
 
   export type PurchaseOrderUncheckedCreateWithoutVesselInput = {
@@ -69428,6 +69597,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     dispatches?: DispatchUncheckedCreateNestedManyWithoutPurchaseOrderInput
+    doPayments?: PaymentUncheckedCreateNestedManyWithoutDoPurchaseOrderInput
   }
 
   export type PurchaseOrderCreateOrConnectWithoutVesselInput = {
@@ -69531,6 +69701,7 @@ export namespace Prisma {
     investmentCompany?: InvestmentCompanyCreateNestedOneWithoutPaymentsInput
     bankAccount?: BankAccountCreateNestedOneWithoutPaymentsInput
     createdByStaff?: StaffCreateNestedOneWithoutCreatedPaymentsInput
+    doPurchaseOrder?: PurchaseOrderCreateNestedOneWithoutDoPaymentsInput
   }
 
   export type PaymentUncheckedCreateWithoutDoVesselInput = {
@@ -69543,6 +69714,7 @@ export namespace Prisma {
     createdByStaffId?: string | null
     direction: $Enums.PaymentDirection
     amount: Decimal | DecimalJsLike | number | string
+    doPurchaseOrderId?: string | null
     doStatus?: $Enums.DoStatus
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -70465,6 +70637,48 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type PaymentCreateWithoutDoPurchaseOrderInput = {
+    id?: string
+    date: Date | string
+    direction: $Enums.PaymentDirection
+    amount: Decimal | DecimalJsLike | number | string
+    doStatus?: $Enums.DoStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    customer?: CustomerCreateNestedOneWithoutPaymentsInput
+    transporter?: TransporterCreateNestedOneWithoutPaymentsInput
+    investmentCompany?: InvestmentCompanyCreateNestedOneWithoutPaymentsInput
+    bankAccount?: BankAccountCreateNestedOneWithoutPaymentsInput
+    createdByStaff?: StaffCreateNestedOneWithoutCreatedPaymentsInput
+    doVessel?: VesselCreateNestedOneWithoutDoPaymentsInput
+  }
+
+  export type PaymentUncheckedCreateWithoutDoPurchaseOrderInput = {
+    id?: string
+    date: Date | string
+    customerId?: string | null
+    transporterId?: string | null
+    investmentCompanyId?: string | null
+    bankAccountId?: string | null
+    createdByStaffId?: string | null
+    direction: $Enums.PaymentDirection
+    amount: Decimal | DecimalJsLike | number | string
+    doVesselId?: string | null
+    doStatus?: $Enums.DoStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PaymentCreateOrConnectWithoutDoPurchaseOrderInput = {
+    where: PaymentWhereUniqueInput
+    create: XOR<PaymentCreateWithoutDoPurchaseOrderInput, PaymentUncheckedCreateWithoutDoPurchaseOrderInput>
+  }
+
+  export type PaymentCreateManyDoPurchaseOrderInputEnvelope = {
+    data: PaymentCreateManyDoPurchaseOrderInput | PaymentCreateManyDoPurchaseOrderInput[]
+    skipDuplicates?: boolean
+  }
+
   export type CustomerUpsertWithoutPurchaseOrdersInput = {
     update: XOR<CustomerUpdateWithoutPurchaseOrdersInput, CustomerUncheckedUpdateWithoutPurchaseOrdersInput>
     create: XOR<CustomerCreateWithoutPurchaseOrdersInput, CustomerUncheckedCreateWithoutPurchaseOrdersInput>
@@ -70660,6 +70874,22 @@ export namespace Prisma {
     data: XOR<DispatchUpdateManyMutationInput, DispatchUncheckedUpdateManyWithoutPurchaseOrderInput>
   }
 
+  export type PaymentUpsertWithWhereUniqueWithoutDoPurchaseOrderInput = {
+    where: PaymentWhereUniqueInput
+    update: XOR<PaymentUpdateWithoutDoPurchaseOrderInput, PaymentUncheckedUpdateWithoutDoPurchaseOrderInput>
+    create: XOR<PaymentCreateWithoutDoPurchaseOrderInput, PaymentUncheckedCreateWithoutDoPurchaseOrderInput>
+  }
+
+  export type PaymentUpdateWithWhereUniqueWithoutDoPurchaseOrderInput = {
+    where: PaymentWhereUniqueInput
+    data: XOR<PaymentUpdateWithoutDoPurchaseOrderInput, PaymentUncheckedUpdateWithoutDoPurchaseOrderInput>
+  }
+
+  export type PaymentUpdateManyWithWhereWithoutDoPurchaseOrderInput = {
+    where: PaymentScalarWhereInput
+    data: XOR<PaymentUpdateManyMutationInput, PaymentUncheckedUpdateManyWithoutDoPurchaseOrderInput>
+  }
+
   export type OrderCreateWithoutDispatchesInput = {
     id?: string
     poNumber: string
@@ -70729,6 +70959,7 @@ export namespace Prisma {
     importer: CustomerCreateNestedOneWithoutPurchaseOrdersInput
     vessel: VesselCreateNestedOneWithoutPurchaseOrdersInput
     qualityClass?: QualityClassCreateNestedOneWithoutPurchaseOrdersInput
+    doPayments?: PaymentCreateNestedManyWithoutDoPurchaseOrderInput
   }
 
   export type PurchaseOrderUncheckedCreateWithoutDispatchesInput = {
@@ -70751,6 +70982,7 @@ export namespace Prisma {
     orderStatus?: $Enums.PurchaseOrderStatus
     createdAt?: Date | string
     updatedAt?: Date | string
+    doPayments?: PaymentUncheckedCreateNestedManyWithoutDoPurchaseOrderInput
   }
 
   export type PurchaseOrderCreateOrConnectWithoutDispatchesInput = {
@@ -71112,6 +71344,7 @@ export namespace Prisma {
     importer?: CustomerUpdateOneRequiredWithoutPurchaseOrdersNestedInput
     vessel?: VesselUpdateOneRequiredWithoutPurchaseOrdersNestedInput
     qualityClass?: QualityClassUpdateOneWithoutPurchaseOrdersNestedInput
+    doPayments?: PaymentUpdateManyWithoutDoPurchaseOrderNestedInput
   }
 
   export type PurchaseOrderUncheckedUpdateWithoutDispatchesInput = {
@@ -71134,6 +71367,7 @@ export namespace Prisma {
     orderStatus?: EnumPurchaseOrderStatusFieldUpdateOperationsInput | $Enums.PurchaseOrderStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    doPayments?: PaymentUncheckedUpdateManyWithoutDoPurchaseOrderNestedInput
   }
 
   export type VesselUpsertWithoutDispatchesInput = {
@@ -72002,6 +72236,57 @@ export namespace Prisma {
     create: XOR<VesselCreateWithoutDoPaymentsInput, VesselUncheckedCreateWithoutDoPaymentsInput>
   }
 
+  export type PurchaseOrderCreateWithoutDoPaymentsInput = {
+    id?: string
+    poNumber: string
+    orderType?: $Enums.OrderType
+    orderDate?: Date | string | null
+    rate?: Decimal | DecimalJsLike | number | string | null
+    finalRate?: Decimal | DecimalJsLike | number | string | null
+    doCalculationAsPer?: $Enums.DoCalculationAsPer | null
+    handlingCharge?: Decimal | DecimalJsLike | number | string | null
+    doRate?: Decimal | DecimalJsLike | number | string | null
+    blockAmount?: Decimal | DecimalJsLike | number | string | null
+    quantity?: Decimal | DecimalJsLike | number | string | null
+    dispatchedOrder?: Decimal | DecimalJsLike | number | string
+    closingQuantity?: Decimal | DecimalJsLike | number | string | null
+    orderStatus?: $Enums.PurchaseOrderStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    importer: CustomerCreateNestedOneWithoutPurchaseOrdersInput
+    vessel: VesselCreateNestedOneWithoutPurchaseOrdersInput
+    qualityClass?: QualityClassCreateNestedOneWithoutPurchaseOrdersInput
+    dispatches?: DispatchCreateNestedManyWithoutPurchaseOrderInput
+  }
+
+  export type PurchaseOrderUncheckedCreateWithoutDoPaymentsInput = {
+    id?: string
+    poNumber: string
+    orderType?: $Enums.OrderType
+    importerId: string
+    vesselId: string
+    orderDate?: Date | string | null
+    qualityClassId?: string | null
+    rate?: Decimal | DecimalJsLike | number | string | null
+    finalRate?: Decimal | DecimalJsLike | number | string | null
+    doCalculationAsPer?: $Enums.DoCalculationAsPer | null
+    handlingCharge?: Decimal | DecimalJsLike | number | string | null
+    doRate?: Decimal | DecimalJsLike | number | string | null
+    blockAmount?: Decimal | DecimalJsLike | number | string | null
+    quantity?: Decimal | DecimalJsLike | number | string | null
+    dispatchedOrder?: Decimal | DecimalJsLike | number | string
+    closingQuantity?: Decimal | DecimalJsLike | number | string | null
+    orderStatus?: $Enums.PurchaseOrderStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    dispatches?: DispatchUncheckedCreateNestedManyWithoutPurchaseOrderInput
+  }
+
+  export type PurchaseOrderCreateOrConnectWithoutDoPaymentsInput = {
+    where: PurchaseOrderWhereUniqueInput
+    create: XOR<PurchaseOrderCreateWithoutDoPaymentsInput, PurchaseOrderUncheckedCreateWithoutDoPaymentsInput>
+  }
+
   export type CustomerUpsertWithoutPaymentsInput = {
     update: XOR<CustomerUpdateWithoutPaymentsInput, CustomerUncheckedUpdateWithoutPaymentsInput>
     create: XOR<CustomerCreateWithoutPaymentsInput, CustomerUncheckedCreateWithoutPaymentsInput>
@@ -72338,6 +72623,63 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     purchaseOrders?: PurchaseOrderUncheckedUpdateManyWithoutVesselNestedInput
     dispatches?: DispatchUncheckedUpdateManyWithoutVesselNestedInput
+  }
+
+  export type PurchaseOrderUpsertWithoutDoPaymentsInput = {
+    update: XOR<PurchaseOrderUpdateWithoutDoPaymentsInput, PurchaseOrderUncheckedUpdateWithoutDoPaymentsInput>
+    create: XOR<PurchaseOrderCreateWithoutDoPaymentsInput, PurchaseOrderUncheckedCreateWithoutDoPaymentsInput>
+    where?: PurchaseOrderWhereInput
+  }
+
+  export type PurchaseOrderUpdateToOneWithWhereWithoutDoPaymentsInput = {
+    where?: PurchaseOrderWhereInput
+    data: XOR<PurchaseOrderUpdateWithoutDoPaymentsInput, PurchaseOrderUncheckedUpdateWithoutDoPaymentsInput>
+  }
+
+  export type PurchaseOrderUpdateWithoutDoPaymentsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    poNumber?: StringFieldUpdateOperationsInput | string
+    orderType?: EnumOrderTypeFieldUpdateOperationsInput | $Enums.OrderType
+    orderDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    rate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    finalRate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    doCalculationAsPer?: NullableEnumDoCalculationAsPerFieldUpdateOperationsInput | $Enums.DoCalculationAsPer | null
+    handlingCharge?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    doRate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    blockAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    quantity?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    dispatchedOrder?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    closingQuantity?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    orderStatus?: EnumPurchaseOrderStatusFieldUpdateOperationsInput | $Enums.PurchaseOrderStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    importer?: CustomerUpdateOneRequiredWithoutPurchaseOrdersNestedInput
+    vessel?: VesselUpdateOneRequiredWithoutPurchaseOrdersNestedInput
+    qualityClass?: QualityClassUpdateOneWithoutPurchaseOrdersNestedInput
+    dispatches?: DispatchUpdateManyWithoutPurchaseOrderNestedInput
+  }
+
+  export type PurchaseOrderUncheckedUpdateWithoutDoPaymentsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    poNumber?: StringFieldUpdateOperationsInput | string
+    orderType?: EnumOrderTypeFieldUpdateOperationsInput | $Enums.OrderType
+    importerId?: StringFieldUpdateOperationsInput | string
+    vesselId?: StringFieldUpdateOperationsInput | string
+    orderDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    qualityClassId?: NullableStringFieldUpdateOperationsInput | string | null
+    rate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    finalRate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    doCalculationAsPer?: NullableEnumDoCalculationAsPerFieldUpdateOperationsInput | $Enums.DoCalculationAsPer | null
+    handlingCharge?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    doRate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    blockAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    quantity?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    dispatchedOrder?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    closingQuantity?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    orderStatus?: EnumPurchaseOrderStatusFieldUpdateOperationsInput | $Enums.PurchaseOrderStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    dispatches?: DispatchUncheckedUpdateManyWithoutPurchaseOrderNestedInput
   }
 
   export type CustomerCreateWithoutDiscountsInput = {
@@ -73722,6 +74064,7 @@ export namespace Prisma {
     bankAccount?: BankAccountCreateNestedOneWithoutPaymentsInput
     createdByStaff?: StaffCreateNestedOneWithoutCreatedPaymentsInput
     doVessel?: VesselCreateNestedOneWithoutDoPaymentsInput
+    doPurchaseOrder?: PurchaseOrderCreateNestedOneWithoutDoPaymentsInput
   }
 
   export type PaymentUncheckedCreateWithoutInvestmentCompanyInput = {
@@ -73734,6 +74077,7 @@ export namespace Prisma {
     direction: $Enums.PaymentDirection
     amount: Decimal | DecimalJsLike | number | string
     doVesselId?: string | null
+    doPurchaseOrderId?: string | null
     doStatus?: $Enums.DoStatus
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -74236,6 +74580,7 @@ export namespace Prisma {
     investmentCompany?: InvestmentCompanyCreateNestedOneWithoutPaymentsInput
     createdByStaff?: StaffCreateNestedOneWithoutCreatedPaymentsInput
     doVessel?: VesselCreateNestedOneWithoutDoPaymentsInput
+    doPurchaseOrder?: PurchaseOrderCreateNestedOneWithoutDoPaymentsInput
   }
 
   export type PaymentUncheckedCreateWithoutBankAccountInput = {
@@ -74248,6 +74593,7 @@ export namespace Prisma {
     direction: $Enums.PaymentDirection
     amount: Decimal | DecimalJsLike | number | string
     doVesselId?: string | null
+    doPurchaseOrderId?: string | null
     doStatus?: $Enums.DoStatus
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -75931,6 +76277,7 @@ export namespace Prisma {
     direction: $Enums.PaymentDirection
     amount: Decimal | DecimalJsLike | number | string
     doVesselId?: string | null
+    doPurchaseOrderId?: string | null
     doStatus?: $Enums.DoStatus
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -76352,6 +76699,7 @@ export namespace Prisma {
     investmentCompany?: InvestmentCompanyUpdateOneWithoutPaymentsNestedInput
     bankAccount?: BankAccountUpdateOneWithoutPaymentsNestedInput
     doVessel?: VesselUpdateOneWithoutDoPaymentsNestedInput
+    doPurchaseOrder?: PurchaseOrderUpdateOneWithoutDoPaymentsNestedInput
   }
 
   export type PaymentUncheckedUpdateWithoutCreatedByStaffInput = {
@@ -76364,6 +76712,7 @@ export namespace Prisma {
     direction?: EnumPaymentDirectionFieldUpdateOperationsInput | $Enums.PaymentDirection
     amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     doVesselId?: NullableStringFieldUpdateOperationsInput | string | null
+    doPurchaseOrderId?: NullableStringFieldUpdateOperationsInput | string | null
     doStatus?: EnumDoStatusFieldUpdateOperationsInput | $Enums.DoStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -76379,6 +76728,7 @@ export namespace Prisma {
     direction?: EnumPaymentDirectionFieldUpdateOperationsInput | $Enums.PaymentDirection
     amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     doVesselId?: NullableStringFieldUpdateOperationsInput | string | null
+    doPurchaseOrderId?: NullableStringFieldUpdateOperationsInput | string | null
     doStatus?: EnumDoStatusFieldUpdateOperationsInput | $Enums.DoStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -76861,6 +77211,7 @@ export namespace Prisma {
     direction: $Enums.PaymentDirection
     amount: Decimal | DecimalJsLike | number | string
     doVesselId?: string | null
+    doPurchaseOrderId?: string | null
     doStatus?: $Enums.DoStatus
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -76994,6 +77345,7 @@ export namespace Prisma {
     bankAccount?: BankAccountUpdateOneWithoutPaymentsNestedInput
     createdByStaff?: StaffUpdateOneWithoutCreatedPaymentsNestedInput
     doVessel?: VesselUpdateOneWithoutDoPaymentsNestedInput
+    doPurchaseOrder?: PurchaseOrderUpdateOneWithoutDoPaymentsNestedInput
   }
 
   export type PaymentUncheckedUpdateWithoutTransporterInput = {
@@ -77006,6 +77358,7 @@ export namespace Prisma {
     direction?: EnumPaymentDirectionFieldUpdateOperationsInput | $Enums.PaymentDirection
     amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     doVesselId?: NullableStringFieldUpdateOperationsInput | string | null
+    doPurchaseOrderId?: NullableStringFieldUpdateOperationsInput | string | null
     doStatus?: EnumDoStatusFieldUpdateOperationsInput | $Enums.DoStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -77021,6 +77374,7 @@ export namespace Prisma {
     direction?: EnumPaymentDirectionFieldUpdateOperationsInput | $Enums.PaymentDirection
     amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     doVesselId?: NullableStringFieldUpdateOperationsInput | string | null
+    doPurchaseOrderId?: NullableStringFieldUpdateOperationsInput | string | null
     doStatus?: EnumDoStatusFieldUpdateOperationsInput | $Enums.DoStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -77665,6 +78019,7 @@ export namespace Prisma {
     importer?: CustomerUpdateOneRequiredWithoutPurchaseOrdersNestedInput
     vessel?: VesselUpdateOneRequiredWithoutPurchaseOrdersNestedInput
     dispatches?: DispatchUpdateManyWithoutPurchaseOrderNestedInput
+    doPayments?: PaymentUpdateManyWithoutDoPurchaseOrderNestedInput
   }
 
   export type PurchaseOrderUncheckedUpdateWithoutQualityClassInput = {
@@ -77687,6 +78042,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     dispatches?: DispatchUncheckedUpdateManyWithoutPurchaseOrderNestedInput
+    doPayments?: PaymentUncheckedUpdateManyWithoutDoPurchaseOrderNestedInput
   }
 
   export type PurchaseOrderUncheckedUpdateManyWithoutQualityClassInput = {
@@ -77795,6 +78151,7 @@ export namespace Prisma {
     direction: $Enums.PaymentDirection
     amount: Decimal | DecimalJsLike | number | string
     doVesselId?: string | null
+    doPurchaseOrderId?: string | null
     doStatus?: $Enums.DoStatus
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -77913,6 +78270,7 @@ export namespace Prisma {
     vessel?: VesselUpdateOneRequiredWithoutPurchaseOrdersNestedInput
     qualityClass?: QualityClassUpdateOneWithoutPurchaseOrdersNestedInput
     dispatches?: DispatchUpdateManyWithoutPurchaseOrderNestedInput
+    doPayments?: PaymentUpdateManyWithoutDoPurchaseOrderNestedInput
   }
 
   export type PurchaseOrderUncheckedUpdateWithoutImporterInput = {
@@ -77935,6 +78293,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     dispatches?: DispatchUncheckedUpdateManyWithoutPurchaseOrderNestedInput
+    doPayments?: PaymentUncheckedUpdateManyWithoutDoPurchaseOrderNestedInput
   }
 
   export type PurchaseOrderUncheckedUpdateManyWithoutImporterInput = {
@@ -78072,6 +78431,7 @@ export namespace Prisma {
     bankAccount?: BankAccountUpdateOneWithoutPaymentsNestedInput
     createdByStaff?: StaffUpdateOneWithoutCreatedPaymentsNestedInput
     doVessel?: VesselUpdateOneWithoutDoPaymentsNestedInput
+    doPurchaseOrder?: PurchaseOrderUpdateOneWithoutDoPaymentsNestedInput
   }
 
   export type PaymentUncheckedUpdateWithoutCustomerInput = {
@@ -78084,6 +78444,7 @@ export namespace Prisma {
     direction?: EnumPaymentDirectionFieldUpdateOperationsInput | $Enums.PaymentDirection
     amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     doVesselId?: NullableStringFieldUpdateOperationsInput | string | null
+    doPurchaseOrderId?: NullableStringFieldUpdateOperationsInput | string | null
     doStatus?: EnumDoStatusFieldUpdateOperationsInput | $Enums.DoStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -78099,6 +78460,7 @@ export namespace Prisma {
     direction?: EnumPaymentDirectionFieldUpdateOperationsInput | $Enums.PaymentDirection
     amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     doVesselId?: NullableStringFieldUpdateOperationsInput | string | null
+    doPurchaseOrderId?: NullableStringFieldUpdateOperationsInput | string | null
     doStatus?: EnumDoStatusFieldUpdateOperationsInput | $Enums.DoStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -78336,6 +78698,7 @@ export namespace Prisma {
     createdByStaffId?: string | null
     direction: $Enums.PaymentDirection
     amount: Decimal | DecimalJsLike | number | string
+    doPurchaseOrderId?: string | null
     doStatus?: $Enums.DoStatus
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -78361,6 +78724,7 @@ export namespace Prisma {
     importer?: CustomerUpdateOneRequiredWithoutPurchaseOrdersNestedInput
     qualityClass?: QualityClassUpdateOneWithoutPurchaseOrdersNestedInput
     dispatches?: DispatchUpdateManyWithoutPurchaseOrderNestedInput
+    doPayments?: PaymentUpdateManyWithoutDoPurchaseOrderNestedInput
   }
 
   export type PurchaseOrderUncheckedUpdateWithoutVesselInput = {
@@ -78383,6 +78747,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     dispatches?: DispatchUncheckedUpdateManyWithoutPurchaseOrderNestedInput
+    doPayments?: PaymentUncheckedUpdateManyWithoutDoPurchaseOrderNestedInput
   }
 
   export type PurchaseOrderUncheckedUpdateManyWithoutVesselInput = {
@@ -78520,6 +78885,7 @@ export namespace Prisma {
     investmentCompany?: InvestmentCompanyUpdateOneWithoutPaymentsNestedInput
     bankAccount?: BankAccountUpdateOneWithoutPaymentsNestedInput
     createdByStaff?: StaffUpdateOneWithoutCreatedPaymentsNestedInput
+    doPurchaseOrder?: PurchaseOrderUpdateOneWithoutDoPaymentsNestedInput
   }
 
   export type PaymentUncheckedUpdateWithoutDoVesselInput = {
@@ -78532,6 +78898,7 @@ export namespace Prisma {
     createdByStaffId?: NullableStringFieldUpdateOperationsInput | string | null
     direction?: EnumPaymentDirectionFieldUpdateOperationsInput | $Enums.PaymentDirection
     amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    doPurchaseOrderId?: NullableStringFieldUpdateOperationsInput | string | null
     doStatus?: EnumDoStatusFieldUpdateOperationsInput | $Enums.DoStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -78547,6 +78914,7 @@ export namespace Prisma {
     createdByStaffId?: NullableStringFieldUpdateOperationsInput | string | null
     direction?: EnumPaymentDirectionFieldUpdateOperationsInput | $Enums.PaymentDirection
     amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    doPurchaseOrderId?: NullableStringFieldUpdateOperationsInput | string | null
     doStatus?: EnumDoStatusFieldUpdateOperationsInput | $Enums.DoStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -78719,6 +79087,22 @@ export namespace Prisma {
     updatedAt?: Date | string
   }
 
+  export type PaymentCreateManyDoPurchaseOrderInput = {
+    id?: string
+    date: Date | string
+    customerId?: string | null
+    transporterId?: string | null
+    investmentCompanyId?: string | null
+    bankAccountId?: string | null
+    createdByStaffId?: string | null
+    direction: $Enums.PaymentDirection
+    amount: Decimal | DecimalJsLike | number | string
+    doVesselId?: string | null
+    doStatus?: $Enums.DoStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
   export type DispatchUpdateWithoutPurchaseOrderInput = {
     id?: StringFieldUpdateOperationsInput | string
     dispatchNumber?: NullableStringFieldUpdateOperationsInput | string | null
@@ -78816,6 +79200,54 @@ export namespace Prisma {
     transportChecklistCompletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     reconciliationCompletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdByStaffId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PaymentUpdateWithoutDoPurchaseOrderInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    direction?: EnumPaymentDirectionFieldUpdateOperationsInput | $Enums.PaymentDirection
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    doStatus?: EnumDoStatusFieldUpdateOperationsInput | $Enums.DoStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    customer?: CustomerUpdateOneWithoutPaymentsNestedInput
+    transporter?: TransporterUpdateOneWithoutPaymentsNestedInput
+    investmentCompany?: InvestmentCompanyUpdateOneWithoutPaymentsNestedInput
+    bankAccount?: BankAccountUpdateOneWithoutPaymentsNestedInput
+    createdByStaff?: StaffUpdateOneWithoutCreatedPaymentsNestedInput
+    doVessel?: VesselUpdateOneWithoutDoPaymentsNestedInput
+  }
+
+  export type PaymentUncheckedUpdateWithoutDoPurchaseOrderInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    customerId?: NullableStringFieldUpdateOperationsInput | string | null
+    transporterId?: NullableStringFieldUpdateOperationsInput | string | null
+    investmentCompanyId?: NullableStringFieldUpdateOperationsInput | string | null
+    bankAccountId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByStaffId?: NullableStringFieldUpdateOperationsInput | string | null
+    direction?: EnumPaymentDirectionFieldUpdateOperationsInput | $Enums.PaymentDirection
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    doVesselId?: NullableStringFieldUpdateOperationsInput | string | null
+    doStatus?: EnumDoStatusFieldUpdateOperationsInput | $Enums.DoStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PaymentUncheckedUpdateManyWithoutDoPurchaseOrderInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    customerId?: NullableStringFieldUpdateOperationsInput | string | null
+    transporterId?: NullableStringFieldUpdateOperationsInput | string | null
+    investmentCompanyId?: NullableStringFieldUpdateOperationsInput | string | null
+    bankAccountId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByStaffId?: NullableStringFieldUpdateOperationsInput | string | null
+    direction?: EnumPaymentDirectionFieldUpdateOperationsInput | $Enums.PaymentDirection
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    doVesselId?: NullableStringFieldUpdateOperationsInput | string | null
+    doStatus?: EnumDoStatusFieldUpdateOperationsInput | $Enums.DoStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -78919,6 +79351,7 @@ export namespace Prisma {
     direction: $Enums.PaymentDirection
     amount: Decimal | DecimalJsLike | number | string
     doVesselId?: string | null
+    doPurchaseOrderId?: string | null
     doStatus?: $Enums.DoStatus
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -78987,6 +79420,7 @@ export namespace Prisma {
     bankAccount?: BankAccountUpdateOneWithoutPaymentsNestedInput
     createdByStaff?: StaffUpdateOneWithoutCreatedPaymentsNestedInput
     doVessel?: VesselUpdateOneWithoutDoPaymentsNestedInput
+    doPurchaseOrder?: PurchaseOrderUpdateOneWithoutDoPaymentsNestedInput
   }
 
   export type PaymentUncheckedUpdateWithoutInvestmentCompanyInput = {
@@ -78999,6 +79433,7 @@ export namespace Prisma {
     direction?: EnumPaymentDirectionFieldUpdateOperationsInput | $Enums.PaymentDirection
     amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     doVesselId?: NullableStringFieldUpdateOperationsInput | string | null
+    doPurchaseOrderId?: NullableStringFieldUpdateOperationsInput | string | null
     doStatus?: EnumDoStatusFieldUpdateOperationsInput | $Enums.DoStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -79014,6 +79449,7 @@ export namespace Prisma {
     direction?: EnumPaymentDirectionFieldUpdateOperationsInput | $Enums.PaymentDirection
     amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     doVesselId?: NullableStringFieldUpdateOperationsInput | string | null
+    doPurchaseOrderId?: NullableStringFieldUpdateOperationsInput | string | null
     doStatus?: EnumDoStatusFieldUpdateOperationsInput | $Enums.DoStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -79184,6 +79620,7 @@ export namespace Prisma {
     direction: $Enums.PaymentDirection
     amount: Decimal | DecimalJsLike | number | string
     doVesselId?: string | null
+    doPurchaseOrderId?: string | null
     doStatus?: $Enums.DoStatus
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -79268,6 +79705,7 @@ export namespace Prisma {
     investmentCompany?: InvestmentCompanyUpdateOneWithoutPaymentsNestedInput
     createdByStaff?: StaffUpdateOneWithoutCreatedPaymentsNestedInput
     doVessel?: VesselUpdateOneWithoutDoPaymentsNestedInput
+    doPurchaseOrder?: PurchaseOrderUpdateOneWithoutDoPaymentsNestedInput
   }
 
   export type PaymentUncheckedUpdateWithoutBankAccountInput = {
@@ -79280,6 +79718,7 @@ export namespace Prisma {
     direction?: EnumPaymentDirectionFieldUpdateOperationsInput | $Enums.PaymentDirection
     amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     doVesselId?: NullableStringFieldUpdateOperationsInput | string | null
+    doPurchaseOrderId?: NullableStringFieldUpdateOperationsInput | string | null
     doStatus?: EnumDoStatusFieldUpdateOperationsInput | $Enums.DoStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -79295,6 +79734,7 @@ export namespace Prisma {
     direction?: EnumPaymentDirectionFieldUpdateOperationsInput | $Enums.PaymentDirection
     amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     doVesselId?: NullableStringFieldUpdateOperationsInput | string | null
+    doPurchaseOrderId?: NullableStringFieldUpdateOperationsInput | string | null
     doStatus?: EnumDoStatusFieldUpdateOperationsInput | $Enums.DoStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string

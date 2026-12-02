@@ -1,7 +1,7 @@
 "use server";
 
 import { PaymentDirection } from "@/generated/prisma";
-import { requirePage } from "@/lib/auth/access";
+import { requirePage, requireSignedIn } from "@/lib/auth/access";
 import {
   displayOrderBalance,
   displayOrderQuantity,
@@ -33,7 +33,7 @@ export type DoInHandPurchaseOrderRow = {
   balance: string;
   /** PO quantity × final rate. */
   totalAmount: string;
-  /** Sum of Fund Paid (SENT) for this vendor + vessel. */
+  /** Sum of Fund Paid (SENT) adjusted to this purchase order. */
   fundPaid: string;
   /** Block amount stored on the purchase order. */
   blockAmount: string;
@@ -45,9 +45,17 @@ export type DoInHandPurchaseOrderRow = {
   deliveryOrder: string;
 };
 
-export type DoInHandVesselOption = {
+/** One running purchase order, shown in the vendor-fund dropdown. */
+export type DoInHandPurchaseOrderOption = {
   id: string;
-  name: string;
+  vesselId: string;
+  vesselName: string;
+  vendorId: string;
+  vendorName: string;
+  date: string;
+  dateIso: string;
+  /** Vessel : PO date : vendor. PO number is added only when that line would repeat. */
+  label: string;
 };
 
 export type DoInHandFundRow = {
@@ -60,10 +68,14 @@ export type DoInHandFundRow = {
   amount: string;
   direction: "RECEIVED" | "SENT";
   directionLabel: string;
+  doPurchaseOrderId: string | null;
+  doPurchaseOrderLabel: string | null;
   doVesselId: string | null;
   doVesselName: string | null;
   doStatus: "PENDING" | "COMPLETED";
-  vessels: DoInHandVesselOption[];
+  /** True when this fund is not yet adjusted to one purchase order. */
+  needsPurchaseOrder: boolean;
+  purchaseOrders: DoInHandPurchaseOrderOption[];
 };
 
 async function openBalancePurchaseOrders() {
@@ -106,35 +118,110 @@ function computeDeliveryOrderMt(
   return fundPaid.minus(block).div(doRate).minus(dispatched);
 }
 
+type OpenPurchaseOrder = Awaited<
+  ReturnType<typeof openBalancePurchaseOrders>
+>[number];
+
+type FundAllocationPayment = {
+  customerId: string | null;
+  doVesselId: string | null;
+  doPurchaseOrderId: string | null;
+};
+
+function purchaseOrderChoices(openOrders: OpenPurchaseOrder[]) {
+  return { byId: new Set(openOrders.map((row) => row.id)) };
+}
+
 /**
- * Fund Paid total per vendor + assigned DO vessel (SENT payments only).
+ * Every purchase order for these vendors, including completed ones, grouped
+ * by vendor + vessel. Used so an old vessel assignment is kept only when that
+ * pair has a single order in total.
  */
-async function fundPaidByVendorVessel(
+async function purchaseOrderIdsByVendorVessel(
   vendorIds: string[],
+): Promise<Map<string, string[]>> {
+  const map = new Map<string, string[]>();
+  if (vendorIds.length === 0) return map;
+  const rows = await prisma.purchaseOrder.findMany({
+    where: { importerId: { in: vendorIds } },
+    select: { id: true, importerId: true, vesselId: true },
+  });
+  for (const row of rows) {
+    const key = vendorVesselKey(row.importerId, row.vesselId);
+    const list = map.get(key) ?? [];
+    list.push(row.id);
+    map.set(key, list);
+  }
+  return map;
+}
+
+/**
+ * Open purchase order this fund belongs to.
+ * An explicit purchase order wins. A vessel-only assignment is used only when
+ * that vendor has exactly one purchase order ever on that vessel, and it is
+ * still open. Several orders on one vessel are left for the user to choose,
+ * so older money is not moved onto a newer date.
+ */
+function resolveOpenPurchaseOrderId(
+  payment: FundAllocationPayment,
+  choices: ReturnType<typeof purchaseOrderChoices>,
+  historyByVendorVessel: Map<string, string[]>,
+): string | null {
+  if (payment.doPurchaseOrderId) {
+    return choices.byId.has(payment.doPurchaseOrderId)
+      ? payment.doPurchaseOrderId
+      : null;
+  }
+  if (!payment.customerId || !payment.doVesselId) return null;
+  const history =
+    historyByVendorVessel.get(
+      vendorVesselKey(payment.customerId, payment.doVesselId),
+    ) ?? [];
+  if (history.length !== 1) return null;
+  return choices.byId.has(history[0]) ? history[0] : null;
+}
+
+/**
+ * Fund Paid total per purchase order (SENT payments only).
+ */
+async function fundPaidByPurchaseOrder(
+  openOrders: OpenPurchaseOrder[],
 ): Promise<Map<string, ReturnType<typeof toDecimal>>> {
   const totals = new Map<string, ReturnType<typeof toDecimal>>();
-  if (vendorIds.length === 0) return totals;
+  if (openOrders.length === 0) return totals;
+
+  const choices = purchaseOrderChoices(openOrders);
+  const vendorIds = [...new Set(openOrders.map((row) => row.importerId))];
+  const historyByVendorVessel = await purchaseOrderIdsByVendorVessel(vendorIds);
+  const openIds = [...choices.byId];
 
   const payments = await prisma.payment.findMany({
     where: {
-      customerId: { in: vendorIds },
       transporterId: null,
       investmentCompanyId: null,
       direction: PaymentDirection.SENT,
-      doVesselId: { not: null },
+      OR: [
+        { doPurchaseOrderId: { in: openIds } },
+        { customerId: { in: vendorIds }, doVesselId: { not: null } },
+      ],
     },
     select: {
       customerId: true,
       doVesselId: true,
+      doPurchaseOrderId: true,
       amount: true,
     },
   });
 
   for (const payment of payments) {
-    if (!payment.customerId || !payment.doVesselId) continue;
-    const key = vendorVesselKey(payment.customerId, payment.doVesselId);
-    const prev = totals.get(key) ?? toDecimal(0);
-    totals.set(key, prev.plus(toDecimal(payment.amount)));
+    const purchaseOrderId = resolveOpenPurchaseOrderId(
+      payment,
+      choices,
+      historyByVendorVessel,
+    );
+    if (!purchaseOrderId) continue;
+    const prev = totals.get(purchaseOrderId) ?? toDecimal(0);
+    totals.set(purchaseOrderId, prev.plus(toDecimal(payment.amount)));
   }
 
   return totals;
@@ -146,12 +233,10 @@ export async function listDoInHandRunningPurchaseOrders(): Promise<
   await requirePage(PAGE_KEY);
 
   const rows = await openBalancePurchaseOrders();
-  const vendorIds = [...new Set(rows.map((row) => row.importerId))];
-  const fundPaidMap = await fundPaidByVendorVessel(vendorIds);
+  const fundPaidMap = await fundPaidByPurchaseOrder(rows);
 
   return rows.map((row) => {
-    const key = vendorVesselKey(row.importerId, row.vesselId);
-    const fundPaid = fundPaidMap.get(key) ?? toDecimal(0);
+    const fundPaid = fundPaidMap.get(row.id) ?? toDecimal(0);
     const finalRate = row.finalRate != null ? toDecimal(row.finalRate) : null;
     const doRate = row.doRate != null ? toDecimal(row.doRate) : null;
     const blockAmount =
@@ -186,13 +271,17 @@ export async function listDoInHandRunningPurchaseOrders(): Promise<
     }
 
     const orderDateIso = row.orderDate?.toISOString() ?? null;
+    const orderDateLabel = formatDateDdMmYyyy(orderDateIso);
     return {
       id: row.id,
       poNumber: row.poNumber,
-      date: formatDateDdMmYyyy(orderDateIso),
+      date: orderDateLabel,
       dateIso: orderDateIso?.slice(0, 10) ?? "",
       vendor: row.importer.name,
-      vessel: row.vessel.vesselName,
+      vessel:
+        orderDateLabel === "—"
+          ? row.vessel.vesselName
+          : `${row.vessel.vesselName} : ${orderDateLabel}`,
       qualityClass: formatQualityClass(row.qualityClass),
       quantity: formatSaleOrderMt(displayOrderQuantity(row)),
       dispatched: formatSaleOrderMt(row.dispatchedOrder),
@@ -224,16 +313,15 @@ export async function getHomeDoInHandLists(): Promise<{
   domestic: HomeDoInHandRow[];
   imported: HomeDoInHandRow[];
 }> {
+  await requireSignedIn();
   return memoize("home:do-in-hand", 20_000, async () => {
     const rows = await openBalancePurchaseOrders();
-    const vendorIds = [...new Set(rows.map((row) => row.importerId))];
-    const fundPaidMap = await fundPaidByVendorVessel(vendorIds);
+    const fundPaidMap = await fundPaidByPurchaseOrder(rows);
 
     const mapped = rows
       .filter((row) => row.qualityClass != null)
       .map((row) => {
-        const key = vendorVesselKey(row.importerId, row.vesselId);
-        const fundPaid = fundPaidMap.get(key) ?? toDecimal(0);
+        const fundPaid = fundPaidMap.get(row.id) ?? toDecimal(0);
         const doRate = row.doRate != null ? toDecimal(row.doRate) : null;
         const blockAmount =
           row.blockAmount != null ? toDecimal(row.blockAmount) : null;
@@ -280,6 +368,14 @@ export async function getHomeDoInHandLists(): Promise<{
   });
 }
 
+function purchaseOrderOptionLabel(
+  vesselName: string,
+  date: string,
+  vendorName: string,
+): string {
+  return `${vesselName} : ${date} : ${vendorName}`;
+}
+
 export async function listDoInHandFunds(): Promise<DoInHandFundRow[]> {
   await requirePage(PAGE_KEY);
 
@@ -287,24 +383,54 @@ export async function listDoInHandFunds(): Promise<DoInHandFundRow[]> {
   if (openOrders.length === 0) return [];
 
   const vendorIds = [...new Set(openOrders.map((row) => row.importerId))];
+  const choices = purchaseOrderChoices(openOrders);
+  const historyByVendorVessel = await purchaseOrderIdsByVendorVessel(vendorIds);
 
-  const vesselsByVendor = new Map<string, DoInHandVesselOption[]>();
-  for (const row of openOrders) {
-    const list = vesselsByVendor.get(row.importerId) ?? [];
-    if (!list.some((v) => v.id === row.vessel.id)) {
-      list.push({ id: row.vessel.id, name: row.vessel.vesselName });
+  const purchaseOrders: DoInHandPurchaseOrderOption[] = openOrders.map(
+    (row) => {
+      const orderDateIso = row.orderDate?.toISOString() ?? null;
+      const date = formatDateDdMmYyyy(orderDateIso);
+      return {
+        id: row.id,
+        vesselId: row.vesselId,
+        vesselName: row.vessel.vesselName,
+        vendorId: row.importerId,
+        vendorName: row.importer.name,
+        date,
+        dateIso: orderDateIso?.slice(0, 10) ?? "",
+        label: purchaseOrderOptionLabel(
+          row.vessel.vesselName,
+          date,
+          row.importer.name,
+        ),
+      };
+    },
+  );
+  purchaseOrders.sort((a, b) => {
+    const vendor = a.vendorName.localeCompare(b.vendorName, undefined, {
+      sensitivity: "base",
+    });
+    if (vendor !== 0) return vendor;
+    const vessel = a.vesselName.localeCompare(b.vesselName, undefined, {
+      sensitivity: "base",
+    });
+    if (vessel !== 0) return vessel;
+    return b.dateIso.localeCompare(a.dateIso);
+  });
+  const labelCounts = new Map<string, number>();
+  for (const option of purchaseOrders) {
+    labelCounts.set(option.label, (labelCounts.get(option.label) ?? 0) + 1);
+  }
+  const poNumberById = new Map(openOrders.map((row) => [row.id, row.poNumber]));
+  for (const option of purchaseOrders) {
+    if ((labelCounts.get(option.label) ?? 0) > 1) {
+      const poNumber = poNumberById.get(option.id);
+      if (poNumber) option.label = `${option.label} : ${poNumber}`;
     }
-    vesselsByVendor.set(row.importerId, list);
   }
-  for (const [vendorId, list] of vesselsByVendor) {
-    vesselsByVendor.set(
-      vendorId,
-      [...list].sort((a, b) => a.name.localeCompare(b.name)),
-    );
-  }
+  const optionById = new Map(purchaseOrders.map((option) => [option.id, option]));
 
-  // Only fund paid / fund received for vendors who still have a PO with balance ≠ 0
-  // (e.g. Umang Arya while that purchase is still open).
+  // Fund paid / fund received for vendors who still have a PO with balance ≠ 0.
   const vendorIdSet = new Set(vendorIds);
   const payments = await prisma.payment.findMany({
     where: {
@@ -316,17 +442,27 @@ export async function listDoInHandFunds(): Promise<DoInHandFundRow[]> {
       customer: { select: { id: true, name: true } },
       bankAccount: { select: { accountName: true, bankName: true } },
       doVessel: { select: { id: true, vesselName: true } },
+      doPurchaseOrder: {
+        select: {
+          id: true,
+          poNumber: true,
+          orderDate: true,
+          importer: { select: { id: true, name: true } },
+          vessel: { select: { id: true, vesselName: true } },
+        },
+      },
     },
     orderBy: [{ date: "desc" }, { createdAt: "desc" }],
   });
+
+  const links: { id: string; purchaseOrderId: string }[] = [];
 
   const mapped: DoInHandFundRow[] = payments
     .filter(
       (row) =>
         !!row.customerId &&
         !!row.customer &&
-        vendorIdSet.has(row.customerId) &&
-        vesselsByVendor.has(row.customerId),
+        vendorIdSet.has(row.customerId),
     )
     .map((row) => {
       const vendorId = row.customerId!;
@@ -335,6 +471,58 @@ export async function listDoInHandFunds(): Promise<DoInHandFundRow[]> {
           ? `${row.bankAccount.accountName} (${row.bankAccount.bankName})`
           : row.bankAccount.accountName
         : "—";
+
+      let purchaseOrderId = resolveOpenPurchaseOrderId(
+        row,
+        choices,
+        historyByVendorVessel,
+      );
+      const resolvedOption = purchaseOrderId
+        ? optionById.get(purchaseOrderId)
+        : undefined;
+      if (resolvedOption && resolvedOption.vendorId !== vendorId) {
+        purchaseOrderId = null;
+      }
+      if (!row.doPurchaseOrderId && purchaseOrderId) {
+        links.push({ id: row.id, purchaseOrderId });
+      }
+
+      let options = purchaseOrders.filter(
+        (option) => option.vendorId === vendorId,
+      );
+      let purchaseOrderLabel =
+        (purchaseOrderId && optionById.get(purchaseOrderId)?.label) || null;
+
+      const stored = row.doPurchaseOrder;
+      if (
+        stored &&
+        stored.importer.id === vendorId &&
+        !optionById.has(stored.id)
+      ) {
+        const storedDate = formatDateDdMmYyyy(
+          stored.orderDate?.toISOString() ?? null,
+        );
+        const storedOption: DoInHandPurchaseOrderOption = {
+          id: stored.id,
+          vesselId: stored.vessel.id,
+          vesselName: stored.vessel.vesselName,
+          vendorId: stored.importer.id,
+          vendorName: stored.importer.name,
+          date: storedDate,
+          dateIso: stored.orderDate?.toISOString().slice(0, 10) ?? "",
+          label: purchaseOrderOptionLabel(
+            stored.vessel.vesselName,
+            storedDate,
+            stored.importer.name,
+          ),
+        };
+        options = [...options, storedOption];
+        purchaseOrderId = stored.id;
+        purchaseOrderLabel = storedOption.label;
+      }
+
+      const needsPurchaseOrder = !purchaseOrderId;
+
       return {
         id: row.id,
         date: formatDateDdMmYyyy(row.date.toISOString()),
@@ -346,16 +534,30 @@ export async function listDoInHandFunds(): Promise<DoInHandFundRow[]> {
         direction: row.direction,
         directionLabel:
           row.direction === "RECEIVED" ? "Fund received" : "Fund paid",
+        doPurchaseOrderId: purchaseOrderId,
+        doPurchaseOrderLabel: purchaseOrderLabel,
         doVesselId: row.doVesselId,
         doVesselName: row.doVessel?.vesselName ?? null,
         doStatus: row.doStatus,
-        vessels: vesselsByVendor.get(vendorId) ?? [],
+        needsPurchaseOrder,
+        purchaseOrders: options,
       };
     });
 
+  if (links.length > 0) {
+    await prisma.$transaction(
+      links.map((link) =>
+        prisma.payment.update({
+          where: { id: link.id },
+          data: { doPurchaseOrderId: link.purchaseOrderId },
+        }),
+      ),
+    );
+  }
+
   mapped.sort((a, b) => {
-    if (a.doStatus !== b.doStatus) {
-      return a.doStatus === "PENDING" ? -1 : 1;
+    if (a.needsPurchaseOrder !== b.needsPurchaseOrder) {
+      return a.needsPurchaseOrder ? -1 : 1;
     }
     return b.dateIso.localeCompare(a.dateIso);
   });
@@ -363,9 +565,9 @@ export async function listDoInHandFunds(): Promise<DoInHandFundRow[]> {
   return mapped;
 }
 
-export async function updateDoInHandVessel(input: {
+export async function updateDoInHandPurchaseOrder(input: {
   paymentId: string;
-  vesselId: string | null;
+  purchaseOrderId: string | null;
 }): Promise<DoInHandFundRow> {
   await requirePage(PAGE_KEY);
 
@@ -378,23 +580,30 @@ export async function updateDoInHandVessel(input: {
   });
   if (!payment?.customerId) throw new Error("Payment not found");
 
-  const vesselId = input.vesselId?.trim() || null;
-  if (vesselId) {
+  const purchaseOrderId = input.purchaseOrderId?.trim() || null;
+  if (purchaseOrderId) {
     const openOrders = await openBalancePurchaseOrders();
-    const link = openOrders.find(
-      (row) =>
-        row.importerId === payment.customerId && row.vesselId === vesselId,
-    );
-    if (!link) {
-      throw new Error("Vessel does not have an open balance for this vendor");
+    const purchaseOrder = openOrders.find((row) => row.id === purchaseOrderId);
+    if (!purchaseOrder) {
+      throw new Error("Choose a purchase order that still has a balance");
     }
+    if (purchaseOrder.importerId !== payment.customerId) {
+      throw new Error("Choose a purchase order for this vendor");
+    }
+    await prisma.payment.update({
+      where: { id: paymentId },
+      data: {
+        doPurchaseOrderId: purchaseOrder.id,
+        doVesselId: purchaseOrder.vesselId,
+      },
+    });
+  } else {
+    // Null purchase order = Non-Vessel Adjustment.
+    await prisma.payment.update({
+      where: { id: paymentId },
+      data: { doPurchaseOrderId: null, doVesselId: null },
+    });
   }
-
-  // Null vessel = Non-Vessel Adjustment (amount adjusted, not tied to a vessel).
-  await prisma.payment.update({
-    where: { id: paymentId },
-    data: { doVesselId: vesselId },
-  });
 
   revalidatePath(PAGE_PATH);
   const rows = await listDoInHandFunds();

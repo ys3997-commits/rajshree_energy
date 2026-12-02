@@ -4,6 +4,7 @@ import { Prisma } from "@/generated/prisma";
 import { capitalizeName } from "@/lib/domain/format";
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
+import { requireSignedIn, requirePage } from "@/lib/auth/access";
 
 export type BankAccountTypeRow = {
   id: string;
@@ -32,6 +33,7 @@ function revalidateBankTypePaths() {
 }
 
 export async function listBankAccountTypes(): Promise<BankAccountTypeRow[]> {
+  await requireSignedIn();
   return prisma.bankAccountTypeOption.findMany({
     orderBy: { name: "asc" },
     select: { id: true, name: true },
@@ -39,6 +41,7 @@ export async function listBankAccountTypes(): Promise<BankAccountTypeRow[]> {
 }
 
 export async function createBankAccountType(name: string) {
+  await requirePage("bank-account-types");
   try {
     const row = await prisma.bankAccountTypeOption.create({
       data: { name: trimName(name) },
@@ -52,6 +55,7 @@ export async function createBankAccountType(name: string) {
 }
 
 export async function updateBankAccountType(id: string, name: string) {
+  await requirePage("bank-account-types");
   try {
     const row = await prisma.bankAccountTypeOption.update({
       where: { id },
@@ -66,6 +70,7 @@ export async function updateBankAccountType(id: string, name: string) {
 }
 
 export async function deleteBankAccountType(id: string) {
+  await requirePage("bank-account-types");
   try {
     await prisma.bankAccountTypeOption.delete({ where: { id } });
   } catch (error) {

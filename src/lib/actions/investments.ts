@@ -11,6 +11,7 @@ import { toDecimal } from "@/lib/domain/computations";
 import { forgetMemo, memoize } from "@/lib/memoryCache";
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
+import { requireSignedIn, requirePage } from "@/lib/auth/access";
 
 export type InvestmentCompanyListRow = {
   id: string;
@@ -69,6 +70,7 @@ function revalidateInvestmentPaths() {
 export async function listInvestmentCompanies(): Promise<
   InvestmentCompanyListRow[]
 > {
+  await requireSignedIn();
   return memoize("opts:investment-companies", 30_000, async () => {
     const rows = await prisma.investmentCompany.findMany({
       orderBy: { name: "asc" },
@@ -89,6 +91,7 @@ export async function listInvestmentCompanies(): Promise<
 export async function createInvestmentCompany(
   input: InvestmentCompanyInput,
 ): Promise<ActionResult> {
+  await requirePage("investments");
   const data = toCompanyData(input);
   if (typeof data === "string") return actionFail(data);
   await prisma.investmentCompany.create({
@@ -103,6 +106,7 @@ export async function updateInvestmentCompany(
   id: string,
   input: InvestmentCompanyInput,
 ): Promise<ActionResult> {
+  await requirePage("investments");
   const data = toCompanyData(input);
   if (typeof data === "string") return actionFail(data);
   await prisma.investmentCompany.update({
@@ -117,6 +121,7 @@ export async function updateInvestmentCompany(
 export async function deleteInvestmentCompany(
   id: string,
 ): Promise<ActionResult> {
+  await requirePage("investments");
   const [dueCount, paymentCount, discountCount] = await Promise.all([
     prisma.investmentOpenDue.count({ where: { companyId: id } }),
     prisma.payment.count({ where: { investmentCompanyId: id } }),

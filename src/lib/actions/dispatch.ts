@@ -547,6 +547,7 @@ async function applyDispatchDelta(
  * Considers current SO format and legacy numeric / PO-YYYY-#### values.
  */
 export async function suggestNextPoNumber(): Promise<string> {
+  await requireSignedIn();
   const rows = await prisma.order.findMany({
     select: { poNumber: true },
   });
@@ -556,6 +557,7 @@ export async function suggestNextPoNumber(): Promise<string> {
 
 /** Suggest next sequential dispatch number (DN 0001, DN 0002, …). */
 export async function suggestNextDispatchNumber(): Promise<string> {
+  await requireSignedIn();
   await ensureDispatchNumbers();
   const rows = await prisma.dispatch.findMany({
     select: { dispatchNumber: true },

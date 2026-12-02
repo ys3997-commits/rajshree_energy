@@ -451,6 +451,7 @@ exports.Prisma.PaymentScalarFieldEnum = {
   direction: 'direction',
   amount: 'amount',
   doVesselId: 'doVesselId',
+  doPurchaseOrderId: 'doPurchaseOrderId',
   doStatus: 'doStatus',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'

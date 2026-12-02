@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import {
   AccessDeniedError,
   getCurrentAccess,
-  requireOwner,
+  requireOwner, requireSignedIn, requirePage,
 } from "@/lib/auth/access";
 import {
   customerAccessFailure,
@@ -84,6 +84,7 @@ async function assertSaleOrderCustomerAccess(
 }
 
 export async function assertAuthorisedSaleCustomer(customerId: string) {
+  await requireSignedIn();
   const customer = await prisma.customer.findUnique({
     where: { id: customerId },
     select: { saleExecutive: true },
@@ -141,6 +142,7 @@ function orderStatusWhere(
 }
 
 export async function listOrders(filters: OrderFilters = {}) {
+  await requireSignedIn();
   const where: Prisma.OrderWhereInput = {};
   const status = normalizeOrderStatusFilter(filters.status);
   const extraRunningIds =
@@ -231,6 +233,7 @@ export async function listOrders(filters: OrderFilters = {}) {
 }
 
 export async function getOrder(id: string) {
+  await requireSignedIn();
   const order = await prisma.order.findUnique({
     where: { id },
     include: {
@@ -292,6 +295,7 @@ export async function getOrder(id: string) {
 }
 
 export async function listOrdersWithBalance() {
+  await requireSignedIn();
   const where: Prisma.OrderWhereInput = { orderType: OrderType.REGULAR };
   const access = await getCurrentAccess();
   if (access.kind === "staff" && access.pageKeys.includes(SALE_ORDERS_PAGE_KEY)) {
@@ -333,6 +337,7 @@ async function resolveCustomerForSaleOrder(customerId: string) {
 }
 
 export async function createRegularOrder(input: CreateRegularOrderInput) {
+  await requirePage("orders");
   try {
     return await createRegularOrderInner(input);
   } catch (error) {
@@ -397,6 +402,7 @@ export async function updateOrderFields(
   id: string,
   data: Parameters<typeof updateOrderFieldsInner>[1],
 ) {
+  await requirePage("orders");
   try {
     return await updateOrderFieldsInner(id, data);
   } catch (error) {
@@ -567,6 +573,7 @@ async function updateOrderFieldsInner(
  * Balance becomes 0.
  */
 export async function closeOrderQuantity(id: string) {
+  await requirePage("orders");
   const existing = await prisma.order.findUnique({
     where: { id },
     include: { customer: { select: { saleExecutive: true } } },
@@ -603,6 +610,7 @@ export async function closeOrderQuantity(id: string) {
 }
 
 export async function deleteOrder(id: string): Promise<void> {
+  await requirePage("orders");
   await prisma.$transaction(async (tx) => {
     const existing = await tx.order.findUnique({
       where: { id },

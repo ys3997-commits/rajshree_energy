@@ -94,6 +94,7 @@ export async function updatePlannedCollectionCall(
   customerId: string,
   date: string | null,
 ): Promise<PlannedCollectionCallResult> {
+  await requirePage("reports-collection");
   if (!customerId) throw new Error("Customer is required");
 
   await assertCollectionCustomerAccess(customerId);
@@ -153,6 +154,7 @@ export async function updateCollectionThrough(
   customerId: string,
   through: string | null,
 ): Promise<{ collectionThrough: "CALL" | "SMS" | null }> {
+  await requirePage("reports-collection");
   if (!customerId) throw new Error("Customer is required");
 
   await assertCollectionCustomerAccess(customerId);

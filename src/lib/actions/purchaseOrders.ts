@@ -10,7 +10,7 @@ import { revalidatePath } from "next/cache";
 import {
   AccessDeniedError,
   getCurrentAccess,
-  requireOwner,
+  requireOwner, requireSignedIn, requirePage,
 } from "@/lib/auth/access";
 import {
   customerAccessFailure,
@@ -79,6 +79,7 @@ async function assertPurchaseOrderImporterAccess(
 }
 
 export async function assertAuthorisedPurchaseVendor(importerId: string) {
+  await requireSignedIn();
   await assertImporterPurchaseOrderAccess(importerId);
 }
 
@@ -135,6 +136,7 @@ function purchaseOrderStatusWhere(
 }
 
 export async function listPurchaseOrders(filters: PurchaseOrderFilters = {}) {
+  await requireSignedIn();
   const where: Prisma.PurchaseOrderWhereInput = {};
   const extraRunningIds =
     filters.status === PurchaseOrderStatus.RUNNING
@@ -180,6 +182,7 @@ export async function listPurchaseOrders(filters: PurchaseOrderFilters = {}) {
 }
 
 export async function getPurchaseOrder(id: string) {
+  await requireSignedIn();
   const order = await prisma.purchaseOrder.findUnique({
     where: { id },
     include: {
@@ -242,6 +245,7 @@ export async function getPurchaseOrder(id: string) {
 }
 
 export async function listPurchaseOrdersWithBalance() {
+  await requireSignedIn();
   const where: Prisma.PurchaseOrderWhereInput = { orderType: OrderType.REGULAR };
   const access = await getCurrentAccess();
   if (
@@ -272,6 +276,7 @@ export async function listPurchaseOrdersWithBalance() {
 
 /** Suggest next sequential purchase order number (PO 0001, PO 0002, …). */
 export async function suggestNextPurchasePoNumber(): Promise<string> {
+  await requireSignedIn();
   const rows = await prisma.purchaseOrder.findMany({
     select: { poNumber: true },
   });
@@ -375,6 +380,7 @@ function resolveDoFields(input: {
 export async function createRegularPurchaseOrder(
   input: CreateRegularPurchaseOrderInput,
 ) {
+  await requirePage("purchase-orders");
   try {
     return await createRegularPurchaseOrderInner(input);
   } catch (error) {
@@ -457,6 +463,7 @@ export type CreateOpenPurchaseOrderInput = {
 export async function createOpenPurchaseOrder(
   input: CreateOpenPurchaseOrderInput,
 ) {
+  await requirePage("purchase-orders");
   await assertImporterPurchaseOrderAccess(input.importerId);
 
   const vessel = await prisma.vessel.findUnique({
@@ -498,6 +505,7 @@ export async function updatePurchaseOrderFields(
   id: string,
   data: Parameters<typeof updatePurchaseOrderFieldsInner>[1],
 ) {
+  await requirePage("purchase-orders");
   try {
     return await updatePurchaseOrderFieldsInner(id, data);
   } catch (error) {
@@ -744,6 +752,7 @@ export async function completeOpenPurchaseOrder(
  * Write off the remaining balance as closingQuantity and mark the PO completed.
  */
 export async function closePurchaseOrderQuantity(id: string) {
+  await requirePage("purchase-orders");
   const existing = await prisma.purchaseOrder.findUnique({
     where: { id },
     include: { importer: { select: { saleExecutive: true } } },
@@ -780,6 +789,7 @@ export async function closePurchaseOrderQuantity(id: string) {
 }
 
 export async function deletePurchaseOrder(id: string): Promise<void> {
+  await requirePage("purchase-orders");
   await prisma.$transaction(async (tx) => {
     const existing = await tx.purchaseOrder.findUnique({
       where: { id },

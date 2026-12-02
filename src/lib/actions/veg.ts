@@ -10,6 +10,7 @@ import { capitalizeName, toSentenceCase } from "@/lib/domain/format";
 import { toDecimal } from "@/lib/domain/computations";
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
+import { requireSignedIn, requirePage } from "@/lib/auth/access";
 
 export type VegListRow = {
   id: string;
@@ -194,6 +195,7 @@ function asUniqueFactoryError(error: unknown): never {
 }
 
 export async function listIndustryCustomers(): Promise<VegIndustryCustomer[]> {
+  await requireSignedIn();
   return prisma.customer.findMany({
     where: { category: CustomerCategory.INDUSTRY },
     orderBy: { name: "asc" },
@@ -202,6 +204,7 @@ export async function listIndustryCustomers(): Promise<VegIndustryCustomer[]> {
 }
 
 export async function listVegs(): Promise<VegListRow[]> {
+  await requireSignedIn();
   const rows = await prisma.veg.findMany({
     orderBy: [{ name: "asc" }, { customer: { name: "asc" } }],
     select: {
@@ -241,6 +244,7 @@ function revalidateVegPaths() {
 }
 
 export async function createVeg(input: VegCreateInput) {
+  await requirePage("veg");
   const person = parsePerson(input);
   if (!input.factories.length) {
     throw new Error("Add at least one factory");
@@ -288,6 +292,7 @@ export async function createVeg(input: VegCreateInput) {
 }
 
 export async function updateVeg(input: VegCreateInput) {
+  await requirePage("veg");
   const person = parsePerson(input);
   if (!input.factories.length) {
     throw new Error("Add at least one factory");
@@ -360,6 +365,7 @@ export async function updateVeg(input: VegCreateInput) {
 }
 
 export async function updateVegActive(id: string, active: boolean) {
+  await requirePage("veg");
   const existing = await prisma.veg.findUnique({
     where: { id },
     select: { id: true, stopDate: true },
@@ -378,6 +384,7 @@ export async function updateVegActive(id: string, active: boolean) {
 }
 
 export async function deleteVeg(id: string) {
+  await requirePage("veg");
   const [paymentCount, discountCount] = await Promise.all([
     prisma.vegPayment.count({ where: { vegId: id } }),
     prisma.vegDiscount.count({ where: { vegId: id } }),
