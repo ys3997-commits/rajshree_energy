@@ -3,6 +3,7 @@
 import { FormEvent, useState } from "react";
 import { BrandMark } from "@/components/BrandMark";
 import { signInWithStaffPassword, signOutStaff } from "@/lib/actions/auth";
+import { markBrowserSession } from "@/lib/auth/browserSession";
 import { createClient } from "@/lib/supabase/client";
 
 export default function LoginPage() {
@@ -27,6 +28,7 @@ export default function LoginPage() {
 
       if (!signInError) {
         await signOutStaff();
+        markBrowserSession();
         window.location.assign("/");
         return;
       }
@@ -36,6 +38,7 @@ export default function LoginPage() {
 
     if (staff.ok) {
       await supabase.auth.signOut();
+      markBrowserSession();
       window.location.assign(staff.href);
       return;
     }

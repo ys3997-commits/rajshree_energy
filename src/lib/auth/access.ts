@@ -15,6 +15,7 @@ import {
   staffSessionCookieOptions,
 } from "@/lib/auth/staff-session";
 import { AccessDeniedError } from "@/lib/auth/errors";
+import { asSessionCookie } from "@/lib/auth/browserSession";
 
 export { AccessDeniedError };
 
@@ -137,7 +138,8 @@ export function canVisit(access: Access, pathname: string): boolean {
 export async function writeStaffSession(staffId: string) {
   const token = await createStaffSessionToken(staffId);
   const jar = await cookies();
-  jar.set(STAFF_SESSION_COOKIE, token, staffSessionCookieOptions());
+  // No expiry: the browser drops this cookie when it closes, so the next visit asks for the password.
+  jar.set(STAFF_SESSION_COOKIE, token, asSessionCookie(staffSessionCookieOptions()));
 }
 
 export async function clearStaffSession() {

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Newsreader, Outfit } from "next/font/google";
 import "./globals.css";
+import { EndSessionOnNewVisit } from "@/components/EndSessionOnNewVisit";
 
 const outfit = Outfit({
   variable: "--font-body",
@@ -47,6 +48,7 @@ export default function RootLayout({
       className={`${outfit.variable} ${newsreader.variable} h-full antialiased`}
     >
       <body className="h-full min-h-full">
+        <EndSessionOnNewVisit />
         {children}
       </body>
     </html>
