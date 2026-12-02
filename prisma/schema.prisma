@@ -140,6 +140,22 @@ model Staff {
   createdSavingAccountTxns SavingAccountTxn[] @relation("SavingAccountTxnCreatedBy")
   createdUnallocatedReceiptTxns UnallocatedReceiptTxn[] @relation("UnallocatedReceiptTxnCreatedBy")
   createdCorrections       DispatchCorrection[] @relation("CorrectionCreatedBy")
+  loginSessions            LoginSession[]
+}
+
+/// One sign-in by a staff member. Feeds the Time Tracking page.
+model LoginSession {
+  id          String    @id @default(cuid())
+  staffId     String
+  staff       Staff     @relation(fields: [staffId], references: [id], onDelete: Cascade)
+  loggedInAt  DateTime  @default(now())
+  /// Set on Log out or when the tab/window closes.
+  loggedOutAt DateTime?
+  /// Heartbeat while the app is open. Used as Log Out when the browser dies.
+  lastSeenAt  DateTime?
+
+  @@index([staffId, loggedInAt(sort: Desc)])
+  @@index([loggedInAt(sort: Desc)])
 }
 
 model Transporter {

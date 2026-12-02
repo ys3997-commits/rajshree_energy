@@ -10122,3 +10122,9 @@ table.data.expenses-analysis-table tfoot td.cell-num {
   font-size: 0.9rem;
   font-variant-numeric: tabular-nums;
 }
+
+/* Time Tracking: late or missing sign-in */
+table.data tbody tr.time-late td {
+  background: var(--danger-soft) !important;
+}
+

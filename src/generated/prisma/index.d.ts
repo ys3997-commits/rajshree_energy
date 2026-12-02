@@ -19,6 +19,11 @@ export type PrismaPromise<T> = $Public.PrismaPromise<T>
  */
 export type Staff = $Result.DefaultSelection<Prisma.$StaffPayload>
 /**
+ * Model LoginSession
+ * One sign-in by a staff member. Feeds the Time Tracking page.
+ */
+export type LoginSession = $Result.DefaultSelection<Prisma.$LoginSessionPayload>
+/**
  * Model Transporter
  * 
  */
@@ -565,6 +570,16 @@ export class PrismaClient<
     * ```
     */
   get staff(): Prisma.StaffDelegate<ExtArgs>;
+
+  /**
+   * `prisma.loginSession`: Exposes CRUD operations for the **LoginSession** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more LoginSessions
+    * const loginSessions = await prisma.loginSession.findMany()
+    * ```
+    */
+  get loginSession(): Prisma.LoginSessionDelegate<ExtArgs>;
 
   /**
    * `prisma.transporter`: Exposes CRUD operations for the **Transporter** model.
@@ -1427,6 +1442,7 @@ export namespace Prisma {
 
   export const ModelName: {
     Staff: 'Staff',
+    LoginSession: 'LoginSession',
     Transporter: 'Transporter',
     OriginOption: 'OriginOption',
     QualityOption: 'QualityOption',
@@ -1484,7 +1500,7 @@ export namespace Prisma {
 
   export type TypeMap<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, ClientOptions = {}> = {
     meta: {
-      modelProps: "staff" | "transporter" | "originOption" | "qualityOption" | "portOption" | "saleExecutiveOption" | "saleExecutiveCommissionRate" | "cityOption" | "stateOption" | "sectorOption" | "dealingCompanyOption" | "indirectExpenseOption" | "governmentTaxOption" | "documentOption" | "documentEntry" | "memberDocument" | "ownerOption" | "qualityClass" | "customer" | "veg" | "vessel" | "order" | "purchaseOrder" | "dispatch" | "dispatchCorrection" | "payment" | "discount" | "salesCommissionPayment" | "vegPayment" | "vegDiscount" | "bill" | "billFile" | "investmentCompany" | "investmentOpenDue" | "investmentPeriod" | "investmentPeriodValue" | "bankAccountTypeOption" | "bankAccount" | "bankTransfer" | "bookExpense" | "taxExpense" | "savingAccountTxn" | "unallocatedReceiptTxn"
+      modelProps: "staff" | "loginSession" | "transporter" | "originOption" | "qualityOption" | "portOption" | "saleExecutiveOption" | "saleExecutiveCommissionRate" | "cityOption" | "stateOption" | "sectorOption" | "dealingCompanyOption" | "indirectExpenseOption" | "governmentTaxOption" | "documentOption" | "documentEntry" | "memberDocument" | "ownerOption" | "qualityClass" | "customer" | "veg" | "vessel" | "order" | "purchaseOrder" | "dispatch" | "dispatchCorrection" | "payment" | "discount" | "salesCommissionPayment" | "vegPayment" | "vegDiscount" | "bill" | "billFile" | "investmentCompany" | "investmentOpenDue" | "investmentPeriod" | "investmentPeriodValue" | "bankAccountTypeOption" | "bankAccount" | "bankTransfer" | "bookExpense" | "taxExpense" | "savingAccountTxn" | "unallocatedReceiptTxn"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1555,6 +1571,76 @@ export namespace Prisma {
           count: {
             args: Prisma.StaffCountArgs<ExtArgs>
             result: $Utils.Optional<StaffCountAggregateOutputType> | number
+          }
+        }
+      }
+      LoginSession: {
+        payload: Prisma.$LoginSessionPayload<ExtArgs>
+        fields: Prisma.LoginSessionFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.LoginSessionFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LoginSessionPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.LoginSessionFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LoginSessionPayload>
+          }
+          findFirst: {
+            args: Prisma.LoginSessionFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LoginSessionPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.LoginSessionFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LoginSessionPayload>
+          }
+          findMany: {
+            args: Prisma.LoginSessionFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LoginSessionPayload>[]
+          }
+          create: {
+            args: Prisma.LoginSessionCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LoginSessionPayload>
+          }
+          createMany: {
+            args: Prisma.LoginSessionCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.LoginSessionCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LoginSessionPayload>[]
+          }
+          delete: {
+            args: Prisma.LoginSessionDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LoginSessionPayload>
+          }
+          update: {
+            args: Prisma.LoginSessionUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LoginSessionPayload>
+          }
+          deleteMany: {
+            args: Prisma.LoginSessionDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.LoginSessionUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.LoginSessionUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LoginSessionPayload>
+          }
+          aggregate: {
+            args: Prisma.LoginSessionAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateLoginSession>
+          }
+          groupBy: {
+            args: Prisma.LoginSessionGroupByArgs<ExtArgs>
+            result: $Utils.Optional<LoginSessionGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.LoginSessionCountArgs<ExtArgs>
+            result: $Utils.Optional<LoginSessionCountAggregateOutputType> | number
           }
         }
       }
@@ -4674,6 +4760,7 @@ export namespace Prisma {
     createdSavingAccountTxns: number
     createdUnallocatedReceiptTxns: number
     createdCorrections: number
+    loginSessions: number
   }
 
   export type StaffCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -4692,6 +4779,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: boolean | StaffCountOutputTypeCountCreatedSavingAccountTxnsArgs
     createdUnallocatedReceiptTxns?: boolean | StaffCountOutputTypeCountCreatedUnallocatedReceiptTxnsArgs
     createdCorrections?: boolean | StaffCountOutputTypeCountCreatedCorrectionsArgs
+    loginSessions?: boolean | StaffCountOutputTypeCountLoginSessionsArgs
   }
 
   // Custom InputTypes
@@ -4808,6 +4896,13 @@ export namespace Prisma {
    */
   export type StaffCountOutputTypeCountCreatedCorrectionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: DispatchCorrectionWhereInput
+  }
+
+  /**
+   * StaffCountOutputType without action
+   */
+  export type StaffCountOutputTypeCountLoginSessionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: LoginSessionWhereInput
   }
 
 
@@ -5888,6 +5983,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: boolean | Staff$createdSavingAccountTxnsArgs<ExtArgs>
     createdUnallocatedReceiptTxns?: boolean | Staff$createdUnallocatedReceiptTxnsArgs<ExtArgs>
     createdCorrections?: boolean | Staff$createdCorrectionsArgs<ExtArgs>
+    loginSessions?: boolean | Staff$loginSessionsArgs<ExtArgs>
     _count?: boolean | StaffCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["staff"]>
 
@@ -5939,6 +6035,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: boolean | Staff$createdSavingAccountTxnsArgs<ExtArgs>
     createdUnallocatedReceiptTxns?: boolean | Staff$createdUnallocatedReceiptTxnsArgs<ExtArgs>
     createdCorrections?: boolean | Staff$createdCorrectionsArgs<ExtArgs>
+    loginSessions?: boolean | Staff$loginSessionsArgs<ExtArgs>
     _count?: boolean | StaffCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type StaffIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -5961,6 +6058,7 @@ export namespace Prisma {
       createdSavingAccountTxns: Prisma.$SavingAccountTxnPayload<ExtArgs>[]
       createdUnallocatedReceiptTxns: Prisma.$UnallocatedReceiptTxnPayload<ExtArgs>[]
       createdCorrections: Prisma.$DispatchCorrectionPayload<ExtArgs>[]
+      loginSessions: Prisma.$LoginSessionPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -6379,6 +6477,7 @@ export namespace Prisma {
     createdSavingAccountTxns<T extends Staff$createdSavingAccountTxnsArgs<ExtArgs> = {}>(args?: Subset<T, Staff$createdSavingAccountTxnsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SavingAccountTxnPayload<ExtArgs>, T, "findMany"> | Null>
     createdUnallocatedReceiptTxns<T extends Staff$createdUnallocatedReceiptTxnsArgs<ExtArgs> = {}>(args?: Subset<T, Staff$createdUnallocatedReceiptTxnsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UnallocatedReceiptTxnPayload<ExtArgs>, T, "findMany"> | Null>
     createdCorrections<T extends Staff$createdCorrectionsArgs<ExtArgs> = {}>(args?: Subset<T, Staff$createdCorrectionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DispatchCorrectionPayload<ExtArgs>, T, "findMany"> | Null>
+    loginSessions<T extends Staff$loginSessionsArgs<ExtArgs> = {}>(args?: Subset<T, Staff$loginSessionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LoginSessionPayload<ExtArgs>, T, "findMany"> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -7035,6 +7134,26 @@ export namespace Prisma {
   }
 
   /**
+   * Staff.loginSessions
+   */
+  export type Staff$loginSessionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LoginSession
+     */
+    select?: LoginSessionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LoginSessionInclude<ExtArgs> | null
+    where?: LoginSessionWhereInput
+    orderBy?: LoginSessionOrderByWithRelationInput | LoginSessionOrderByWithRelationInput[]
+    cursor?: LoginSessionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: LoginSessionScalarFieldEnum | LoginSessionScalarFieldEnum[]
+  }
+
+  /**
    * Staff without action
    */
   export type StaffDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -7046,6 +7165,945 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: StaffInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model LoginSession
+   */
+
+  export type AggregateLoginSession = {
+    _count: LoginSessionCountAggregateOutputType | null
+    _min: LoginSessionMinAggregateOutputType | null
+    _max: LoginSessionMaxAggregateOutputType | null
+  }
+
+  export type LoginSessionMinAggregateOutputType = {
+    id: string | null
+    staffId: string | null
+    loggedInAt: Date | null
+    loggedOutAt: Date | null
+    lastSeenAt: Date | null
+  }
+
+  export type LoginSessionMaxAggregateOutputType = {
+    id: string | null
+    staffId: string | null
+    loggedInAt: Date | null
+    loggedOutAt: Date | null
+    lastSeenAt: Date | null
+  }
+
+  export type LoginSessionCountAggregateOutputType = {
+    id: number
+    staffId: number
+    loggedInAt: number
+    loggedOutAt: number
+    lastSeenAt: number
+    _all: number
+  }
+
+
+  export type LoginSessionMinAggregateInputType = {
+    id?: true
+    staffId?: true
+    loggedInAt?: true
+    loggedOutAt?: true
+    lastSeenAt?: true
+  }
+
+  export type LoginSessionMaxAggregateInputType = {
+    id?: true
+    staffId?: true
+    loggedInAt?: true
+    loggedOutAt?: true
+    lastSeenAt?: true
+  }
+
+  export type LoginSessionCountAggregateInputType = {
+    id?: true
+    staffId?: true
+    loggedInAt?: true
+    loggedOutAt?: true
+    lastSeenAt?: true
+    _all?: true
+  }
+
+  export type LoginSessionAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which LoginSession to aggregate.
+     */
+    where?: LoginSessionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LoginSessions to fetch.
+     */
+    orderBy?: LoginSessionOrderByWithRelationInput | LoginSessionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: LoginSessionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LoginSessions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LoginSessions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned LoginSessions
+    **/
+    _count?: true | LoginSessionCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: LoginSessionMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: LoginSessionMaxAggregateInputType
+  }
+
+  export type GetLoginSessionAggregateType<T extends LoginSessionAggregateArgs> = {
+        [P in keyof T & keyof AggregateLoginSession]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateLoginSession[P]>
+      : GetScalarType<T[P], AggregateLoginSession[P]>
+  }
+
+
+
+
+  export type LoginSessionGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: LoginSessionWhereInput
+    orderBy?: LoginSessionOrderByWithAggregationInput | LoginSessionOrderByWithAggregationInput[]
+    by: LoginSessionScalarFieldEnum[] | LoginSessionScalarFieldEnum
+    having?: LoginSessionScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: LoginSessionCountAggregateInputType | true
+    _min?: LoginSessionMinAggregateInputType
+    _max?: LoginSessionMaxAggregateInputType
+  }
+
+  export type LoginSessionGroupByOutputType = {
+    id: string
+    staffId: string
+    loggedInAt: Date
+    loggedOutAt: Date | null
+    lastSeenAt: Date | null
+    _count: LoginSessionCountAggregateOutputType | null
+    _min: LoginSessionMinAggregateOutputType | null
+    _max: LoginSessionMaxAggregateOutputType | null
+  }
+
+  type GetLoginSessionGroupByPayload<T extends LoginSessionGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<LoginSessionGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof LoginSessionGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], LoginSessionGroupByOutputType[P]>
+            : GetScalarType<T[P], LoginSessionGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type LoginSessionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    staffId?: boolean
+    loggedInAt?: boolean
+    loggedOutAt?: boolean
+    lastSeenAt?: boolean
+    staff?: boolean | StaffDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["loginSession"]>
+
+  export type LoginSessionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    staffId?: boolean
+    loggedInAt?: boolean
+    loggedOutAt?: boolean
+    lastSeenAt?: boolean
+    staff?: boolean | StaffDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["loginSession"]>
+
+  export type LoginSessionSelectScalar = {
+    id?: boolean
+    staffId?: boolean
+    loggedInAt?: boolean
+    loggedOutAt?: boolean
+    lastSeenAt?: boolean
+  }
+
+  export type LoginSessionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    staff?: boolean | StaffDefaultArgs<ExtArgs>
+  }
+  export type LoginSessionIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    staff?: boolean | StaffDefaultArgs<ExtArgs>
+  }
+
+  export type $LoginSessionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "LoginSession"
+    objects: {
+      staff: Prisma.$StaffPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      staffId: string
+      loggedInAt: Date
+      /**
+       * Set on Log out or when the tab/window closes.
+       */
+      loggedOutAt: Date | null
+      /**
+       * Heartbeat while the app is open. Used as Log Out when the browser dies.
+       */
+      lastSeenAt: Date | null
+    }, ExtArgs["result"]["loginSession"]>
+    composites: {}
+  }
+
+  type LoginSessionGetPayload<S extends boolean | null | undefined | LoginSessionDefaultArgs> = $Result.GetResult<Prisma.$LoginSessionPayload, S>
+
+  type LoginSessionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<LoginSessionFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: LoginSessionCountAggregateInputType | true
+    }
+
+  export interface LoginSessionDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['LoginSession'], meta: { name: 'LoginSession' } }
+    /**
+     * Find zero or one LoginSession that matches the filter.
+     * @param {LoginSessionFindUniqueArgs} args - Arguments to find a LoginSession
+     * @example
+     * // Get one LoginSession
+     * const loginSession = await prisma.loginSession.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends LoginSessionFindUniqueArgs>(args: SelectSubset<T, LoginSessionFindUniqueArgs<ExtArgs>>): Prisma__LoginSessionClient<$Result.GetResult<Prisma.$LoginSessionPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one LoginSession that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {LoginSessionFindUniqueOrThrowArgs} args - Arguments to find a LoginSession
+     * @example
+     * // Get one LoginSession
+     * const loginSession = await prisma.loginSession.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends LoginSessionFindUniqueOrThrowArgs>(args: SelectSubset<T, LoginSessionFindUniqueOrThrowArgs<ExtArgs>>): Prisma__LoginSessionClient<$Result.GetResult<Prisma.$LoginSessionPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first LoginSession that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LoginSessionFindFirstArgs} args - Arguments to find a LoginSession
+     * @example
+     * // Get one LoginSession
+     * const loginSession = await prisma.loginSession.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends LoginSessionFindFirstArgs>(args?: SelectSubset<T, LoginSessionFindFirstArgs<ExtArgs>>): Prisma__LoginSessionClient<$Result.GetResult<Prisma.$LoginSessionPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first LoginSession that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LoginSessionFindFirstOrThrowArgs} args - Arguments to find a LoginSession
+     * @example
+     * // Get one LoginSession
+     * const loginSession = await prisma.loginSession.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends LoginSessionFindFirstOrThrowArgs>(args?: SelectSubset<T, LoginSessionFindFirstOrThrowArgs<ExtArgs>>): Prisma__LoginSessionClient<$Result.GetResult<Prisma.$LoginSessionPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more LoginSessions that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LoginSessionFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all LoginSessions
+     * const loginSessions = await prisma.loginSession.findMany()
+     * 
+     * // Get first 10 LoginSessions
+     * const loginSessions = await prisma.loginSession.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const loginSessionWithIdOnly = await prisma.loginSession.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends LoginSessionFindManyArgs>(args?: SelectSubset<T, LoginSessionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LoginSessionPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a LoginSession.
+     * @param {LoginSessionCreateArgs} args - Arguments to create a LoginSession.
+     * @example
+     * // Create one LoginSession
+     * const LoginSession = await prisma.loginSession.create({
+     *   data: {
+     *     // ... data to create a LoginSession
+     *   }
+     * })
+     * 
+     */
+    create<T extends LoginSessionCreateArgs>(args: SelectSubset<T, LoginSessionCreateArgs<ExtArgs>>): Prisma__LoginSessionClient<$Result.GetResult<Prisma.$LoginSessionPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many LoginSessions.
+     * @param {LoginSessionCreateManyArgs} args - Arguments to create many LoginSessions.
+     * @example
+     * // Create many LoginSessions
+     * const loginSession = await prisma.loginSession.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends LoginSessionCreateManyArgs>(args?: SelectSubset<T, LoginSessionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many LoginSessions and returns the data saved in the database.
+     * @param {LoginSessionCreateManyAndReturnArgs} args - Arguments to create many LoginSessions.
+     * @example
+     * // Create many LoginSessions
+     * const loginSession = await prisma.loginSession.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many LoginSessions and only return the `id`
+     * const loginSessionWithIdOnly = await prisma.loginSession.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends LoginSessionCreateManyAndReturnArgs>(args?: SelectSubset<T, LoginSessionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LoginSessionPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a LoginSession.
+     * @param {LoginSessionDeleteArgs} args - Arguments to delete one LoginSession.
+     * @example
+     * // Delete one LoginSession
+     * const LoginSession = await prisma.loginSession.delete({
+     *   where: {
+     *     // ... filter to delete one LoginSession
+     *   }
+     * })
+     * 
+     */
+    delete<T extends LoginSessionDeleteArgs>(args: SelectSubset<T, LoginSessionDeleteArgs<ExtArgs>>): Prisma__LoginSessionClient<$Result.GetResult<Prisma.$LoginSessionPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one LoginSession.
+     * @param {LoginSessionUpdateArgs} args - Arguments to update one LoginSession.
+     * @example
+     * // Update one LoginSession
+     * const loginSession = await prisma.loginSession.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends LoginSessionUpdateArgs>(args: SelectSubset<T, LoginSessionUpdateArgs<ExtArgs>>): Prisma__LoginSessionClient<$Result.GetResult<Prisma.$LoginSessionPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more LoginSessions.
+     * @param {LoginSessionDeleteManyArgs} args - Arguments to filter LoginSessions to delete.
+     * @example
+     * // Delete a few LoginSessions
+     * const { count } = await prisma.loginSession.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends LoginSessionDeleteManyArgs>(args?: SelectSubset<T, LoginSessionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more LoginSessions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LoginSessionUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many LoginSessions
+     * const loginSession = await prisma.loginSession.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends LoginSessionUpdateManyArgs>(args: SelectSubset<T, LoginSessionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one LoginSession.
+     * @param {LoginSessionUpsertArgs} args - Arguments to update or create a LoginSession.
+     * @example
+     * // Update or create a LoginSession
+     * const loginSession = await prisma.loginSession.upsert({
+     *   create: {
+     *     // ... data to create a LoginSession
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the LoginSession we want to update
+     *   }
+     * })
+     */
+    upsert<T extends LoginSessionUpsertArgs>(args: SelectSubset<T, LoginSessionUpsertArgs<ExtArgs>>): Prisma__LoginSessionClient<$Result.GetResult<Prisma.$LoginSessionPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of LoginSessions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LoginSessionCountArgs} args - Arguments to filter LoginSessions to count.
+     * @example
+     * // Count the number of LoginSessions
+     * const count = await prisma.loginSession.count({
+     *   where: {
+     *     // ... the filter for the LoginSessions we want to count
+     *   }
+     * })
+    **/
+    count<T extends LoginSessionCountArgs>(
+      args?: Subset<T, LoginSessionCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], LoginSessionCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a LoginSession.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LoginSessionAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends LoginSessionAggregateArgs>(args: Subset<T, LoginSessionAggregateArgs>): Prisma.PrismaPromise<GetLoginSessionAggregateType<T>>
+
+    /**
+     * Group by LoginSession.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LoginSessionGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends LoginSessionGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: LoginSessionGroupByArgs['orderBy'] }
+        : { orderBy?: LoginSessionGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, LoginSessionGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetLoginSessionGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the LoginSession model
+   */
+  readonly fields: LoginSessionFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for LoginSession.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__LoginSessionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    staff<T extends StaffDefaultArgs<ExtArgs> = {}>(args?: Subset<T, StaffDefaultArgs<ExtArgs>>): Prisma__StaffClient<$Result.GetResult<Prisma.$StaffPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the LoginSession model
+   */ 
+  interface LoginSessionFieldRefs {
+    readonly id: FieldRef<"LoginSession", 'String'>
+    readonly staffId: FieldRef<"LoginSession", 'String'>
+    readonly loggedInAt: FieldRef<"LoginSession", 'DateTime'>
+    readonly loggedOutAt: FieldRef<"LoginSession", 'DateTime'>
+    readonly lastSeenAt: FieldRef<"LoginSession", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * LoginSession findUnique
+   */
+  export type LoginSessionFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LoginSession
+     */
+    select?: LoginSessionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LoginSessionInclude<ExtArgs> | null
+    /**
+     * Filter, which LoginSession to fetch.
+     */
+    where: LoginSessionWhereUniqueInput
+  }
+
+  /**
+   * LoginSession findUniqueOrThrow
+   */
+  export type LoginSessionFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LoginSession
+     */
+    select?: LoginSessionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LoginSessionInclude<ExtArgs> | null
+    /**
+     * Filter, which LoginSession to fetch.
+     */
+    where: LoginSessionWhereUniqueInput
+  }
+
+  /**
+   * LoginSession findFirst
+   */
+  export type LoginSessionFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LoginSession
+     */
+    select?: LoginSessionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LoginSessionInclude<ExtArgs> | null
+    /**
+     * Filter, which LoginSession to fetch.
+     */
+    where?: LoginSessionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LoginSessions to fetch.
+     */
+    orderBy?: LoginSessionOrderByWithRelationInput | LoginSessionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for LoginSessions.
+     */
+    cursor?: LoginSessionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LoginSessions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LoginSessions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of LoginSessions.
+     */
+    distinct?: LoginSessionScalarFieldEnum | LoginSessionScalarFieldEnum[]
+  }
+
+  /**
+   * LoginSession findFirstOrThrow
+   */
+  export type LoginSessionFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LoginSession
+     */
+    select?: LoginSessionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LoginSessionInclude<ExtArgs> | null
+    /**
+     * Filter, which LoginSession to fetch.
+     */
+    where?: LoginSessionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LoginSessions to fetch.
+     */
+    orderBy?: LoginSessionOrderByWithRelationInput | LoginSessionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for LoginSessions.
+     */
+    cursor?: LoginSessionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LoginSessions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LoginSessions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of LoginSessions.
+     */
+    distinct?: LoginSessionScalarFieldEnum | LoginSessionScalarFieldEnum[]
+  }
+
+  /**
+   * LoginSession findMany
+   */
+  export type LoginSessionFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LoginSession
+     */
+    select?: LoginSessionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LoginSessionInclude<ExtArgs> | null
+    /**
+     * Filter, which LoginSessions to fetch.
+     */
+    where?: LoginSessionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LoginSessions to fetch.
+     */
+    orderBy?: LoginSessionOrderByWithRelationInput | LoginSessionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing LoginSessions.
+     */
+    cursor?: LoginSessionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LoginSessions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LoginSessions.
+     */
+    skip?: number
+    distinct?: LoginSessionScalarFieldEnum | LoginSessionScalarFieldEnum[]
+  }
+
+  /**
+   * LoginSession create
+   */
+  export type LoginSessionCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LoginSession
+     */
+    select?: LoginSessionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LoginSessionInclude<ExtArgs> | null
+    /**
+     * The data needed to create a LoginSession.
+     */
+    data: XOR<LoginSessionCreateInput, LoginSessionUncheckedCreateInput>
+  }
+
+  /**
+   * LoginSession createMany
+   */
+  export type LoginSessionCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many LoginSessions.
+     */
+    data: LoginSessionCreateManyInput | LoginSessionCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * LoginSession createManyAndReturn
+   */
+  export type LoginSessionCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LoginSession
+     */
+    select?: LoginSessionSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many LoginSessions.
+     */
+    data: LoginSessionCreateManyInput | LoginSessionCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LoginSessionIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * LoginSession update
+   */
+  export type LoginSessionUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LoginSession
+     */
+    select?: LoginSessionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LoginSessionInclude<ExtArgs> | null
+    /**
+     * The data needed to update a LoginSession.
+     */
+    data: XOR<LoginSessionUpdateInput, LoginSessionUncheckedUpdateInput>
+    /**
+     * Choose, which LoginSession to update.
+     */
+    where: LoginSessionWhereUniqueInput
+  }
+
+  /**
+   * LoginSession updateMany
+   */
+  export type LoginSessionUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update LoginSessions.
+     */
+    data: XOR<LoginSessionUpdateManyMutationInput, LoginSessionUncheckedUpdateManyInput>
+    /**
+     * Filter which LoginSessions to update
+     */
+    where?: LoginSessionWhereInput
+  }
+
+  /**
+   * LoginSession upsert
+   */
+  export type LoginSessionUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LoginSession
+     */
+    select?: LoginSessionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LoginSessionInclude<ExtArgs> | null
+    /**
+     * The filter to search for the LoginSession to update in case it exists.
+     */
+    where: LoginSessionWhereUniqueInput
+    /**
+     * In case the LoginSession found by the `where` argument doesn't exist, create a new LoginSession with this data.
+     */
+    create: XOR<LoginSessionCreateInput, LoginSessionUncheckedCreateInput>
+    /**
+     * In case the LoginSession was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<LoginSessionUpdateInput, LoginSessionUncheckedUpdateInput>
+  }
+
+  /**
+   * LoginSession delete
+   */
+  export type LoginSessionDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LoginSession
+     */
+    select?: LoginSessionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LoginSessionInclude<ExtArgs> | null
+    /**
+     * Filter which LoginSession to delete.
+     */
+    where: LoginSessionWhereUniqueInput
+  }
+
+  /**
+   * LoginSession deleteMany
+   */
+  export type LoginSessionDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which LoginSessions to delete
+     */
+    where?: LoginSessionWhereInput
+  }
+
+  /**
+   * LoginSession without action
+   */
+  export type LoginSessionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LoginSession
+     */
+    select?: LoginSessionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LoginSessionInclude<ExtArgs> | null
   }
 
 
@@ -50871,6 +51929,17 @@ export namespace Prisma {
   export type StaffScalarFieldEnum = (typeof StaffScalarFieldEnum)[keyof typeof StaffScalarFieldEnum]
 
 
+  export const LoginSessionScalarFieldEnum: {
+    id: 'id',
+    staffId: 'staffId',
+    loggedInAt: 'loggedInAt',
+    loggedOutAt: 'loggedOutAt',
+    lastSeenAt: 'lastSeenAt'
+  };
+
+  export type LoginSessionScalarFieldEnum = (typeof LoginSessionScalarFieldEnum)[keyof typeof LoginSessionScalarFieldEnum]
+
+
   export const TransporterScalarFieldEnum: {
     id: 'id',
     name: 'name',
@@ -51911,6 +52980,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnListRelationFilter
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnListRelationFilter
     createdCorrections?: DispatchCorrectionListRelationFilter
+    loginSessions?: LoginSessionListRelationFilter
   }
 
   export type StaffOrderByWithRelationInput = {
@@ -51942,6 +53012,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnOrderByRelationAggregateInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnOrderByRelationAggregateInput
     createdCorrections?: DispatchCorrectionOrderByRelationAggregateInput
+    loginSessions?: LoginSessionOrderByRelationAggregateInput
   }
 
   export type StaffWhereUniqueInput = Prisma.AtLeast<{
@@ -51976,6 +53047,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnListRelationFilter
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnListRelationFilter
     createdCorrections?: DispatchCorrectionListRelationFilter
+    loginSessions?: LoginSessionListRelationFilter
   }, "id">
 
   export type StaffOrderByWithAggregationInput = {
@@ -52014,6 +53086,61 @@ export namespace Prisma {
     customerLedgerSalesExecs?: StringNullableListFilter<"Staff">
     createdAt?: DateTimeWithAggregatesFilter<"Staff"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Staff"> | Date | string
+  }
+
+  export type LoginSessionWhereInput = {
+    AND?: LoginSessionWhereInput | LoginSessionWhereInput[]
+    OR?: LoginSessionWhereInput[]
+    NOT?: LoginSessionWhereInput | LoginSessionWhereInput[]
+    id?: StringFilter<"LoginSession"> | string
+    staffId?: StringFilter<"LoginSession"> | string
+    loggedInAt?: DateTimeFilter<"LoginSession"> | Date | string
+    loggedOutAt?: DateTimeNullableFilter<"LoginSession"> | Date | string | null
+    lastSeenAt?: DateTimeNullableFilter<"LoginSession"> | Date | string | null
+    staff?: XOR<StaffRelationFilter, StaffWhereInput>
+  }
+
+  export type LoginSessionOrderByWithRelationInput = {
+    id?: SortOrder
+    staffId?: SortOrder
+    loggedInAt?: SortOrder
+    loggedOutAt?: SortOrderInput | SortOrder
+    lastSeenAt?: SortOrderInput | SortOrder
+    staff?: StaffOrderByWithRelationInput
+  }
+
+  export type LoginSessionWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: LoginSessionWhereInput | LoginSessionWhereInput[]
+    OR?: LoginSessionWhereInput[]
+    NOT?: LoginSessionWhereInput | LoginSessionWhereInput[]
+    staffId?: StringFilter<"LoginSession"> | string
+    loggedInAt?: DateTimeFilter<"LoginSession"> | Date | string
+    loggedOutAt?: DateTimeNullableFilter<"LoginSession"> | Date | string | null
+    lastSeenAt?: DateTimeNullableFilter<"LoginSession"> | Date | string | null
+    staff?: XOR<StaffRelationFilter, StaffWhereInput>
+  }, "id">
+
+  export type LoginSessionOrderByWithAggregationInput = {
+    id?: SortOrder
+    staffId?: SortOrder
+    loggedInAt?: SortOrder
+    loggedOutAt?: SortOrderInput | SortOrder
+    lastSeenAt?: SortOrderInput | SortOrder
+    _count?: LoginSessionCountOrderByAggregateInput
+    _max?: LoginSessionMaxOrderByAggregateInput
+    _min?: LoginSessionMinOrderByAggregateInput
+  }
+
+  export type LoginSessionScalarWhereWithAggregatesInput = {
+    AND?: LoginSessionScalarWhereWithAggregatesInput | LoginSessionScalarWhereWithAggregatesInput[]
+    OR?: LoginSessionScalarWhereWithAggregatesInput[]
+    NOT?: LoginSessionScalarWhereWithAggregatesInput | LoginSessionScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"LoginSession"> | string
+    staffId?: StringWithAggregatesFilter<"LoginSession"> | string
+    loggedInAt?: DateTimeWithAggregatesFilter<"LoginSession"> | Date | string
+    loggedOutAt?: DateTimeNullableWithAggregatesFilter<"LoginSession"> | Date | string | null
+    lastSeenAt?: DateTimeNullableWithAggregatesFilter<"LoginSession"> | Date | string | null
   }
 
   export type TransporterWhereInput = {
@@ -55469,6 +56596,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnCreateNestedManyWithoutCreatedByStaffInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnCreateNestedManyWithoutCreatedByStaffInput
     createdCorrections?: DispatchCorrectionCreateNestedManyWithoutCreatedByStaffInput
+    loginSessions?: LoginSessionCreateNestedManyWithoutStaffInput
   }
 
   export type StaffUncheckedCreateInput = {
@@ -55500,6 +56628,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    loginSessions?: LoginSessionUncheckedCreateNestedManyWithoutStaffInput
   }
 
   export type StaffUpdateInput = {
@@ -55531,6 +56660,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnUpdateManyWithoutCreatedByStaffNestedInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUpdateManyWithoutCreatedByStaffNestedInput
     createdCorrections?: DispatchCorrectionUpdateManyWithoutCreatedByStaffNestedInput
+    loginSessions?: LoginSessionUpdateManyWithoutStaffNestedInput
   }
 
   export type StaffUncheckedUpdateInput = {
@@ -55562,6 +56692,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    loginSessions?: LoginSessionUncheckedUpdateManyWithoutStaffNestedInput
   }
 
   export type StaffCreateManyInput = {
@@ -55610,6 +56741,61 @@ export namespace Prisma {
     customerLedgerSalesExecs?: StaffUpdatecustomerLedgerSalesExecsInput | string[]
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LoginSessionCreateInput = {
+    id?: string
+    loggedInAt?: Date | string
+    loggedOutAt?: Date | string | null
+    lastSeenAt?: Date | string | null
+    staff: StaffCreateNestedOneWithoutLoginSessionsInput
+  }
+
+  export type LoginSessionUncheckedCreateInput = {
+    id?: string
+    staffId: string
+    loggedInAt?: Date | string
+    loggedOutAt?: Date | string | null
+    lastSeenAt?: Date | string | null
+  }
+
+  export type LoginSessionUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    loggedInAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    loggedOutAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastSeenAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    staff?: StaffUpdateOneRequiredWithoutLoginSessionsNestedInput
+  }
+
+  export type LoginSessionUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    staffId?: StringFieldUpdateOperationsInput | string
+    loggedInAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    loggedOutAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastSeenAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type LoginSessionCreateManyInput = {
+    id?: string
+    staffId: string
+    loggedInAt?: Date | string
+    loggedOutAt?: Date | string | null
+    lastSeenAt?: Date | string | null
+  }
+
+  export type LoginSessionUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    loggedInAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    loggedOutAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastSeenAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type LoginSessionUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    staffId?: StringFieldUpdateOperationsInput | string
+    loggedInAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    loggedOutAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastSeenAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type TransporterCreateInput = {
@@ -59445,6 +60631,12 @@ export namespace Prisma {
     none?: DispatchCorrectionWhereInput
   }
 
+  export type LoginSessionListRelationFilter = {
+    every?: LoginSessionWhereInput
+    some?: LoginSessionWhereInput
+    none?: LoginSessionWhereInput
+  }
+
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
@@ -59507,6 +60699,10 @@ export namespace Prisma {
   }
 
   export type DispatchCorrectionOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type LoginSessionOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -59592,6 +60788,60 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedDateTimeFilter<$PrismaModel>
     _max?: NestedDateTimeFilter<$PrismaModel>
+  }
+
+  export type DateTimeNullableFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
+  }
+
+  export type StaffRelationFilter = {
+    is?: StaffWhereInput
+    isNot?: StaffWhereInput
+  }
+
+  export type LoginSessionCountOrderByAggregateInput = {
+    id?: SortOrder
+    staffId?: SortOrder
+    loggedInAt?: SortOrder
+    loggedOutAt?: SortOrder
+    lastSeenAt?: SortOrder
+  }
+
+  export type LoginSessionMaxOrderByAggregateInput = {
+    id?: SortOrder
+    staffId?: SortOrder
+    loggedInAt?: SortOrder
+    loggedOutAt?: SortOrder
+    lastSeenAt?: SortOrder
+  }
+
+  export type LoginSessionMinOrderByAggregateInput = {
+    id?: SortOrder
+    staffId?: SortOrder
+    loggedInAt?: SortOrder
+    loggedOutAt?: SortOrder
+    lastSeenAt?: SortOrder
+  }
+
+  export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedDateTimeNullableFilter<$PrismaModel>
+    _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
 
   export type DecimalFilter<$PrismaModel = never> = {
@@ -60210,17 +61460,6 @@ export namespace Prisma {
     not?: NestedIntNullableFilter<$PrismaModel> | number | null
   }
 
-  export type DateTimeNullableFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
-  }
-
   export type EnumCollectionThroughNullableFilter<$PrismaModel = never> = {
     equals?: $Enums.CollectionThrough | EnumCollectionThroughFieldRefInput<$PrismaModel> | null
     in?: $Enums.CollectionThrough[] | ListEnumCollectionThroughFieldRefInput<$PrismaModel> | null
@@ -60436,20 +61675,6 @@ export namespace Prisma {
     _sum?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedIntNullableFilter<$PrismaModel>
     _max?: NestedIntNullableFilter<$PrismaModel>
-  }
-
-  export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedDateTimeNullableFilter<$PrismaModel>
-    _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
 
   export type EnumCollectionThroughNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -61478,11 +62703,6 @@ export namespace Prisma {
     not?: NestedEnumBillStatusFilter<$PrismaModel> | $Enums.BillStatus
   }
 
-  export type StaffRelationFilter = {
-    is?: StaffWhereInput
-    isNot?: StaffWhereInput
-  }
-
   export type BillFileListRelationFilter = {
     every?: BillFileWhereInput
     some?: BillFileWhereInput
@@ -62268,6 +63488,13 @@ export namespace Prisma {
     connect?: DispatchCorrectionWhereUniqueInput | DispatchCorrectionWhereUniqueInput[]
   }
 
+  export type LoginSessionCreateNestedManyWithoutStaffInput = {
+    create?: XOR<LoginSessionCreateWithoutStaffInput, LoginSessionUncheckedCreateWithoutStaffInput> | LoginSessionCreateWithoutStaffInput[] | LoginSessionUncheckedCreateWithoutStaffInput[]
+    connectOrCreate?: LoginSessionCreateOrConnectWithoutStaffInput | LoginSessionCreateOrConnectWithoutStaffInput[]
+    createMany?: LoginSessionCreateManyStaffInputEnvelope
+    connect?: LoginSessionWhereUniqueInput | LoginSessionWhereUniqueInput[]
+  }
+
   export type CustomerUncheckedCreateNestedManyWithoutDealByInput = {
     create?: XOR<CustomerCreateWithoutDealByInput, CustomerUncheckedCreateWithoutDealByInput> | CustomerCreateWithoutDealByInput[] | CustomerUncheckedCreateWithoutDealByInput[]
     connectOrCreate?: CustomerCreateOrConnectWithoutDealByInput | CustomerCreateOrConnectWithoutDealByInput[]
@@ -62371,6 +63598,13 @@ export namespace Prisma {
     connectOrCreate?: DispatchCorrectionCreateOrConnectWithoutCreatedByStaffInput | DispatchCorrectionCreateOrConnectWithoutCreatedByStaffInput[]
     createMany?: DispatchCorrectionCreateManyCreatedByStaffInputEnvelope
     connect?: DispatchCorrectionWhereUniqueInput | DispatchCorrectionWhereUniqueInput[]
+  }
+
+  export type LoginSessionUncheckedCreateNestedManyWithoutStaffInput = {
+    create?: XOR<LoginSessionCreateWithoutStaffInput, LoginSessionUncheckedCreateWithoutStaffInput> | LoginSessionCreateWithoutStaffInput[] | LoginSessionUncheckedCreateWithoutStaffInput[]
+    connectOrCreate?: LoginSessionCreateOrConnectWithoutStaffInput | LoginSessionCreateOrConnectWithoutStaffInput[]
+    createMany?: LoginSessionCreateManyStaffInputEnvelope
+    connect?: LoginSessionWhereUniqueInput | LoginSessionWhereUniqueInput[]
   }
 
   export type StringFieldUpdateOperationsInput = {
@@ -62630,6 +63864,20 @@ export namespace Prisma {
     deleteMany?: DispatchCorrectionScalarWhereInput | DispatchCorrectionScalarWhereInput[]
   }
 
+  export type LoginSessionUpdateManyWithoutStaffNestedInput = {
+    create?: XOR<LoginSessionCreateWithoutStaffInput, LoginSessionUncheckedCreateWithoutStaffInput> | LoginSessionCreateWithoutStaffInput[] | LoginSessionUncheckedCreateWithoutStaffInput[]
+    connectOrCreate?: LoginSessionCreateOrConnectWithoutStaffInput | LoginSessionCreateOrConnectWithoutStaffInput[]
+    upsert?: LoginSessionUpsertWithWhereUniqueWithoutStaffInput | LoginSessionUpsertWithWhereUniqueWithoutStaffInput[]
+    createMany?: LoginSessionCreateManyStaffInputEnvelope
+    set?: LoginSessionWhereUniqueInput | LoginSessionWhereUniqueInput[]
+    disconnect?: LoginSessionWhereUniqueInput | LoginSessionWhereUniqueInput[]
+    delete?: LoginSessionWhereUniqueInput | LoginSessionWhereUniqueInput[]
+    connect?: LoginSessionWhereUniqueInput | LoginSessionWhereUniqueInput[]
+    update?: LoginSessionUpdateWithWhereUniqueWithoutStaffInput | LoginSessionUpdateWithWhereUniqueWithoutStaffInput[]
+    updateMany?: LoginSessionUpdateManyWithWhereWithoutStaffInput | LoginSessionUpdateManyWithWhereWithoutStaffInput[]
+    deleteMany?: LoginSessionScalarWhereInput | LoginSessionScalarWhereInput[]
+  }
+
   export type CustomerUncheckedUpdateManyWithoutDealByNestedInput = {
     create?: XOR<CustomerCreateWithoutDealByInput, CustomerUncheckedCreateWithoutDealByInput> | CustomerCreateWithoutDealByInput[] | CustomerUncheckedCreateWithoutDealByInput[]
     connectOrCreate?: CustomerCreateOrConnectWithoutDealByInput | CustomerCreateOrConnectWithoutDealByInput[]
@@ -62838,6 +64086,38 @@ export namespace Prisma {
     update?: DispatchCorrectionUpdateWithWhereUniqueWithoutCreatedByStaffInput | DispatchCorrectionUpdateWithWhereUniqueWithoutCreatedByStaffInput[]
     updateMany?: DispatchCorrectionUpdateManyWithWhereWithoutCreatedByStaffInput | DispatchCorrectionUpdateManyWithWhereWithoutCreatedByStaffInput[]
     deleteMany?: DispatchCorrectionScalarWhereInput | DispatchCorrectionScalarWhereInput[]
+  }
+
+  export type LoginSessionUncheckedUpdateManyWithoutStaffNestedInput = {
+    create?: XOR<LoginSessionCreateWithoutStaffInput, LoginSessionUncheckedCreateWithoutStaffInput> | LoginSessionCreateWithoutStaffInput[] | LoginSessionUncheckedCreateWithoutStaffInput[]
+    connectOrCreate?: LoginSessionCreateOrConnectWithoutStaffInput | LoginSessionCreateOrConnectWithoutStaffInput[]
+    upsert?: LoginSessionUpsertWithWhereUniqueWithoutStaffInput | LoginSessionUpsertWithWhereUniqueWithoutStaffInput[]
+    createMany?: LoginSessionCreateManyStaffInputEnvelope
+    set?: LoginSessionWhereUniqueInput | LoginSessionWhereUniqueInput[]
+    disconnect?: LoginSessionWhereUniqueInput | LoginSessionWhereUniqueInput[]
+    delete?: LoginSessionWhereUniqueInput | LoginSessionWhereUniqueInput[]
+    connect?: LoginSessionWhereUniqueInput | LoginSessionWhereUniqueInput[]
+    update?: LoginSessionUpdateWithWhereUniqueWithoutStaffInput | LoginSessionUpdateWithWhereUniqueWithoutStaffInput[]
+    updateMany?: LoginSessionUpdateManyWithWhereWithoutStaffInput | LoginSessionUpdateManyWithWhereWithoutStaffInput[]
+    deleteMany?: LoginSessionScalarWhereInput | LoginSessionScalarWhereInput[]
+  }
+
+  export type StaffCreateNestedOneWithoutLoginSessionsInput = {
+    create?: XOR<StaffCreateWithoutLoginSessionsInput, StaffUncheckedCreateWithoutLoginSessionsInput>
+    connectOrCreate?: StaffCreateOrConnectWithoutLoginSessionsInput
+    connect?: StaffWhereUniqueInput
+  }
+
+  export type NullableDateTimeFieldUpdateOperationsInput = {
+    set?: Date | string | null
+  }
+
+  export type StaffUpdateOneRequiredWithoutLoginSessionsNestedInput = {
+    create?: XOR<StaffCreateWithoutLoginSessionsInput, StaffUncheckedCreateWithoutLoginSessionsInput>
+    connectOrCreate?: StaffCreateOrConnectWithoutLoginSessionsInput
+    upsert?: StaffUpsertWithoutLoginSessionsInput
+    connect?: StaffWhereUniqueInput
+    update?: XOR<XOR<StaffUpdateToOneWithWhereWithoutLoginSessionsInput, StaffUpdateWithoutLoginSessionsInput>, StaffUncheckedUpdateWithoutLoginSessionsInput>
   }
 
   export type DispatchCreateNestedManyWithoutTransporterInput = {
@@ -63656,10 +64936,6 @@ export namespace Prisma {
     decrement?: number
     multiply?: number
     divide?: number
-  }
-
-  export type NullableDateTimeFieldUpdateOperationsInput = {
-    set?: Date | string | null
   }
 
   export type NullableEnumCollectionThroughFieldUpdateOperationsInput = {
@@ -65801,6 +67077,31 @@ export namespace Prisma {
     _max?: NestedDateTimeFilter<$PrismaModel>
   }
 
+  export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
+  }
+
+  export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedDateTimeNullableFilter<$PrismaModel>
+    _max?: NestedDateTimeNullableFilter<$PrismaModel>
+  }
+
   export type NestedDecimalFilter<$PrismaModel = never> = {
     equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
     in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel>
@@ -65865,17 +67166,6 @@ export namespace Prisma {
     not?: NestedEnumCustomerCategoryFilter<$PrismaModel> | $Enums.CustomerCategory
   }
 
-  export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
-  }
-
   export type NestedEnumCollectionThroughNullableFilter<$PrismaModel = never> = {
     equals?: $Enums.CollectionThrough | EnumCollectionThroughFieldRefInput<$PrismaModel> | null
     in?: $Enums.CollectionThrough[] | ListEnumCollectionThroughFieldRefInput<$PrismaModel> | null
@@ -65936,20 +67226,6 @@ export namespace Prisma {
     gt?: number | FloatFieldRefInput<$PrismaModel>
     gte?: number | FloatFieldRefInput<$PrismaModel>
     not?: NestedFloatNullableFilter<$PrismaModel> | number | null
-  }
-
-  export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedDateTimeNullableFilter<$PrismaModel>
-    _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
 
   export type NestedEnumCollectionThroughNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -66925,6 +68201,30 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type LoginSessionCreateWithoutStaffInput = {
+    id?: string
+    loggedInAt?: Date | string
+    loggedOutAt?: Date | string | null
+    lastSeenAt?: Date | string | null
+  }
+
+  export type LoginSessionUncheckedCreateWithoutStaffInput = {
+    id?: string
+    loggedInAt?: Date | string
+    loggedOutAt?: Date | string | null
+    lastSeenAt?: Date | string | null
+  }
+
+  export type LoginSessionCreateOrConnectWithoutStaffInput = {
+    where: LoginSessionWhereUniqueInput
+    create: XOR<LoginSessionCreateWithoutStaffInput, LoginSessionUncheckedCreateWithoutStaffInput>
+  }
+
+  export type LoginSessionCreateManyStaffInputEnvelope = {
+    data: LoginSessionCreateManyStaffInput | LoginSessionCreateManyStaffInput[]
+    skipDuplicates?: boolean
+  }
+
   export type CustomerUpsertWithWhereUniqueWithoutDealByInput = {
     where: CustomerWhereUniqueInput
     update: XOR<CustomerUpdateWithoutDealByInput, CustomerUncheckedUpdateWithoutDealByInput>
@@ -67464,6 +68764,173 @@ export namespace Prisma {
     resolvedAt?: DateTimeNullableFilter<"DispatchCorrection"> | Date | string | null
     createdAt?: DateTimeFilter<"DispatchCorrection"> | Date | string
     updatedAt?: DateTimeFilter<"DispatchCorrection"> | Date | string
+  }
+
+  export type LoginSessionUpsertWithWhereUniqueWithoutStaffInput = {
+    where: LoginSessionWhereUniqueInput
+    update: XOR<LoginSessionUpdateWithoutStaffInput, LoginSessionUncheckedUpdateWithoutStaffInput>
+    create: XOR<LoginSessionCreateWithoutStaffInput, LoginSessionUncheckedCreateWithoutStaffInput>
+  }
+
+  export type LoginSessionUpdateWithWhereUniqueWithoutStaffInput = {
+    where: LoginSessionWhereUniqueInput
+    data: XOR<LoginSessionUpdateWithoutStaffInput, LoginSessionUncheckedUpdateWithoutStaffInput>
+  }
+
+  export type LoginSessionUpdateManyWithWhereWithoutStaffInput = {
+    where: LoginSessionScalarWhereInput
+    data: XOR<LoginSessionUpdateManyMutationInput, LoginSessionUncheckedUpdateManyWithoutStaffInput>
+  }
+
+  export type LoginSessionScalarWhereInput = {
+    AND?: LoginSessionScalarWhereInput | LoginSessionScalarWhereInput[]
+    OR?: LoginSessionScalarWhereInput[]
+    NOT?: LoginSessionScalarWhereInput | LoginSessionScalarWhereInput[]
+    id?: StringFilter<"LoginSession"> | string
+    staffId?: StringFilter<"LoginSession"> | string
+    loggedInAt?: DateTimeFilter<"LoginSession"> | Date | string
+    loggedOutAt?: DateTimeNullableFilter<"LoginSession"> | Date | string | null
+    lastSeenAt?: DateTimeNullableFilter<"LoginSession"> | Date | string | null
+  }
+
+  export type StaffCreateWithoutLoginSessionsInput = {
+    id?: string
+    name: string
+    role?: string | null
+    passwordHash?: string | null
+    pageKeys?: StaffCreatepageKeysInput | string[]
+    collectionSalesExecs?: StaffCreatecollectionSalesExecsInput | string[]
+    salesEngineSalesExecs?: StaffCreatesalesEngineSalesExecsInput | string[]
+    saleOrderSalesExecs?: StaffCreatesaleOrderSalesExecsInput | string[]
+    purchaseOrderSalesExecs?: StaffCreatepurchaseOrderSalesExecsInput | string[]
+    ageingReportSalesExecs?: StaffCreateageingReportSalesExecsInput | string[]
+    customerLedgerSalesExecs?: StaffCreatecustomerLedgerSalesExecsInput | string[]
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    dealByCustomers?: CustomerCreateNestedManyWithoutDealByInput
+    orders?: OrderCreateNestedManyWithoutOrderByInput
+    bills?: BillCreateNestedManyWithoutStaffInput
+    createdPayments?: PaymentCreateNestedManyWithoutCreatedByStaffInput
+    createdDiscounts?: DiscountCreateNestedManyWithoutCreatedByStaffInput
+    createdDispatches?: DispatchCreateNestedManyWithoutCreatedByStaffInput
+    createdVegPayments?: VegPaymentCreateNestedManyWithoutCreatedByStaffInput
+    createdVegDiscounts?: VegDiscountCreateNestedManyWithoutCreatedByStaffInput
+    createdSalesCommissionPayments?: SalesCommissionPaymentCreateNestedManyWithoutCreatedByStaffInput
+    createdBankTransfers?: BankTransferCreateNestedManyWithoutCreatedByStaffInput
+    createdBookExpenses?: BookExpenseCreateNestedManyWithoutCreatedByStaffInput
+    createdTaxExpenses?: TaxExpenseCreateNestedManyWithoutCreatedByStaffInput
+    createdSavingAccountTxns?: SavingAccountTxnCreateNestedManyWithoutCreatedByStaffInput
+    createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnCreateNestedManyWithoutCreatedByStaffInput
+    createdCorrections?: DispatchCorrectionCreateNestedManyWithoutCreatedByStaffInput
+  }
+
+  export type StaffUncheckedCreateWithoutLoginSessionsInput = {
+    id?: string
+    name: string
+    role?: string | null
+    passwordHash?: string | null
+    pageKeys?: StaffCreatepageKeysInput | string[]
+    collectionSalesExecs?: StaffCreatecollectionSalesExecsInput | string[]
+    salesEngineSalesExecs?: StaffCreatesalesEngineSalesExecsInput | string[]
+    saleOrderSalesExecs?: StaffCreatesaleOrderSalesExecsInput | string[]
+    purchaseOrderSalesExecs?: StaffCreatepurchaseOrderSalesExecsInput | string[]
+    ageingReportSalesExecs?: StaffCreateageingReportSalesExecsInput | string[]
+    customerLedgerSalesExecs?: StaffCreatecustomerLedgerSalesExecsInput | string[]
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    dealByCustomers?: CustomerUncheckedCreateNestedManyWithoutDealByInput
+    orders?: OrderUncheckedCreateNestedManyWithoutOrderByInput
+    bills?: BillUncheckedCreateNestedManyWithoutStaffInput
+    createdPayments?: PaymentUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    createdDiscounts?: DiscountUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    createdDispatches?: DispatchUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    createdVegPayments?: VegPaymentUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    createdVegDiscounts?: VegDiscountUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    createdSalesCommissionPayments?: SalesCommissionPaymentUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    createdBankTransfers?: BankTransferUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    createdBookExpenses?: BookExpenseUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    createdTaxExpenses?: TaxExpenseUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    createdSavingAccountTxns?: SavingAccountTxnUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    createdCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutCreatedByStaffInput
+  }
+
+  export type StaffCreateOrConnectWithoutLoginSessionsInput = {
+    where: StaffWhereUniqueInput
+    create: XOR<StaffCreateWithoutLoginSessionsInput, StaffUncheckedCreateWithoutLoginSessionsInput>
+  }
+
+  export type StaffUpsertWithoutLoginSessionsInput = {
+    update: XOR<StaffUpdateWithoutLoginSessionsInput, StaffUncheckedUpdateWithoutLoginSessionsInput>
+    create: XOR<StaffCreateWithoutLoginSessionsInput, StaffUncheckedCreateWithoutLoginSessionsInput>
+    where?: StaffWhereInput
+  }
+
+  export type StaffUpdateToOneWithWhereWithoutLoginSessionsInput = {
+    where?: StaffWhereInput
+    data: XOR<StaffUpdateWithoutLoginSessionsInput, StaffUncheckedUpdateWithoutLoginSessionsInput>
+  }
+
+  export type StaffUpdateWithoutLoginSessionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    role?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    pageKeys?: StaffUpdatepageKeysInput | string[]
+    collectionSalesExecs?: StaffUpdatecollectionSalesExecsInput | string[]
+    salesEngineSalesExecs?: StaffUpdatesalesEngineSalesExecsInput | string[]
+    saleOrderSalesExecs?: StaffUpdatesaleOrderSalesExecsInput | string[]
+    purchaseOrderSalesExecs?: StaffUpdatepurchaseOrderSalesExecsInput | string[]
+    ageingReportSalesExecs?: StaffUpdateageingReportSalesExecsInput | string[]
+    customerLedgerSalesExecs?: StaffUpdatecustomerLedgerSalesExecsInput | string[]
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    dealByCustomers?: CustomerUpdateManyWithoutDealByNestedInput
+    orders?: OrderUpdateManyWithoutOrderByNestedInput
+    bills?: BillUpdateManyWithoutStaffNestedInput
+    createdPayments?: PaymentUpdateManyWithoutCreatedByStaffNestedInput
+    createdDiscounts?: DiscountUpdateManyWithoutCreatedByStaffNestedInput
+    createdDispatches?: DispatchUpdateManyWithoutCreatedByStaffNestedInput
+    createdVegPayments?: VegPaymentUpdateManyWithoutCreatedByStaffNestedInput
+    createdVegDiscounts?: VegDiscountUpdateManyWithoutCreatedByStaffNestedInput
+    createdSalesCommissionPayments?: SalesCommissionPaymentUpdateManyWithoutCreatedByStaffNestedInput
+    createdBankTransfers?: BankTransferUpdateManyWithoutCreatedByStaffNestedInput
+    createdBookExpenses?: BookExpenseUpdateManyWithoutCreatedByStaffNestedInput
+    createdTaxExpenses?: TaxExpenseUpdateManyWithoutCreatedByStaffNestedInput
+    createdSavingAccountTxns?: SavingAccountTxnUpdateManyWithoutCreatedByStaffNestedInput
+    createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUpdateManyWithoutCreatedByStaffNestedInput
+    createdCorrections?: DispatchCorrectionUpdateManyWithoutCreatedByStaffNestedInput
+  }
+
+  export type StaffUncheckedUpdateWithoutLoginSessionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    role?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    pageKeys?: StaffUpdatepageKeysInput | string[]
+    collectionSalesExecs?: StaffUpdatecollectionSalesExecsInput | string[]
+    salesEngineSalesExecs?: StaffUpdatesalesEngineSalesExecsInput | string[]
+    saleOrderSalesExecs?: StaffUpdatesaleOrderSalesExecsInput | string[]
+    purchaseOrderSalesExecs?: StaffUpdatepurchaseOrderSalesExecsInput | string[]
+    ageingReportSalesExecs?: StaffUpdateageingReportSalesExecsInput | string[]
+    customerLedgerSalesExecs?: StaffUpdatecustomerLedgerSalesExecsInput | string[]
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    dealByCustomers?: CustomerUncheckedUpdateManyWithoutDealByNestedInput
+    orders?: OrderUncheckedUpdateManyWithoutOrderByNestedInput
+    bills?: BillUncheckedUpdateManyWithoutStaffNestedInput
+    createdPayments?: PaymentUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    createdDiscounts?: DiscountUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    createdDispatches?: DispatchUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    createdVegPayments?: VegPaymentUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    createdVegDiscounts?: VegDiscountUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    createdSalesCommissionPayments?: SalesCommissionPaymentUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    createdBankTransfers?: BankTransferUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    createdBookExpenses?: BookExpenseUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    createdTaxExpenses?: TaxExpenseUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    createdSavingAccountTxns?: SavingAccountTxnUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    createdCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutCreatedByStaffNestedInput
   }
 
   export type DispatchCreateWithoutTransporterInput = {
@@ -68664,6 +70131,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnCreateNestedManyWithoutCreatedByStaffInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnCreateNestedManyWithoutCreatedByStaffInput
     createdCorrections?: DispatchCorrectionCreateNestedManyWithoutCreatedByStaffInput
+    loginSessions?: LoginSessionCreateNestedManyWithoutStaffInput
   }
 
   export type StaffUncheckedCreateWithoutDealByCustomersInput = {
@@ -68694,6 +70162,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    loginSessions?: LoginSessionUncheckedCreateNestedManyWithoutStaffInput
   }
 
   export type StaffCreateOrConnectWithoutDealByCustomersInput = {
@@ -69050,6 +70519,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnUpdateManyWithoutCreatedByStaffNestedInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUpdateManyWithoutCreatedByStaffNestedInput
     createdCorrections?: DispatchCorrectionUpdateManyWithoutCreatedByStaffNestedInput
+    loginSessions?: LoginSessionUpdateManyWithoutStaffNestedInput
   }
 
   export type StaffUncheckedUpdateWithoutDealByCustomersInput = {
@@ -69080,6 +70550,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    loginSessions?: LoginSessionUncheckedUpdateManyWithoutStaffNestedInput
   }
 
   export type OrderUpsertWithWhereUniqueWithoutCustomerInput = {
@@ -69973,6 +71444,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnCreateNestedManyWithoutCreatedByStaffInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnCreateNestedManyWithoutCreatedByStaffInput
     createdCorrections?: DispatchCorrectionCreateNestedManyWithoutCreatedByStaffInput
+    loginSessions?: LoginSessionCreateNestedManyWithoutStaffInput
   }
 
   export type StaffUncheckedCreateWithoutOrdersInput = {
@@ -70003,6 +71475,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    loginSessions?: LoginSessionUncheckedCreateNestedManyWithoutStaffInput
   }
 
   export type StaffCreateOrConnectWithoutOrdersInput = {
@@ -70288,6 +71761,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnUpdateManyWithoutCreatedByStaffNestedInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUpdateManyWithoutCreatedByStaffNestedInput
     createdCorrections?: DispatchCorrectionUpdateManyWithoutCreatedByStaffNestedInput
+    loginSessions?: LoginSessionUpdateManyWithoutStaffNestedInput
   }
 
   export type StaffUncheckedUpdateWithoutOrdersInput = {
@@ -70318,6 +71792,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    loginSessions?: LoginSessionUncheckedUpdateManyWithoutStaffNestedInput
   }
 
   export type PortOptionUpsertWithoutOrdersInput = {
@@ -71189,6 +72664,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnCreateNestedManyWithoutCreatedByStaffInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnCreateNestedManyWithoutCreatedByStaffInput
     createdCorrections?: DispatchCorrectionCreateNestedManyWithoutCreatedByStaffInput
+    loginSessions?: LoginSessionCreateNestedManyWithoutStaffInput
   }
 
   export type StaffUncheckedCreateWithoutCreatedDispatchesInput = {
@@ -71219,6 +72695,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    loginSessions?: LoginSessionUncheckedCreateNestedManyWithoutStaffInput
   }
 
   export type StaffCreateOrConnectWithoutCreatedDispatchesInput = {
@@ -71598,6 +73075,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnUpdateManyWithoutCreatedByStaffNestedInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUpdateManyWithoutCreatedByStaffNestedInput
     createdCorrections?: DispatchCorrectionUpdateManyWithoutCreatedByStaffNestedInput
+    loginSessions?: LoginSessionUpdateManyWithoutStaffNestedInput
   }
 
   export type StaffUncheckedUpdateWithoutCreatedDispatchesInput = {
@@ -71628,6 +73106,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    loginSessions?: LoginSessionUncheckedUpdateManyWithoutStaffNestedInput
   }
 
   export type DispatchCorrectionUpsertWithWhereUniqueWithoutDispatchInput = {
@@ -71747,6 +73226,7 @@ export namespace Prisma {
     createdTaxExpenses?: TaxExpenseCreateNestedManyWithoutCreatedByStaffInput
     createdSavingAccountTxns?: SavingAccountTxnCreateNestedManyWithoutCreatedByStaffInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnCreateNestedManyWithoutCreatedByStaffInput
+    loginSessions?: LoginSessionCreateNestedManyWithoutStaffInput
   }
 
   export type StaffUncheckedCreateWithoutCreatedCorrectionsInput = {
@@ -71777,6 +73257,7 @@ export namespace Prisma {
     createdTaxExpenses?: TaxExpenseUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdSavingAccountTxns?: SavingAccountTxnUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    loginSessions?: LoginSessionUncheckedCreateNestedManyWithoutStaffInput
   }
 
   export type StaffCreateOrConnectWithoutCreatedCorrectionsInput = {
@@ -71902,6 +73383,7 @@ export namespace Prisma {
     createdTaxExpenses?: TaxExpenseUpdateManyWithoutCreatedByStaffNestedInput
     createdSavingAccountTxns?: SavingAccountTxnUpdateManyWithoutCreatedByStaffNestedInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUpdateManyWithoutCreatedByStaffNestedInput
+    loginSessions?: LoginSessionUpdateManyWithoutStaffNestedInput
   }
 
   export type StaffUncheckedUpdateWithoutCreatedCorrectionsInput = {
@@ -71932,6 +73414,7 @@ export namespace Prisma {
     createdTaxExpenses?: TaxExpenseUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdSavingAccountTxns?: SavingAccountTxnUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    loginSessions?: LoginSessionUncheckedUpdateManyWithoutStaffNestedInput
   }
 
   export type CustomerCreateWithoutPaymentsInput = {
@@ -72170,6 +73653,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnCreateNestedManyWithoutCreatedByStaffInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnCreateNestedManyWithoutCreatedByStaffInput
     createdCorrections?: DispatchCorrectionCreateNestedManyWithoutCreatedByStaffInput
+    loginSessions?: LoginSessionCreateNestedManyWithoutStaffInput
   }
 
   export type StaffUncheckedCreateWithoutCreatedPaymentsInput = {
@@ -72200,6 +73684,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    loginSessions?: LoginSessionUncheckedCreateNestedManyWithoutStaffInput
   }
 
   export type StaffCreateOrConnectWithoutCreatedPaymentsInput = {
@@ -72558,6 +74043,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnUpdateManyWithoutCreatedByStaffNestedInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUpdateManyWithoutCreatedByStaffNestedInput
     createdCorrections?: DispatchCorrectionUpdateManyWithoutCreatedByStaffNestedInput
+    loginSessions?: LoginSessionUpdateManyWithoutStaffNestedInput
   }
 
   export type StaffUncheckedUpdateWithoutCreatedPaymentsInput = {
@@ -72588,6 +74074,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    loginSessions?: LoginSessionUncheckedUpdateManyWithoutStaffNestedInput
   }
 
   export type VesselUpsertWithoutDoPaymentsInput = {
@@ -72881,6 +74368,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnCreateNestedManyWithoutCreatedByStaffInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnCreateNestedManyWithoutCreatedByStaffInput
     createdCorrections?: DispatchCorrectionCreateNestedManyWithoutCreatedByStaffInput
+    loginSessions?: LoginSessionCreateNestedManyWithoutStaffInput
   }
 
   export type StaffUncheckedCreateWithoutCreatedDiscountsInput = {
@@ -72911,6 +74399,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    loginSessions?: LoginSessionUncheckedCreateNestedManyWithoutStaffInput
   }
 
   export type StaffCreateOrConnectWithoutCreatedDiscountsInput = {
@@ -73146,6 +74635,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnUpdateManyWithoutCreatedByStaffNestedInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUpdateManyWithoutCreatedByStaffNestedInput
     createdCorrections?: DispatchCorrectionUpdateManyWithoutCreatedByStaffNestedInput
+    loginSessions?: LoginSessionUpdateManyWithoutStaffNestedInput
   }
 
   export type StaffUncheckedUpdateWithoutCreatedDiscountsInput = {
@@ -73176,6 +74666,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    loginSessions?: LoginSessionUncheckedUpdateManyWithoutStaffNestedInput
   }
 
   export type StaffCreateWithoutCreatedSalesCommissionPaymentsInput = {
@@ -73206,6 +74697,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnCreateNestedManyWithoutCreatedByStaffInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnCreateNestedManyWithoutCreatedByStaffInput
     createdCorrections?: DispatchCorrectionCreateNestedManyWithoutCreatedByStaffInput
+    loginSessions?: LoginSessionCreateNestedManyWithoutStaffInput
   }
 
   export type StaffUncheckedCreateWithoutCreatedSalesCommissionPaymentsInput = {
@@ -73236,6 +74728,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    loginSessions?: LoginSessionUncheckedCreateNestedManyWithoutStaffInput
   }
 
   export type StaffCreateOrConnectWithoutCreatedSalesCommissionPaymentsInput = {
@@ -73282,6 +74775,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnUpdateManyWithoutCreatedByStaffNestedInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUpdateManyWithoutCreatedByStaffNestedInput
     createdCorrections?: DispatchCorrectionUpdateManyWithoutCreatedByStaffNestedInput
+    loginSessions?: LoginSessionUpdateManyWithoutStaffNestedInput
   }
 
   export type StaffUncheckedUpdateWithoutCreatedSalesCommissionPaymentsInput = {
@@ -73312,6 +74806,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    loginSessions?: LoginSessionUncheckedUpdateManyWithoutStaffNestedInput
   }
 
   export type VegCreateWithoutPaymentsInput = {
@@ -73379,6 +74874,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnCreateNestedManyWithoutCreatedByStaffInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnCreateNestedManyWithoutCreatedByStaffInput
     createdCorrections?: DispatchCorrectionCreateNestedManyWithoutCreatedByStaffInput
+    loginSessions?: LoginSessionCreateNestedManyWithoutStaffInput
   }
 
   export type StaffUncheckedCreateWithoutCreatedVegPaymentsInput = {
@@ -73409,6 +74905,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    loginSessions?: LoginSessionUncheckedCreateNestedManyWithoutStaffInput
   }
 
   export type StaffCreateOrConnectWithoutCreatedVegPaymentsInput = {
@@ -73498,6 +74995,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnUpdateManyWithoutCreatedByStaffNestedInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUpdateManyWithoutCreatedByStaffNestedInput
     createdCorrections?: DispatchCorrectionUpdateManyWithoutCreatedByStaffNestedInput
+    loginSessions?: LoginSessionUpdateManyWithoutStaffNestedInput
   }
 
   export type StaffUncheckedUpdateWithoutCreatedVegPaymentsInput = {
@@ -73528,6 +75026,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    loginSessions?: LoginSessionUncheckedUpdateManyWithoutStaffNestedInput
   }
 
   export type VegCreateWithoutDiscountsInput = {
@@ -73595,6 +75094,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnCreateNestedManyWithoutCreatedByStaffInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnCreateNestedManyWithoutCreatedByStaffInput
     createdCorrections?: DispatchCorrectionCreateNestedManyWithoutCreatedByStaffInput
+    loginSessions?: LoginSessionCreateNestedManyWithoutStaffInput
   }
 
   export type StaffUncheckedCreateWithoutCreatedVegDiscountsInput = {
@@ -73625,6 +75125,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    loginSessions?: LoginSessionUncheckedCreateNestedManyWithoutStaffInput
   }
 
   export type StaffCreateOrConnectWithoutCreatedVegDiscountsInput = {
@@ -73714,6 +75215,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnUpdateManyWithoutCreatedByStaffNestedInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUpdateManyWithoutCreatedByStaffNestedInput
     createdCorrections?: DispatchCorrectionUpdateManyWithoutCreatedByStaffNestedInput
+    loginSessions?: LoginSessionUpdateManyWithoutStaffNestedInput
   }
 
   export type StaffUncheckedUpdateWithoutCreatedVegDiscountsInput = {
@@ -73744,6 +75246,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    loginSessions?: LoginSessionUncheckedUpdateManyWithoutStaffNestedInput
   }
 
   export type StaffCreateWithoutBillsInput = {
@@ -73774,6 +75277,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnCreateNestedManyWithoutCreatedByStaffInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnCreateNestedManyWithoutCreatedByStaffInput
     createdCorrections?: DispatchCorrectionCreateNestedManyWithoutCreatedByStaffInput
+    loginSessions?: LoginSessionCreateNestedManyWithoutStaffInput
   }
 
   export type StaffUncheckedCreateWithoutBillsInput = {
@@ -73804,6 +75308,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    loginSessions?: LoginSessionUncheckedCreateNestedManyWithoutStaffInput
   }
 
   export type StaffCreateOrConnectWithoutBillsInput = {
@@ -73878,6 +75383,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnUpdateManyWithoutCreatedByStaffNestedInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUpdateManyWithoutCreatedByStaffNestedInput
     createdCorrections?: DispatchCorrectionUpdateManyWithoutCreatedByStaffNestedInput
+    loginSessions?: LoginSessionUpdateManyWithoutStaffNestedInput
   }
 
   export type StaffUncheckedUpdateWithoutBillsInput = {
@@ -73908,6 +75414,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    loginSessions?: LoginSessionUncheckedUpdateManyWithoutStaffNestedInput
   }
 
   export type BillFileUpsertWithWhereUniqueWithoutBillInput = {
@@ -75040,6 +76547,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnCreateNestedManyWithoutCreatedByStaffInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnCreateNestedManyWithoutCreatedByStaffInput
     createdCorrections?: DispatchCorrectionCreateNestedManyWithoutCreatedByStaffInput
+    loginSessions?: LoginSessionCreateNestedManyWithoutStaffInput
   }
 
   export type StaffUncheckedCreateWithoutCreatedBankTransfersInput = {
@@ -75070,6 +76578,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    loginSessions?: LoginSessionUncheckedCreateNestedManyWithoutStaffInput
   }
 
   export type StaffCreateOrConnectWithoutCreatedBankTransfersInput = {
@@ -75202,6 +76711,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnUpdateManyWithoutCreatedByStaffNestedInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUpdateManyWithoutCreatedByStaffNestedInput
     createdCorrections?: DispatchCorrectionUpdateManyWithoutCreatedByStaffNestedInput
+    loginSessions?: LoginSessionUpdateManyWithoutStaffNestedInput
   }
 
   export type StaffUncheckedUpdateWithoutCreatedBankTransfersInput = {
@@ -75232,6 +76742,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    loginSessions?: LoginSessionUncheckedUpdateManyWithoutStaffNestedInput
   }
 
   export type BankAccountCreateWithoutBookExpensesInput = {
@@ -75318,6 +76829,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnCreateNestedManyWithoutCreatedByStaffInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnCreateNestedManyWithoutCreatedByStaffInput
     createdCorrections?: DispatchCorrectionCreateNestedManyWithoutCreatedByStaffInput
+    loginSessions?: LoginSessionCreateNestedManyWithoutStaffInput
   }
 
   export type StaffUncheckedCreateWithoutCreatedBookExpensesInput = {
@@ -75348,6 +76860,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    loginSessions?: LoginSessionUncheckedCreateNestedManyWithoutStaffInput
   }
 
   export type StaffCreateOrConnectWithoutCreatedBookExpensesInput = {
@@ -75462,6 +76975,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnUpdateManyWithoutCreatedByStaffNestedInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUpdateManyWithoutCreatedByStaffNestedInput
     createdCorrections?: DispatchCorrectionUpdateManyWithoutCreatedByStaffNestedInput
+    loginSessions?: LoginSessionUpdateManyWithoutStaffNestedInput
   }
 
   export type StaffUncheckedUpdateWithoutCreatedBookExpensesInput = {
@@ -75492,6 +77006,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    loginSessions?: LoginSessionUncheckedUpdateManyWithoutStaffNestedInput
   }
 
   export type BankAccountCreateWithoutTaxExpensesInput = {
@@ -75578,6 +77093,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnCreateNestedManyWithoutCreatedByStaffInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnCreateNestedManyWithoutCreatedByStaffInput
     createdCorrections?: DispatchCorrectionCreateNestedManyWithoutCreatedByStaffInput
+    loginSessions?: LoginSessionCreateNestedManyWithoutStaffInput
   }
 
   export type StaffUncheckedCreateWithoutCreatedTaxExpensesInput = {
@@ -75608,6 +77124,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    loginSessions?: LoginSessionUncheckedCreateNestedManyWithoutStaffInput
   }
 
   export type StaffCreateOrConnectWithoutCreatedTaxExpensesInput = {
@@ -75722,6 +77239,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnUpdateManyWithoutCreatedByStaffNestedInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUpdateManyWithoutCreatedByStaffNestedInput
     createdCorrections?: DispatchCorrectionUpdateManyWithoutCreatedByStaffNestedInput
+    loginSessions?: LoginSessionUpdateManyWithoutStaffNestedInput
   }
 
   export type StaffUncheckedUpdateWithoutCreatedTaxExpensesInput = {
@@ -75752,6 +77270,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    loginSessions?: LoginSessionUncheckedUpdateManyWithoutStaffNestedInput
   }
 
   export type BankAccountCreateWithoutSavingAccountTxnsInput = {
@@ -75819,6 +77338,7 @@ export namespace Prisma {
     createdTaxExpenses?: TaxExpenseCreateNestedManyWithoutCreatedByStaffInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnCreateNestedManyWithoutCreatedByStaffInput
     createdCorrections?: DispatchCorrectionCreateNestedManyWithoutCreatedByStaffInput
+    loginSessions?: LoginSessionCreateNestedManyWithoutStaffInput
   }
 
   export type StaffUncheckedCreateWithoutCreatedSavingAccountTxnsInput = {
@@ -75849,6 +77369,7 @@ export namespace Prisma {
     createdTaxExpenses?: TaxExpenseUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    loginSessions?: LoginSessionUncheckedCreateNestedManyWithoutStaffInput
   }
 
   export type StaffCreateOrConnectWithoutCreatedSavingAccountTxnsInput = {
@@ -75938,6 +77459,7 @@ export namespace Prisma {
     createdTaxExpenses?: TaxExpenseUpdateManyWithoutCreatedByStaffNestedInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUpdateManyWithoutCreatedByStaffNestedInput
     createdCorrections?: DispatchCorrectionUpdateManyWithoutCreatedByStaffNestedInput
+    loginSessions?: LoginSessionUpdateManyWithoutStaffNestedInput
   }
 
   export type StaffUncheckedUpdateWithoutCreatedSavingAccountTxnsInput = {
@@ -75968,6 +77490,7 @@ export namespace Prisma {
     createdTaxExpenses?: TaxExpenseUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    loginSessions?: LoginSessionUncheckedUpdateManyWithoutStaffNestedInput
   }
 
   export type BankAccountCreateWithoutUnallocatedReceiptTxnsInput = {
@@ -76035,6 +77558,7 @@ export namespace Prisma {
     createdTaxExpenses?: TaxExpenseCreateNestedManyWithoutCreatedByStaffInput
     createdSavingAccountTxns?: SavingAccountTxnCreateNestedManyWithoutCreatedByStaffInput
     createdCorrections?: DispatchCorrectionCreateNestedManyWithoutCreatedByStaffInput
+    loginSessions?: LoginSessionCreateNestedManyWithoutStaffInput
   }
 
   export type StaffUncheckedCreateWithoutCreatedUnallocatedReceiptTxnsInput = {
@@ -76065,6 +77589,7 @@ export namespace Prisma {
     createdTaxExpenses?: TaxExpenseUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdSavingAccountTxns?: SavingAccountTxnUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    loginSessions?: LoginSessionUncheckedCreateNestedManyWithoutStaffInput
   }
 
   export type StaffCreateOrConnectWithoutCreatedUnallocatedReceiptTxnsInput = {
@@ -76154,6 +77679,7 @@ export namespace Prisma {
     createdTaxExpenses?: TaxExpenseUpdateManyWithoutCreatedByStaffNestedInput
     createdSavingAccountTxns?: SavingAccountTxnUpdateManyWithoutCreatedByStaffNestedInput
     createdCorrections?: DispatchCorrectionUpdateManyWithoutCreatedByStaffNestedInput
+    loginSessions?: LoginSessionUpdateManyWithoutStaffNestedInput
   }
 
   export type StaffUncheckedUpdateWithoutCreatedUnallocatedReceiptTxnsInput = {
@@ -76184,6 +77710,7 @@ export namespace Prisma {
     createdTaxExpenses?: TaxExpenseUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdSavingAccountTxns?: SavingAccountTxnUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    loginSessions?: LoginSessionUncheckedUpdateManyWithoutStaffNestedInput
   }
 
   export type CustomerCreateManyDealByInput = {
@@ -76425,6 +77952,13 @@ export namespace Prisma {
     resolvedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+  }
+
+  export type LoginSessionCreateManyStaffInput = {
+    id?: string
+    loggedInAt?: Date | string
+    loggedOutAt?: Date | string | null
+    lastSeenAt?: Date | string | null
   }
 
   export type CustomerUpdateWithoutDealByInput = {
@@ -77166,6 +78700,27 @@ export namespace Prisma {
     resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LoginSessionUpdateWithoutStaffInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    loggedInAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    loggedOutAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastSeenAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type LoginSessionUncheckedUpdateWithoutStaffInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    loggedInAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    loggedOutAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastSeenAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type LoginSessionUncheckedUpdateManyWithoutStaffInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    loggedInAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    loggedOutAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastSeenAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type DispatchCreateManyTransporterInput = {
@@ -80035,6 +81590,10 @@ export namespace Prisma {
      * @deprecated Use StaffDefaultArgs instead
      */
     export type StaffArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = StaffDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use LoginSessionDefaultArgs instead
+     */
+    export type LoginSessionArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = LoginSessionDefaultArgs<ExtArgs>
     /**
      * @deprecated Use TransporterDefaultArgs instead
      */

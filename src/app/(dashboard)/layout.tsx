@@ -1,4 +1,5 @@
 import { AppNav } from "@/components/AppNav";
+import { SessionPresence } from "@/components/SessionPresence";
 import { listBankAccountsForNav } from "@/lib/actions/bankAccounts";
 import { countPendingCorrections } from "@/lib/actions/corrections";
 import { canVisit, getCurrentAccess, landingPath } from "@/lib/auth/access";
@@ -44,6 +45,7 @@ export default async function DashboardLayout({
         bankAccounts={bankAccounts}
         pendingCorrections={pendingCorrections}
       />
+      {access.kind === "staff" ? <SessionPresence /> : null}
       <main className="app-main">
         <div className="app-main-inner">{children}</div>
       </main>

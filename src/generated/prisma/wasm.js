@@ -138,6 +138,14 @@ exports.Prisma.StaffScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
+exports.Prisma.LoginSessionScalarFieldEnum = {
+  id: 'id',
+  staffId: 'staffId',
+  loggedInAt: 'loggedInAt',
+  loggedOutAt: 'loggedOutAt',
+  lastSeenAt: 'lastSeenAt'
+};
+
 exports.Prisma.TransporterScalarFieldEnum = {
   id: 'id',
   name: 'name',
@@ -760,6 +768,7 @@ exports.BillStatus = exports.$Enums.BillStatus = {
 
 exports.Prisma.ModelName = {
   Staff: 'Staff',
+  LoginSession: 'LoginSession',
   Transporter: 'Transporter',
   OriginOption: 'OriginOption',
   QualityOption: 'QualityOption',

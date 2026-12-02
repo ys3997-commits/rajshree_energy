@@ -619,6 +619,12 @@ export const APP_PAGES: AppPage[] = [
   ...BANK_SUB_PAGES,
   { key: "bills", href: "/bills", label: "Approvals", group: "Pages" },
   { key: "corrections", href: "/corrections", label: "Correction", group: "Pages" },
+  {
+    key: "time-tracking",
+    href: "/time-tracking",
+    label: "Time Tracking",
+    group: "Pages",
+  },
   ...MASTER_SUB_PAGES,
   ...MASTER_OPTIONS_SUB_PAGES,
   { key: "options", href: "/options", label: "Options", group: "Pages", ownerOnly: true },
@@ -645,6 +651,7 @@ export const PAGES_TEAM_ACCESS_ORDER = [
   "purchase-orders",
   "bills",
   "corrections",
+  "time-tracking",
 ] as const;
 
 export function orderedPagesTeamAccess(): AppPage[] {

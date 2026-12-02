@@ -1156,6 +1156,18 @@ export function AppNav({
                 ? `Correction (${pendingCorrections})`
                 : "Correction"}
             </LockedLink>
+            <LockedLink
+              href="/time-tracking"
+              allowed={allowed("/time-tracking")}
+              className={
+                pathname === "/time-tracking" ||
+                pathname.startsWith("/time-tracking/")
+                  ? "active"
+                  : undefined
+              }
+            >
+              Time Tracking
+            </LockedLink>
           </nav>
         <div className="app-header-user">
           <span className="app-header-who">{access.name}</span>

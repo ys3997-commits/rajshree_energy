@@ -1,8 +1,14 @@
 "use server";
 
+import { cookies } from "next/headers";
 import { clearStaffSession, writeStaffSession } from "@/lib/auth/access";
+import { recordLogin, recordLogout } from "@/lib/auth/loginSessions";
 import { firstAllowedPath } from "@/lib/auth/pages";
 import { verifyPassword } from "@/lib/auth/password";
+import {
+  STAFF_SESSION_COOKIE,
+  readStaffIdFromToken,
+} from "@/lib/auth/staff-session";
 import { usernameFromName } from "@/lib/auth/username";
 import { prisma } from "@/lib/prisma";
 
@@ -24,6 +30,7 @@ export async function signInWithStaffPassword(username: string, password: string
       return { ok: false as const, reason: "no-pages" as const };
     }
     await writeStaffSession(row.id);
+    await recordLogin(row.id);
     return {
       ok: true as const,
       name: row.name,
@@ -35,5 +42,9 @@ export async function signInWithStaffPassword(username: string, password: string
 }
 
 export async function signOutStaff() {
+  const staffId = await readStaffIdFromToken(
+    (await cookies()).get(STAFF_SESSION_COOKIE)?.value,
+  );
+  if (staffId) await recordLogout(staffId);
   await clearStaffSession();
 }
