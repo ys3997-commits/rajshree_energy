@@ -10123,8 +10123,14 @@ table.data.expenses-analysis-table tfoot td.cell-num {
   font-variant-numeric: tabular-nums;
 }
 
-/* Time Tracking: late or missing sign-in */
-table.data tbody tr.time-late td {
-  background: var(--danger-soft) !important;
+/* Time Tracking: taller rows */
+table.data.time-tracking-table tbody td {
+  padding-top: 0.95rem;
+  padding-bottom: 0.95rem;
+}
+
+table.data.time-tracking-table th:nth-child(n + 2),
+table.data.time-tracking-table td:nth-child(n + 2) {
+  text-align: center;
 }
 

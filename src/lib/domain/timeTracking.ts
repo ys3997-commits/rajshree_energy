@@ -8,8 +8,6 @@ const IST_TIME_ZONE = "Asia/Kolkata";
 export const STALE_MS = 60_000;
 /** Drop redirect noise where Log Out is the same moment as Log In. */
 export const REDIRECT_SPURIOUS_MS = 5_000;
-/** First sign-in at or after 11:00 AM IST counts as late. */
-export const LOGIN_LATE_AFTER_MINUTES = 11 * 60;
 
 /** Everyone works Monday to Saturday. Sunday is off. */
 export const OFF_WEEKDAY = 0;
@@ -60,20 +58,6 @@ export function requiresLogin(dateStr: string): boolean {
   return weekdayOfCalendarDate(dateStr) !== OFF_WEEKDAY;
 }
 
-export function isLateLogin(value: string | Date): boolean {
-  const date = typeof value === "string" ? new Date(value) : value;
-  if (Number.isNaN(date.getTime())) return false;
-  const parts = new Intl.DateTimeFormat("en-US", {
-    timeZone: IST_TIME_ZONE,
-    hour: "2-digit",
-    minute: "2-digit",
-    hourCycle: "h23",
-  }).formatToParts(date);
-  const read = (type: string) =>
-    Number(parts.find((part) => part.type === type)?.value ?? "0");
-  return (read("hour") % 24) * 60 + read("minute") >= LOGIN_LATE_AFTER_MINUTES;
-}
-
 /** Clock time in IST, e.g. 03:28 AM. */
 export function formatClock(value: string): string {
   const date = new Date(value);
@@ -116,6 +100,13 @@ export function effectiveLogoutAt(
   return null;
 }
 
+/** Signed in right now: no Log Out, and the heartbeat is still fresh. */
+export function isStillSignedIn(session: SessionRow, nowMs: number): boolean {
+  if (session.loggedOutAt || !session.lastSeenAt) return false;
+  const seenMs = new Date(session.lastSeenAt).getTime();
+  return !Number.isNaN(seenMs) && nowMs - seenMs < STALE_MS;
+}
+
 /** First Log In and last Log Out per `staffId:YYYY-MM-DD`. */
 export function attendanceByUserDay(
   sessions: SessionRow[],
@@ -123,6 +114,7 @@ export function attendanceByUserDay(
 ) {
   const firstLogin = new Map<string, string>();
   const lastLogout = new Map<string, string>();
+  const latestSession = new Map<string, SessionRow>();
 
   for (const session of sessions) {
     const loginKey = `${session.staffId}:${istDateString(new Date(session.loggedInAt))}`;
@@ -132,6 +124,15 @@ export function attendanceByUserDay(
       new Date(session.loggedInAt).getTime() < new Date(currentLogin).getTime()
     ) {
       firstLogin.set(loginKey, session.loggedInAt);
+    }
+
+    const latest = latestSession.get(loginKey);
+    if (
+      !latest ||
+      new Date(session.loggedInAt).getTime() >=
+        new Date(latest.loggedInAt).getTime()
+    ) {
+      latestSession.set(loginKey, session);
     }
 
     const logoutAt = effectiveLogoutAt(session, nowMs);
@@ -144,6 +145,15 @@ export function attendanceByUserDay(
     ) {
       lastLogout.set(logoutKey, logoutAt);
     }
+  }
+
+  // Latest sign-in of the day still open: show "—", not an earlier sign-out.
+  // Today always counts (a paused background tab must not flip it); past days need a fresh heartbeat.
+  const today = todayIst(new Date(nowMs));
+  for (const [key, session] of latestSession) {
+    const day = key.slice(key.indexOf(":") + 1);
+    if (session.loggedOutAt) continue;
+    if (day === today || isStillSignedIn(session, nowMs)) lastLogout.delete(key);
   }
 
   return { firstLogin, lastLogout };

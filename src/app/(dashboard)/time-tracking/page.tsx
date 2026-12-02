@@ -11,11 +11,6 @@ export default async function TimeTrackingPage() {
       <div className="page-header">
         <div>
           <h1 className="page-title">Time Tracking</h1>
-          <p className="page-subtitle">
-            {data.canViewAll
-              ? "First sign-in and last sign-out of each team member, day by day."
-              : "Your first sign-in and last sign-out each day."}
-          </p>
         </div>
       </div>
 

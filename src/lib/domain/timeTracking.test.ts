@@ -4,7 +4,6 @@ import {
   buildAllMembersMessage,
   effectiveLogoutAt,
   formatClock,
-  isLateLogin,
   memberDayRows,
   requiresLogin,
   type SessionRow,
@@ -19,15 +18,10 @@ const session = (over: Partial<SessionRow>): SessionRow => ({
   ...over,
 });
 
-describe("clock and lateness", () => {
+describe("clock and working days", () => {
   it("formats IST clock time", () => {
     expect(formatClock("2026-03-02T04:00:00.000Z")).toBe("09:30 AM");
     expect(formatClock("2026-03-02T12:15:00.000Z")).toBe("05:45 PM");
-  });
-
-  it("marks sign-ins from 11:00 AM IST as late", () => {
-    expect(isLateLogin("2026-03-02T05:29:00.000Z")).toBe(false); // 10:59
-    expect(isLateLogin("2026-03-02T05:30:00.000Z")).toBe(true); // 11:00
   });
 
   it("treats Sunday as off", () => {
@@ -75,6 +69,53 @@ describe("attendanceByUserDay", () => {
     );
     expect(firstLogin.get("a:2026-03-02")).toBe("2026-03-02T04:00:00.000Z");
     expect(lastLogout.get("a:2026-03-02")).toBe("2026-03-02T11:00:00.000Z");
+  });
+
+  it("shows no Log Out while the latest sign-in is still open", () => {
+    const now = new Date("2026-03-02T06:00:30.000Z").getTime();
+    const { firstLogin, lastLogout } = attendanceByUserDay(
+      [
+        session({
+          loggedInAt: "2026-03-02T04:00:00.000Z",
+          loggedOutAt: "2026-03-02T05:00:00.000Z",
+        }),
+        session({
+          loggedInAt: "2026-03-02T05:30:00.000Z",
+          lastSeenAt: "2026-03-02T06:00:00.000Z",
+        }),
+      ],
+      now,
+    );
+    expect(firstLogin.get("a:2026-03-02")).toBe("2026-03-02T04:00:00.000Z");
+    expect(lastLogout.has("a:2026-03-02")).toBe(false);
+  });
+
+  it("keeps the dash today even when the heartbeat has paused", () => {
+    const now = new Date("2026-03-02T12:00:00.000Z").getTime();
+    const { lastLogout } = attendanceByUserDay(
+      [
+        session({
+          loggedInAt: "2026-03-02T04:00:00.000Z",
+          lastSeenAt: "2026-03-02T05:00:00.000Z",
+        }),
+      ],
+      now,
+    );
+    expect(lastLogout.has("a:2026-03-02")).toBe(false);
+  });
+
+  it("shows the last Log Out for a past day whose sign-in went stale", () => {
+    const now = new Date("2026-03-04T00:00:00.000Z").getTime();
+    const { lastLogout } = attendanceByUserDay(
+      [
+        session({
+          loggedInAt: "2026-03-02T04:00:00.000Z",
+          lastSeenAt: "2026-03-02T05:00:00.000Z",
+        }),
+      ],
+      now,
+    );
+    expect(lastLogout.get("a:2026-03-02")).toBe("2026-03-02T05:00:00.000Z");
   });
 });
 

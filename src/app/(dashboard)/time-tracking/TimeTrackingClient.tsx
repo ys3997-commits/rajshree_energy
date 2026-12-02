@@ -7,7 +7,6 @@ import {
   attendanceByUserDay,
   buildAllMembersMessage,
   buildMemberMessage,
-  isLateLogin,
   logInLabel,
   logOutLabel,
   memberDayRows,
@@ -239,7 +238,7 @@ export function TimeTrackingClient({
         ) : (
           <div className="table-wrap">
             <div className="table-h-scroll">
-              <table className="data">
+              <table className="data time-tracking-table">
                 <thead>
                   <tr>
                     <th>Member Name</th>
@@ -250,11 +249,8 @@ export function TimeTrackingClient({
                 <tbody>
                   {allRows.map((row) => {
                     const workDay = requiresLogin(viewDate);
-                    const late =
-                      workDay &&
-                      (!row.loggedInAt || isLateLogin(row.loggedInAt));
                     return (
-                      <tr key={row.id} className={late ? "time-late" : undefined}>
+                      <tr key={row.id}>
                         <td>{row.name}</td>
                         <td>{workDay ? logInLabel(row) : "Off"}</td>
                         <td>{workDay ? logOutLabel(row) : "—"}</td>
@@ -309,7 +305,7 @@ export function TimeTrackingClient({
           ) : null}
           <div className="table-wrap">
             <div className="table-h-scroll">
-              <table className="data">
+              <table className="data time-tracking-table">
                 <thead>
                   <tr>
                     <th>Date</th>
@@ -319,11 +315,8 @@ export function TimeTrackingClient({
                 </thead>
                 <tbody>
                   {dayRows.map((row) => {
-                    const late = row.loggedInAt
-                      ? isLateLogin(row.loggedInAt)
-                      : true;
                     return (
-                      <tr key={row.date} className={late ? "time-late" : undefined}>
+                      <tr key={row.date}>
                         <td>{formatDateDdMmYyyy(row.date)}</td>
                         <td>{logInLabel(row)}</td>
                         <td>{logOutLabel(row)}</td>
