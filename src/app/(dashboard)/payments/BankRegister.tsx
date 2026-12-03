@@ -1,4 +1,4 @@
-import { listBankAccountBalances } from "@/lib/actions/bankAccounts";
+import { listBankAccountBalancesForBankPages } from "@/lib/actions/bankAccounts";
 import {
   listGovernmentTaxOptions,
   listIndirectExpenseOptions,
@@ -10,7 +10,7 @@ import { loadFundFlowParties } from "./fundFlowParties";
 export async function BankRegister() {
   const [register, accounts, parties, expenses, taxes] = await Promise.all([
     loadBankRegister(),
-    listBankAccountBalances(),
+    listBankAccountBalancesForBankPages(),
     loadFundFlowParties(),
     listIndirectExpenseOptions(),
     listGovernmentTaxOptions(),

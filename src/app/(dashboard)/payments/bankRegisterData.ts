@@ -1,4 +1,4 @@
-import { listBankAccountBalances } from "@/lib/actions/bankAccounts";
+import { listBankAccountBalancesForBankPages } from "@/lib/actions/bankAccounts";
 import { listBankTransfers } from "@/lib/actions/bankTransfers";
 import { listBookExpenses } from "@/lib/actions/bookExpenses";
 import { listPayments } from "@/lib/actions/payments";
@@ -120,7 +120,7 @@ export async function loadBankRegister(): Promise<{
   const kinds = KIND_ORDER.filter((kind) =>
     canAccessPath(access.pageKeys, KIND_PATH[kind]),
   );
-  const bankAccounts = await listBankAccountBalances();
+  const bankAccounts = await listBankAccountBalancesForBankPages();
   const groups = await Promise.all(
     kinds.map(async (kind): Promise<BankRegisterRow[]> => {
       if (kind === "others") {

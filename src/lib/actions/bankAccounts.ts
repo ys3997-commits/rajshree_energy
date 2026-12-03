@@ -135,6 +135,15 @@ export async function listBankAccountBalances(): Promise<BankAccountBalanceRow[]
   return memoize("bank:account-balances", 15_000, () => loadBankAccountBalances());
 }
 
+/**
+ * Same balances as the report, for the bank entry pages. Those pages already
+ * guard each tab by its own page key, so they only need a signed-in staff member here.
+ */
+export async function listBankAccountBalancesForBankPages(): Promise<BankAccountBalanceRow[]> {
+  await requireSignedIn();
+  return memoize("bank:account-balances", 15_000, () => loadBankAccountBalances());
+}
+
 async function loadBankAccountBalances(): Promise<BankAccountBalanceRow[]> {
   const [
     accounts,

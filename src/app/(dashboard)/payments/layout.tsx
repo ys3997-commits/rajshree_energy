@@ -1,4 +1,4 @@
-import { listBankAccountBalances } from "@/lib/actions/bankAccounts";
+import { listBankAccountBalancesForBankPages } from "@/lib/actions/bankAccounts";
 import {
   listGovernmentTaxOptions,
   listIndirectExpenseOptions,
@@ -16,7 +16,7 @@ export default async function PaymentsLayout({
   if (access.kind === "none") return children;
 
   const [accounts, parties, expenses, taxes] = await Promise.all([
-    listBankAccountBalances(),
+    listBankAccountBalancesForBankPages(),
     loadFundFlowParties(),
     listIndirectExpenseOptions(),
     listGovernmentTaxOptions(),
