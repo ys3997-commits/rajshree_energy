@@ -1,9 +1,29 @@
 export type CorrectionStatus = "PENDING" | "DONE";
 
+export type CorrectionTransactionType =
+  | "PURCHASE_ORDER"
+  | "SALE_ORDER"
+  | "DISPATCH";
+
 export const CORRECTION_STATUS_LABEL: Record<CorrectionStatus, string> = {
   PENDING: "Pending",
   DONE: "Done",
 };
+
+export const CORRECTION_TRANSACTION_TYPE_LABEL: Record<
+  CorrectionTransactionType,
+  string
+> = {
+  PURCHASE_ORDER: "Purchase Order",
+  SALE_ORDER: "Sale Order",
+  DISPATCH: "Dispatch",
+};
+
+export const CORRECTION_TRANSACTION_TYPES: CorrectionTransactionType[] = [
+  "PURCHASE_ORDER",
+  "SALE_ORDER",
+  "DISPATCH",
+];
 
 export const MAX_CORRECTION_MESSAGE_CHARS = 2000;
 
@@ -24,5 +44,18 @@ export function parseCorrectionStatus(
   value: string | null | undefined,
 ): CorrectionStatus | null {
   if (value === "PENDING" || value === "DONE") return value;
+  return null;
+}
+
+export function parseCorrectionTransactionType(
+  value: string | null | undefined,
+): CorrectionTransactionType | null {
+  if (
+    value === "PURCHASE_ORDER" ||
+    value === "SALE_ORDER" ||
+    value === "DISPATCH"
+  ) {
+    return value;
+  }
   return null;
 }

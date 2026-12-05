@@ -37,7 +37,7 @@ export function PendingReceiptsClient({ initial }: { initial: Row[] }) {
     <div>
       <h1 className="page-title">Pending receipts</h1>
       <p className="page-subtitle">
-        Confirm receiving quantity. Order and vessel balances stay unchanged.
+        Confirm Unloaded Qty. Order and vessel balances stay unchanged.
       </p>
       {error && <div className="error-box">{error}</div>}
 

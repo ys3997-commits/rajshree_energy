@@ -40,6 +40,9 @@ export type TransportLedgerRow = {
   transportGstIsDash: boolean;
   /** Freight base + GST (GST is 0 under RCM). */
   totalFreightAmount: string | null;
+  /** 1% of freight amount. */
+  tdsOnFreight: string | null;
+  /** Total freight amount minus TDS on freight. */
   freightAmountAfterTds: string | null;
   customerName: string | null;
   portName: string | null;
@@ -208,20 +211,26 @@ export async function getTransportLedger(
 
   for (const d of dispatches) {
     const freightAmount = freightBilledAmount(d.freight, d.dispatchedQuantity);
-    const freightAmountAfterTds = freightAmount
-      .mul(TRANSPORTER_FREIGHT_DUE_FACTOR)
-      .toDecimalPlaces(2);
+    const tdsOnFreight = freightAmount.mul("0.01").toDecimalPlaces(2);
     const date = isoDate(d.dispatchDate);
     const gstMethod = resolveGstMethodAsOf(
       gstMethodPeriods,
       date,
       transporter.gstMethod,
     );
+    // Billable weight: unloaded when present, otherwise loaded (same as Transport Engine).
+    const freightBillWeight =
+      effectiveReceivingQuantity(d) ?? d.dispatchedQuantity;
     const gstFigures = transportFreightFigures({
       gstMethod,
-      receivingWeight: effectiveReceivingQuantity(d),
+      receivingWeight: freightBillWeight,
       freightPerTon: d.freight,
     });
+    const totalFreightAmount = gstFigures.freightAmount;
+    const freightAmountAfterTds =
+      totalFreightAmount != null
+        ? totalFreightAmount.minus(tdsOnFreight).toDecimalPlaces(2)
+        : null;
     rows.push({
       id: `dispatch-${d.id}`,
       sortDate: date,
@@ -233,8 +242,9 @@ export async function getTransportLedger(
       freightAmount: freightAmount.toDecimalPlaces(2).toString(),
       transportGst: gstFigures.transportGst?.toFixed(2) ?? null,
       transportGstIsDash: gstFigures.rcmDash,
-      totalFreightAmount: gstFigures.freightAmount?.toFixed(2) ?? null,
-      freightAmountAfterTds: freightAmountAfterTds.toString(),
+      totalFreightAmount: totalFreightAmount?.toFixed(2) ?? null,
+      tdsOnFreight: tdsOnFreight.toString(),
+      freightAmountAfterTds: freightAmountAfterTds?.toString() ?? null,
       customerName: d.order?.customer?.name ?? null,
       portName: d.order?.port?.name ?? d.vessel?.port?.name ?? null,
       customerCity: d.order?.customer?.city ?? null,
@@ -258,6 +268,7 @@ export async function getTransportLedger(
       transportGst: null,
       transportGstIsDash: false,
       totalFreightAmount: null,
+      tdsOnFreight: null,
       freightAmountAfterTds: null,
       customerName: null,
       portName: null,
@@ -282,6 +293,7 @@ export async function getTransportLedger(
       transportGst: null,
       transportGstIsDash: false,
       totalFreightAmount: null,
+      tdsOnFreight: null,
       freightAmountAfterTds: null,
       customerName: null,
       portName: null,

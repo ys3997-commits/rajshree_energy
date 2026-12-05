@@ -457,7 +457,10 @@ exports.Prisma.DispatchScalarFieldEnum = {
 
 exports.Prisma.DispatchCorrectionScalarFieldEnum = {
   id: 'id',
+  transactionType: 'transactionType',
   dispatchId: 'dispatchId',
+  orderId: 'orderId',
+  purchaseOrderId: 'purchaseOrderId',
   message: 'message',
   status: 'status',
   snapshot: 'snapshot',
@@ -762,6 +765,12 @@ exports.PurchaseOrderStatus = exports.$Enums.PurchaseOrderStatus = {
 exports.ReceiptStatus = exports.$Enums.ReceiptStatus = {
   PENDING: 'PENDING',
   RECEIVED: 'RECEIVED'
+};
+
+exports.CorrectionTransactionType = exports.$Enums.CorrectionTransactionType = {
+  PURCHASE_ORDER: 'PURCHASE_ORDER',
+  SALE_ORDER: 'SALE_ORDER',
+  DISPATCH: 'DISPATCH'
 };
 
 exports.CorrectionStatus = exports.$Enums.CorrectionStatus = {

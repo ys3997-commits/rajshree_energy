@@ -1041,7 +1041,7 @@ export async function updateDispatch(
       } else {
         const qty = toDecimal(changes.receivingQuantity);
         if (qty.lt(0)) {
-          throw new Error("Receiving quantity must be non-negative");
+          throw new Error("Unloaded Qty must be non-negative");
         }
         data.receivingQuantity = qty;
         data.receiptStatus = ReceiptStatus.RECEIVED;
@@ -1226,7 +1226,7 @@ export async function confirmReceipt(
 
   const qty = toDecimal(receivingQuantity);
   if (qty.lt(0)) {
-    throw new Error("Receiving quantity must be non-negative");
+    throw new Error("Unloaded Qty must be non-negative");
   }
 
   const updated = await prisma.dispatch.update({

@@ -153,7 +153,7 @@ export type PurchaseOrder = $Result.DefaultSelection<Prisma.$PurchaseOrderPayloa
 export type Dispatch = $Result.DefaultSelection<Prisma.$DispatchPayload>
 /**
  * Model DispatchCorrection
- * Request to correct a dispatch / purchase / sale / transport entry.
+ * Request to correct a purchase order, sale order, or dispatch entry.
  */
 export type DispatchCorrection = $Result.DefaultSelection<Prisma.$DispatchCorrectionPayload>
 /**
@@ -350,6 +350,15 @@ export const ReceiptStatus: {
 export type ReceiptStatus = (typeof ReceiptStatus)[keyof typeof ReceiptStatus]
 
 
+export const CorrectionTransactionType: {
+  PURCHASE_ORDER: 'PURCHASE_ORDER',
+  SALE_ORDER: 'SALE_ORDER',
+  DISPATCH: 'DISPATCH'
+};
+
+export type CorrectionTransactionType = (typeof CorrectionTransactionType)[keyof typeof CorrectionTransactionType]
+
+
 export const CorrectionStatus: {
   PENDING: 'PENDING',
   DONE: 'DONE'
@@ -447,6 +456,10 @@ export const PurchaseOrderStatus: typeof $Enums.PurchaseOrderStatus
 export type ReceiptStatus = $Enums.ReceiptStatus
 
 export const ReceiptStatus: typeof $Enums.ReceiptStatus
+
+export type CorrectionTransactionType = $Enums.CorrectionTransactionType
+
+export const CorrectionTransactionType: typeof $Enums.CorrectionTransactionType
 
 export type CorrectionStatus = $Enums.CorrectionStatus
 
@@ -5646,10 +5659,12 @@ export namespace Prisma {
 
   export type OrderCountOutputType = {
     dispatches: number
+    corrections: number
   }
 
   export type OrderCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     dispatches?: boolean | OrderCountOutputTypeCountDispatchesArgs
+    corrections?: boolean | OrderCountOutputTypeCountCorrectionsArgs
   }
 
   // Custom InputTypes
@@ -5670,6 +5685,13 @@ export namespace Prisma {
     where?: DispatchWhereInput
   }
 
+  /**
+   * OrderCountOutputType without action
+   */
+  export type OrderCountOutputTypeCountCorrectionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: DispatchCorrectionWhereInput
+  }
+
 
   /**
    * Count Type PurchaseOrderCountOutputType
@@ -5678,11 +5700,13 @@ export namespace Prisma {
   export type PurchaseOrderCountOutputType = {
     dispatches: number
     doPayments: number
+    corrections: number
   }
 
   export type PurchaseOrderCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     dispatches?: boolean | PurchaseOrderCountOutputTypeCountDispatchesArgs
     doPayments?: boolean | PurchaseOrderCountOutputTypeCountDoPaymentsArgs
+    corrections?: boolean | PurchaseOrderCountOutputTypeCountCorrectionsArgs
   }
 
   // Custom InputTypes
@@ -5708,6 +5732,13 @@ export namespace Prisma {
    */
   export type PurchaseOrderCountOutputTypeCountDoPaymentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: PaymentWhereInput
+  }
+
+  /**
+   * PurchaseOrderCountOutputType without action
+   */
+  export type PurchaseOrderCountOutputTypeCountCorrectionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: DispatchCorrectionWhereInput
   }
 
 
@@ -30483,6 +30514,7 @@ export namespace Prisma {
     port?: boolean | Order$portArgs<ExtArgs>
     qualityClass?: boolean | Order$qualityClassArgs<ExtArgs>
     dispatches?: boolean | Order$dispatchesArgs<ExtArgs>
+    corrections?: boolean | Order$correctionsArgs<ExtArgs>
     _count?: boolean | OrderCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["order"]>
 
@@ -30540,6 +30572,7 @@ export namespace Prisma {
     port?: boolean | Order$portArgs<ExtArgs>
     qualityClass?: boolean | Order$qualityClassArgs<ExtArgs>
     dispatches?: boolean | Order$dispatchesArgs<ExtArgs>
+    corrections?: boolean | Order$correctionsArgs<ExtArgs>
     _count?: boolean | OrderCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type OrderIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -30557,6 +30590,7 @@ export namespace Prisma {
       port: Prisma.$PortOptionPayload<ExtArgs> | null
       qualityClass: Prisma.$QualityClassPayload<ExtArgs> | null
       dispatches: Prisma.$DispatchPayload<ExtArgs>[]
+      corrections: Prisma.$DispatchCorrectionPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -30968,6 +31002,7 @@ export namespace Prisma {
     port<T extends Order$portArgs<ExtArgs> = {}>(args?: Subset<T, Order$portArgs<ExtArgs>>): Prisma__PortOptionClient<$Result.GetResult<Prisma.$PortOptionPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
     qualityClass<T extends Order$qualityClassArgs<ExtArgs> = {}>(args?: Subset<T, Order$qualityClassArgs<ExtArgs>>): Prisma__QualityClassClient<$Result.GetResult<Prisma.$QualityClassPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
     dispatches<T extends Order$dispatchesArgs<ExtArgs> = {}>(args?: Subset<T, Order$dispatchesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DispatchPayload<ExtArgs>, T, "findMany"> | Null>
+    corrections<T extends Order$correctionsArgs<ExtArgs> = {}>(args?: Subset<T, Order$correctionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DispatchCorrectionPayload<ExtArgs>, T, "findMany"> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -31399,6 +31434,26 @@ export namespace Prisma {
   }
 
   /**
+   * Order.corrections
+   */
+  export type Order$correctionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DispatchCorrection
+     */
+    select?: DispatchCorrectionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DispatchCorrectionInclude<ExtArgs> | null
+    where?: DispatchCorrectionWhereInput
+    orderBy?: DispatchCorrectionOrderByWithRelationInput | DispatchCorrectionOrderByWithRelationInput[]
+    cursor?: DispatchCorrectionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: DispatchCorrectionScalarFieldEnum | DispatchCorrectionScalarFieldEnum[]
+  }
+
+  /**
    * Order without action
    */
   export type OrderDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -31764,6 +31819,7 @@ export namespace Prisma {
     qualityClass?: boolean | PurchaseOrder$qualityClassArgs<ExtArgs>
     dispatches?: boolean | PurchaseOrder$dispatchesArgs<ExtArgs>
     doPayments?: boolean | PurchaseOrder$doPaymentsArgs<ExtArgs>
+    corrections?: boolean | PurchaseOrder$correctionsArgs<ExtArgs>
     _count?: boolean | PurchaseOrderCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["purchaseOrder"]>
 
@@ -31822,6 +31878,7 @@ export namespace Prisma {
     qualityClass?: boolean | PurchaseOrder$qualityClassArgs<ExtArgs>
     dispatches?: boolean | PurchaseOrder$dispatchesArgs<ExtArgs>
     doPayments?: boolean | PurchaseOrder$doPaymentsArgs<ExtArgs>
+    corrections?: boolean | PurchaseOrder$correctionsArgs<ExtArgs>
     _count?: boolean | PurchaseOrderCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type PurchaseOrderIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -31838,6 +31895,7 @@ export namespace Prisma {
       qualityClass: Prisma.$QualityClassPayload<ExtArgs> | null
       dispatches: Prisma.$DispatchPayload<ExtArgs>[]
       doPayments: Prisma.$PaymentPayload<ExtArgs>[]
+      corrections: Prisma.$DispatchCorrectionPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -32259,6 +32317,7 @@ export namespace Prisma {
     qualityClass<T extends PurchaseOrder$qualityClassArgs<ExtArgs> = {}>(args?: Subset<T, PurchaseOrder$qualityClassArgs<ExtArgs>>): Prisma__QualityClassClient<$Result.GetResult<Prisma.$QualityClassPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
     dispatches<T extends PurchaseOrder$dispatchesArgs<ExtArgs> = {}>(args?: Subset<T, PurchaseOrder$dispatchesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DispatchPayload<ExtArgs>, T, "findMany"> | Null>
     doPayments<T extends PurchaseOrder$doPaymentsArgs<ExtArgs> = {}>(args?: Subset<T, PurchaseOrder$doPaymentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findMany"> | Null>
+    corrections<T extends PurchaseOrder$correctionsArgs<ExtArgs> = {}>(args?: Subset<T, PurchaseOrder$correctionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DispatchCorrectionPayload<ExtArgs>, T, "findMany"> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -32678,6 +32737,26 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: PaymentScalarFieldEnum | PaymentScalarFieldEnum[]
+  }
+
+  /**
+   * PurchaseOrder.corrections
+   */
+  export type PurchaseOrder$correctionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DispatchCorrection
+     */
+    select?: DispatchCorrectionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DispatchCorrectionInclude<ExtArgs> | null
+    where?: DispatchCorrectionWhereInput
+    orderBy?: DispatchCorrectionOrderByWithRelationInput | DispatchCorrectionOrderByWithRelationInput[]
+    cursor?: DispatchCorrectionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: DispatchCorrectionScalarFieldEnum | DispatchCorrectionScalarFieldEnum[]
   }
 
   /**
@@ -34125,7 +34204,10 @@ export namespace Prisma {
 
   export type DispatchCorrectionMinAggregateOutputType = {
     id: string | null
+    transactionType: $Enums.CorrectionTransactionType | null
     dispatchId: string | null
+    orderId: string | null
+    purchaseOrderId: string | null
     message: string | null
     status: $Enums.CorrectionStatus | null
     createdByStaffId: string | null
@@ -34136,7 +34218,10 @@ export namespace Prisma {
 
   export type DispatchCorrectionMaxAggregateOutputType = {
     id: string | null
+    transactionType: $Enums.CorrectionTransactionType | null
     dispatchId: string | null
+    orderId: string | null
+    purchaseOrderId: string | null
     message: string | null
     status: $Enums.CorrectionStatus | null
     createdByStaffId: string | null
@@ -34147,7 +34232,10 @@ export namespace Prisma {
 
   export type DispatchCorrectionCountAggregateOutputType = {
     id: number
+    transactionType: number
     dispatchId: number
+    orderId: number
+    purchaseOrderId: number
     message: number
     status: number
     snapshot: number
@@ -34161,7 +34249,10 @@ export namespace Prisma {
 
   export type DispatchCorrectionMinAggregateInputType = {
     id?: true
+    transactionType?: true
     dispatchId?: true
+    orderId?: true
+    purchaseOrderId?: true
     message?: true
     status?: true
     createdByStaffId?: true
@@ -34172,7 +34263,10 @@ export namespace Prisma {
 
   export type DispatchCorrectionMaxAggregateInputType = {
     id?: true
+    transactionType?: true
     dispatchId?: true
+    orderId?: true
+    purchaseOrderId?: true
     message?: true
     status?: true
     createdByStaffId?: true
@@ -34183,7 +34277,10 @@ export namespace Prisma {
 
   export type DispatchCorrectionCountAggregateInputType = {
     id?: true
+    transactionType?: true
     dispatchId?: true
+    orderId?: true
+    purchaseOrderId?: true
     message?: true
     status?: true
     snapshot?: true
@@ -34268,7 +34365,10 @@ export namespace Prisma {
 
   export type DispatchCorrectionGroupByOutputType = {
     id: string
-    dispatchId: string
+    transactionType: $Enums.CorrectionTransactionType
+    dispatchId: string | null
+    orderId: string | null
+    purchaseOrderId: string | null
     message: string
     status: $Enums.CorrectionStatus
     snapshot: JsonValue | null
@@ -34297,7 +34397,10 @@ export namespace Prisma {
 
   export type DispatchCorrectionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
+    transactionType?: boolean
     dispatchId?: boolean
+    orderId?: boolean
+    purchaseOrderId?: boolean
     message?: boolean
     status?: boolean
     snapshot?: boolean
@@ -34305,13 +34408,18 @@ export namespace Prisma {
     resolvedAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
-    dispatch?: boolean | DispatchDefaultArgs<ExtArgs>
+    dispatch?: boolean | DispatchCorrection$dispatchArgs<ExtArgs>
+    order?: boolean | DispatchCorrection$orderArgs<ExtArgs>
+    purchaseOrder?: boolean | DispatchCorrection$purchaseOrderArgs<ExtArgs>
     createdByStaff?: boolean | DispatchCorrection$createdByStaffArgs<ExtArgs>
   }, ExtArgs["result"]["dispatchCorrection"]>
 
   export type DispatchCorrectionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
+    transactionType?: boolean
     dispatchId?: boolean
+    orderId?: boolean
+    purchaseOrderId?: boolean
     message?: boolean
     status?: boolean
     snapshot?: boolean
@@ -34319,13 +34427,18 @@ export namespace Prisma {
     resolvedAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
-    dispatch?: boolean | DispatchDefaultArgs<ExtArgs>
+    dispatch?: boolean | DispatchCorrection$dispatchArgs<ExtArgs>
+    order?: boolean | DispatchCorrection$orderArgs<ExtArgs>
+    purchaseOrder?: boolean | DispatchCorrection$purchaseOrderArgs<ExtArgs>
     createdByStaff?: boolean | DispatchCorrection$createdByStaffArgs<ExtArgs>
   }, ExtArgs["result"]["dispatchCorrection"]>
 
   export type DispatchCorrectionSelectScalar = {
     id?: boolean
+    transactionType?: boolean
     dispatchId?: boolean
+    orderId?: boolean
+    purchaseOrderId?: boolean
     message?: boolean
     status?: boolean
     snapshot?: boolean
@@ -34336,23 +34449,41 @@ export namespace Prisma {
   }
 
   export type DispatchCorrectionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    dispatch?: boolean | DispatchDefaultArgs<ExtArgs>
+    dispatch?: boolean | DispatchCorrection$dispatchArgs<ExtArgs>
+    order?: boolean | DispatchCorrection$orderArgs<ExtArgs>
+    purchaseOrder?: boolean | DispatchCorrection$purchaseOrderArgs<ExtArgs>
     createdByStaff?: boolean | DispatchCorrection$createdByStaffArgs<ExtArgs>
   }
   export type DispatchCorrectionIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    dispatch?: boolean | DispatchDefaultArgs<ExtArgs>
+    dispatch?: boolean | DispatchCorrection$dispatchArgs<ExtArgs>
+    order?: boolean | DispatchCorrection$orderArgs<ExtArgs>
+    purchaseOrder?: boolean | DispatchCorrection$purchaseOrderArgs<ExtArgs>
     createdByStaff?: boolean | DispatchCorrection$createdByStaffArgs<ExtArgs>
   }
 
   export type $DispatchCorrectionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "DispatchCorrection"
     objects: {
-      dispatch: Prisma.$DispatchPayload<ExtArgs>
+      dispatch: Prisma.$DispatchPayload<ExtArgs> | null
+      order: Prisma.$OrderPayload<ExtArgs> | null
+      purchaseOrder: Prisma.$PurchaseOrderPayload<ExtArgs> | null
       createdByStaff: Prisma.$StaffPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
-      dispatchId: string
+      transactionType: $Enums.CorrectionTransactionType
+      /**
+       * Set when transactionType is DISPATCH.
+       */
+      dispatchId: string | null
+      /**
+       * Set when transactionType is SALE_ORDER.
+       */
+      orderId: string | null
+      /**
+       * Set when transactionType is PURCHASE_ORDER.
+       */
+      purchaseOrderId: string | null
       message: string
       status: $Enums.CorrectionStatus
       /**
@@ -34727,7 +34858,9 @@ export namespace Prisma {
    */
   export interface Prisma__DispatchCorrectionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    dispatch<T extends DispatchDefaultArgs<ExtArgs> = {}>(args?: Subset<T, DispatchDefaultArgs<ExtArgs>>): Prisma__DispatchClient<$Result.GetResult<Prisma.$DispatchPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    dispatch<T extends DispatchCorrection$dispatchArgs<ExtArgs> = {}>(args?: Subset<T, DispatchCorrection$dispatchArgs<ExtArgs>>): Prisma__DispatchClient<$Result.GetResult<Prisma.$DispatchPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
+    order<T extends DispatchCorrection$orderArgs<ExtArgs> = {}>(args?: Subset<T, DispatchCorrection$orderArgs<ExtArgs>>): Prisma__OrderClient<$Result.GetResult<Prisma.$OrderPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
+    purchaseOrder<T extends DispatchCorrection$purchaseOrderArgs<ExtArgs> = {}>(args?: Subset<T, DispatchCorrection$purchaseOrderArgs<ExtArgs>>): Prisma__PurchaseOrderClient<$Result.GetResult<Prisma.$PurchaseOrderPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
     createdByStaff<T extends DispatchCorrection$createdByStaffArgs<ExtArgs> = {}>(args?: Subset<T, DispatchCorrection$createdByStaffArgs<ExtArgs>>): Prisma__StaffClient<$Result.GetResult<Prisma.$StaffPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -34759,7 +34892,10 @@ export namespace Prisma {
    */ 
   interface DispatchCorrectionFieldRefs {
     readonly id: FieldRef<"DispatchCorrection", 'String'>
+    readonly transactionType: FieldRef<"DispatchCorrection", 'CorrectionTransactionType'>
     readonly dispatchId: FieldRef<"DispatchCorrection", 'String'>
+    readonly orderId: FieldRef<"DispatchCorrection", 'String'>
+    readonly purchaseOrderId: FieldRef<"DispatchCorrection", 'String'>
     readonly message: FieldRef<"DispatchCorrection", 'String'>
     readonly status: FieldRef<"DispatchCorrection", 'CorrectionStatus'>
     readonly snapshot: FieldRef<"DispatchCorrection", 'Json'>
@@ -35082,6 +35218,51 @@ export namespace Prisma {
      * Filter which DispatchCorrections to delete
      */
     where?: DispatchCorrectionWhereInput
+  }
+
+  /**
+   * DispatchCorrection.dispatch
+   */
+  export type DispatchCorrection$dispatchArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Dispatch
+     */
+    select?: DispatchSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DispatchInclude<ExtArgs> | null
+    where?: DispatchWhereInput
+  }
+
+  /**
+   * DispatchCorrection.order
+   */
+  export type DispatchCorrection$orderArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Order
+     */
+    select?: OrderSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrderInclude<ExtArgs> | null
+    where?: OrderWhereInput
+  }
+
+  /**
+   * DispatchCorrection.purchaseOrder
+   */
+  export type DispatchCorrection$purchaseOrderArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchaseOrder
+     */
+    select?: PurchaseOrderSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchaseOrderInclude<ExtArgs> | null
+    where?: PurchaseOrderWhereInput
   }
 
   /**
@@ -54505,7 +54686,10 @@ export namespace Prisma {
 
   export const DispatchCorrectionScalarFieldEnum: {
     id: 'id',
+    transactionType: 'transactionType',
     dispatchId: 'dispatchId',
+    orderId: 'orderId',
+    purchaseOrderId: 'purchaseOrderId',
     message: 'message',
     status: 'status',
     snapshot: 'snapshot',
@@ -55069,6 +55253,20 @@ export namespace Prisma {
    * Reference to a field of type 'ReceiptStatus[]'
    */
   export type ListEnumReceiptStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ReceiptStatus[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'CorrectionTransactionType'
+   */
+  export type EnumCorrectionTransactionTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CorrectionTransactionType'>
+    
+
+
+  /**
+   * Reference to a field of type 'CorrectionTransactionType[]'
+   */
+  export type ListEnumCorrectionTransactionTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CorrectionTransactionType[]'>
     
 
 
@@ -56950,6 +57148,7 @@ export namespace Prisma {
     port?: XOR<PortOptionNullableRelationFilter, PortOptionWhereInput> | null
     qualityClass?: XOR<QualityClassNullableRelationFilter, QualityClassWhereInput> | null
     dispatches?: DispatchListRelationFilter
+    corrections?: DispatchCorrectionListRelationFilter
   }
 
   export type OrderOrderByWithRelationInput = {
@@ -56977,6 +57176,7 @@ export namespace Prisma {
     port?: PortOptionOrderByWithRelationInput
     qualityClass?: QualityClassOrderByWithRelationInput
     dispatches?: DispatchOrderByRelationAggregateInput
+    corrections?: DispatchCorrectionOrderByRelationAggregateInput
   }
 
   export type OrderWhereUniqueInput = Prisma.AtLeast<{
@@ -57007,6 +57207,7 @@ export namespace Prisma {
     port?: XOR<PortOptionNullableRelationFilter, PortOptionWhereInput> | null
     qualityClass?: XOR<QualityClassNullableRelationFilter, QualityClassWhereInput> | null
     dispatches?: DispatchListRelationFilter
+    corrections?: DispatchCorrectionListRelationFilter
   }, "id" | "poNumber">
 
   export type OrderOrderByWithAggregationInput = {
@@ -57090,6 +57291,7 @@ export namespace Prisma {
     qualityClass?: XOR<QualityClassNullableRelationFilter, QualityClassWhereInput> | null
     dispatches?: DispatchListRelationFilter
     doPayments?: PaymentListRelationFilter
+    corrections?: DispatchCorrectionListRelationFilter
   }
 
   export type PurchaseOrderOrderByWithRelationInput = {
@@ -57118,6 +57320,7 @@ export namespace Prisma {
     qualityClass?: QualityClassOrderByWithRelationInput
     dispatches?: DispatchOrderByRelationAggregateInput
     doPayments?: PaymentOrderByRelationAggregateInput
+    corrections?: DispatchCorrectionOrderByRelationAggregateInput
   }
 
   export type PurchaseOrderWhereUniqueInput = Prisma.AtLeast<{
@@ -57149,6 +57352,7 @@ export namespace Prisma {
     qualityClass?: XOR<QualityClassNullableRelationFilter, QualityClassWhereInput> | null
     dispatches?: DispatchListRelationFilter
     doPayments?: PaymentListRelationFilter
+    corrections?: DispatchCorrectionListRelationFilter
   }, "id" | "poNumber">
 
   export type PurchaseOrderOrderByWithAggregationInput = {
@@ -57415,7 +57619,10 @@ export namespace Prisma {
     OR?: DispatchCorrectionWhereInput[]
     NOT?: DispatchCorrectionWhereInput | DispatchCorrectionWhereInput[]
     id?: StringFilter<"DispatchCorrection"> | string
-    dispatchId?: StringFilter<"DispatchCorrection"> | string
+    transactionType?: EnumCorrectionTransactionTypeFilter<"DispatchCorrection"> | $Enums.CorrectionTransactionType
+    dispatchId?: StringNullableFilter<"DispatchCorrection"> | string | null
+    orderId?: StringNullableFilter<"DispatchCorrection"> | string | null
+    purchaseOrderId?: StringNullableFilter<"DispatchCorrection"> | string | null
     message?: StringFilter<"DispatchCorrection"> | string
     status?: EnumCorrectionStatusFilter<"DispatchCorrection"> | $Enums.CorrectionStatus
     snapshot?: JsonNullableFilter<"DispatchCorrection">
@@ -57423,13 +57630,18 @@ export namespace Prisma {
     resolvedAt?: DateTimeNullableFilter<"DispatchCorrection"> | Date | string | null
     createdAt?: DateTimeFilter<"DispatchCorrection"> | Date | string
     updatedAt?: DateTimeFilter<"DispatchCorrection"> | Date | string
-    dispatch?: XOR<DispatchRelationFilter, DispatchWhereInput>
+    dispatch?: XOR<DispatchNullableRelationFilter, DispatchWhereInput> | null
+    order?: XOR<OrderNullableRelationFilter, OrderWhereInput> | null
+    purchaseOrder?: XOR<PurchaseOrderNullableRelationFilter, PurchaseOrderWhereInput> | null
     createdByStaff?: XOR<StaffNullableRelationFilter, StaffWhereInput> | null
   }
 
   export type DispatchCorrectionOrderByWithRelationInput = {
     id?: SortOrder
-    dispatchId?: SortOrder
+    transactionType?: SortOrder
+    dispatchId?: SortOrderInput | SortOrder
+    orderId?: SortOrderInput | SortOrder
+    purchaseOrderId?: SortOrderInput | SortOrder
     message?: SortOrder
     status?: SortOrder
     snapshot?: SortOrderInput | SortOrder
@@ -57438,6 +57650,8 @@ export namespace Prisma {
     createdAt?: SortOrder
     updatedAt?: SortOrder
     dispatch?: DispatchOrderByWithRelationInput
+    order?: OrderOrderByWithRelationInput
+    purchaseOrder?: PurchaseOrderOrderByWithRelationInput
     createdByStaff?: StaffOrderByWithRelationInput
   }
 
@@ -57446,7 +57660,10 @@ export namespace Prisma {
     AND?: DispatchCorrectionWhereInput | DispatchCorrectionWhereInput[]
     OR?: DispatchCorrectionWhereInput[]
     NOT?: DispatchCorrectionWhereInput | DispatchCorrectionWhereInput[]
-    dispatchId?: StringFilter<"DispatchCorrection"> | string
+    transactionType?: EnumCorrectionTransactionTypeFilter<"DispatchCorrection"> | $Enums.CorrectionTransactionType
+    dispatchId?: StringNullableFilter<"DispatchCorrection"> | string | null
+    orderId?: StringNullableFilter<"DispatchCorrection"> | string | null
+    purchaseOrderId?: StringNullableFilter<"DispatchCorrection"> | string | null
     message?: StringFilter<"DispatchCorrection"> | string
     status?: EnumCorrectionStatusFilter<"DispatchCorrection"> | $Enums.CorrectionStatus
     snapshot?: JsonNullableFilter<"DispatchCorrection">
@@ -57454,13 +57671,18 @@ export namespace Prisma {
     resolvedAt?: DateTimeNullableFilter<"DispatchCorrection"> | Date | string | null
     createdAt?: DateTimeFilter<"DispatchCorrection"> | Date | string
     updatedAt?: DateTimeFilter<"DispatchCorrection"> | Date | string
-    dispatch?: XOR<DispatchRelationFilter, DispatchWhereInput>
+    dispatch?: XOR<DispatchNullableRelationFilter, DispatchWhereInput> | null
+    order?: XOR<OrderNullableRelationFilter, OrderWhereInput> | null
+    purchaseOrder?: XOR<PurchaseOrderNullableRelationFilter, PurchaseOrderWhereInput> | null
     createdByStaff?: XOR<StaffNullableRelationFilter, StaffWhereInput> | null
   }, "id">
 
   export type DispatchCorrectionOrderByWithAggregationInput = {
     id?: SortOrder
-    dispatchId?: SortOrder
+    transactionType?: SortOrder
+    dispatchId?: SortOrderInput | SortOrder
+    orderId?: SortOrderInput | SortOrder
+    purchaseOrderId?: SortOrderInput | SortOrder
     message?: SortOrder
     status?: SortOrder
     snapshot?: SortOrderInput | SortOrder
@@ -57478,7 +57700,10 @@ export namespace Prisma {
     OR?: DispatchCorrectionScalarWhereWithAggregatesInput[]
     NOT?: DispatchCorrectionScalarWhereWithAggregatesInput | DispatchCorrectionScalarWhereWithAggregatesInput[]
     id?: StringWithAggregatesFilter<"DispatchCorrection"> | string
-    dispatchId?: StringWithAggregatesFilter<"DispatchCorrection"> | string
+    transactionType?: EnumCorrectionTransactionTypeWithAggregatesFilter<"DispatchCorrection"> | $Enums.CorrectionTransactionType
+    dispatchId?: StringNullableWithAggregatesFilter<"DispatchCorrection"> | string | null
+    orderId?: StringNullableWithAggregatesFilter<"DispatchCorrection"> | string | null
+    purchaseOrderId?: StringNullableWithAggregatesFilter<"DispatchCorrection"> | string | null
     message?: StringWithAggregatesFilter<"DispatchCorrection"> | string
     status?: EnumCorrectionStatusWithAggregatesFilter<"DispatchCorrection"> | $Enums.CorrectionStatus
     snapshot?: JsonNullableWithAggregatesFilter<"DispatchCorrection">
@@ -60895,6 +61120,7 @@ export namespace Prisma {
     port?: PortOptionCreateNestedOneWithoutOrdersInput
     qualityClass?: QualityClassCreateNestedOneWithoutOrdersInput
     dispatches?: DispatchCreateNestedManyWithoutOrderInput
+    corrections?: DispatchCorrectionCreateNestedManyWithoutOrderInput
   }
 
   export type OrderUncheckedCreateInput = {
@@ -60918,6 +61144,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     dispatches?: DispatchUncheckedCreateNestedManyWithoutOrderInput
+    corrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutOrderInput
   }
 
   export type OrderUpdateInput = {
@@ -60941,6 +61168,7 @@ export namespace Prisma {
     port?: PortOptionUpdateOneWithoutOrdersNestedInput
     qualityClass?: QualityClassUpdateOneWithoutOrdersNestedInput
     dispatches?: DispatchUpdateManyWithoutOrderNestedInput
+    corrections?: DispatchCorrectionUpdateManyWithoutOrderNestedInput
   }
 
   export type OrderUncheckedUpdateInput = {
@@ -60964,6 +61192,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     dispatches?: DispatchUncheckedUpdateManyWithoutOrderNestedInput
+    corrections?: DispatchCorrectionUncheckedUpdateManyWithoutOrderNestedInput
   }
 
   export type OrderCreateManyInput = {
@@ -61051,6 +61280,7 @@ export namespace Prisma {
     qualityClass?: QualityClassCreateNestedOneWithoutPurchaseOrdersInput
     dispatches?: DispatchCreateNestedManyWithoutPurchaseOrderInput
     doPayments?: PaymentCreateNestedManyWithoutDoPurchaseOrderInput
+    corrections?: DispatchCorrectionCreateNestedManyWithoutPurchaseOrderInput
   }
 
   export type PurchaseOrderUncheckedCreateInput = {
@@ -61076,6 +61306,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     dispatches?: DispatchUncheckedCreateNestedManyWithoutPurchaseOrderInput
     doPayments?: PaymentUncheckedCreateNestedManyWithoutDoPurchaseOrderInput
+    corrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutPurchaseOrderInput
   }
 
   export type PurchaseOrderUpdateInput = {
@@ -61101,6 +61332,7 @@ export namespace Prisma {
     qualityClass?: QualityClassUpdateOneWithoutPurchaseOrdersNestedInput
     dispatches?: DispatchUpdateManyWithoutPurchaseOrderNestedInput
     doPayments?: PaymentUpdateManyWithoutDoPurchaseOrderNestedInput
+    corrections?: DispatchCorrectionUpdateManyWithoutPurchaseOrderNestedInput
   }
 
   export type PurchaseOrderUncheckedUpdateInput = {
@@ -61126,6 +61358,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     dispatches?: DispatchUncheckedUpdateManyWithoutPurchaseOrderNestedInput
     doPayments?: PaymentUncheckedUpdateManyWithoutDoPurchaseOrderNestedInput
+    corrections?: DispatchCorrectionUncheckedUpdateManyWithoutPurchaseOrderNestedInput
   }
 
   export type PurchaseOrderCreateManyInput = {
@@ -61432,19 +61665,25 @@ export namespace Prisma {
 
   export type DispatchCorrectionCreateInput = {
     id?: string
+    transactionType?: $Enums.CorrectionTransactionType
     message: string
     status?: $Enums.CorrectionStatus
     snapshot?: NullableJsonNullValueInput | InputJsonValue
     resolvedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
-    dispatch: DispatchCreateNestedOneWithoutCorrectionsInput
+    dispatch?: DispatchCreateNestedOneWithoutCorrectionsInput
+    order?: OrderCreateNestedOneWithoutCorrectionsInput
+    purchaseOrder?: PurchaseOrderCreateNestedOneWithoutCorrectionsInput
     createdByStaff?: StaffCreateNestedOneWithoutCreatedCorrectionsInput
   }
 
   export type DispatchCorrectionUncheckedCreateInput = {
     id?: string
-    dispatchId: string
+    transactionType?: $Enums.CorrectionTransactionType
+    dispatchId?: string | null
+    orderId?: string | null
+    purchaseOrderId?: string | null
     message: string
     status?: $Enums.CorrectionStatus
     snapshot?: NullableJsonNullValueInput | InputJsonValue
@@ -61456,19 +61695,25 @@ export namespace Prisma {
 
   export type DispatchCorrectionUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
+    transactionType?: EnumCorrectionTransactionTypeFieldUpdateOperationsInput | $Enums.CorrectionTransactionType
     message?: StringFieldUpdateOperationsInput | string
     status?: EnumCorrectionStatusFieldUpdateOperationsInput | $Enums.CorrectionStatus
     snapshot?: NullableJsonNullValueInput | InputJsonValue
     resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    dispatch?: DispatchUpdateOneRequiredWithoutCorrectionsNestedInput
+    dispatch?: DispatchUpdateOneWithoutCorrectionsNestedInput
+    order?: OrderUpdateOneWithoutCorrectionsNestedInput
+    purchaseOrder?: PurchaseOrderUpdateOneWithoutCorrectionsNestedInput
     createdByStaff?: StaffUpdateOneWithoutCreatedCorrectionsNestedInput
   }
 
   export type DispatchCorrectionUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
-    dispatchId?: StringFieldUpdateOperationsInput | string
+    transactionType?: EnumCorrectionTransactionTypeFieldUpdateOperationsInput | $Enums.CorrectionTransactionType
+    dispatchId?: NullableStringFieldUpdateOperationsInput | string | null
+    orderId?: NullableStringFieldUpdateOperationsInput | string | null
+    purchaseOrderId?: NullableStringFieldUpdateOperationsInput | string | null
     message?: StringFieldUpdateOperationsInput | string
     status?: EnumCorrectionStatusFieldUpdateOperationsInput | $Enums.CorrectionStatus
     snapshot?: NullableJsonNullValueInput | InputJsonValue
@@ -61480,7 +61725,10 @@ export namespace Prisma {
 
   export type DispatchCorrectionCreateManyInput = {
     id?: string
-    dispatchId: string
+    transactionType?: $Enums.CorrectionTransactionType
+    dispatchId?: string | null
+    orderId?: string | null
+    purchaseOrderId?: string | null
     message: string
     status?: $Enums.CorrectionStatus
     snapshot?: NullableJsonNullValueInput | InputJsonValue
@@ -61492,6 +61740,7 @@ export namespace Prisma {
 
   export type DispatchCorrectionUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
+    transactionType?: EnumCorrectionTransactionTypeFieldUpdateOperationsInput | $Enums.CorrectionTransactionType
     message?: StringFieldUpdateOperationsInput | string
     status?: EnumCorrectionStatusFieldUpdateOperationsInput | $Enums.CorrectionStatus
     snapshot?: NullableJsonNullValueInput | InputJsonValue
@@ -61502,7 +61751,10 @@ export namespace Prisma {
 
   export type DispatchCorrectionUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
-    dispatchId?: StringFieldUpdateOperationsInput | string
+    transactionType?: EnumCorrectionTransactionTypeFieldUpdateOperationsInput | $Enums.CorrectionTransactionType
+    dispatchId?: NullableStringFieldUpdateOperationsInput | string | null
+    orderId?: NullableStringFieldUpdateOperationsInput | string | null
+    purchaseOrderId?: NullableStringFieldUpdateOperationsInput | string | null
     message?: StringFieldUpdateOperationsInput | string
     status?: EnumCorrectionStatusFieldUpdateOperationsInput | $Enums.CorrectionStatus
     snapshot?: NullableJsonNullValueInput | InputJsonValue
@@ -64895,6 +65147,13 @@ export namespace Prisma {
     _max?: NestedEnumReceiptStatusFilter<$PrismaModel>
   }
 
+  export type EnumCorrectionTransactionTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.CorrectionTransactionType | EnumCorrectionTransactionTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.CorrectionTransactionType[] | ListEnumCorrectionTransactionTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CorrectionTransactionType[] | ListEnumCorrectionTransactionTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumCorrectionTransactionTypeFilter<$PrismaModel> | $Enums.CorrectionTransactionType
+  }
+
   export type EnumCorrectionStatusFilter<$PrismaModel = never> = {
     equals?: $Enums.CorrectionStatus | EnumCorrectionStatusFieldRefInput<$PrismaModel>
     in?: $Enums.CorrectionStatus[] | ListEnumCorrectionStatusFieldRefInput<$PrismaModel>
@@ -64924,14 +65183,27 @@ export namespace Prisma {
     not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
   }
 
-  export type DispatchRelationFilter = {
-    is?: DispatchWhereInput
-    isNot?: DispatchWhereInput
+  export type DispatchNullableRelationFilter = {
+    is?: DispatchWhereInput | null
+    isNot?: DispatchWhereInput | null
+  }
+
+  export type OrderNullableRelationFilter = {
+    is?: OrderWhereInput | null
+    isNot?: OrderWhereInput | null
+  }
+
+  export type PurchaseOrderNullableRelationFilter = {
+    is?: PurchaseOrderWhereInput | null
+    isNot?: PurchaseOrderWhereInput | null
   }
 
   export type DispatchCorrectionCountOrderByAggregateInput = {
     id?: SortOrder
+    transactionType?: SortOrder
     dispatchId?: SortOrder
+    orderId?: SortOrder
+    purchaseOrderId?: SortOrder
     message?: SortOrder
     status?: SortOrder
     snapshot?: SortOrder
@@ -64943,7 +65215,10 @@ export namespace Prisma {
 
   export type DispatchCorrectionMaxOrderByAggregateInput = {
     id?: SortOrder
+    transactionType?: SortOrder
     dispatchId?: SortOrder
+    orderId?: SortOrder
+    purchaseOrderId?: SortOrder
     message?: SortOrder
     status?: SortOrder
     createdByStaffId?: SortOrder
@@ -64954,13 +65229,26 @@ export namespace Prisma {
 
   export type DispatchCorrectionMinOrderByAggregateInput = {
     id?: SortOrder
+    transactionType?: SortOrder
     dispatchId?: SortOrder
+    orderId?: SortOrder
+    purchaseOrderId?: SortOrder
     message?: SortOrder
     status?: SortOrder
     createdByStaffId?: SortOrder
     resolvedAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+  }
+
+  export type EnumCorrectionTransactionTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.CorrectionTransactionType | EnumCorrectionTransactionTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.CorrectionTransactionType[] | ListEnumCorrectionTransactionTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CorrectionTransactionType[] | ListEnumCorrectionTransactionTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumCorrectionTransactionTypeWithAggregatesFilter<$PrismaModel> | $Enums.CorrectionTransactionType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumCorrectionTransactionTypeFilter<$PrismaModel>
+    _max?: NestedEnumCorrectionTransactionTypeFilter<$PrismaModel>
   }
 
   export type EnumCorrectionStatusWithAggregatesFilter<$PrismaModel = never> = {
@@ -65025,11 +65313,6 @@ export namespace Prisma {
   export type VesselNullableRelationFilter = {
     is?: VesselWhereInput | null
     isNot?: VesselWhereInput | null
-  }
-
-  export type PurchaseOrderNullableRelationFilter = {
-    is?: PurchaseOrderWhereInput | null
-    isNot?: PurchaseOrderWhereInput | null
   }
 
   export type PaymentCountOrderByAggregateInput = {
@@ -68173,11 +68456,25 @@ export namespace Prisma {
     connect?: DispatchWhereUniqueInput | DispatchWhereUniqueInput[]
   }
 
+  export type DispatchCorrectionCreateNestedManyWithoutOrderInput = {
+    create?: XOR<DispatchCorrectionCreateWithoutOrderInput, DispatchCorrectionUncheckedCreateWithoutOrderInput> | DispatchCorrectionCreateWithoutOrderInput[] | DispatchCorrectionUncheckedCreateWithoutOrderInput[]
+    connectOrCreate?: DispatchCorrectionCreateOrConnectWithoutOrderInput | DispatchCorrectionCreateOrConnectWithoutOrderInput[]
+    createMany?: DispatchCorrectionCreateManyOrderInputEnvelope
+    connect?: DispatchCorrectionWhereUniqueInput | DispatchCorrectionWhereUniqueInput[]
+  }
+
   export type DispatchUncheckedCreateNestedManyWithoutOrderInput = {
     create?: XOR<DispatchCreateWithoutOrderInput, DispatchUncheckedCreateWithoutOrderInput> | DispatchCreateWithoutOrderInput[] | DispatchUncheckedCreateWithoutOrderInput[]
     connectOrCreate?: DispatchCreateOrConnectWithoutOrderInput | DispatchCreateOrConnectWithoutOrderInput[]
     createMany?: DispatchCreateManyOrderInputEnvelope
     connect?: DispatchWhereUniqueInput | DispatchWhereUniqueInput[]
+  }
+
+  export type DispatchCorrectionUncheckedCreateNestedManyWithoutOrderInput = {
+    create?: XOR<DispatchCorrectionCreateWithoutOrderInput, DispatchCorrectionUncheckedCreateWithoutOrderInput> | DispatchCorrectionCreateWithoutOrderInput[] | DispatchCorrectionUncheckedCreateWithoutOrderInput[]
+    connectOrCreate?: DispatchCorrectionCreateOrConnectWithoutOrderInput | DispatchCorrectionCreateOrConnectWithoutOrderInput[]
+    createMany?: DispatchCorrectionCreateManyOrderInputEnvelope
+    connect?: DispatchCorrectionWhereUniqueInput | DispatchCorrectionWhereUniqueInput[]
   }
 
   export type EnumOrderTypeFieldUpdateOperationsInput = {
@@ -68244,6 +68541,20 @@ export namespace Prisma {
     deleteMany?: DispatchScalarWhereInput | DispatchScalarWhereInput[]
   }
 
+  export type DispatchCorrectionUpdateManyWithoutOrderNestedInput = {
+    create?: XOR<DispatchCorrectionCreateWithoutOrderInput, DispatchCorrectionUncheckedCreateWithoutOrderInput> | DispatchCorrectionCreateWithoutOrderInput[] | DispatchCorrectionUncheckedCreateWithoutOrderInput[]
+    connectOrCreate?: DispatchCorrectionCreateOrConnectWithoutOrderInput | DispatchCorrectionCreateOrConnectWithoutOrderInput[]
+    upsert?: DispatchCorrectionUpsertWithWhereUniqueWithoutOrderInput | DispatchCorrectionUpsertWithWhereUniqueWithoutOrderInput[]
+    createMany?: DispatchCorrectionCreateManyOrderInputEnvelope
+    set?: DispatchCorrectionWhereUniqueInput | DispatchCorrectionWhereUniqueInput[]
+    disconnect?: DispatchCorrectionWhereUniqueInput | DispatchCorrectionWhereUniqueInput[]
+    delete?: DispatchCorrectionWhereUniqueInput | DispatchCorrectionWhereUniqueInput[]
+    connect?: DispatchCorrectionWhereUniqueInput | DispatchCorrectionWhereUniqueInput[]
+    update?: DispatchCorrectionUpdateWithWhereUniqueWithoutOrderInput | DispatchCorrectionUpdateWithWhereUniqueWithoutOrderInput[]
+    updateMany?: DispatchCorrectionUpdateManyWithWhereWithoutOrderInput | DispatchCorrectionUpdateManyWithWhereWithoutOrderInput[]
+    deleteMany?: DispatchCorrectionScalarWhereInput | DispatchCorrectionScalarWhereInput[]
+  }
+
   export type DispatchUncheckedUpdateManyWithoutOrderNestedInput = {
     create?: XOR<DispatchCreateWithoutOrderInput, DispatchUncheckedCreateWithoutOrderInput> | DispatchCreateWithoutOrderInput[] | DispatchUncheckedCreateWithoutOrderInput[]
     connectOrCreate?: DispatchCreateOrConnectWithoutOrderInput | DispatchCreateOrConnectWithoutOrderInput[]
@@ -68256,6 +68567,20 @@ export namespace Prisma {
     update?: DispatchUpdateWithWhereUniqueWithoutOrderInput | DispatchUpdateWithWhereUniqueWithoutOrderInput[]
     updateMany?: DispatchUpdateManyWithWhereWithoutOrderInput | DispatchUpdateManyWithWhereWithoutOrderInput[]
     deleteMany?: DispatchScalarWhereInput | DispatchScalarWhereInput[]
+  }
+
+  export type DispatchCorrectionUncheckedUpdateManyWithoutOrderNestedInput = {
+    create?: XOR<DispatchCorrectionCreateWithoutOrderInput, DispatchCorrectionUncheckedCreateWithoutOrderInput> | DispatchCorrectionCreateWithoutOrderInput[] | DispatchCorrectionUncheckedCreateWithoutOrderInput[]
+    connectOrCreate?: DispatchCorrectionCreateOrConnectWithoutOrderInput | DispatchCorrectionCreateOrConnectWithoutOrderInput[]
+    upsert?: DispatchCorrectionUpsertWithWhereUniqueWithoutOrderInput | DispatchCorrectionUpsertWithWhereUniqueWithoutOrderInput[]
+    createMany?: DispatchCorrectionCreateManyOrderInputEnvelope
+    set?: DispatchCorrectionWhereUniqueInput | DispatchCorrectionWhereUniqueInput[]
+    disconnect?: DispatchCorrectionWhereUniqueInput | DispatchCorrectionWhereUniqueInput[]
+    delete?: DispatchCorrectionWhereUniqueInput | DispatchCorrectionWhereUniqueInput[]
+    connect?: DispatchCorrectionWhereUniqueInput | DispatchCorrectionWhereUniqueInput[]
+    update?: DispatchCorrectionUpdateWithWhereUniqueWithoutOrderInput | DispatchCorrectionUpdateWithWhereUniqueWithoutOrderInput[]
+    updateMany?: DispatchCorrectionUpdateManyWithWhereWithoutOrderInput | DispatchCorrectionUpdateManyWithWhereWithoutOrderInput[]
+    deleteMany?: DispatchCorrectionScalarWhereInput | DispatchCorrectionScalarWhereInput[]
   }
 
   export type CustomerCreateNestedOneWithoutPurchaseOrdersInput = {
@@ -68290,6 +68615,13 @@ export namespace Prisma {
     connect?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
   }
 
+  export type DispatchCorrectionCreateNestedManyWithoutPurchaseOrderInput = {
+    create?: XOR<DispatchCorrectionCreateWithoutPurchaseOrderInput, DispatchCorrectionUncheckedCreateWithoutPurchaseOrderInput> | DispatchCorrectionCreateWithoutPurchaseOrderInput[] | DispatchCorrectionUncheckedCreateWithoutPurchaseOrderInput[]
+    connectOrCreate?: DispatchCorrectionCreateOrConnectWithoutPurchaseOrderInput | DispatchCorrectionCreateOrConnectWithoutPurchaseOrderInput[]
+    createMany?: DispatchCorrectionCreateManyPurchaseOrderInputEnvelope
+    connect?: DispatchCorrectionWhereUniqueInput | DispatchCorrectionWhereUniqueInput[]
+  }
+
   export type DispatchUncheckedCreateNestedManyWithoutPurchaseOrderInput = {
     create?: XOR<DispatchCreateWithoutPurchaseOrderInput, DispatchUncheckedCreateWithoutPurchaseOrderInput> | DispatchCreateWithoutPurchaseOrderInput[] | DispatchUncheckedCreateWithoutPurchaseOrderInput[]
     connectOrCreate?: DispatchCreateOrConnectWithoutPurchaseOrderInput | DispatchCreateOrConnectWithoutPurchaseOrderInput[]
@@ -68302,6 +68634,13 @@ export namespace Prisma {
     connectOrCreate?: PaymentCreateOrConnectWithoutDoPurchaseOrderInput | PaymentCreateOrConnectWithoutDoPurchaseOrderInput[]
     createMany?: PaymentCreateManyDoPurchaseOrderInputEnvelope
     connect?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+  }
+
+  export type DispatchCorrectionUncheckedCreateNestedManyWithoutPurchaseOrderInput = {
+    create?: XOR<DispatchCorrectionCreateWithoutPurchaseOrderInput, DispatchCorrectionUncheckedCreateWithoutPurchaseOrderInput> | DispatchCorrectionCreateWithoutPurchaseOrderInput[] | DispatchCorrectionUncheckedCreateWithoutPurchaseOrderInput[]
+    connectOrCreate?: DispatchCorrectionCreateOrConnectWithoutPurchaseOrderInput | DispatchCorrectionCreateOrConnectWithoutPurchaseOrderInput[]
+    createMany?: DispatchCorrectionCreateManyPurchaseOrderInputEnvelope
+    connect?: DispatchCorrectionWhereUniqueInput | DispatchCorrectionWhereUniqueInput[]
   }
 
   export type NullableEnumDoCalculationAsPerFieldUpdateOperationsInput = {
@@ -68366,6 +68705,20 @@ export namespace Prisma {
     deleteMany?: PaymentScalarWhereInput | PaymentScalarWhereInput[]
   }
 
+  export type DispatchCorrectionUpdateManyWithoutPurchaseOrderNestedInput = {
+    create?: XOR<DispatchCorrectionCreateWithoutPurchaseOrderInput, DispatchCorrectionUncheckedCreateWithoutPurchaseOrderInput> | DispatchCorrectionCreateWithoutPurchaseOrderInput[] | DispatchCorrectionUncheckedCreateWithoutPurchaseOrderInput[]
+    connectOrCreate?: DispatchCorrectionCreateOrConnectWithoutPurchaseOrderInput | DispatchCorrectionCreateOrConnectWithoutPurchaseOrderInput[]
+    upsert?: DispatchCorrectionUpsertWithWhereUniqueWithoutPurchaseOrderInput | DispatchCorrectionUpsertWithWhereUniqueWithoutPurchaseOrderInput[]
+    createMany?: DispatchCorrectionCreateManyPurchaseOrderInputEnvelope
+    set?: DispatchCorrectionWhereUniqueInput | DispatchCorrectionWhereUniqueInput[]
+    disconnect?: DispatchCorrectionWhereUniqueInput | DispatchCorrectionWhereUniqueInput[]
+    delete?: DispatchCorrectionWhereUniqueInput | DispatchCorrectionWhereUniqueInput[]
+    connect?: DispatchCorrectionWhereUniqueInput | DispatchCorrectionWhereUniqueInput[]
+    update?: DispatchCorrectionUpdateWithWhereUniqueWithoutPurchaseOrderInput | DispatchCorrectionUpdateWithWhereUniqueWithoutPurchaseOrderInput[]
+    updateMany?: DispatchCorrectionUpdateManyWithWhereWithoutPurchaseOrderInput | DispatchCorrectionUpdateManyWithWhereWithoutPurchaseOrderInput[]
+    deleteMany?: DispatchCorrectionScalarWhereInput | DispatchCorrectionScalarWhereInput[]
+  }
+
   export type DispatchUncheckedUpdateManyWithoutPurchaseOrderNestedInput = {
     create?: XOR<DispatchCreateWithoutPurchaseOrderInput, DispatchUncheckedCreateWithoutPurchaseOrderInput> | DispatchCreateWithoutPurchaseOrderInput[] | DispatchUncheckedCreateWithoutPurchaseOrderInput[]
     connectOrCreate?: DispatchCreateOrConnectWithoutPurchaseOrderInput | DispatchCreateOrConnectWithoutPurchaseOrderInput[]
@@ -68392,6 +68745,20 @@ export namespace Prisma {
     update?: PaymentUpdateWithWhereUniqueWithoutDoPurchaseOrderInput | PaymentUpdateWithWhereUniqueWithoutDoPurchaseOrderInput[]
     updateMany?: PaymentUpdateManyWithWhereWithoutDoPurchaseOrderInput | PaymentUpdateManyWithWhereWithoutDoPurchaseOrderInput[]
     deleteMany?: PaymentScalarWhereInput | PaymentScalarWhereInput[]
+  }
+
+  export type DispatchCorrectionUncheckedUpdateManyWithoutPurchaseOrderNestedInput = {
+    create?: XOR<DispatchCorrectionCreateWithoutPurchaseOrderInput, DispatchCorrectionUncheckedCreateWithoutPurchaseOrderInput> | DispatchCorrectionCreateWithoutPurchaseOrderInput[] | DispatchCorrectionUncheckedCreateWithoutPurchaseOrderInput[]
+    connectOrCreate?: DispatchCorrectionCreateOrConnectWithoutPurchaseOrderInput | DispatchCorrectionCreateOrConnectWithoutPurchaseOrderInput[]
+    upsert?: DispatchCorrectionUpsertWithWhereUniqueWithoutPurchaseOrderInput | DispatchCorrectionUpsertWithWhereUniqueWithoutPurchaseOrderInput[]
+    createMany?: DispatchCorrectionCreateManyPurchaseOrderInputEnvelope
+    set?: DispatchCorrectionWhereUniqueInput | DispatchCorrectionWhereUniqueInput[]
+    disconnect?: DispatchCorrectionWhereUniqueInput | DispatchCorrectionWhereUniqueInput[]
+    delete?: DispatchCorrectionWhereUniqueInput | DispatchCorrectionWhereUniqueInput[]
+    connect?: DispatchCorrectionWhereUniqueInput | DispatchCorrectionWhereUniqueInput[]
+    update?: DispatchCorrectionUpdateWithWhereUniqueWithoutPurchaseOrderInput | DispatchCorrectionUpdateWithWhereUniqueWithoutPurchaseOrderInput[]
+    updateMany?: DispatchCorrectionUpdateManyWithWhereWithoutPurchaseOrderInput | DispatchCorrectionUpdateManyWithWhereWithoutPurchaseOrderInput[]
+    deleteMany?: DispatchCorrectionScalarWhereInput | DispatchCorrectionScalarWhereInput[]
   }
 
   export type OrderCreateNestedOneWithoutDispatchesInput = {
@@ -68540,22 +68907,60 @@ export namespace Prisma {
     connect?: DispatchWhereUniqueInput
   }
 
+  export type OrderCreateNestedOneWithoutCorrectionsInput = {
+    create?: XOR<OrderCreateWithoutCorrectionsInput, OrderUncheckedCreateWithoutCorrectionsInput>
+    connectOrCreate?: OrderCreateOrConnectWithoutCorrectionsInput
+    connect?: OrderWhereUniqueInput
+  }
+
+  export type PurchaseOrderCreateNestedOneWithoutCorrectionsInput = {
+    create?: XOR<PurchaseOrderCreateWithoutCorrectionsInput, PurchaseOrderUncheckedCreateWithoutCorrectionsInput>
+    connectOrCreate?: PurchaseOrderCreateOrConnectWithoutCorrectionsInput
+    connect?: PurchaseOrderWhereUniqueInput
+  }
+
   export type StaffCreateNestedOneWithoutCreatedCorrectionsInput = {
     create?: XOR<StaffCreateWithoutCreatedCorrectionsInput, StaffUncheckedCreateWithoutCreatedCorrectionsInput>
     connectOrCreate?: StaffCreateOrConnectWithoutCreatedCorrectionsInput
     connect?: StaffWhereUniqueInput
   }
 
+  export type EnumCorrectionTransactionTypeFieldUpdateOperationsInput = {
+    set?: $Enums.CorrectionTransactionType
+  }
+
   export type EnumCorrectionStatusFieldUpdateOperationsInput = {
     set?: $Enums.CorrectionStatus
   }
 
-  export type DispatchUpdateOneRequiredWithoutCorrectionsNestedInput = {
+  export type DispatchUpdateOneWithoutCorrectionsNestedInput = {
     create?: XOR<DispatchCreateWithoutCorrectionsInput, DispatchUncheckedCreateWithoutCorrectionsInput>
     connectOrCreate?: DispatchCreateOrConnectWithoutCorrectionsInput
     upsert?: DispatchUpsertWithoutCorrectionsInput
+    disconnect?: DispatchWhereInput | boolean
+    delete?: DispatchWhereInput | boolean
     connect?: DispatchWhereUniqueInput
     update?: XOR<XOR<DispatchUpdateToOneWithWhereWithoutCorrectionsInput, DispatchUpdateWithoutCorrectionsInput>, DispatchUncheckedUpdateWithoutCorrectionsInput>
+  }
+
+  export type OrderUpdateOneWithoutCorrectionsNestedInput = {
+    create?: XOR<OrderCreateWithoutCorrectionsInput, OrderUncheckedCreateWithoutCorrectionsInput>
+    connectOrCreate?: OrderCreateOrConnectWithoutCorrectionsInput
+    upsert?: OrderUpsertWithoutCorrectionsInput
+    disconnect?: OrderWhereInput | boolean
+    delete?: OrderWhereInput | boolean
+    connect?: OrderWhereUniqueInput
+    update?: XOR<XOR<OrderUpdateToOneWithWhereWithoutCorrectionsInput, OrderUpdateWithoutCorrectionsInput>, OrderUncheckedUpdateWithoutCorrectionsInput>
+  }
+
+  export type PurchaseOrderUpdateOneWithoutCorrectionsNestedInput = {
+    create?: XOR<PurchaseOrderCreateWithoutCorrectionsInput, PurchaseOrderUncheckedCreateWithoutCorrectionsInput>
+    connectOrCreate?: PurchaseOrderCreateOrConnectWithoutCorrectionsInput
+    upsert?: PurchaseOrderUpsertWithoutCorrectionsInput
+    disconnect?: PurchaseOrderWhereInput | boolean
+    delete?: PurchaseOrderWhereInput | boolean
+    connect?: PurchaseOrderWhereUniqueInput
+    update?: XOR<XOR<PurchaseOrderUpdateToOneWithWhereWithoutCorrectionsInput, PurchaseOrderUpdateWithoutCorrectionsInput>, PurchaseOrderUncheckedUpdateWithoutCorrectionsInput>
   }
 
   export type StaffUpdateOneWithoutCreatedCorrectionsNestedInput = {
@@ -70184,11 +70589,28 @@ export namespace Prisma {
     _max?: NestedEnumReceiptStatusFilter<$PrismaModel>
   }
 
+  export type NestedEnumCorrectionTransactionTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.CorrectionTransactionType | EnumCorrectionTransactionTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.CorrectionTransactionType[] | ListEnumCorrectionTransactionTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CorrectionTransactionType[] | ListEnumCorrectionTransactionTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumCorrectionTransactionTypeFilter<$PrismaModel> | $Enums.CorrectionTransactionType
+  }
+
   export type NestedEnumCorrectionStatusFilter<$PrismaModel = never> = {
     equals?: $Enums.CorrectionStatus | EnumCorrectionStatusFieldRefInput<$PrismaModel>
     in?: $Enums.CorrectionStatus[] | ListEnumCorrectionStatusFieldRefInput<$PrismaModel>
     notIn?: $Enums.CorrectionStatus[] | ListEnumCorrectionStatusFieldRefInput<$PrismaModel>
     not?: NestedEnumCorrectionStatusFilter<$PrismaModel> | $Enums.CorrectionStatus
+  }
+
+  export type NestedEnumCorrectionTransactionTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.CorrectionTransactionType | EnumCorrectionTransactionTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.CorrectionTransactionType[] | ListEnumCorrectionTransactionTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CorrectionTransactionType[] | ListEnumCorrectionTransactionTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumCorrectionTransactionTypeWithAggregatesFilter<$PrismaModel> | $Enums.CorrectionTransactionType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumCorrectionTransactionTypeFilter<$PrismaModel>
+    _max?: NestedEnumCorrectionTransactionTypeFilter<$PrismaModel>
   }
 
   export type NestedEnumCorrectionStatusWithAggregatesFilter<$PrismaModel = never> = {
@@ -70469,6 +70891,7 @@ export namespace Prisma {
     port?: PortOptionCreateNestedOneWithoutOrdersInput
     qualityClass?: QualityClassCreateNestedOneWithoutOrdersInput
     dispatches?: DispatchCreateNestedManyWithoutOrderInput
+    corrections?: DispatchCorrectionCreateNestedManyWithoutOrderInput
   }
 
   export type OrderUncheckedCreateWithoutOrderByInput = {
@@ -70491,6 +70914,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     dispatches?: DispatchUncheckedCreateNestedManyWithoutOrderInput
+    corrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutOrderInput
   }
 
   export type OrderCreateOrConnectWithoutOrderByInput = {
@@ -70959,18 +71383,24 @@ export namespace Prisma {
 
   export type DispatchCorrectionCreateWithoutCreatedByStaffInput = {
     id?: string
+    transactionType?: $Enums.CorrectionTransactionType
     message: string
     status?: $Enums.CorrectionStatus
     snapshot?: NullableJsonNullValueInput | InputJsonValue
     resolvedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
-    dispatch: DispatchCreateNestedOneWithoutCorrectionsInput
+    dispatch?: DispatchCreateNestedOneWithoutCorrectionsInput
+    order?: OrderCreateNestedOneWithoutCorrectionsInput
+    purchaseOrder?: PurchaseOrderCreateNestedOneWithoutCorrectionsInput
   }
 
   export type DispatchCorrectionUncheckedCreateWithoutCreatedByStaffInput = {
     id?: string
-    dispatchId: string
+    transactionType?: $Enums.CorrectionTransactionType
+    dispatchId?: string | null
+    orderId?: string | null
+    purchaseOrderId?: string | null
     message: string
     status?: $Enums.CorrectionStatus
     snapshot?: NullableJsonNullValueInput | InputJsonValue
@@ -71545,7 +71975,10 @@ export namespace Prisma {
     OR?: DispatchCorrectionScalarWhereInput[]
     NOT?: DispatchCorrectionScalarWhereInput | DispatchCorrectionScalarWhereInput[]
     id?: StringFilter<"DispatchCorrection"> | string
-    dispatchId?: StringFilter<"DispatchCorrection"> | string
+    transactionType?: EnumCorrectionTransactionTypeFilter<"DispatchCorrection"> | $Enums.CorrectionTransactionType
+    dispatchId?: StringNullableFilter<"DispatchCorrection"> | string | null
+    orderId?: StringNullableFilter<"DispatchCorrection"> | string | null
+    purchaseOrderId?: StringNullableFilter<"DispatchCorrection"> | string | null
     message?: StringFilter<"DispatchCorrection"> | string
     status?: EnumCorrectionStatusFilter<"DispatchCorrection"> | $Enums.CorrectionStatus
     snapshot?: JsonNullableFilter<"DispatchCorrection">
@@ -72229,6 +72662,7 @@ export namespace Prisma {
     orderBy?: StaffCreateNestedOneWithoutOrdersInput
     qualityClass?: QualityClassCreateNestedOneWithoutOrdersInput
     dispatches?: DispatchCreateNestedManyWithoutOrderInput
+    corrections?: DispatchCorrectionCreateNestedManyWithoutOrderInput
   }
 
   export type OrderUncheckedCreateWithoutPortInput = {
@@ -72251,6 +72685,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     dispatches?: DispatchUncheckedCreateNestedManyWithoutOrderInput
+    corrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutOrderInput
   }
 
   export type OrderCreateOrConnectWithoutPortInput = {
@@ -72818,6 +73253,7 @@ export namespace Prisma {
     orderBy?: StaffCreateNestedOneWithoutOrdersInput
     port?: PortOptionCreateNestedOneWithoutOrdersInput
     dispatches?: DispatchCreateNestedManyWithoutOrderInput
+    corrections?: DispatchCorrectionCreateNestedManyWithoutOrderInput
   }
 
   export type OrderUncheckedCreateWithoutQualityClassInput = {
@@ -72840,6 +73276,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     dispatches?: DispatchUncheckedCreateNestedManyWithoutOrderInput
+    corrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutOrderInput
   }
 
   export type OrderCreateOrConnectWithoutQualityClassInput = {
@@ -72874,6 +73311,7 @@ export namespace Prisma {
     vessel: VesselCreateNestedOneWithoutPurchaseOrdersInput
     dispatches?: DispatchCreateNestedManyWithoutPurchaseOrderInput
     doPayments?: PaymentCreateNestedManyWithoutDoPurchaseOrderInput
+    corrections?: DispatchCorrectionCreateNestedManyWithoutPurchaseOrderInput
   }
 
   export type PurchaseOrderUncheckedCreateWithoutQualityClassInput = {
@@ -72898,6 +73336,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     dispatches?: DispatchUncheckedCreateNestedManyWithoutPurchaseOrderInput
     doPayments?: PaymentUncheckedCreateNestedManyWithoutDoPurchaseOrderInput
+    corrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutPurchaseOrderInput
   }
 
   export type PurchaseOrderCreateOrConnectWithoutQualityClassInput = {
@@ -73121,6 +73560,7 @@ export namespace Prisma {
     port?: PortOptionCreateNestedOneWithoutOrdersInput
     qualityClass?: QualityClassCreateNestedOneWithoutOrdersInput
     dispatches?: DispatchCreateNestedManyWithoutOrderInput
+    corrections?: DispatchCorrectionCreateNestedManyWithoutOrderInput
   }
 
   export type OrderUncheckedCreateWithoutCustomerInput = {
@@ -73143,6 +73583,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     dispatches?: DispatchUncheckedCreateNestedManyWithoutOrderInput
+    corrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutOrderInput
   }
 
   export type OrderCreateOrConnectWithoutCustomerInput = {
@@ -73177,6 +73618,7 @@ export namespace Prisma {
     qualityClass?: QualityClassCreateNestedOneWithoutPurchaseOrdersInput
     dispatches?: DispatchCreateNestedManyWithoutPurchaseOrderInput
     doPayments?: PaymentCreateNestedManyWithoutDoPurchaseOrderInput
+    corrections?: DispatchCorrectionCreateNestedManyWithoutPurchaseOrderInput
   }
 
   export type PurchaseOrderUncheckedCreateWithoutImporterInput = {
@@ -73201,6 +73643,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     dispatches?: DispatchUncheckedCreateNestedManyWithoutPurchaseOrderInput
     doPayments?: PaymentUncheckedCreateNestedManyWithoutDoPurchaseOrderInput
+    corrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutPurchaseOrderInput
   }
 
   export type PurchaseOrderCreateOrConnectWithoutImporterInput = {
@@ -74263,6 +74706,7 @@ export namespace Prisma {
     qualityClass?: QualityClassCreateNestedOneWithoutPurchaseOrdersInput
     dispatches?: DispatchCreateNestedManyWithoutPurchaseOrderInput
     doPayments?: PaymentCreateNestedManyWithoutDoPurchaseOrderInput
+    corrections?: DispatchCorrectionCreateNestedManyWithoutPurchaseOrderInput
   }
 
   export type PurchaseOrderUncheckedCreateWithoutVesselInput = {
@@ -74287,6 +74731,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     dispatches?: DispatchUncheckedCreateNestedManyWithoutPurchaseOrderInput
     doPayments?: PaymentUncheckedCreateNestedManyWithoutDoPurchaseOrderInput
+    corrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutPurchaseOrderInput
   }
 
   export type PurchaseOrderCreateOrConnectWithoutVesselInput = {
@@ -74833,6 +75278,44 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type DispatchCorrectionCreateWithoutOrderInput = {
+    id?: string
+    transactionType?: $Enums.CorrectionTransactionType
+    message: string
+    status?: $Enums.CorrectionStatus
+    snapshot?: NullableJsonNullValueInput | InputJsonValue
+    resolvedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    dispatch?: DispatchCreateNestedOneWithoutCorrectionsInput
+    purchaseOrder?: PurchaseOrderCreateNestedOneWithoutCorrectionsInput
+    createdByStaff?: StaffCreateNestedOneWithoutCreatedCorrectionsInput
+  }
+
+  export type DispatchCorrectionUncheckedCreateWithoutOrderInput = {
+    id?: string
+    transactionType?: $Enums.CorrectionTransactionType
+    dispatchId?: string | null
+    purchaseOrderId?: string | null
+    message: string
+    status?: $Enums.CorrectionStatus
+    snapshot?: NullableJsonNullValueInput | InputJsonValue
+    createdByStaffId?: string | null
+    resolvedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type DispatchCorrectionCreateOrConnectWithoutOrderInput = {
+    where: DispatchCorrectionWhereUniqueInput
+    create: XOR<DispatchCorrectionCreateWithoutOrderInput, DispatchCorrectionUncheckedCreateWithoutOrderInput>
+  }
+
+  export type DispatchCorrectionCreateManyOrderInputEnvelope = {
+    data: DispatchCorrectionCreateManyOrderInput | DispatchCorrectionCreateManyOrderInput[]
+    skipDuplicates?: boolean
+  }
+
   export type CustomerUpsertWithoutOrdersInput = {
     update: XOR<CustomerUpdateWithoutOrdersInput, CustomerUncheckedUpdateWithoutOrdersInput>
     create: XOR<CustomerCreateWithoutOrdersInput, CustomerUncheckedCreateWithoutOrdersInput>
@@ -75097,6 +75580,22 @@ export namespace Prisma {
   export type DispatchUpdateManyWithWhereWithoutOrderInput = {
     where: DispatchScalarWhereInput
     data: XOR<DispatchUpdateManyMutationInput, DispatchUncheckedUpdateManyWithoutOrderInput>
+  }
+
+  export type DispatchCorrectionUpsertWithWhereUniqueWithoutOrderInput = {
+    where: DispatchCorrectionWhereUniqueInput
+    update: XOR<DispatchCorrectionUpdateWithoutOrderInput, DispatchCorrectionUncheckedUpdateWithoutOrderInput>
+    create: XOR<DispatchCorrectionCreateWithoutOrderInput, DispatchCorrectionUncheckedCreateWithoutOrderInput>
+  }
+
+  export type DispatchCorrectionUpdateWithWhereUniqueWithoutOrderInput = {
+    where: DispatchCorrectionWhereUniqueInput
+    data: XOR<DispatchCorrectionUpdateWithoutOrderInput, DispatchCorrectionUncheckedUpdateWithoutOrderInput>
+  }
+
+  export type DispatchCorrectionUpdateManyWithWhereWithoutOrderInput = {
+    where: DispatchCorrectionScalarWhereInput
+    data: XOR<DispatchCorrectionUpdateManyMutationInput, DispatchCorrectionUncheckedUpdateManyWithoutOrderInput>
   }
 
   export type CustomerCreateWithoutPurchaseOrdersInput = {
@@ -75384,6 +75883,44 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type DispatchCorrectionCreateWithoutPurchaseOrderInput = {
+    id?: string
+    transactionType?: $Enums.CorrectionTransactionType
+    message: string
+    status?: $Enums.CorrectionStatus
+    snapshot?: NullableJsonNullValueInput | InputJsonValue
+    resolvedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    dispatch?: DispatchCreateNestedOneWithoutCorrectionsInput
+    order?: OrderCreateNestedOneWithoutCorrectionsInput
+    createdByStaff?: StaffCreateNestedOneWithoutCreatedCorrectionsInput
+  }
+
+  export type DispatchCorrectionUncheckedCreateWithoutPurchaseOrderInput = {
+    id?: string
+    transactionType?: $Enums.CorrectionTransactionType
+    dispatchId?: string | null
+    orderId?: string | null
+    message: string
+    status?: $Enums.CorrectionStatus
+    snapshot?: NullableJsonNullValueInput | InputJsonValue
+    createdByStaffId?: string | null
+    resolvedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type DispatchCorrectionCreateOrConnectWithoutPurchaseOrderInput = {
+    where: DispatchCorrectionWhereUniqueInput
+    create: XOR<DispatchCorrectionCreateWithoutPurchaseOrderInput, DispatchCorrectionUncheckedCreateWithoutPurchaseOrderInput>
+  }
+
+  export type DispatchCorrectionCreateManyPurchaseOrderInputEnvelope = {
+    data: DispatchCorrectionCreateManyPurchaseOrderInput | DispatchCorrectionCreateManyPurchaseOrderInput[]
+    skipDuplicates?: boolean
+  }
+
   export type CustomerUpsertWithoutPurchaseOrdersInput = {
     update: XOR<CustomerUpdateWithoutPurchaseOrdersInput, CustomerUncheckedUpdateWithoutPurchaseOrdersInput>
     create: XOR<CustomerCreateWithoutPurchaseOrdersInput, CustomerUncheckedCreateWithoutPurchaseOrdersInput>
@@ -75599,6 +76136,22 @@ export namespace Prisma {
     data: XOR<PaymentUpdateManyMutationInput, PaymentUncheckedUpdateManyWithoutDoPurchaseOrderInput>
   }
 
+  export type DispatchCorrectionUpsertWithWhereUniqueWithoutPurchaseOrderInput = {
+    where: DispatchCorrectionWhereUniqueInput
+    update: XOR<DispatchCorrectionUpdateWithoutPurchaseOrderInput, DispatchCorrectionUncheckedUpdateWithoutPurchaseOrderInput>
+    create: XOR<DispatchCorrectionCreateWithoutPurchaseOrderInput, DispatchCorrectionUncheckedCreateWithoutPurchaseOrderInput>
+  }
+
+  export type DispatchCorrectionUpdateWithWhereUniqueWithoutPurchaseOrderInput = {
+    where: DispatchCorrectionWhereUniqueInput
+    data: XOR<DispatchCorrectionUpdateWithoutPurchaseOrderInput, DispatchCorrectionUncheckedUpdateWithoutPurchaseOrderInput>
+  }
+
+  export type DispatchCorrectionUpdateManyWithWhereWithoutPurchaseOrderInput = {
+    where: DispatchCorrectionScalarWhereInput
+    data: XOR<DispatchCorrectionUpdateManyMutationInput, DispatchCorrectionUncheckedUpdateManyWithoutPurchaseOrderInput>
+  }
+
   export type OrderCreateWithoutDispatchesInput = {
     id?: string
     poNumber: string
@@ -75619,6 +76172,7 @@ export namespace Prisma {
     orderBy?: StaffCreateNestedOneWithoutOrdersInput
     port?: PortOptionCreateNestedOneWithoutOrdersInput
     qualityClass?: QualityClassCreateNestedOneWithoutOrdersInput
+    corrections?: DispatchCorrectionCreateNestedManyWithoutOrderInput
   }
 
   export type OrderUncheckedCreateWithoutDispatchesInput = {
@@ -75641,6 +76195,7 @@ export namespace Prisma {
     orderStatus?: $Enums.OrderStatus
     createdAt?: Date | string
     updatedAt?: Date | string
+    corrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutOrderInput
   }
 
   export type OrderCreateOrConnectWithoutDispatchesInput = {
@@ -75670,6 +76225,7 @@ export namespace Prisma {
     vessel: VesselCreateNestedOneWithoutPurchaseOrdersInput
     qualityClass?: QualityClassCreateNestedOneWithoutPurchaseOrdersInput
     doPayments?: PaymentCreateNestedManyWithoutDoPurchaseOrderInput
+    corrections?: DispatchCorrectionCreateNestedManyWithoutPurchaseOrderInput
   }
 
   export type PurchaseOrderUncheckedCreateWithoutDispatchesInput = {
@@ -75694,6 +76250,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     doPayments?: PaymentUncheckedCreateNestedManyWithoutDoPurchaseOrderInput
+    corrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutPurchaseOrderInput
   }
 
   export type PurchaseOrderCreateOrConnectWithoutDispatchesInput = {
@@ -75949,17 +76506,23 @@ export namespace Prisma {
 
   export type DispatchCorrectionCreateWithoutDispatchInput = {
     id?: string
+    transactionType?: $Enums.CorrectionTransactionType
     message: string
     status?: $Enums.CorrectionStatus
     snapshot?: NullableJsonNullValueInput | InputJsonValue
     resolvedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    order?: OrderCreateNestedOneWithoutCorrectionsInput
+    purchaseOrder?: PurchaseOrderCreateNestedOneWithoutCorrectionsInput
     createdByStaff?: StaffCreateNestedOneWithoutCreatedCorrectionsInput
   }
 
   export type DispatchCorrectionUncheckedCreateWithoutDispatchInput = {
     id?: string
+    transactionType?: $Enums.CorrectionTransactionType
+    orderId?: string | null
+    purchaseOrderId?: string | null
     message: string
     status?: $Enums.CorrectionStatus
     snapshot?: NullableJsonNullValueInput | InputJsonValue
@@ -76010,6 +76573,7 @@ export namespace Prisma {
     orderBy?: StaffUpdateOneWithoutOrdersNestedInput
     port?: PortOptionUpdateOneWithoutOrdersNestedInput
     qualityClass?: QualityClassUpdateOneWithoutOrdersNestedInput
+    corrections?: DispatchCorrectionUpdateManyWithoutOrderNestedInput
   }
 
   export type OrderUncheckedUpdateWithoutDispatchesInput = {
@@ -76032,6 +76596,7 @@ export namespace Prisma {
     orderStatus?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    corrections?: DispatchCorrectionUncheckedUpdateManyWithoutOrderNestedInput
   }
 
   export type PurchaseOrderUpsertWithoutDispatchesInput = {
@@ -76067,6 +76632,7 @@ export namespace Prisma {
     vessel?: VesselUpdateOneRequiredWithoutPurchaseOrdersNestedInput
     qualityClass?: QualityClassUpdateOneWithoutPurchaseOrdersNestedInput
     doPayments?: PaymentUpdateManyWithoutDoPurchaseOrderNestedInput
+    corrections?: DispatchCorrectionUpdateManyWithoutPurchaseOrderNestedInput
   }
 
   export type PurchaseOrderUncheckedUpdateWithoutDispatchesInput = {
@@ -76091,6 +76657,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     doPayments?: PaymentUncheckedUpdateManyWithoutDoPurchaseOrderNestedInput
+    corrections?: DispatchCorrectionUncheckedUpdateManyWithoutPurchaseOrderNestedInput
   }
 
   export type VesselUpsertWithoutDispatchesInput = {
@@ -76452,6 +77019,112 @@ export namespace Prisma {
     create: XOR<DispatchCreateWithoutCorrectionsInput, DispatchUncheckedCreateWithoutCorrectionsInput>
   }
 
+  export type OrderCreateWithoutCorrectionsInput = {
+    id?: string
+    poNumber: string
+    orderType?: $Enums.OrderType
+    orderDate?: Date | string | null
+    creditDays?: number | null
+    rate?: Decimal | DecimalJsLike | number | string | null
+    finalRate?: Decimal | DecimalJsLike | number | string | null
+    quantity?: Decimal | DecimalJsLike | number | string | null
+    numberOfLorries?: number | null
+    deliveryTerms?: $Enums.DispatchTerms | null
+    dispatchedOrder?: Decimal | DecimalJsLike | number | string
+    closingQuantity?: Decimal | DecimalJsLike | number | string | null
+    orderStatus?: $Enums.OrderStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    customer: CustomerCreateNestedOneWithoutOrdersInput
+    orderBy?: StaffCreateNestedOneWithoutOrdersInput
+    port?: PortOptionCreateNestedOneWithoutOrdersInput
+    qualityClass?: QualityClassCreateNestedOneWithoutOrdersInput
+    dispatches?: DispatchCreateNestedManyWithoutOrderInput
+  }
+
+  export type OrderUncheckedCreateWithoutCorrectionsInput = {
+    id?: string
+    poNumber: string
+    orderType?: $Enums.OrderType
+    customerId: string
+    orderDate?: Date | string | null
+    portId?: string | null
+    creditDays?: number | null
+    qualityClassId?: string | null
+    rate?: Decimal | DecimalJsLike | number | string | null
+    finalRate?: Decimal | DecimalJsLike | number | string | null
+    quantity?: Decimal | DecimalJsLike | number | string | null
+    numberOfLorries?: number | null
+    deliveryTerms?: $Enums.DispatchTerms | null
+    orderById?: string | null
+    dispatchedOrder?: Decimal | DecimalJsLike | number | string
+    closingQuantity?: Decimal | DecimalJsLike | number | string | null
+    orderStatus?: $Enums.OrderStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    dispatches?: DispatchUncheckedCreateNestedManyWithoutOrderInput
+  }
+
+  export type OrderCreateOrConnectWithoutCorrectionsInput = {
+    where: OrderWhereUniqueInput
+    create: XOR<OrderCreateWithoutCorrectionsInput, OrderUncheckedCreateWithoutCorrectionsInput>
+  }
+
+  export type PurchaseOrderCreateWithoutCorrectionsInput = {
+    id?: string
+    poNumber: string
+    orderType?: $Enums.OrderType
+    orderDate?: Date | string | null
+    rate?: Decimal | DecimalJsLike | number | string | null
+    finalRate?: Decimal | DecimalJsLike | number | string | null
+    tcsCalculationBasis?: $Enums.TcsCalculationBasis
+    doCalculationAsPer?: $Enums.DoCalculationAsPer | null
+    handlingCharge?: Decimal | DecimalJsLike | number | string | null
+    doRate?: Decimal | DecimalJsLike | number | string | null
+    blockAmount?: Decimal | DecimalJsLike | number | string | null
+    quantity?: Decimal | DecimalJsLike | number | string | null
+    dispatchedOrder?: Decimal | DecimalJsLike | number | string
+    closingQuantity?: Decimal | DecimalJsLike | number | string | null
+    orderStatus?: $Enums.PurchaseOrderStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    importer: CustomerCreateNestedOneWithoutPurchaseOrdersInput
+    vessel: VesselCreateNestedOneWithoutPurchaseOrdersInput
+    qualityClass?: QualityClassCreateNestedOneWithoutPurchaseOrdersInput
+    dispatches?: DispatchCreateNestedManyWithoutPurchaseOrderInput
+    doPayments?: PaymentCreateNestedManyWithoutDoPurchaseOrderInput
+  }
+
+  export type PurchaseOrderUncheckedCreateWithoutCorrectionsInput = {
+    id?: string
+    poNumber: string
+    orderType?: $Enums.OrderType
+    importerId: string
+    vesselId: string
+    orderDate?: Date | string | null
+    qualityClassId?: string | null
+    rate?: Decimal | DecimalJsLike | number | string | null
+    finalRate?: Decimal | DecimalJsLike | number | string | null
+    tcsCalculationBasis?: $Enums.TcsCalculationBasis
+    doCalculationAsPer?: $Enums.DoCalculationAsPer | null
+    handlingCharge?: Decimal | DecimalJsLike | number | string | null
+    doRate?: Decimal | DecimalJsLike | number | string | null
+    blockAmount?: Decimal | DecimalJsLike | number | string | null
+    quantity?: Decimal | DecimalJsLike | number | string | null
+    dispatchedOrder?: Decimal | DecimalJsLike | number | string
+    closingQuantity?: Decimal | DecimalJsLike | number | string | null
+    orderStatus?: $Enums.PurchaseOrderStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    dispatches?: DispatchUncheckedCreateNestedManyWithoutPurchaseOrderInput
+    doPayments?: PaymentUncheckedCreateNestedManyWithoutDoPurchaseOrderInput
+  }
+
+  export type PurchaseOrderCreateOrConnectWithoutCorrectionsInput = {
+    where: PurchaseOrderWhereUniqueInput
+    create: XOR<PurchaseOrderCreateWithoutCorrectionsInput, PurchaseOrderUncheckedCreateWithoutCorrectionsInput>
+  }
+
   export type StaffCreateWithoutCreatedCorrectionsInput = {
     id?: string
     name: string
@@ -76596,6 +77269,124 @@ export namespace Prisma {
     createdByStaffId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OrderUpsertWithoutCorrectionsInput = {
+    update: XOR<OrderUpdateWithoutCorrectionsInput, OrderUncheckedUpdateWithoutCorrectionsInput>
+    create: XOR<OrderCreateWithoutCorrectionsInput, OrderUncheckedCreateWithoutCorrectionsInput>
+    where?: OrderWhereInput
+  }
+
+  export type OrderUpdateToOneWithWhereWithoutCorrectionsInput = {
+    where?: OrderWhereInput
+    data: XOR<OrderUpdateWithoutCorrectionsInput, OrderUncheckedUpdateWithoutCorrectionsInput>
+  }
+
+  export type OrderUpdateWithoutCorrectionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    poNumber?: StringFieldUpdateOperationsInput | string
+    orderType?: EnumOrderTypeFieldUpdateOperationsInput | $Enums.OrderType
+    orderDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    creditDays?: NullableIntFieldUpdateOperationsInput | number | null
+    rate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    finalRate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    quantity?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    numberOfLorries?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryTerms?: NullableEnumDispatchTermsFieldUpdateOperationsInput | $Enums.DispatchTerms | null
+    dispatchedOrder?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    closingQuantity?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    orderStatus?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    customer?: CustomerUpdateOneRequiredWithoutOrdersNestedInput
+    orderBy?: StaffUpdateOneWithoutOrdersNestedInput
+    port?: PortOptionUpdateOneWithoutOrdersNestedInput
+    qualityClass?: QualityClassUpdateOneWithoutOrdersNestedInput
+    dispatches?: DispatchUpdateManyWithoutOrderNestedInput
+  }
+
+  export type OrderUncheckedUpdateWithoutCorrectionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    poNumber?: StringFieldUpdateOperationsInput | string
+    orderType?: EnumOrderTypeFieldUpdateOperationsInput | $Enums.OrderType
+    customerId?: StringFieldUpdateOperationsInput | string
+    orderDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    portId?: NullableStringFieldUpdateOperationsInput | string | null
+    creditDays?: NullableIntFieldUpdateOperationsInput | number | null
+    qualityClassId?: NullableStringFieldUpdateOperationsInput | string | null
+    rate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    finalRate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    quantity?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    numberOfLorries?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryTerms?: NullableEnumDispatchTermsFieldUpdateOperationsInput | $Enums.DispatchTerms | null
+    orderById?: NullableStringFieldUpdateOperationsInput | string | null
+    dispatchedOrder?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    closingQuantity?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    orderStatus?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    dispatches?: DispatchUncheckedUpdateManyWithoutOrderNestedInput
+  }
+
+  export type PurchaseOrderUpsertWithoutCorrectionsInput = {
+    update: XOR<PurchaseOrderUpdateWithoutCorrectionsInput, PurchaseOrderUncheckedUpdateWithoutCorrectionsInput>
+    create: XOR<PurchaseOrderCreateWithoutCorrectionsInput, PurchaseOrderUncheckedCreateWithoutCorrectionsInput>
+    where?: PurchaseOrderWhereInput
+  }
+
+  export type PurchaseOrderUpdateToOneWithWhereWithoutCorrectionsInput = {
+    where?: PurchaseOrderWhereInput
+    data: XOR<PurchaseOrderUpdateWithoutCorrectionsInput, PurchaseOrderUncheckedUpdateWithoutCorrectionsInput>
+  }
+
+  export type PurchaseOrderUpdateWithoutCorrectionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    poNumber?: StringFieldUpdateOperationsInput | string
+    orderType?: EnumOrderTypeFieldUpdateOperationsInput | $Enums.OrderType
+    orderDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    rate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    finalRate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    tcsCalculationBasis?: EnumTcsCalculationBasisFieldUpdateOperationsInput | $Enums.TcsCalculationBasis
+    doCalculationAsPer?: NullableEnumDoCalculationAsPerFieldUpdateOperationsInput | $Enums.DoCalculationAsPer | null
+    handlingCharge?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    doRate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    blockAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    quantity?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    dispatchedOrder?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    closingQuantity?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    orderStatus?: EnumPurchaseOrderStatusFieldUpdateOperationsInput | $Enums.PurchaseOrderStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    importer?: CustomerUpdateOneRequiredWithoutPurchaseOrdersNestedInput
+    vessel?: VesselUpdateOneRequiredWithoutPurchaseOrdersNestedInput
+    qualityClass?: QualityClassUpdateOneWithoutPurchaseOrdersNestedInput
+    dispatches?: DispatchUpdateManyWithoutPurchaseOrderNestedInput
+    doPayments?: PaymentUpdateManyWithoutDoPurchaseOrderNestedInput
+  }
+
+  export type PurchaseOrderUncheckedUpdateWithoutCorrectionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    poNumber?: StringFieldUpdateOperationsInput | string
+    orderType?: EnumOrderTypeFieldUpdateOperationsInput | $Enums.OrderType
+    importerId?: StringFieldUpdateOperationsInput | string
+    vesselId?: StringFieldUpdateOperationsInput | string
+    orderDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    qualityClassId?: NullableStringFieldUpdateOperationsInput | string | null
+    rate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    finalRate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    tcsCalculationBasis?: EnumTcsCalculationBasisFieldUpdateOperationsInput | $Enums.TcsCalculationBasis
+    doCalculationAsPer?: NullableEnumDoCalculationAsPerFieldUpdateOperationsInput | $Enums.DoCalculationAsPer | null
+    handlingCharge?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    doRate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    blockAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    quantity?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    dispatchedOrder?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    closingQuantity?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    orderStatus?: EnumPurchaseOrderStatusFieldUpdateOperationsInput | $Enums.PurchaseOrderStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    dispatches?: DispatchUncheckedUpdateManyWithoutPurchaseOrderNestedInput
+    doPayments?: PaymentUncheckedUpdateManyWithoutDoPurchaseOrderNestedInput
   }
 
   export type StaffUpsertWithoutCreatedCorrectionsInput = {
@@ -77005,6 +77796,7 @@ export namespace Prisma {
     vessel: VesselCreateNestedOneWithoutPurchaseOrdersInput
     qualityClass?: QualityClassCreateNestedOneWithoutPurchaseOrdersInput
     dispatches?: DispatchCreateNestedManyWithoutPurchaseOrderInput
+    corrections?: DispatchCorrectionCreateNestedManyWithoutPurchaseOrderInput
   }
 
   export type PurchaseOrderUncheckedCreateWithoutDoPaymentsInput = {
@@ -77029,6 +77821,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     dispatches?: DispatchUncheckedCreateNestedManyWithoutPurchaseOrderInput
+    corrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutPurchaseOrderInput
   }
 
   export type PurchaseOrderCreateOrConnectWithoutDoPaymentsInput = {
@@ -77417,6 +78210,7 @@ export namespace Prisma {
     vessel?: VesselUpdateOneRequiredWithoutPurchaseOrdersNestedInput
     qualityClass?: QualityClassUpdateOneWithoutPurchaseOrdersNestedInput
     dispatches?: DispatchUpdateManyWithoutPurchaseOrderNestedInput
+    corrections?: DispatchCorrectionUpdateManyWithoutPurchaseOrderNestedInput
   }
 
   export type PurchaseOrderUncheckedUpdateWithoutDoPaymentsInput = {
@@ -77441,6 +78235,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     dispatches?: DispatchUncheckedUpdateManyWithoutPurchaseOrderNestedInput
+    corrections?: DispatchCorrectionUncheckedUpdateManyWithoutPurchaseOrderNestedInput
   }
 
   export type CustomerCreateWithoutDiscountsInput = {
@@ -81236,7 +82031,10 @@ export namespace Prisma {
 
   export type DispatchCorrectionCreateManyCreatedByStaffInput = {
     id?: string
-    dispatchId: string
+    transactionType?: $Enums.CorrectionTransactionType
+    dispatchId?: string | null
+    orderId?: string | null
+    purchaseOrderId?: string | null
     message: string
     status?: $Enums.CorrectionStatus
     snapshot?: NullableJsonNullValueInput | InputJsonValue
@@ -81421,6 +82219,7 @@ export namespace Prisma {
     port?: PortOptionUpdateOneWithoutOrdersNestedInput
     qualityClass?: QualityClassUpdateOneWithoutOrdersNestedInput
     dispatches?: DispatchUpdateManyWithoutOrderNestedInput
+    corrections?: DispatchCorrectionUpdateManyWithoutOrderNestedInput
   }
 
   export type OrderUncheckedUpdateWithoutOrderByInput = {
@@ -81443,6 +82242,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     dispatches?: DispatchUncheckedUpdateManyWithoutOrderNestedInput
+    corrections?: DispatchCorrectionUncheckedUpdateManyWithoutOrderNestedInput
   }
 
   export type OrderUncheckedUpdateManyWithoutOrderByInput = {
@@ -81967,18 +82767,24 @@ export namespace Prisma {
 
   export type DispatchCorrectionUpdateWithoutCreatedByStaffInput = {
     id?: StringFieldUpdateOperationsInput | string
+    transactionType?: EnumCorrectionTransactionTypeFieldUpdateOperationsInput | $Enums.CorrectionTransactionType
     message?: StringFieldUpdateOperationsInput | string
     status?: EnumCorrectionStatusFieldUpdateOperationsInput | $Enums.CorrectionStatus
     snapshot?: NullableJsonNullValueInput | InputJsonValue
     resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    dispatch?: DispatchUpdateOneRequiredWithoutCorrectionsNestedInput
+    dispatch?: DispatchUpdateOneWithoutCorrectionsNestedInput
+    order?: OrderUpdateOneWithoutCorrectionsNestedInput
+    purchaseOrder?: PurchaseOrderUpdateOneWithoutCorrectionsNestedInput
   }
 
   export type DispatchCorrectionUncheckedUpdateWithoutCreatedByStaffInput = {
     id?: StringFieldUpdateOperationsInput | string
-    dispatchId?: StringFieldUpdateOperationsInput | string
+    transactionType?: EnumCorrectionTransactionTypeFieldUpdateOperationsInput | $Enums.CorrectionTransactionType
+    dispatchId?: NullableStringFieldUpdateOperationsInput | string | null
+    orderId?: NullableStringFieldUpdateOperationsInput | string | null
+    purchaseOrderId?: NullableStringFieldUpdateOperationsInput | string | null
     message?: StringFieldUpdateOperationsInput | string
     status?: EnumCorrectionStatusFieldUpdateOperationsInput | $Enums.CorrectionStatus
     snapshot?: NullableJsonNullValueInput | InputJsonValue
@@ -81989,7 +82795,10 @@ export namespace Prisma {
 
   export type DispatchCorrectionUncheckedUpdateManyWithoutCreatedByStaffInput = {
     id?: StringFieldUpdateOperationsInput | string
-    dispatchId?: StringFieldUpdateOperationsInput | string
+    transactionType?: EnumCorrectionTransactionTypeFieldUpdateOperationsInput | $Enums.CorrectionTransactionType
+    dispatchId?: NullableStringFieldUpdateOperationsInput | string | null
+    orderId?: NullableStringFieldUpdateOperationsInput | string | null
+    purchaseOrderId?: NullableStringFieldUpdateOperationsInput | string | null
     message?: StringFieldUpdateOperationsInput | string
     status?: EnumCorrectionStatusFieldUpdateOperationsInput | $Enums.CorrectionStatus
     snapshot?: NullableJsonNullValueInput | InputJsonValue
@@ -82460,6 +83269,7 @@ export namespace Prisma {
     orderBy?: StaffUpdateOneWithoutOrdersNestedInput
     qualityClass?: QualityClassUpdateOneWithoutOrdersNestedInput
     dispatches?: DispatchUpdateManyWithoutOrderNestedInput
+    corrections?: DispatchCorrectionUpdateManyWithoutOrderNestedInput
   }
 
   export type OrderUncheckedUpdateWithoutPortInput = {
@@ -82482,6 +83292,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     dispatches?: DispatchUncheckedUpdateManyWithoutOrderNestedInput
+    corrections?: DispatchCorrectionUncheckedUpdateManyWithoutOrderNestedInput
   }
 
   export type OrderUncheckedUpdateManyWithoutPortInput = {
@@ -82834,6 +83645,7 @@ export namespace Prisma {
     orderBy?: StaffUpdateOneWithoutOrdersNestedInput
     port?: PortOptionUpdateOneWithoutOrdersNestedInput
     dispatches?: DispatchUpdateManyWithoutOrderNestedInput
+    corrections?: DispatchCorrectionUpdateManyWithoutOrderNestedInput
   }
 
   export type OrderUncheckedUpdateWithoutQualityClassInput = {
@@ -82856,6 +83668,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     dispatches?: DispatchUncheckedUpdateManyWithoutOrderNestedInput
+    corrections?: DispatchCorrectionUncheckedUpdateManyWithoutOrderNestedInput
   }
 
   export type OrderUncheckedUpdateManyWithoutQualityClassInput = {
@@ -82901,6 +83714,7 @@ export namespace Prisma {
     vessel?: VesselUpdateOneRequiredWithoutPurchaseOrdersNestedInput
     dispatches?: DispatchUpdateManyWithoutPurchaseOrderNestedInput
     doPayments?: PaymentUpdateManyWithoutDoPurchaseOrderNestedInput
+    corrections?: DispatchCorrectionUpdateManyWithoutPurchaseOrderNestedInput
   }
 
   export type PurchaseOrderUncheckedUpdateWithoutQualityClassInput = {
@@ -82925,6 +83739,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     dispatches?: DispatchUncheckedUpdateManyWithoutPurchaseOrderNestedInput
     doPayments?: PaymentUncheckedUpdateManyWithoutDoPurchaseOrderNestedInput
+    corrections?: DispatchCorrectionUncheckedUpdateManyWithoutPurchaseOrderNestedInput
   }
 
   export type PurchaseOrderUncheckedUpdateManyWithoutQualityClassInput = {
@@ -83096,6 +83911,7 @@ export namespace Prisma {
     port?: PortOptionUpdateOneWithoutOrdersNestedInput
     qualityClass?: QualityClassUpdateOneWithoutOrdersNestedInput
     dispatches?: DispatchUpdateManyWithoutOrderNestedInput
+    corrections?: DispatchCorrectionUpdateManyWithoutOrderNestedInput
   }
 
   export type OrderUncheckedUpdateWithoutCustomerInput = {
@@ -83118,6 +83934,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     dispatches?: DispatchUncheckedUpdateManyWithoutOrderNestedInput
+    corrections?: DispatchCorrectionUncheckedUpdateManyWithoutOrderNestedInput
   }
 
   export type OrderUncheckedUpdateManyWithoutCustomerInput = {
@@ -83163,6 +83980,7 @@ export namespace Prisma {
     qualityClass?: QualityClassUpdateOneWithoutPurchaseOrdersNestedInput
     dispatches?: DispatchUpdateManyWithoutPurchaseOrderNestedInput
     doPayments?: PaymentUpdateManyWithoutDoPurchaseOrderNestedInput
+    corrections?: DispatchCorrectionUpdateManyWithoutPurchaseOrderNestedInput
   }
 
   export type PurchaseOrderUncheckedUpdateWithoutImporterInput = {
@@ -83187,6 +84005,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     dispatches?: DispatchUncheckedUpdateManyWithoutPurchaseOrderNestedInput
     doPayments?: PaymentUncheckedUpdateManyWithoutDoPurchaseOrderNestedInput
+    corrections?: DispatchCorrectionUncheckedUpdateManyWithoutPurchaseOrderNestedInput
   }
 
   export type PurchaseOrderUncheckedUpdateManyWithoutImporterInput = {
@@ -83642,6 +84461,7 @@ export namespace Prisma {
     qualityClass?: QualityClassUpdateOneWithoutPurchaseOrdersNestedInput
     dispatches?: DispatchUpdateManyWithoutPurchaseOrderNestedInput
     doPayments?: PaymentUpdateManyWithoutDoPurchaseOrderNestedInput
+    corrections?: DispatchCorrectionUpdateManyWithoutPurchaseOrderNestedInput
   }
 
   export type PurchaseOrderUncheckedUpdateWithoutVesselInput = {
@@ -83666,6 +84486,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     dispatches?: DispatchUncheckedUpdateManyWithoutPurchaseOrderNestedInput
     doPayments?: PaymentUncheckedUpdateManyWithoutDoPurchaseOrderNestedInput
+    corrections?: DispatchCorrectionUncheckedUpdateManyWithoutPurchaseOrderNestedInput
   }
 
   export type PurchaseOrderUncheckedUpdateManyWithoutVesselInput = {
@@ -83872,6 +84693,20 @@ export namespace Prisma {
     updatedAt?: Date | string
   }
 
+  export type DispatchCorrectionCreateManyOrderInput = {
+    id?: string
+    transactionType?: $Enums.CorrectionTransactionType
+    dispatchId?: string | null
+    purchaseOrderId?: string | null
+    message: string
+    status?: $Enums.CorrectionStatus
+    snapshot?: NullableJsonNullValueInput | InputJsonValue
+    createdByStaffId?: string | null
+    resolvedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
   export type DispatchUpdateWithoutOrderInput = {
     id?: StringFieldUpdateOperationsInput | string
     dispatchNumber?: NullableStringFieldUpdateOperationsInput | string | null
@@ -83973,6 +84808,48 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type DispatchCorrectionUpdateWithoutOrderInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    transactionType?: EnumCorrectionTransactionTypeFieldUpdateOperationsInput | $Enums.CorrectionTransactionType
+    message?: StringFieldUpdateOperationsInput | string
+    status?: EnumCorrectionStatusFieldUpdateOperationsInput | $Enums.CorrectionStatus
+    snapshot?: NullableJsonNullValueInput | InputJsonValue
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    dispatch?: DispatchUpdateOneWithoutCorrectionsNestedInput
+    purchaseOrder?: PurchaseOrderUpdateOneWithoutCorrectionsNestedInput
+    createdByStaff?: StaffUpdateOneWithoutCreatedCorrectionsNestedInput
+  }
+
+  export type DispatchCorrectionUncheckedUpdateWithoutOrderInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    transactionType?: EnumCorrectionTransactionTypeFieldUpdateOperationsInput | $Enums.CorrectionTransactionType
+    dispatchId?: NullableStringFieldUpdateOperationsInput | string | null
+    purchaseOrderId?: NullableStringFieldUpdateOperationsInput | string | null
+    message?: StringFieldUpdateOperationsInput | string
+    status?: EnumCorrectionStatusFieldUpdateOperationsInput | $Enums.CorrectionStatus
+    snapshot?: NullableJsonNullValueInput | InputJsonValue
+    createdByStaffId?: NullableStringFieldUpdateOperationsInput | string | null
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DispatchCorrectionUncheckedUpdateManyWithoutOrderInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    transactionType?: EnumCorrectionTransactionTypeFieldUpdateOperationsInput | $Enums.CorrectionTransactionType
+    dispatchId?: NullableStringFieldUpdateOperationsInput | string | null
+    purchaseOrderId?: NullableStringFieldUpdateOperationsInput | string | null
+    message?: StringFieldUpdateOperationsInput | string
+    status?: EnumCorrectionStatusFieldUpdateOperationsInput | $Enums.CorrectionStatus
+    snapshot?: NullableJsonNullValueInput | InputJsonValue
+    createdByStaffId?: NullableStringFieldUpdateOperationsInput | string | null
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type DispatchCreateManyPurchaseOrderInput = {
     id?: string
     dispatchNumber?: string | null
@@ -84018,6 +84895,20 @@ export namespace Prisma {
     amount: Decimal | DecimalJsLike | number | string
     doVesselId?: string | null
     doStatus?: $Enums.DoStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type DispatchCorrectionCreateManyPurchaseOrderInput = {
+    id?: string
+    transactionType?: $Enums.CorrectionTransactionType
+    dispatchId?: string | null
+    orderId?: string | null
+    message: string
+    status?: $Enums.CorrectionStatus
+    snapshot?: NullableJsonNullValueInput | InputJsonValue
+    createdByStaffId?: string | null
+    resolvedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -84171,8 +85062,53 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type DispatchCorrectionUpdateWithoutPurchaseOrderInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    transactionType?: EnumCorrectionTransactionTypeFieldUpdateOperationsInput | $Enums.CorrectionTransactionType
+    message?: StringFieldUpdateOperationsInput | string
+    status?: EnumCorrectionStatusFieldUpdateOperationsInput | $Enums.CorrectionStatus
+    snapshot?: NullableJsonNullValueInput | InputJsonValue
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    dispatch?: DispatchUpdateOneWithoutCorrectionsNestedInput
+    order?: OrderUpdateOneWithoutCorrectionsNestedInput
+    createdByStaff?: StaffUpdateOneWithoutCreatedCorrectionsNestedInput
+  }
+
+  export type DispatchCorrectionUncheckedUpdateWithoutPurchaseOrderInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    transactionType?: EnumCorrectionTransactionTypeFieldUpdateOperationsInput | $Enums.CorrectionTransactionType
+    dispatchId?: NullableStringFieldUpdateOperationsInput | string | null
+    orderId?: NullableStringFieldUpdateOperationsInput | string | null
+    message?: StringFieldUpdateOperationsInput | string
+    status?: EnumCorrectionStatusFieldUpdateOperationsInput | $Enums.CorrectionStatus
+    snapshot?: NullableJsonNullValueInput | InputJsonValue
+    createdByStaffId?: NullableStringFieldUpdateOperationsInput | string | null
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DispatchCorrectionUncheckedUpdateManyWithoutPurchaseOrderInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    transactionType?: EnumCorrectionTransactionTypeFieldUpdateOperationsInput | $Enums.CorrectionTransactionType
+    dispatchId?: NullableStringFieldUpdateOperationsInput | string | null
+    orderId?: NullableStringFieldUpdateOperationsInput | string | null
+    message?: StringFieldUpdateOperationsInput | string
+    status?: EnumCorrectionStatusFieldUpdateOperationsInput | $Enums.CorrectionStatus
+    snapshot?: NullableJsonNullValueInput | InputJsonValue
+    createdByStaffId?: NullableStringFieldUpdateOperationsInput | string | null
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type DispatchCorrectionCreateManyDispatchInput = {
     id?: string
+    transactionType?: $Enums.CorrectionTransactionType
+    orderId?: string | null
+    purchaseOrderId?: string | null
     message: string
     status?: $Enums.CorrectionStatus
     snapshot?: NullableJsonNullValueInput | InputJsonValue
@@ -84184,17 +85120,23 @@ export namespace Prisma {
 
   export type DispatchCorrectionUpdateWithoutDispatchInput = {
     id?: StringFieldUpdateOperationsInput | string
+    transactionType?: EnumCorrectionTransactionTypeFieldUpdateOperationsInput | $Enums.CorrectionTransactionType
     message?: StringFieldUpdateOperationsInput | string
     status?: EnumCorrectionStatusFieldUpdateOperationsInput | $Enums.CorrectionStatus
     snapshot?: NullableJsonNullValueInput | InputJsonValue
     resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    order?: OrderUpdateOneWithoutCorrectionsNestedInput
+    purchaseOrder?: PurchaseOrderUpdateOneWithoutCorrectionsNestedInput
     createdByStaff?: StaffUpdateOneWithoutCreatedCorrectionsNestedInput
   }
 
   export type DispatchCorrectionUncheckedUpdateWithoutDispatchInput = {
     id?: StringFieldUpdateOperationsInput | string
+    transactionType?: EnumCorrectionTransactionTypeFieldUpdateOperationsInput | $Enums.CorrectionTransactionType
+    orderId?: NullableStringFieldUpdateOperationsInput | string | null
+    purchaseOrderId?: NullableStringFieldUpdateOperationsInput | string | null
     message?: StringFieldUpdateOperationsInput | string
     status?: EnumCorrectionStatusFieldUpdateOperationsInput | $Enums.CorrectionStatus
     snapshot?: NullableJsonNullValueInput | InputJsonValue
@@ -84206,6 +85148,9 @@ export namespace Prisma {
 
   export type DispatchCorrectionUncheckedUpdateManyWithoutDispatchInput = {
     id?: StringFieldUpdateOperationsInput | string
+    transactionType?: EnumCorrectionTransactionTypeFieldUpdateOperationsInput | $Enums.CorrectionTransactionType
+    orderId?: NullableStringFieldUpdateOperationsInput | string | null
+    purchaseOrderId?: NullableStringFieldUpdateOperationsInput | string | null
     message?: StringFieldUpdateOperationsInput | string
     status?: EnumCorrectionStatusFieldUpdateOperationsInput | $Enums.CorrectionStatus
     snapshot?: NullableJsonNullValueInput | InputJsonValue

@@ -8,13 +8,16 @@ import {
   deleteCorrection,
   updateCorrection,
   updateCorrectionStatus,
-  type CorrectionDispatchOption,
   type CorrectionRow,
+  type CorrectionSerialOptionsByType,
 } from "@/lib/actions/corrections";
 import {
   CORRECTION_STATUS_LABEL,
+  CORRECTION_TRANSACTION_TYPE_LABEL,
+  CORRECTION_TRANSACTION_TYPES,
   MAX_CORRECTION_MESSAGE_CHARS,
   type CorrectionStatus,
+  type CorrectionTransactionType,
 } from "@/lib/domain/corrections";
 
 function sortCorrectionRows(rows: CorrectionRow[]): CorrectionRow[] {
@@ -27,30 +30,46 @@ function sortCorrectionRows(rows: CorrectionRow[]): CorrectionRow[] {
 }
 
 export function CorrectionClient({
-  dispatchOptions,
+  serialOptionsByType,
   initialRows,
 }: {
-  dispatchOptions: CorrectionDispatchOption[];
+  serialOptionsByType: CorrectionSerialOptionsByType;
   initialRows: CorrectionRow[];
 }) {
-  const [dispatchId, setDispatchId] = useState("");
+  const [transactionType, setTransactionType] = useState<
+    CorrectionTransactionType | ""
+  >("");
+  const [serialId, setSerialId] = useState("");
   const [message, setMessage] = useState("");
   const [rows, setRows] = useState(() => sortCorrectionRows(initialRows));
   const [error, setError] = useState("");
   const [saving, startSave] = useTransition();
   const [statusPendingId, setStatusPendingId] = useState<string | null>(null);
   const [editing, setEditing] = useState<CorrectionRow | null>(null);
-  const [editDispatchId, setEditDispatchId] = useState("");
+  const [editTransactionType, setEditTransactionType] =
+    useState<CorrectionTransactionType>("DISPATCH");
+  const [editSerialId, setEditSerialId] = useState("");
   const [editMessage, setEditMessage] = useState("");
   const [editError, setEditError] = useState("");
 
   const selectOptions = useMemo(
     () =>
-      dispatchOptions.map((option) => ({
+      transactionType
+        ? serialOptionsByType[transactionType].map((option) => ({
+            value: option.id,
+            label: option.label,
+          }))
+        : [],
+    [serialOptionsByType, transactionType],
+  );
+
+  const editSelectOptions = useMemo(
+    () =>
+      serialOptionsByType[editTransactionType].map((option) => ({
         value: option.id,
         label: option.label,
       })),
-    [dispatchOptions],
+    [serialOptionsByType, editTransactionType],
   );
 
   const pendingCount = rows.filter((row) => row.status === "PENDING").length;
@@ -67,7 +86,8 @@ export function CorrectionClient({
 
   function openEdit(row: CorrectionRow) {
     setEditing(row);
-    setEditDispatchId(row.dispatchId);
+    setEditTransactionType(row.transactionType);
+    setEditSerialId(row.serialId);
     setEditMessage(row.message);
     setEditError("");
   }
@@ -80,8 +100,12 @@ export function CorrectionClient({
 
   function onAdd() {
     setError("");
-    if (!dispatchId) {
-      setError("Select a dispatch number");
+    if (!transactionType) {
+      setError("Select a transaction type");
+      return;
+    }
+    if (!serialId) {
+      setError("Select a serial number");
       return;
     }
     if (!message.trim()) {
@@ -91,12 +115,14 @@ export function CorrectionClient({
     startSave(async () => {
       try {
         const created = await createCorrection({
-          dispatchId,
+          transactionType,
+          serialId,
           message,
         });
         setSortedRows((prev) => [created, ...prev]);
         setMessage("");
-        setDispatchId("");
+        setSerialId("");
+        setTransactionType("");
       } catch (err) {
         setError(
           err instanceof Error ? err.message : "Could not add correction",
@@ -108,8 +134,8 @@ export function CorrectionClient({
   function onSaveEdit() {
     if (!editing) return;
     setEditError("");
-    if (!editDispatchId) {
-      setEditError("Select a dispatch number");
+    if (!editSerialId) {
+      setEditError("Select a serial number");
       return;
     }
     if (!editMessage.trim()) {
@@ -121,7 +147,8 @@ export function CorrectionClient({
       try {
         const updated = await updateCorrection({
           id,
-          dispatchId: editDispatchId,
+          transactionType: editTransactionType,
+          serialId: editSerialId,
           message: editMessage,
         });
         setSortedRows((prev) =>
@@ -163,7 +190,7 @@ export function CorrectionClient({
   function onDelete(row: CorrectionRow) {
     if (
       !window.confirm(
-        `Delete correction for ${row.dispatchLabel}? This cannot be undone.`,
+        `Delete correction for ${row.serialLabel}? This cannot be undone.`,
       )
     ) {
       return;
@@ -195,18 +222,39 @@ export function CorrectionClient({
 
       <section className="correction-compose">
         <div className="correction-compose-grid">
-          <label className="correction-dispatch-label">
-            Dispatch no
+          <label className="correction-type-label">
+            Transaction Type
             <SearchableSelect
-              value={dispatchId}
+              value={transactionType}
               onChange={(value) => {
-                setDispatchId(value);
+                setTransactionType(
+                  (value as CorrectionTransactionType | "") || "",
+                );
+                setSerialId("");
+                setError("");
+              }}
+              options={CORRECTION_TRANSACTION_TYPES.map((type) => ({
+                value: type,
+                label: CORRECTION_TRANSACTION_TYPE_LABEL[type],
+              }))}
+              placeholder="Select type"
+              ariaLabel="Transaction type"
+              className="field-input correction-type-input"
+            />
+          </label>
+
+          <label className="correction-serial-label">
+            Serial No
+            <SearchableSelect
+              value={serialId}
+              onChange={(value) => {
+                setSerialId(value);
                 setError("");
               }}
               options={selectOptions}
-              placeholder="Search dispatch no"
-              ariaLabel="Dispatch number"
-              className="field-input correction-dispatch-input"
+              placeholder="Search serial no"
+              ariaLabel="Serial number"
+              className="field-input correction-serial-input"
             />
           </label>
 
@@ -228,7 +276,9 @@ export function CorrectionClient({
               type="button"
               className="btn"
               onClick={onAdd}
-              disabled={saving || !dispatchId || !message.trim()}
+              disabled={
+                saving || !transactionType || !serialId || !message.trim()
+              }
             >
               {saving && !statusPendingId && !editing ? "Adding…" : "Add"}
             </button>
@@ -242,14 +292,16 @@ export function CorrectionClient({
         <div className="table-wrap">
           <table className="data correction-table">
             <colgroup>
-              <col className="correction-col-dispatch" />
+              <col className="correction-col-type" />
+              <col className="correction-col-serial" />
               <col className="correction-col-message" />
               <col className="correction-col-status" />
               <col className="correction-col-actions" />
             </colgroup>
             <thead>
               <tr>
-                <th>Dispatch No</th>
+                <th>Transaction Type</th>
+                <th>Serial No</th>
                 <th>Correction Message</th>
                 <th className="cell-center">Status</th>
                 <th></th>
@@ -258,7 +310,7 @@ export function CorrectionClient({
             <tbody>
               {rows.length === 0 ? (
                 <tr>
-                  <td colSpan={4} className="cell-center">
+                  <td colSpan={5} className="cell-center">
                     No corrections yet. Add one above.
                   </td>
                 </tr>
@@ -268,8 +320,11 @@ export function CorrectionClient({
                   const busy = saving && statusPendingId === row.id;
                   return (
                     <tr key={row.id}>
-                      <td className="font-medium correction-dispatch-cell">
-                        {row.dispatchLabel}
+                      <td className="correction-type-cell">
+                        {row.transactionTypeLabel}
+                      </td>
+                      <td className="font-medium correction-serial-cell">
+                        {row.serialLabel}
                       </td>
                       <td>
                         <p
@@ -336,17 +391,40 @@ export function CorrectionClient({
       >
         {editing ? (
           <div className="correction-edit-form">
-            <label className="correction-dispatch-label">
-              Dispatch no
-              <SearchableSelect
-                value={editDispatchId}
-                onChange={(value) => {
-                  setEditDispatchId(value);
+            <label className="correction-type-label">
+              Transaction Type
+              <select
+                className="field-input"
+                value={editTransactionType}
+                onChange={(event) => {
+                  setEditTransactionType(
+                    event.target.value as CorrectionTransactionType,
+                  );
+                  setEditSerialId("");
                   setEditError("");
                 }}
-                options={selectOptions}
-                placeholder="Search dispatch no"
-                ariaLabel="Dispatch number"
+                disabled={saving}
+                aria-label="Transaction type"
+              >
+                {CORRECTION_TRANSACTION_TYPES.map((type) => (
+                  <option key={type} value={type}>
+                    {CORRECTION_TRANSACTION_TYPE_LABEL[type]}
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            <label className="correction-serial-label">
+              Serial No
+              <SearchableSelect
+                value={editSerialId}
+                onChange={(value) => {
+                  setEditSerialId(value);
+                  setEditError("");
+                }}
+                options={editSelectOptions}
+                placeholder="Search serial no"
+                ariaLabel="Serial number"
               />
             </label>
 
@@ -379,7 +457,7 @@ export function CorrectionClient({
                 className="btn"
                 onClick={onSaveEdit}
                 disabled={
-                  saving || !editDispatchId || !editMessage.trim()
+                  saving || !editSerialId || !editMessage.trim()
                 }
               >
                 {saving ? "Saving…" : "Save"}

@@ -210,7 +210,7 @@ export function EditTransportChecklistButton({
                 value={rowSummary.loadingWeight}
               />
               <SummaryField
-                label="Unloaded qty"
+                label="Unloaded Qty"
                 value={rowSummary.receivingWeight}
               />
               <SummaryField label="Diff qty" value={rowSummary.diffInWeight} />

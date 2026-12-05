@@ -10,7 +10,7 @@ import {
   formatAmount,
 } from "@/lib/domain/format";
 import { displayDispatchNumber } from "@/lib/domain/dispatchNumbers";
-import { isUpdateSaleReceivingOverdue } from "@/lib/domain/updateSale";
+import { isUpdateSaleMissingUnloadedQty } from "@/lib/domain/updateSale";
 import {
   buildUpdateSaleExportRows,
   dispatchExportColumnsUpdateSale,
@@ -38,7 +38,7 @@ export function UpdateSaleListView({ data }: { data: DispatchListData }) {
           >
             <option value="">All</option>
             <option value="INVOICE">Sale Invoice</option>
-            <option value="WEIGHT">Factory Weight</option>
+            <option value="WEIGHT">Unloaded Qty</option>
           </select>
         </label>
         <label>
@@ -147,7 +147,7 @@ export function UpdateSaleListView({ data }: { data: DispatchListData }) {
                 <th>Customer</th>
                 <th>Delivery Terms</th>
                 <th>Transporter Name</th>
-                <th className="cell-num">Received Qty</th>
+                <th className="cell-num">Unloaded Qty</th>
                 <th className="cell-num">Diff Qty</th>
                 <th className="update-sale-actions-col"></th>
               </tr>
@@ -173,7 +173,7 @@ export function UpdateSaleListView({ data }: { data: DispatchListData }) {
                   row.saleBasicRate,
                   row.customerCategory,
                 );
-                const overdue = isUpdateSaleReceivingOverdue(row);
+                const missingUnloaded = isUpdateSaleMissingUnloadedQty(row);
                 const rowSummary = {
                   dispatchNumber: displayDispatchNumber(row.dispatchNumber),
                   date: formatDateDdMmYyyy(
@@ -194,7 +194,11 @@ export function UpdateSaleListView({ data }: { data: DispatchListData }) {
                   <tr
                     key={row.id}
                     data-dispatch-id={row.id}
-                    className={overdue ? "collection-row-due-call" : undefined}
+                    className={
+                      missingUnloaded
+                        ? "update-sale-row-missing-unloaded"
+                        : undefined
+                    }
                   >
                     <td className="update-sale-dispatch-col">
                       {displayDispatchNumber(row.dispatchNumber)}

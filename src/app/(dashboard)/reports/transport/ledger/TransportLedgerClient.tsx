@@ -188,6 +188,11 @@ export function TransportLedgerClient({
         align: "right" as const,
       },
       {
+        key: "tdsOnFreight",
+        header: "TDS on Freight",
+        align: "right" as const,
+      },
+      {
         key: "freightAmountAfterTds",
         header: "Freight Amount after TDS",
         align: "right" as const,
@@ -226,6 +231,7 @@ export function TransportLedgerClient({
         totalFreightAmount: dispatch
           ? exportRsAmount(dispatch.totalFreightAmount)
           : "",
+        tdsOnFreight: dispatch ? exportRsAmount(dispatch.tdsOnFreight) : "",
         freightAmountAfterTds: dispatch
           ? exportRsAmount(dispatch.freightAmountAfterTds)
           : "",
@@ -457,7 +463,16 @@ export function TransportLedgerClient({
                       <th className="cell-num">
                         <span className="ledger-th-inner">
                           <span>
-                            Freight Amount
+                            TDS on
+                            <br />
+                            Freight
+                          </span>
+                        </span>
+                      </th>
+                      <th className="cell-num">
+                        <span className="ledger-th-inner">
+                          <span>
+                            Freight Amt
                             <br />
                             after TDS
                           </span>
@@ -512,6 +527,11 @@ export function TransportLedgerClient({
                           <td className="cell-num">
                             {row.totalFreightAmount != null
                               ? formatAmount(row.totalFreightAmount)
+                              : "—"}
+                          </td>
+                          <td className="cell-num">
+                            {row.tdsOnFreight != null
+                              ? formatAmount(row.tdsOnFreight)
                               : "—"}
                           </td>
                           <td className="cell-num">

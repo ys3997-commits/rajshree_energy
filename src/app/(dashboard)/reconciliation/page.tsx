@@ -8,7 +8,7 @@ export default async function ReconciliationPage() {
     <div>
       <h1 className="page-title">Reconciliation</h1>
       <p className="page-subtitle">
-        Received dispatches where dispatched quantity ≠ receiving quantity.
+        Received dispatches where dispatched quantity ≠ Unloaded Qty.
       </p>
 
       <div className="table-wrap">
@@ -21,7 +21,7 @@ export default async function ReconciliationPage() {
               <th>Dispatch date</th>
               <th>Receipt date</th>
               <th className="num">Dispatched</th>
-              <th className="num">Received</th>
+              <th className="num">Unloaded Qty</th>
               <th className="num">Diff</th>
               <th>Lorry</th>
             </tr>

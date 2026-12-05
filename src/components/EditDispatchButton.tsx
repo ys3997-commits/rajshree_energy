@@ -789,7 +789,7 @@ export function EditDispatchButton({
             onChange={(e) => setPurchaseInvoice(e.target.value.toUpperCase())}
           />
 
-          <label htmlFor={`edit-received-${dispatchId}`}>Factory Receiving Quantity</label>
+          <label htmlFor={`edit-received-${dispatchId}`}>Unloaded Qty</label>
           <div className="field-with-unit">
             <input
               id={`edit-received-${dispatchId}`}
@@ -809,7 +809,7 @@ export function EditDispatchButton({
               className="text-sm text-neutral-600"
               style={{ gridColumn: "1 / -1" }}
             >
-              Ex-Port: received quantity matches weight automatically (diff 0).
+              Ex-Port: Unloaded Qty matches weight automatically (diff 0).
             </p>
           )}
 

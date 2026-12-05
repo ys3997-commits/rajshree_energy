@@ -71,7 +71,7 @@ export default async function MasterDispatchReportPage({
     { key: "vesselName", header: "Vessel name" },
     { key: "quality", header: "Quality" },
     { key: "gstState", header: "GST state" },
-    { key: "received", header: "Received", align: "right" as const },
+    { key: "received", header: "Unloaded Qty", align: "right" as const },
     { key: "diff", header: "Diff", align: "right" as const },
     { key: "purchasePo", header: "PO no" },
     { key: "vendor", header: "Vendor" },
@@ -247,7 +247,7 @@ export default async function MasterDispatchReportPage({
               <th>Vessel Name</th>
               <th>Quality</th>
               <th>GST State</th>
-              <th className="cell-num">Received</th>
+              <th className="cell-num">Unloaded Qty</th>
               <th className="cell-num">Diff</th>
               <th>PO No</th>
               <th>Vendor</th>

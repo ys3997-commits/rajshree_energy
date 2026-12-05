@@ -36,17 +36,17 @@ export type SaleEditMode = "all" | "invoice" | "weight";
 
 function modalTitle(mode: SaleEditMode): string {
   if (mode === "invoice") return "Sale Invoice";
-  if (mode === "weight") return "Factory Weight";
+  if (mode === "weight") return "Unloaded Qty";
   return "Sale edit";
 }
 
 function sectionTitle(mode: SaleEditMode): string {
   if (mode === "invoice") return "Update sale invoice";
-  if (mode === "weight") return "Update factory weight";
+  if (mode === "weight") return "Update Unloaded Qty";
   return "Update sale";
 }
 
-function isFactoryWeightComplete(input: {
+function isUnloadedQtyComplete(input: {
   receivingQuantity: string | null;
   dispatchTerms: DispatchTerms;
 }): boolean {
@@ -93,7 +93,7 @@ export function EditDispatchSaleButton({
     mode === "invoice"
       ? Boolean(saleInvoiceNumber?.trim())
       : mode === "weight"
-        ? isFactoryWeightComplete({ receivingQuantity, dispatchTerms })
+        ? isUnloadedQtyComplete({ receivingQuantity, dispatchTerms })
         : isSaleChecklistComplete({
             saleInvoiceNumber,
             receivingQuantity,
@@ -224,7 +224,7 @@ export function EditDispatchSaleButton({
           {showWeight ? (
             <>
               <label htmlFor={`factory-qty-${fieldId}`}>
-                Factory Receiving Quantity
+                Unloaded Qty
               </label>
               <div className="field-with-unit">
                 <input
@@ -246,7 +246,7 @@ export function EditDispatchSaleButton({
                   className="text-sm text-neutral-600"
                   style={{ gridColumn: "1 / -1" }}
                 >
-                  Ex-Port: received quantity matches weight automatically (diff 0).
+                  Ex-Port: Unloaded Qty matches weight automatically (diff 0).
                 </p>
               )}
 

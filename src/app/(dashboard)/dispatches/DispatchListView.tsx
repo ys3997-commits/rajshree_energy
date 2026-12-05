@@ -295,7 +295,7 @@ export function DispatchListView({
                   <br />
                   amount
                 </th>
-                <th className="cell-num">Received</th>
+                <th className="cell-num">Unloaded Qty</th>
                 <th className="cell-num">Diff</th>
                 <th className="cell-center col-wrap-head col-tight">
                   Purchase

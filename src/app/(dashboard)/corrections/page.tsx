@@ -1,18 +1,18 @@
 import {
-  listCorrectionDispatchOptions,
+  listCorrectionSerialOptions,
   listCorrections,
 } from "@/lib/actions/corrections";
 import { CorrectionClient } from "./CorrectionClient";
 
 export default async function CorrectionsPage() {
-  const [dispatchOptions, initialRows] = await Promise.all([
-    listCorrectionDispatchOptions(),
+  const [serialOptionsByType, initialRows] = await Promise.all([
+    listCorrectionSerialOptions(),
     listCorrections(),
   ]);
 
   return (
     <CorrectionClient
-      dispatchOptions={dispatchOptions}
+      serialOptionsByType={serialOptionsByType}
       initialRows={initialRows}
     />
   );

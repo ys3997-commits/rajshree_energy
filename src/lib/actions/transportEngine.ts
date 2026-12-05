@@ -5,7 +5,6 @@ import { revalidatePath } from "next/cache";
 import {
   diffInQuantity,
   effectiveReceivingQuantity,
-  freightBillQuantity,
   toDecimal,
 } from "@/lib/domain/computations";
 import {
@@ -42,13 +41,16 @@ export type TransportEngineRow = {
   dispatchTerms: DispatchTerms;
   freightPerTon: string | null;
   freightAmount: string | null;
-  /** Receiving weight × freight per ton (before GST), two decimals. */
+  /**
+   * Unloaded weight × freight (before GST); falls back to loaded weight × freight
+   * when unloaded is missing. Two decimals.
+   */
   freightBaseAmount: string | null;
   /** FCM only: 18% GST, two decimals. Null under RCM or when not computable. */
   transportGst: string | null;
   /** True when GST Method is RCM and freight is computable (show "-"). */
   transportGstIsDash: boolean;
-  /** Report freight: (receiving weight × freight per ton) + Transport GST, two decimals. */
+  /** Freight base + Transport GST, two decimals. */
   reportFreightAmount: string | null;
   biltyHardCopy: boolean;
   transportInvoiceNo: string | null;
@@ -120,11 +122,11 @@ export async function listTransportEngineRows(): Promise<TransportEngineRow[]> {
     const isFor = row.dispatchTerms === DispatchTerms.FOR;
     const freightPerTon = isFor && row.freight != null ? row.freight : null;
     const receivingWeight = effectiveReceivingQuantity(row);
+    // Freight amount: unloaded × freight; if unloaded missing, loaded × freight.
+    const freightBillWeight = receivingWeight ?? row.dispatchedQuantity;
     const freightAmount =
       freightPerTon != null
-        ? toDecimal(freightPerTon).mul(
-            freightBillQuantity(row.dispatchedQuantity, receivingWeight),
-          )
+        ? toDecimal(freightPerTon).mul(toDecimal(freightBillWeight))
         : null;
     const diff = diffInQuantity(row);
     const dispatchDay =
@@ -142,7 +144,7 @@ export async function listTransportEngineRows(): Promise<TransportEngineRow[]> {
       : null;
     const gstFigures = transportFreightFigures({
       gstMethod,
-      receivingWeight,
+      receivingWeight: freightBillWeight,
       freightPerTon,
     });
 

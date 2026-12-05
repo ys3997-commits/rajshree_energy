@@ -99,6 +99,13 @@ enum CorrectionStatus {
   DONE
 }
 
+/// Which document a correction request points at.
+enum CorrectionTransactionType {
+  PURCHASE_ORDER
+  SALE_ORDER
+  DISPATCH
+}
+
 enum CollectionThrough {
   CALL
   SMS
@@ -569,6 +576,7 @@ model Order {
   port         PortOption?   @relation(fields: [portId], references: [id])
   qualityClass QualityClass? @relation(fields: [qualityClassId], references: [id])
   dispatches   Dispatch[]
+  corrections  DispatchCorrection[]
 
   @@index([customerId])
   @@index([qualityClassId])
@@ -614,6 +622,7 @@ model PurchaseOrder {
   qualityClass QualityClass? @relation(fields: [qualityClassId], references: [id])
   dispatches   Dispatch[]
   doPayments   Payment[]     @relation("PaymentDoPurchaseOrder")
+  corrections  DispatchCorrection[]
 
   @@index([importerId])
   @@index([vesselId])
@@ -682,10 +691,16 @@ model Dispatch {
   @@index([importerId])
 }
 
-/// Request to correct a dispatch / purchase / sale / transport entry.
+/// Request to correct a purchase order, sale order, or dispatch entry.
 model DispatchCorrection {
-  id               String           @id @default(cuid())
-  dispatchId       String
+  id               String                     @id @default(cuid())
+  transactionType  CorrectionTransactionType  @default(DISPATCH)
+  /// Set when transactionType is DISPATCH.
+  dispatchId       String?
+  /// Set when transactionType is SALE_ORDER.
+  orderId          String?
+  /// Set when transactionType is PURCHASE_ORDER.
+  purchaseOrderId  String?
   message          String
   status           CorrectionStatus @default(PENDING)
   /// Snapshot of the four section fields at the time the request was filed.
@@ -695,10 +710,15 @@ model DispatchCorrection {
   createdAt        DateTime         @default(now())
   updatedAt        DateTime         @updatedAt
 
-  dispatch       Dispatch @relation(fields: [dispatchId], references: [id], onDelete: Cascade)
-  createdByStaff Staff?   @relation("CorrectionCreatedBy", fields: [createdByStaffId], references: [id], onDelete: SetNull)
+  dispatch       Dispatch?      @relation(fields: [dispatchId], references: [id], onDelete: Cascade)
+  order          Order?         @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  purchaseOrder  PurchaseOrder? @relation(fields: [purchaseOrderId], references: [id], onDelete: Cascade)
+  createdByStaff Staff?         @relation("CorrectionCreatedBy", fields: [createdByStaffId], references: [id], onDelete: SetNull)
 
+  @@index([transactionType])
   @@index([dispatchId])
+  @@index([orderId])
+  @@index([purchaseOrderId])
   @@index([status])
   @@index([createdAt])
   @@index([createdByStaffId])

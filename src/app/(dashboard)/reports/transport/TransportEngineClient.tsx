@@ -34,12 +34,13 @@ type TransportPendingFilter =
   | "hardCopy"
   | "transportInvoice"
   | "tally";
+type UnloadedQtyStatusFilter = "" | "missing" | "received";
 
 function formatChecklistYes(value: boolean): string {
   return value ? "Yes" : "—";
 }
 
-/** Receiving weight × freight per ton, before GST. */
+/** Unloaded (or loaded fallback) × freight per ton, before GST. */
 function formatFreightBaseAmount(row: TransportEngineRow): string {
   return row.freightBaseAmount != null
     ? formatBankAmount(row.freightBaseAmount)
@@ -154,6 +155,8 @@ export function TransportEngineClient({
     "",
   );
   const [pendingFilter, setPendingFilter] = useState<TransportPendingFilter>("");
+  const [unloadedQtyStatusFilter, setUnloadedQtyStatusFilter] =
+    useState<UnloadedQtyStatusFilter>("");
   const [dateStart, setDateStart] = useState("");
   const [dateEnd, setDateEnd] = useState("");
   const [sortKey, setSortKey] = useState<TransportSortKey | null>(null);
@@ -173,7 +176,9 @@ export function TransportEngineClient({
       transporterFilter ||
       (deliveryTermsFilter &&
         !(variant === "update" && deliveryTermsFilter === DispatchTerms.FOR)) ||
-      (variant === "update" ? pendingFilter : completeFilter) ||
+      (variant === "update"
+        ? pendingFilter || unloadedQtyStatusFilter
+        : completeFilter) ||
       dateStart ||
       dateEnd,
   );
@@ -207,6 +212,15 @@ export function TransportEngineClient({
         if (pendingFilter === "tally" && row.transportEntryInTally) {
           return false;
         }
+        if (unloadedQtyStatusFilter === "missing" && row.receivingWeight != null) {
+          return false;
+        }
+        if (
+          unloadedQtyStatusFilter === "received" &&
+          row.receivingWeight == null
+        ) {
+          return false;
+        }
       } else if (completeFilter) {
         const complete = isTransportChecklistComplete(row);
         if (completeFilter === "complete" && !complete) return false;
@@ -223,6 +237,7 @@ export function TransportEngineClient({
     deliveryTermsFilter,
     completeFilter,
     pendingFilter,
+    unloadedQtyStatusFilter,
     variant,
     dateStart,
     dateEnd,
@@ -283,7 +298,7 @@ export function TransportEngineClient({
     },
     {
       key: "receivingWeight",
-      header: "Receiving weight",
+      header: "Unloaded Qty",
       align: "right" as const,
     },
     {
@@ -444,21 +459,38 @@ export function TransportEngineClient({
           </select>
         </label>
         {variant === "update" ? (
-          <label>
-            Pending Status
-            <select
-              value={pendingFilter}
-              onChange={(e) =>
-                setPendingFilter(e.target.value as TransportPendingFilter)
-              }
-            >
-              <option value="">All</option>
-              <option value="bilty">Bilty</option>
-              <option value="hardCopy">Invoice Hard Copy</option>
-              <option value="transportInvoice">Transport Invoice</option>
-              <option value="tally">Transport in Tally</option>
-            </select>
-          </label>
+          <>
+            <label>
+              Unloaded Qty Status
+              <select
+                value={unloadedQtyStatusFilter}
+                onChange={(e) =>
+                  setUnloadedQtyStatusFilter(
+                    e.target.value as UnloadedQtyStatusFilter,
+                  )
+                }
+              >
+                <option value="">All</option>
+                <option value="missing">Missing</option>
+                <option value="received">Received</option>
+              </select>
+            </label>
+            <label>
+              Pending Status
+              <select
+                value={pendingFilter}
+                onChange={(e) =>
+                  setPendingFilter(e.target.value as TransportPendingFilter)
+                }
+              >
+                <option value="">All</option>
+                <option value="bilty">Bilty</option>
+                <option value="hardCopy">Invoice Hard Copy</option>
+                <option value="transportInvoice">Transport Invoice</option>
+                <option value="tally">Transport in Tally</option>
+              </select>
+            </label>
+          </>
         ) : (
           <label>
             Checklist
@@ -507,6 +539,8 @@ export function TransportEngineClient({
                 variant === "update" ? DispatchTerms.FOR : "",
               );
               setCompleteFilter("");
+              setPendingFilter("");
+              setUnloadedQtyStatusFilter("");
               setDateStart("");
               setDateEnd("");
             }}
@@ -596,7 +630,7 @@ export function TransportEngineClient({
                 {isUpdateLayout ? "Loaded Qty" : "Loading weight"}
               </th>
               <th className="cell-num">
-                {isUpdateLayout ? "Unloaded Qty" : "Receiving weight"}
+                Unloaded Qty
               </th>
               <th className="cell-num">
                 {isUpdateLayout ? (
@@ -686,8 +720,18 @@ export function TransportEngineClient({
                   ),
                 );
               };
+              const missingUnloaded =
+                isUpdateLayout && row.receivingWeight == null;
               return (
-                <tr key={row.id} data-dispatch-id={row.id}>
+                <tr
+                  key={row.id}
+                  data-dispatch-id={row.id}
+                  className={
+                    missingUnloaded
+                      ? "update-transport-row-missing-unloaded"
+                      : undefined
+                  }
+                >
                   {isUpdateLayout ? (
                     <td className="update-transport-dispatch-col">
                       {displayDispatchNumber(row.dispatchNumber)}

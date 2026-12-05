@@ -231,7 +231,7 @@ export const dispatchExportColumns = [
     header: "Freight\namount",
     align: "right" as const,
   },
-  { key: "received", header: "Received", align: "right" as const },
+  { key: "received", header: "Unloaded Qty", align: "right" as const },
   { key: "diff", header: "Diff", align: "right" as const },
   { key: "purchaseInTally", header: "Purchase\nin tally" },
 ];
@@ -390,7 +390,7 @@ export const dispatchExportColumnsUpdateSale = [
   { key: "customer", header: "Customer" },
   { key: "deliveryTerms", header: "Delivery terms" },
   { key: "transporter", header: "Transporter name" },
-  { key: "received", header: "Received Qty", align: "right" as const },
+  { key: "received", header: "Unloaded Qty", align: "right" as const },
   { key: "diff", header: "Diff Qty", align: "right" as const },
 ];
 

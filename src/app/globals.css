@@ -3437,7 +3437,7 @@ table.data.transport-engine-table tbody tr:hover td {
 
 .transport-engine-table th:nth-child(5),
 .transport-engine-table td:nth-child(5) {
-  min-width: 9rem; /* Receiving weight */
+  min-width: 9rem; /* Unloaded Qty */
 }
 
 .transport-engine-table th:nth-child(6),
@@ -6450,6 +6450,17 @@ a.home-quality-row:hover {
   table-layout: auto;
 }
 
+.app-main .ledger-panels-transport .ledger-panel-body table.data thead th {
+  position: sticky;
+  top: 0;
+  z-index: 6;
+  height: 5rem;
+  min-height: 5rem;
+  background: #f3f6f5;
+  background-clip: padding-box;
+  box-shadow: inset 0 -1px 0 var(--line-strong);
+}
+
 .ledger-panels-transport .ledger-panel-body table.data thead th,
 .ledger-panels-transport .ledger-panel-body table.data tbody td {
   padding-left: 0.38rem;
@@ -6467,31 +6478,32 @@ a.home-quality-row:hover {
 }
 
 .ledger-panels-transport .ledger-panel-body table.data thead th {
-  height: 3.5rem;
-  padding-top: 0;
-  padding-bottom: 0;
+  /* Explicit height so sticky header keeps full 2-line labels visible */
+  height: 5rem;
+  min-height: 5rem;
+  max-height: none;
+  padding-top: 0.4rem;
+  padding-bottom: 0.4rem;
   vertical-align: middle;
   white-space: normal;
-  line-height: 1.15;
+  line-height: 1.25;
   box-sizing: border-box;
+  overflow: visible;
 }
 
 .ledger-panels-transport .ledger-th-inner {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  min-height: 2.5rem;
-  max-height: 2.5rem;
-  line-height: 1.15;
+  display: block;
+  width: 100%;
+  line-height: 1.25;
+  overflow: visible;
 }
 
 .ledger-panels-transport .ledger-th-inner > span {
   display: block;
-  line-height: 1.15;
+  line-height: 1.25;
 }
 
 .ledger-panels-transport .ledger-panel-body table.data thead th.cell-num .ledger-th-inner {
-  justify-content: flex-end;
   text-align: right;
 }
 
@@ -6507,39 +6519,65 @@ a.home-quality-row:hover {
   white-space: nowrap;
 }
 
+/* Dispatch columns: Date, Lorry, Weight, PMT, Freight Amt, GST, Total, TDS, After TDS, Place, Customer */
 .ledger-panels-transport .ledger-panel-dispatch table.data th:nth-child(1),
 .ledger-panels-transport .ledger-panel-dispatch table.data td:nth-child(1),
 .ledger-panels-transport .ledger-panel-funds table.data th:nth-child(1),
 .ledger-panels-transport .ledger-panel-funds table.data td:nth-child(1) {
-  width: 5.4rem;
+  width: 5rem;
   white-space: nowrap;
 }
 
 .ledger-panels-transport .ledger-panel-dispatch table.data th:nth-child(2),
 .ledger-panels-transport .ledger-panel-dispatch table.data td:nth-child(2) {
-  width: 6.2rem;
+  width: 5.4rem;
   white-space: nowrap;
 }
 
 .ledger-panels-transport .ledger-panel-dispatch table.data th:nth-child(3),
-.ledger-panels-transport .ledger-panel-dispatch table.data td:nth-child(3),
+.ledger-panels-transport .ledger-panel-dispatch table.data td:nth-child(3) {
+  width: 4.4rem;
+}
+
 .ledger-panels-transport .ledger-panel-dispatch table.data th:nth-child(4),
 .ledger-panels-transport .ledger-panel-dispatch table.data td:nth-child(4) {
-  width: 5.2rem;
+  width: 4.4rem;
 }
 
 .ledger-panels-transport .ledger-panel-dispatch table.data th:nth-child(5),
-.ledger-panels-transport .ledger-panel-dispatch table.data td:nth-child(5),
+.ledger-panels-transport .ledger-panel-dispatch table.data td:nth-child(5) {
+  width: 6.2rem;
+}
+
 .ledger-panels-transport .ledger-panel-dispatch table.data th:nth-child(6),
 .ledger-panels-transport .ledger-panel-dispatch table.data td:nth-child(6) {
-  width: 6.25rem;
+  width: 5.2rem;
 }
 
 .ledger-panels-transport .ledger-panel-dispatch table.data th:nth-child(7),
-.ledger-panels-transport .ledger-panel-dispatch table.data td:nth-child(7),
+.ledger-panels-transport .ledger-panel-dispatch table.data td:nth-child(7) {
+  width: 6.2rem;
+}
+
 .ledger-panels-transport .ledger-panel-dispatch table.data th:nth-child(8),
 .ledger-panels-transport .ledger-panel-dispatch table.data td:nth-child(8) {
-  width: 6.6rem;
+  width: 5rem;
+}
+
+.ledger-panels-transport .ledger-panel-dispatch table.data th:nth-child(9),
+.ledger-panels-transport .ledger-panel-dispatch table.data td:nth-child(9) {
+  width: 6.8rem;
+}
+
+.ledger-panels-transport .ledger-panel-dispatch table.data th:nth-child(10),
+.ledger-panels-transport .ledger-panel-dispatch table.data td:nth-child(10) {
+  width: 7rem;
+}
+
+.ledger-panels-transport .ledger-panel-dispatch table.data th:nth-child(11),
+.ledger-panels-transport .ledger-panel-dispatch table.data td:nth-child(11) {
+  width: auto;
+  min-width: 7rem;
 }
 
 .ledger-panels-transport .ledger-panel-funds table.data th:nth-child(2),
@@ -8344,37 +8382,95 @@ table.data.update-sale-table.update-table-hold-active tbody tr:not(.update-table
   background: #ffffff !important;
 }
 
-table.data.update-sale-table tbody tr.collection-row-due-call td,
-table.data.update-sale-table tbody tr.collection-row-due-call td.update-sale-dispatch-col,
-table.data.update-sale-table tbody tr.collection-row-due-call td.update-sale-date-col,
-table.data.update-sale-table tbody tr.collection-row-due-call td.update-sale-invoice-col,
-table.data.update-sale-table tbody tr.collection-row-due-call td.update-sale-lorry-col,
-table.data.update-sale-table tbody tr.collection-row-due-call td.update-sale-weight-col {
-  background: #f7eeee !important;
+/* Missing unloaded qty: light red row (Update — Sales). */
+table.data.update-sale-table tbody tr.update-sale-row-missing-unloaded td,
+table.data.update-sale-table tbody tr.update-sale-row-missing-unloaded td.update-sale-dispatch-col,
+table.data.update-sale-table tbody tr.update-sale-row-missing-unloaded td.update-sale-date-col,
+table.data.update-sale-table tbody tr.update-sale-row-missing-unloaded td.update-sale-invoice-col,
+table.data.update-sale-table tbody tr.update-sale-row-missing-unloaded td.update-sale-lorry-col,
+table.data.update-sale-table tbody tr.update-sale-row-missing-unloaded td.update-sale-weight-col {
+  background: #fdecec !important;
+  background-color: #fdecec !important;
 }
 
-table.data.update-sale-table:not(.update-table-hold-active) tbody tr.collection-row-due-call:hover td,
-table.data.update-sale-table:not(.update-table-hold-active) tbody tr.collection-row-due-call:hover td.update-sale-dispatch-col,
-table.data.update-sale-table:not(.update-table-hold-active) tbody tr.collection-row-due-call:hover td.update-sale-date-col,
-table.data.update-sale-table:not(.update-table-hold-active) tbody tr.collection-row-due-call:hover td.update-sale-invoice-col,
-table.data.update-sale-table:not(.update-table-hold-active) tbody tr.collection-row-due-call:hover td.update-sale-lorry-col,
-table.data.update-sale-table:not(.update-table-hold-active) tbody tr.collection-row-due-call:hover td.update-sale-weight-col,
-table.data.update-sale-table tbody tr.collection-row-due-call.update-table-row-held td,
-table.data.update-sale-table tbody tr.collection-row-due-call.update-table-row-held td.update-sale-dispatch-col,
-table.data.update-sale-table tbody tr.collection-row-due-call.update-table-row-held td.update-sale-date-col,
-table.data.update-sale-table tbody tr.collection-row-due-call.update-table-row-held td.update-sale-invoice-col,
-table.data.update-sale-table tbody tr.collection-row-due-call.update-table-row-held td.update-sale-lorry-col,
-table.data.update-sale-table tbody tr.collection-row-due-call.update-table-row-held td.update-sale-weight-col {
-  background: #f1e1e1 !important;
+table.data.update-sale-table:not(.update-table-hold-active)
+  tbody
+  tr.update-sale-row-missing-unloaded:hover
+  td,
+table.data.update-sale-table:not(.update-table-hold-active)
+  tbody
+  tr.update-sale-row-missing-unloaded:hover
+  td.update-sale-dispatch-col,
+table.data.update-sale-table:not(.update-table-hold-active)
+  tbody
+  tr.update-sale-row-missing-unloaded:hover
+  td.update-sale-date-col,
+table.data.update-sale-table:not(.update-table-hold-active)
+  tbody
+  tr.update-sale-row-missing-unloaded:hover
+  td.update-sale-invoice-col,
+table.data.update-sale-table:not(.update-table-hold-active)
+  tbody
+  tr.update-sale-row-missing-unloaded:hover
+  td.update-sale-lorry-col,
+table.data.update-sale-table:not(.update-table-hold-active)
+  tbody
+  tr.update-sale-row-missing-unloaded:hover
+  td.update-sale-weight-col,
+table.data.update-sale-table
+  tbody
+  tr.update-sale-row-missing-unloaded.update-table-row-held
+  td,
+table.data.update-sale-table
+  tbody
+  tr.update-sale-row-missing-unloaded.update-table-row-held
+  td.update-sale-dispatch-col,
+table.data.update-sale-table
+  tbody
+  tr.update-sale-row-missing-unloaded.update-table-row-held
+  td.update-sale-date-col,
+table.data.update-sale-table
+  tbody
+  tr.update-sale-row-missing-unloaded.update-table-row-held
+  td.update-sale-invoice-col,
+table.data.update-sale-table
+  tbody
+  tr.update-sale-row-missing-unloaded.update-table-row-held
+  td.update-sale-lorry-col,
+table.data.update-sale-table
+  tbody
+  tr.update-sale-row-missing-unloaded.update-table-row-held
+  td.update-sale-weight-col {
+  background: #f8dede !important;
+  background-color: #f8dede !important;
 }
 
-table.data.update-sale-table.update-table-hold-active tbody tr.collection-row-due-call:not(.update-table-row-held):hover td,
-table.data.update-sale-table.update-table-hold-active tbody tr.collection-row-due-call:not(.update-table-row-held):hover td.update-sale-dispatch-col,
-table.data.update-sale-table.update-table-hold-active tbody tr.collection-row-due-call:not(.update-table-row-held):hover td.update-sale-date-col,
-table.data.update-sale-table.update-table-hold-active tbody tr.collection-row-due-call:not(.update-table-row-held):hover td.update-sale-invoice-col,
-table.data.update-sale-table.update-table-hold-active tbody tr.collection-row-due-call:not(.update-table-row-held):hover td.update-sale-lorry-col,
-table.data.update-sale-table.update-table-hold-active tbody tr.collection-row-due-call:not(.update-table-row-held):hover td.update-sale-weight-col {
-  background: #f7eeee !important;
+table.data.update-sale-table.update-table-hold-active
+  tbody
+  tr.update-sale-row-missing-unloaded:not(.update-table-row-held):hover
+  td,
+table.data.update-sale-table.update-table-hold-active
+  tbody
+  tr.update-sale-row-missing-unloaded:not(.update-table-row-held):hover
+  td.update-sale-dispatch-col,
+table.data.update-sale-table.update-table-hold-active
+  tbody
+  tr.update-sale-row-missing-unloaded:not(.update-table-row-held):hover
+  td.update-sale-date-col,
+table.data.update-sale-table.update-table-hold-active
+  tbody
+  tr.update-sale-row-missing-unloaded:not(.update-table-row-held):hover
+  td.update-sale-invoice-col,
+table.data.update-sale-table.update-table-hold-active
+  tbody
+  tr.update-sale-row-missing-unloaded:not(.update-table-row-held):hover
+  td.update-sale-lorry-col,
+table.data.update-sale-table.update-table-hold-active
+  tbody
+  tr.update-sale-row-missing-unloaded:not(.update-table-row-held):hover
+  td.update-sale-weight-col {
+  background: #fdecec !important;
+  background-color: #fdecec !important;
 }
 
 table.data.update-sale-table .update-sale-transporter-cell {
@@ -8569,6 +8665,30 @@ table.data.update-transport-table tbody tr.update-table-row-held td.update-trans
 table.data.update-transport-table tbody tr.update-table-row-held td.update-transport-date-col {
   background: #d4e0dc !important;
   background-color: #d4e0dc !important;
+}
+
+/* Missing unloaded qty: light red row (Update — Transport). */
+table.data.update-transport-table tbody tr.update-transport-row-missing-unloaded td,
+table.data.update-transport-table tbody tr.update-transport-row-missing-unloaded td.update-transport-dispatch-col,
+table.data.update-transport-table tbody tr.update-transport-row-missing-unloaded td.update-transport-date-col {
+  background: #fdecec !important;
+  background-color: #fdecec !important;
+}
+
+table.data.update-transport-table:not(.update-table-hold-active)
+  tbody
+  tr.update-transport-row-missing-unloaded:hover
+  td,
+table.data.update-transport-table:not(.update-table-hold-active)
+  tbody
+  tr.update-transport-row-missing-unloaded:hover
+  td.update-transport-dispatch-col,
+table.data.update-transport-table:not(.update-table-hold-active)
+  tbody
+  tr.update-transport-row-missing-unloaded:hover
+  td.update-transport-date-col {
+  background: #f8dede !important;
+  background-color: #f8dede !important;
 }
 
 table.data.update-transport-table.update-table-hold-active tbody tr:not(.update-table-row-held):hover td,
@@ -9517,12 +9637,14 @@ table.data tfoot td {
 
 .correction-compose-grid {
   display: grid;
-  grid-template-columns: minmax(12rem, 16rem) minmax(0, 1fr) auto;
+  grid-template-columns:
+    minmax(11rem, 13.5rem) minmax(11rem, 14rem) minmax(0, 1fr) auto;
   gap: 0.85rem 1rem;
   align-items: stretch;
 }
 
-.correction-dispatch-label,
+.correction-type-label,
+.correction-serial-label,
 .correction-message-label {
   display: flex;
   flex-direction: column;
@@ -9540,7 +9662,8 @@ table.data tfoot td {
   min-height: 4.75rem;
 }
 
-.correction-compose .correction-dispatch-input {
+.correction-compose .correction-type-input,
+.correction-compose .correction-serial-input {
   flex: 1;
   min-height: 4.75rem;
   height: 100%;
@@ -9557,8 +9680,8 @@ table.data tfoot td {
 
 .correction-compose-actions {
   display: flex;
-  align-items: flex-end;
-  padding-bottom: 0.1rem;
+  align-items: center;
+  align-self: center;
 }
 
 .correction-compose-actions .btn {
@@ -9571,7 +9694,11 @@ table.data tfoot td {
   gap: 0.75rem;
 }
 
-.correction-table .correction-col-dispatch {
+.correction-table .correction-col-type {
+  width: 9.5rem;
+}
+
+.correction-table .correction-col-serial {
   width: 11.5rem;
 }
 
@@ -9583,7 +9710,8 @@ table.data tfoot td {
   width: 9.5rem;
 }
 
-.correction-dispatch-cell {
+.correction-type-cell,
+.correction-serial-cell {
   white-space: nowrap;
   vertical-align: middle;
 }

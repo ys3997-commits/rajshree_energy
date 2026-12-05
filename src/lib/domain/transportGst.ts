@@ -12,15 +12,15 @@ export {
   type GstMethodPeriod,
 } from "@/lib/domain/transportGstMethod";
 
-/** GST on FCM transport freight: 18% of receiving weight × freight per ton. */
+/** GST on FCM transport freight: 18% of billable weight × freight per ton. */
 export const TRANSPORT_GST_RATE = new Decimal("0.18");
 
 export type TransportFreightFigures = {
-  /** Receiving weight × freight per ton, before GST. */
+  /** Billable weight × freight per ton, before GST. */
   baseAmount: Decimal | null;
-  /** Set for FCM when receiving weight and freight per ton are both present. */
+  /** Set for FCM when billable weight and freight per ton are both present. */
   transportGst: Decimal | null;
-  /** (receiving weight × freight per ton) + transport GST. GST is 0 under RCM. */
+  /** (billable weight × freight per ton) + transport GST. GST is 0 under RCM. */
   freightAmount: Decimal | null;
   /** RCM with a computable freight base: the GST cell shows a centred "-". */
   rcmDash: boolean;
@@ -32,7 +32,8 @@ function hasAmount(value: DecimalLike | null | undefined): value is DecimalLike 
 
 /**
  * Transport Engine Report freight.
- * RCM: GST is not charged. FCM: GST is 18% of receiving weight × freight per ton,
+ * `receivingWeight` is the billable weight (unloaded, or loaded when unloaded is missing).
+ * RCM: GST is not charged. FCM: GST is 18% of that weight × freight per ton,
  * rounded to two decimals, then added to that base.
  */
 export function transportFreightFigures(input: {

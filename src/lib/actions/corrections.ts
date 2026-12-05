@@ -1,6 +1,10 @@
 "use server";
 
-import { CorrectionStatus, Prisma } from "@/generated/prisma";
+import {
+  CorrectionStatus,
+  CorrectionTransactionType,
+  Prisma,
+} from "@/generated/prisma";
 import {
   AccessDeniedError,
   requireSignedIn,
@@ -9,15 +13,34 @@ import { hasFullPower } from "@/lib/auth/fullPower";
 import { staffHasPageKey } from "@/lib/auth/pages";
 import {
   CORRECTION_STATUS_LABEL,
+  CORRECTION_TRANSACTION_TYPE_LABEL,
   parseCorrectionStatus,
+  parseCorrectionTransactionType,
   validateCorrectionMessage,
   type CorrectionStatus as CorrectionStatusName,
+  type CorrectionTransactionType as CorrectionTransactionTypeName,
 } from "@/lib/domain/corrections";
 import { displayDispatchNumber } from "@/lib/domain/dispatchNumbers";
 import { capitalizeName, formatDateDdMmYyyy } from "@/lib/domain/format";
+import {
+  parsePurchaseOrderSequence,
+  parseSaleOrderSequence,
+} from "@/lib/domain/orderNumbers";
 import { forgetMemoPrefix } from "@/lib/memoryCache";
 import { prisma } from "@/lib/prisma";
 import { revalidatePath } from "next/cache";
+
+function displayOrderDigits(
+  poNumber: string,
+  kind: "sale" | "purchase",
+): string {
+  const seq =
+    kind === "sale"
+      ? parseSaleOrderSequence(poNumber)
+      : parsePurchaseOrderSequence(poNumber);
+  if (seq != null) return String(seq).padStart(4, "0");
+  return poNumber.replace(/^(SO|PO)\s+/i, "").trim() || poNumber;
+}
 
 function revalidateCorrections() {
   forgetMemoPrefix("nav:pending-corrections");
@@ -32,10 +55,15 @@ function assertCorrectionsAccess(
   throw new AccessDeniedError("No access to Correction");
 }
 
-export type CorrectionDispatchOption = {
+export type CorrectionSerialOption = {
   id: string;
   label: string;
 };
+
+export type CorrectionSerialOptionsByType = Record<
+  CorrectionTransactionTypeName,
+  CorrectionSerialOption[]
+>;
 
 function canAccessCorrections(
   access: Awaited<ReturnType<typeof requireSignedIn>>,
@@ -57,10 +85,13 @@ export async function countPendingCorrections(): Promise<number> {
 
 export type CorrectionRow = {
   id: string;
-  dispatchId: string;
-  dispatchNumber: string;
-  /** Same pattern as the Dispatch no dropdown: `0001 · 24/11/2026`. */
-  dispatchLabel: string;
+  transactionType: CorrectionTransactionTypeName;
+  transactionTypeLabel: string;
+  /** Id of the linked purchase order, sale order, or dispatch. */
+  serialId: string;
+  serialNumber: string;
+  /** Same pattern as the Serial no dropdown: `0001 · 24/11/2026`. */
+  serialLabel: string;
   message: string;
   status: CorrectionStatusName;
   statusLabel: string;
@@ -69,60 +100,160 @@ export type CorrectionRow = {
   resolvedAt: string | null;
 };
 
-function correctionDispatchLabel(
-  dispatchNumber: string | null | undefined,
-  dispatchDate: Date,
+function correctionSerialLabel(
+  serialNumber: string,
+  date: Date | null | undefined,
 ): string {
-  const number = displayDispatchNumber(dispatchNumber);
-  const date = formatDateDdMmYyyy(
-    new Date(dispatchDate).toISOString().slice(0, 10),
+  if (!date) return serialNumber;
+  const formatted = formatDateDdMmYyyy(
+    new Date(date).toISOString().slice(0, 10),
   );
-  return `${number} · ${date}`;
+  return `${serialNumber} · ${formatted}`;
 }
 
-export async function listCorrectionDispatchOptions(): Promise<
-  CorrectionDispatchOption[]
-> {
+function dateOrCreatedAt(
+  orderDate: Date | null | undefined,
+  createdAt: Date,
+): Date {
+  return orderDate ?? createdAt;
+}
+
+export async function listCorrectionSerialOptions(): Promise<CorrectionSerialOptionsByType> {
   const access = await requireSignedIn();
   assertCorrectionsAccess(access);
 
-  const rows = await prisma.dispatch.findMany({
-    where: { dispatchNumber: { not: null } },
-    select: {
-      id: true,
-      dispatchNumber: true,
-      dispatchDate: true,
-    },
-    orderBy: [{ dispatchDate: "desc" }, { createdAt: "desc" }],
-    take: 2000,
-  });
+  const [purchaseOrders, saleOrders, dispatches] = await Promise.all([
+    prisma.purchaseOrder.findMany({
+      select: {
+        id: true,
+        poNumber: true,
+        orderDate: true,
+        createdAt: true,
+      },
+      orderBy: [{ orderDate: "desc" }, { createdAt: "desc" }],
+      take: 2000,
+    }),
+    prisma.order.findMany({
+      select: {
+        id: true,
+        poNumber: true,
+        orderDate: true,
+        createdAt: true,
+      },
+      orderBy: [{ orderDate: "desc" }, { createdAt: "desc" }],
+      take: 2000,
+    }),
+    prisma.dispatch.findMany({
+      where: { dispatchNumber: { not: null } },
+      select: {
+        id: true,
+        dispatchNumber: true,
+        dispatchDate: true,
+      },
+      orderBy: [{ dispatchDate: "desc" }, { createdAt: "desc" }],
+      take: 2000,
+    }),
+  ]);
 
-  return rows
-    .filter((row) => row.dispatchNumber)
-    .map((row) => ({
-      id: row.id,
-      label: correctionDispatchLabel(row.dispatchNumber, row.dispatchDate),
-    }));
+  return {
+    PURCHASE_ORDER: purchaseOrders.map((row) => {
+      const serialNumber = displayOrderDigits(row.poNumber, "purchase");
+      return {
+        id: row.id,
+        label: correctionSerialLabel(
+          serialNumber,
+          dateOrCreatedAt(row.orderDate, row.createdAt),
+        ),
+      };
+    }),
+    SALE_ORDER: saleOrders.map((row) => {
+      const serialNumber = displayOrderDigits(row.poNumber, "sale");
+      return {
+        id: row.id,
+        label: correctionSerialLabel(
+          serialNumber,
+          dateOrCreatedAt(row.orderDate, row.createdAt),
+        ),
+      };
+    }),
+    DISPATCH: dispatches
+      .filter((row) => row.dispatchNumber)
+      .map((row) => {
+        const serialNumber = displayDispatchNumber(row.dispatchNumber);
+        return {
+          id: row.id,
+          label: correctionSerialLabel(serialNumber, row.dispatchDate),
+        };
+      }),
+  };
 }
 
-function mapCorrectionRow(row: {
+type CorrectionRecord = {
   id: string;
-  dispatchId: string;
+  transactionType: CorrectionTransactionType;
+  dispatchId: string | null;
+  orderId: string | null;
+  purchaseOrderId: string | null;
   message: string;
   status: CorrectionStatus;
   createdAt: Date;
   resolvedAt: Date | null;
-  dispatch: { dispatchNumber: string | null; dispatchDate: Date };
+  dispatch: {
+    dispatchNumber: string | null;
+    dispatchDate: Date;
+  } | null;
+  order: {
+    poNumber: string;
+    orderDate: Date | null;
+    createdAt: Date;
+  } | null;
+  purchaseOrder: {
+    poNumber: string;
+    orderDate: Date | null;
+    createdAt: Date;
+  } | null;
   createdByStaff: { name: string } | null;
-}): CorrectionRow {
+};
+
+function mapCorrectionRow(row: CorrectionRecord): CorrectionRow {
+  const transactionType = row.transactionType as CorrectionTransactionTypeName;
+  let serialId = "";
+  let serialNumber = "—";
+  let serialLabel = "—";
+
+  if (transactionType === "DISPATCH" && row.dispatch) {
+    serialId = row.dispatchId ?? "";
+    serialNumber = displayDispatchNumber(row.dispatch.dispatchNumber);
+    serialLabel = correctionSerialLabel(
+      serialNumber,
+      row.dispatch.dispatchDate,
+    );
+  } else if (transactionType === "SALE_ORDER" && row.order) {
+    serialId = row.orderId ?? "";
+    serialNumber = displayOrderDigits(row.order.poNumber, "sale");
+    serialLabel = correctionSerialLabel(
+      serialNumber,
+      dateOrCreatedAt(row.order.orderDate, row.order.createdAt),
+    );
+  } else if (transactionType === "PURCHASE_ORDER" && row.purchaseOrder) {
+    serialId = row.purchaseOrderId ?? "";
+    serialNumber = displayOrderDigits(row.purchaseOrder.poNumber, "purchase");
+    serialLabel = correctionSerialLabel(
+      serialNumber,
+      dateOrCreatedAt(
+        row.purchaseOrder.orderDate,
+        row.purchaseOrder.createdAt,
+      ),
+    );
+  }
+
   return {
     id: row.id,
-    dispatchId: row.dispatchId,
-    dispatchNumber: displayDispatchNumber(row.dispatch.dispatchNumber),
-    dispatchLabel: correctionDispatchLabel(
-      row.dispatch.dispatchNumber,
-      row.dispatch.dispatchDate,
-    ),
+    transactionType,
+    transactionTypeLabel: CORRECTION_TRANSACTION_TYPE_LABEL[transactionType],
+    serialId,
+    serialNumber,
+    serialLabel,
     message: row.message,
     status: row.status,
     statusLabel: CORRECTION_STATUS_LABEL[row.status],
@@ -133,6 +264,15 @@ function mapCorrectionRow(row: {
     resolvedAt: row.resolvedAt?.toISOString() ?? null,
   };
 }
+
+const correctionInclude = {
+  dispatch: { select: { dispatchNumber: true, dispatchDate: true } },
+  order: { select: { poNumber: true, orderDate: true, createdAt: true } },
+  purchaseOrder: {
+    select: { poNumber: true, orderDate: true, createdAt: true },
+  },
+  createdByStaff: { select: { name: true } },
+} as const;
 
 export async function listCorrections(filters: {
   status?: string;
@@ -146,10 +286,7 @@ export async function listCorrections(filters: {
 
   const rows = await prisma.dispatchCorrection.findMany({
     where,
-    include: {
-      dispatch: { select: { dispatchNumber: true, dispatchDate: true } },
-      createdByStaff: { select: { name: true } },
-    },
+    include: correctionInclude,
     orderBy: [{ createdAt: "desc" }],
     take: 500,
   });
@@ -166,50 +303,108 @@ function sortCorrectionRows(rows: CorrectionRow[]): CorrectionRow[] {
   });
 }
 
+async function assertCorrectionTargetExists(input: {
+  transactionType: CorrectionTransactionTypeName;
+  serialId: string;
+}): Promise<string> {
+  const serialId = input.serialId.trim();
+  if (!serialId) throw new Error("Select a serial number");
+
+  if (input.transactionType === "DISPATCH") {
+    const dispatch = await prisma.dispatch.findUnique({
+      where: { id: serialId },
+      select: { id: true },
+    });
+    if (!dispatch) throw new Error("Dispatch not found");
+    return serialId;
+  }
+
+  if (input.transactionType === "SALE_ORDER") {
+    const order = await prisma.order.findUnique({
+      where: { id: serialId },
+      select: { id: true },
+    });
+    if (!order) throw new Error("Sale order not found");
+    return serialId;
+  }
+
+  const purchaseOrder = await prisma.purchaseOrder.findUnique({
+    where: { id: serialId },
+    select: { id: true },
+  });
+  if (!purchaseOrder) throw new Error("Purchase order not found");
+  return serialId;
+}
+
+function targetLinkFields(input: {
+  transactionType: CorrectionTransactionTypeName;
+  serialId: string;
+}): {
+  transactionType: CorrectionTransactionType;
+  dispatchId: string | null;
+  orderId: string | null;
+  purchaseOrderId: string | null;
+} {
+  if (input.transactionType === "DISPATCH") {
+    return {
+      transactionType: CorrectionTransactionType.DISPATCH,
+      dispatchId: input.serialId,
+      orderId: null,
+      purchaseOrderId: null,
+    };
+  }
+  if (input.transactionType === "SALE_ORDER") {
+    return {
+      transactionType: CorrectionTransactionType.SALE_ORDER,
+      dispatchId: null,
+      orderId: input.serialId,
+      purchaseOrderId: null,
+    };
+  }
+  return {
+    transactionType: CorrectionTransactionType.PURCHASE_ORDER,
+    dispatchId: null,
+    orderId: null,
+    purchaseOrderId: input.serialId,
+  };
+}
+
 export async function createCorrection(input: {
-  dispatchId: string;
+  transactionType: string;
+  serialId: string;
   message: string;
 }): Promise<CorrectionRow> {
   const access = await requireSignedIn();
   assertCorrectionsAccess(access);
 
-  const dispatchId = input.dispatchId.trim();
-  if (!dispatchId) throw new Error("Select a dispatch number");
+  const transactionType = parseCorrectionTransactionType(input.transactionType);
+  if (!transactionType) throw new Error("Select a transaction type");
   const message = validateCorrectionMessage(input.message);
-
-  const dispatch = await prisma.dispatch.findUnique({
-    where: { id: dispatchId },
-    select: { id: true, dispatchNumber: true },
+  const serialId = await assertCorrectionTargetExists({
+    transactionType,
+    serialId: input.serialId,
   });
-  if (!dispatch) throw new Error("Dispatch not found");
 
   const staffId = access.kind === "staff" ? access.id : null;
 
   const created = await prisma.dispatchCorrection.create({
     data: {
-      dispatchId,
+      ...targetLinkFields({ transactionType, serialId }),
       message,
       status: CorrectionStatus.PENDING,
       createdByStaffId: staffId,
     },
-    include: {
-      dispatch: { select: { dispatchNumber: true, dispatchDate: true } },
-      createdByStaff: { select: { name: true } },
-    },
+    include: correctionInclude,
   });
 
   revalidateCorrections();
   return mapCorrectionRow(created);
 }
 
-const correctionInclude = {
-  dispatch: { select: { dispatchNumber: true, dispatchDate: true } },
-  createdByStaff: { select: { name: true } },
-} as const;
-
 export async function updateCorrection(input: {
   id: string;
-  dispatchId: string;
+  transactionType: string;
+  serialId: string;
   message: string;
 }): Promise<CorrectionRow> {
   const access = await requireSignedIn();
@@ -217,26 +412,27 @@ export async function updateCorrection(input: {
 
   const id = input.id.trim();
   if (!id) throw new Error("Correction not found");
-  const dispatchId = input.dispatchId.trim();
-  if (!dispatchId) throw new Error("Select a dispatch number");
+  const transactionType = parseCorrectionTransactionType(input.transactionType);
+  if (!transactionType) throw new Error("Select a transaction type");
   const message = validateCorrectionMessage(input.message);
 
-  const [existing, dispatch] = await Promise.all([
-    prisma.dispatchCorrection.findUnique({
-      where: { id },
-      select: { id: true },
-    }),
-    prisma.dispatch.findUnique({
-      where: { id: dispatchId },
-      select: { id: true },
-    }),
-  ]);
+  const existing = await prisma.dispatchCorrection.findUnique({
+    where: { id },
+    select: { id: true },
+  });
   if (!existing) throw new Error("Correction not found");
-  if (!dispatch) throw new Error("Dispatch not found");
+
+  const serialId = await assertCorrectionTargetExists({
+    transactionType,
+    serialId: input.serialId,
+  });
 
   const updated = await prisma.dispatchCorrection.update({
     where: { id },
-    data: { dispatchId, message },
+    data: {
+      ...targetLinkFields({ transactionType, serialId }),
+      message,
+    },
     include: correctionInclude,
   });
 
