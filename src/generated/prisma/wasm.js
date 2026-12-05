@@ -161,6 +161,14 @@ exports.Prisma.TransporterScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
+exports.Prisma.TransporterGstMethodHistoryScalarFieldEnum = {
+  id: 'id',
+  transporterId: 'transporterId',
+  gstMethod: 'gstMethod',
+  effectiveFrom: 'effectiveFrom',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.OriginOptionScalarFieldEnum = {
   id: 'id',
   name: 'name',
@@ -791,6 +799,7 @@ exports.Prisma.ModelName = {
   Staff: 'Staff',
   LoginSession: 'LoginSession',
   Transporter: 'Transporter',
+  TransporterGstMethodHistory: 'TransporterGstMethodHistory',
   OriginOption: 'OriginOption',
   QualityOption: 'QualityOption',
   PortOption: 'PortOption',

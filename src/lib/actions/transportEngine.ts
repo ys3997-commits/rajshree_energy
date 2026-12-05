@@ -18,7 +18,9 @@ import {
   assertCanEditTransportChecklist,
   canEditTransportChecklist,
 } from "@/lib/auth/checklistEditAccess";
+import { isoDateOnly } from "@/lib/domain/collectionFollowUps";
 import {
+  resolveGstMethodAsOf,
   transportFreightFigures,
   type GstMethodCode,
 } from "@/lib/domain/transportGst";
@@ -89,7 +91,16 @@ export async function listTransportEngineRows(): Promise<TransportEngineRow[]> {
       softCopyStatus: true,
       transportEntryInTally: true,
       transportChecklistCompletedAt: true,
-      transporter: { select: { name: true, gstMethod: true } },
+      transporter: {
+        select: {
+          name: true,
+          gstMethod: true,
+          gstMethodHistory: {
+            orderBy: { effectiveFrom: "desc" },
+            select: { gstMethod: true, effectiveFrom: true },
+          },
+        },
+      },
       vessel: {
         select: {
           port: { select: { name: true } },
@@ -116,8 +127,21 @@ export async function listTransportEngineRows(): Promise<TransportEngineRow[]> {
           )
         : null;
     const diff = diffInQuantity(row);
+    const dispatchDay =
+      isoDateOnly(row.dispatchDate) ??
+      row.dispatchDate.toISOString().slice(0, 10);
+    const gstMethod = row.transporter
+      ? resolveGstMethodAsOf(
+          row.transporter.gstMethodHistory.map((period) => ({
+            gstMethod: period.gstMethod,
+            effectiveFrom: isoDateOnly(period.effectiveFrom) ?? "",
+          })),
+          dispatchDay,
+          row.transporter.gstMethod,
+        )
+      : null;
     const gstFigures = transportFreightFigures({
-      gstMethod: row.transporter?.gstMethod,
+      gstMethod,
       receivingWeight,
       freightPerTon,
     });
@@ -125,7 +149,7 @@ export async function listTransportEngineRows(): Promise<TransportEngineRow[]> {
     return {
       id: row.id,
       dispatchNumber: row.dispatchNumber,
-      dispatchDate: row.dispatchDate.toISOString().slice(0, 10),
+      dispatchDate: dispatchDay,
       saleInvoiceNumber: row.saleInvoiceNumber,
       lorryNumber: row.lorryNumber,
       loadingWeight: row.dispatchedQuantity.toString(),
@@ -135,7 +159,7 @@ export async function listTransportEngineRows(): Promise<TransportEngineRow[]> {
       customerCity: row.order?.customer?.city ?? null,
       portName: row.order?.port?.name ?? row.vessel?.port?.name ?? null,
       transporterName: row.transporter?.name ?? null,
-      gstMethod: row.transporter?.gstMethod ?? null,
+      gstMethod,
       dispatchTerms: row.dispatchTerms,
       freightPerTon: freightPerTon?.toString() ?? null,
       freightAmount: freightAmount?.toString() ?? null,

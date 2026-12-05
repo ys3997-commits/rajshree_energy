@@ -1,7 +1,15 @@
 "use server";
 
 import { DispatchTerms } from "@/generated/prisma";
-import { toDecimal } from "@/lib/domain/computations";
+import { isoDateOnly } from "@/lib/domain/collectionFollowUps";
+import {
+  effectiveReceivingQuantity,
+  toDecimal,
+} from "@/lib/domain/computations";
+import {
+  resolveGstMethodAsOf,
+  transportFreightFigures,
+} from "@/lib/domain/transportGst";
 import {
   computeTransporterDue,
   computeTransporterPayableDue,
@@ -27,6 +35,11 @@ export type TransportLedgerRow = {
   weight: string | null;
   freightPerMt: string | null;
   freightAmount: string | null;
+  /** FCM: 18% of receiving weight × freight PMT. RCM: null with dash. */
+  transportGst: string | null;
+  transportGstIsDash: boolean;
+  /** Freight base + GST (GST is 0 under RCM). */
+  totalFreightAmount: string | null;
   freightAmountAfterTds: string | null;
   customerName: string | null;
   portName: string | null;
@@ -127,9 +140,19 @@ export async function getTransportLedger(
       id: true,
       name: true,
       openingDue: true,
+      gstMethod: true,
+      gstMethodHistory: {
+        orderBy: { effectiveFrom: "desc" },
+        select: { gstMethod: true, effectiveFrom: true },
+      },
     },
   });
   if (!transporter) return null;
+
+  const gstMethodPeriods = transporter.gstMethodHistory.map((period) => ({
+    gstMethod: period.gstMethod,
+    effectiveFrom: isoDateOnly(period.effectiveFrom) ?? "",
+  }));
 
   const [dispatches, payments, discounts] = await Promise.all([
     prisma.dispatch.findMany({
@@ -143,6 +166,8 @@ export async function getTransportLedger(
         dispatchDate: true,
         lorryNumber: true,
         dispatchedQuantity: true,
+        receivingQuantity: true,
+        dispatchTerms: true,
         freight: true,
         createdAt: true,
         order: {
@@ -187,6 +212,16 @@ export async function getTransportLedger(
       .mul(TRANSPORTER_FREIGHT_DUE_FACTOR)
       .toDecimalPlaces(2);
     const date = isoDate(d.dispatchDate);
+    const gstMethod = resolveGstMethodAsOf(
+      gstMethodPeriods,
+      date,
+      transporter.gstMethod,
+    );
+    const gstFigures = transportFreightFigures({
+      gstMethod,
+      receivingWeight: effectiveReceivingQuantity(d),
+      freightPerTon: d.freight,
+    });
     rows.push({
       id: `dispatch-${d.id}`,
       sortDate: date,
@@ -196,6 +231,9 @@ export async function getTransportLedger(
       weight: d.dispatchedQuantity.toString(),
       freightPerMt: d.freight?.toString() ?? null,
       freightAmount: freightAmount.toDecimalPlaces(2).toString(),
+      transportGst: gstFigures.transportGst?.toFixed(2) ?? null,
+      transportGstIsDash: gstFigures.rcmDash,
+      totalFreightAmount: gstFigures.freightAmount?.toFixed(2) ?? null,
       freightAmountAfterTds: freightAmountAfterTds.toString(),
       customerName: d.order?.customer?.name ?? null,
       portName: d.order?.port?.name ?? d.vessel?.port?.name ?? null,
@@ -217,6 +255,9 @@ export async function getTransportLedger(
       weight: null,
       freightPerMt: null,
       freightAmount: null,
+      transportGst: null,
+      transportGstIsDash: false,
+      totalFreightAmount: null,
       freightAmountAfterTds: null,
       customerName: null,
       portName: null,
@@ -238,6 +279,9 @@ export async function getTransportLedger(
       weight: null,
       freightPerMt: null,
       freightAmount: null,
+      transportGst: null,
+      transportGstIsDash: false,
+      totalFreightAmount: null,
       freightAmountAfterTds: null,
       customerName: null,
       portName: null,

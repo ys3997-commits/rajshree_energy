@@ -2,15 +2,25 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { FormEvent, useState, useTransition } from "react";
+import { FormEvent, Fragment, useState, useTransition } from "react";
 import {
   createTransporter,
   deleteTransporter,
+  deleteTransporterGstMethodHistory,
   updateTransporter,
+  updateTransporterGstMethodHistory,
+  type TransporterGstMethodHistoryRow,
   type TransporterListRow,
 } from "@/lib/actions/transporters";
-import { capitalizeName, formatRs } from "@/lib/domain/format";
-import type { GstMethodCode } from "@/lib/domain/transportGst";
+import {
+  capitalizeName,
+  formatDateDdMmYyyy,
+  formatRs,
+} from "@/lib/domain/format";
+import {
+  formatGstMethod,
+  type GstMethodCode,
+} from "@/lib/domain/transportGstMethod";
 import { OptionSelect } from "@/components/OptionSelect";
 
 type FormState = {
@@ -86,6 +96,196 @@ function GstMethodSwitch({
       >
         FCM
       </button>
+    </div>
+  );
+}
+
+function latestGstMethod(
+  rows: TransporterGstMethodHistoryRow[],
+): GstMethodCode | undefined {
+  if (rows.length === 0) return undefined;
+  return [...rows].sort((a, b) =>
+    b.effectiveFrom.localeCompare(a.effectiveFrom),
+  )[0]?.gstMethod;
+}
+
+function GstMethodHistoryEditor({
+  history,
+  pending,
+  onChanged,
+  onError,
+}: {
+  history: TransporterGstMethodHistoryRow[];
+  pending: boolean;
+  onChanged: (currentMethod?: GstMethodCode) => void;
+  onError: (message: string) => void;
+}) {
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [editFrom, setEditFrom] = useState("");
+  const [editMethod, setEditMethod] = useState<GstMethodCode>("RCM");
+  const [rowPending, setRowPending] = useState(false);
+  const busy = pending || rowPending;
+  const canDelete = history.length > 1;
+
+  function startEdit(row: TransporterGstMethodHistoryRow) {
+    setEditingId(row.id);
+    setEditFrom(row.effectiveFrom);
+    setEditMethod(row.gstMethod);
+  }
+
+  function cancelRowEdit() {
+    setEditingId(null);
+    setEditFrom("");
+    setEditMethod("RCM");
+  }
+
+  async function saveEdit(row: TransporterGstMethodHistoryRow) {
+    setRowPending(true);
+    try {
+      await updateTransporterGstMethodHistory(row.id, {
+        gstMethod: editMethod,
+        effectiveFrom: editFrom,
+      });
+      const nextCurrent = latestGstMethod(
+        history.map((item) =>
+          item.id === row.id
+            ? { ...item, gstMethod: editMethod, effectiveFrom: editFrom }
+            : item,
+        ),
+      );
+      cancelRowEdit();
+      onChanged(nextCurrent);
+    } catch (err) {
+      onError(err instanceof Error ? err.message : "Update failed");
+    } finally {
+      setRowPending(false);
+    }
+  }
+
+  async function removeRow(row: TransporterGstMethodHistoryRow) {
+    if (!canDelete) {
+      onError("Keep at least one GST Method history entry");
+      return;
+    }
+    if (
+      !window.confirm(
+        `Delete GST Method change from ${formatDateDdMmYyyy(row.effectiveFrom)}?`,
+      )
+    ) {
+      return;
+    }
+    setRowPending(true);
+    try {
+      await deleteTransporterGstMethodHistory(row.id);
+      const nextCurrent = latestGstMethod(
+        history.filter((item) => item.id !== row.id),
+      );
+      if (editingId === row.id) cancelRowEdit();
+      onChanged(nextCurrent);
+    } catch (err) {
+      onError(err instanceof Error ? err.message : "Delete failed");
+    } finally {
+      setRowPending(false);
+    }
+  }
+
+  if (history.length === 0) {
+    return <p className="customer-tcs-history-empty">No history yet.</p>;
+  }
+
+  return (
+    <div className="customer-tcs-history-card">
+      <table className="customer-tcs-history-table">
+        <thead>
+          <tr>
+            <th>From</th>
+            <th>Method</th>
+            <th className="customer-tcs-history-actions-col" />
+          </tr>
+        </thead>
+        <tbody>
+          {history.map((row, index) =>
+            editingId === row.id ? (
+              <tr key={row.id} className="is-editing">
+                <td>
+                  <input
+                    type="date"
+                    className="field-input"
+                    aria-label="From date"
+                    value={editFrom}
+                    onChange={(e) => setEditFrom(e.target.value)}
+                    disabled={busy}
+                  />
+                </td>
+                <td>
+                  <GstMethodSwitch
+                    value={editMethod}
+                    onChange={setEditMethod}
+                    disabled={busy}
+                    label="GST Method"
+                  />
+                </td>
+                <td className="customer-tcs-history-actions">
+                  <button
+                    type="button"
+                    className="btn btn-sm"
+                    disabled={busy}
+                    onClick={() => saveEdit(row)}
+                  >
+                    Save
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-secondary btn-sm"
+                    disabled={busy}
+                    onClick={cancelRowEdit}
+                  >
+                    Cancel
+                  </button>
+                </td>
+              </tr>
+            ) : (
+              <tr
+                key={row.id}
+                className={index === 0 ? "is-current" : undefined}
+              >
+                <td>{formatDateDdMmYyyy(row.effectiveFrom)}</td>
+                <td>
+                  {formatGstMethod(row.gstMethod)}
+                  {index === 0 ? (
+                    <span className="customer-tcs-history-current">
+                      Current
+                    </span>
+                  ) : null}
+                </td>
+                <td className="customer-tcs-history-actions">
+                  <button
+                    type="button"
+                    className="btn btn-secondary btn-sm"
+                    disabled={busy}
+                    onClick={() => startEdit(row)}
+                  >
+                    Edit
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-danger btn-sm"
+                    disabled={busy || !canDelete}
+                    title={
+                      canDelete
+                        ? "Delete this GST Method change"
+                        : "Keep at least one GST Method history entry"
+                    }
+                    onClick={() => removeRow(row)}
+                  >
+                    Delete
+                  </button>
+                </td>
+              </tr>
+            ),
+          )}
+        </tbody>
+      </table>
     </div>
   );
 }
@@ -341,174 +541,210 @@ export function TransportersClient({
               {rows.map((row) => {
                 const isEditing = editingId === row.id;
                 return (
-                  <tr
-                    key={row.id}
-                    className={isEditing ? "payment-editing-row" : undefined}
-                  >
-                    {isEditing ? (
-                      <>
-                        <td>
-                          <input
-                            required
-                            className="field-input"
-                            aria-label="Company name"
-                            value={editForm.name}
-                            onChange={(e) =>
-                              setEditNameField("name", e.target.value)
-                            }
-                            onBlur={() => blurEditNameField("name")}
-                          />
-                        </td>
-                        <td>
-                          <input
-                            className="field-input"
-                            aria-label="Transport Owner"
-                            value={editForm.ownerName}
-                            onChange={(e) =>
-                              setEditNameField("ownerName", e.target.value)
-                            }
-                            onBlur={() => blurEditNameField("ownerName")}
-                          />
-                        </td>
-                        <td>
-                          <input
-                            className="field-input"
-                            inputMode="numeric"
-                            aria-label="Owner contact 1"
-                            value={editForm.ownerContactNumber1}
-                            onChange={(e) =>
-                              setEditPhoneField(
-                                "ownerContactNumber1",
-                                e.target.value,
-                              )
-                            }
-                          />
-                        </td>
-                        <td>
-                          <input
-                            className="field-input"
-                            inputMode="numeric"
-                            aria-label="Owner contact 2"
-                            value={editForm.ownerContactNumber2}
-                            onChange={(e) =>
-                              setEditPhoneField(
-                                "ownerContactNumber2",
-                                e.target.value,
-                              )
-                            }
-                          />
-                        </td>
-                        <td>
-                          <input
-                            type="email"
-                            className="field-input"
-                            aria-label="Email"
-                            value={editForm.email}
-                            onChange={(e) =>
-                              patchEdit({ email: e.target.value })
-                            }
-                          />
-                        </td>
-                        <td>
-                          <OptionSelect
-                            value={editForm.city}
-                            onChange={(city) => patchEdit({ city })}
-                            options={cities}
-                            emptyLabel="City"
-                          />
-                        </td>
-                        <td>
-                          <OptionSelect
-                            value={editForm.state}
-                            onChange={(state) => patchEdit({ state })}
-                            options={states}
-                            emptyLabel="State"
-                          />
-                        </td>
-                        <td className="num">
-                          <div className="field-with-unit">
+                  <Fragment key={row.id}>
+                    <tr
+                      className={isEditing ? "payment-editing-row" : undefined}
+                    >
+                      {isEditing ? (
+                        <>
+                          <td>
                             <input
-                              type="number"
-                              step="0.01"
-                              placeholder="0"
-                              aria-label="Opening due"
-                              value={editForm.openingDue}
+                              required
+                              className="field-input"
+                              aria-label="Company name"
+                              value={editForm.name}
                               onChange={(e) =>
-                                patchEdit({ openingDue: e.target.value })
+                                setEditNameField("name", e.target.value)
+                              }
+                              onBlur={() => blurEditNameField("name")}
+                            />
+                          </td>
+                          <td>
+                            <input
+                              className="field-input"
+                              aria-label="Transport Owner"
+                              value={editForm.ownerName}
+                              onChange={(e) =>
+                                setEditNameField("ownerName", e.target.value)
+                              }
+                              onBlur={() => blurEditNameField("ownerName")}
+                            />
+                          </td>
+                          <td>
+                            <input
+                              className="field-input"
+                              inputMode="numeric"
+                              aria-label="Owner contact 1"
+                              value={editForm.ownerContactNumber1}
+                              onChange={(e) =>
+                                setEditPhoneField(
+                                  "ownerContactNumber1",
+                                  e.target.value,
+                                )
                               }
                             />
-                            <span className="field-unit">Rs</span>
-                          </div>
+                          </td>
+                          <td>
+                            <input
+                              className="field-input"
+                              inputMode="numeric"
+                              aria-label="Owner contact 2"
+                              value={editForm.ownerContactNumber2}
+                              onChange={(e) =>
+                                setEditPhoneField(
+                                  "ownerContactNumber2",
+                                  e.target.value,
+                                )
+                              }
+                            />
+                          </td>
+                          <td>
+                            <input
+                              type="email"
+                              className="field-input"
+                              aria-label="Email"
+                              value={editForm.email}
+                              onChange={(e) =>
+                                patchEdit({ email: e.target.value })
+                              }
+                            />
+                          </td>
+                          <td>
+                            <OptionSelect
+                              value={editForm.city}
+                              onChange={(city) => patchEdit({ city })}
+                              options={cities}
+                              emptyLabel="City"
+                            />
+                          </td>
+                          <td>
+                            <OptionSelect
+                              value={editForm.state}
+                              onChange={(state) => patchEdit({ state })}
+                              options={states}
+                              emptyLabel="State"
+                            />
+                          </td>
+                          <td className="num">
+                            <div className="field-with-unit">
+                              <input
+                                type="number"
+                                step="0.01"
+                                placeholder="0"
+                                aria-label="Opening due"
+                                value={editForm.openingDue}
+                                onChange={(e) =>
+                                  patchEdit({ openingDue: e.target.value })
+                                }
+                              />
+                              <span className="field-unit">Rs</span>
+                            </div>
+                          </td>
+                          <td>{formatGstMethod(editForm.gstMethod)}</td>
+                          <td className="space-x-2 whitespace-nowrap">
+                            <button
+                              type="button"
+                              className="btn btn-sm"
+                              onClick={saveEdit}
+                              disabled={pending}
+                            >
+                              Update
+                            </button>
+                            <button
+                              type="button"
+                              className="btn btn-secondary btn-sm"
+                              onClick={cancelEdit}
+                              disabled={pending}
+                            >
+                              Cancel
+                            </button>
+                          </td>
+                        </>
+                      ) : (
+                        <>
+                          <td>
+                            <Link
+                              href={`/transporters/${row.id}`}
+                              className="font-medium"
+                            >
+                              {capitalizeName(row.name) ?? row.name}
+                            </Link>
+                          </td>
+                          <td>
+                            {row.ownerName
+                              ? (capitalizeName(row.ownerName) ?? row.ownerName)
+                              : "—"}
+                          </td>
+                          <td>{row.ownerContactNumber1 ?? "—"}</td>
+                          <td>{row.ownerContactNumber2 ?? "—"}</td>
+                          <td>{row.email ?? "—"}</td>
+                          <td>{row.city ?? "—"}</td>
+                          <td>{row.state ?? "—"}</td>
+                          <td className="num">{formatRs(row.openingDue)}</td>
+                          <td>{formatGstMethod(row.gstMethod)}</td>
+                          <td className="space-x-2 whitespace-nowrap">
+                            <button
+                              type="button"
+                              className="btn btn-secondary btn-sm"
+                              onClick={() => startEdit(row)}
+                              disabled={pending}
+                            >
+                              Edit
+                            </button>
+                            <button
+                              type="button"
+                              className="btn btn-danger btn-sm"
+                              onClick={() => onDelete(row.id)}
+                              disabled={pending}
+                            >
+                              Delete
+                            </button>
+                          </td>
+                        </>
+                      )}
+                    </tr>
+                    {isEditing ? (
+                      <tr className="payment-editing-row">
+                        <td colSpan={10}>
+                          <section className="customer-edit-panel customer-edit-panel-tcs">
+                            <div className="customer-tcs-panel-head">
+                              <h3 className="customer-form-section-title">
+                                GST Method
+                              </h3>
+                            </div>
+                            <div className="customer-tcs-current">
+                              <span className="customer-tcs-current-label">
+                                Current method
+                              </span>
+                              <GstMethodSwitch
+                                value={editForm.gstMethod}
+                                onChange={(gstMethod) =>
+                                  patchEdit({ gstMethod })
+                                }
+                                disabled={pending}
+                              />
+                            </div>
+                            <div className="customer-tcs-history-block">
+                              <div className="customer-tcs-history-label">
+                                History
+                              </div>
+                              <GstMethodHistoryEditor
+                                history={row.gstMethodHistory}
+                                pending={pending}
+                                onChanged={(currentMethod) => {
+                                  if (currentMethod) {
+                                    patchEdit({ gstMethod: currentMethod });
+                                  }
+                                  router.refresh();
+                                }}
+                                onError={setError}
+                              />
+                            </div>
+                          </section>
                         </td>
-                        <td>
-                          <GstMethodSwitch
-                            value={editForm.gstMethod}
-                            onChange={(gstMethod) => patchEdit({ gstMethod })}
-                            disabled={pending}
-                          />
-                        </td>
-                        <td className="space-x-2 whitespace-nowrap">
-                          <button
-                            type="button"
-                            className="btn btn-sm"
-                            onClick={saveEdit}
-                            disabled={pending}
-                          >
-                            Update
-                          </button>
-                          <button
-                            type="button"
-                            className="btn btn-secondary btn-sm"
-                            onClick={cancelEdit}
-                            disabled={pending}
-                          >
-                            Cancel
-                          </button>
-                        </td>
-                      </>
-                    ) : (
-                      <>
-                        <td>
-                          <Link
-                            href={`/transporters/${row.id}`}
-                            className="font-medium"
-                          >
-                            {capitalizeName(row.name) ?? row.name}
-                          </Link>
-                        </td>
-                        <td>
-                          {row.ownerName
-                            ? (capitalizeName(row.ownerName) ?? row.ownerName)
-                            : "—"}
-                        </td>
-                        <td>{row.ownerContactNumber1 ?? "—"}</td>
-                        <td>{row.ownerContactNumber2 ?? "—"}</td>
-                        <td>{row.email ?? "—"}</td>
-                        <td>{row.city ?? "—"}</td>
-                        <td>{row.state ?? "—"}</td>
-                        <td className="num">{formatRs(row.openingDue)}</td>
-                        <td>{row.gstMethod}</td>
-                        <td className="space-x-2 whitespace-nowrap">
-                          <button
-                            type="button"
-                            className="btn btn-secondary btn-sm"
-                            onClick={() => startEdit(row)}
-                            disabled={pending}
-                          >
-                            Edit
-                          </button>
-                          <button
-                            type="button"
-                            className="btn btn-danger btn-sm"
-                            onClick={() => onDelete(row.id)}
-                            disabled={pending}
-                          >
-                            Delete
-                          </button>
-                        </td>
-                      </>
-                    )}
-                  </tr>
+                      </tr>
+                    ) : null}
+                  </Fragment>
                 );
               })}
               {rows.length === 0 && (

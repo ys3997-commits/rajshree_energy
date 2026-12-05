@@ -1961,7 +1961,6 @@ table.data td.col-actions {
 .table-wrap.dispatches-table-wrap,
 .table-wrap.update-purchase-table-wrap,
 .table-wrap.update-sale-table-wrap,
-.table-wrap.update-transport-table-wrap,
 .table-wrap.update-tally-table-wrap,
 .table-wrap.dispatch-register-table-wrap,
 .table-wrap.dispatch-analysis-table-wrap,
@@ -7597,6 +7596,17 @@ table.data.sales-engine-table td.sales-engine-customer-col .btn-link {
   background: #ffffff;
 }
 
+/* Transport: scroll inside the wrap so thead sticky always works */
+.update-page .table-wrap.update-transport-table-wrap {
+  max-width: none;
+  width: calc(100% + 4rem);
+  min-width: calc(100% + 4rem);
+  max-height: calc(100dvh - var(--app-header-height) - 10.5rem);
+  overflow: auto;
+  background: #ffffff;
+  -webkit-overflow-scrolling: touch;
+}
+
 @media (max-width: 768px) {
   .update-page .table-wrap.update-purchase-table-wrap,
   .update-page .table-wrap.update-sale-table-wrap,
@@ -7610,6 +7620,13 @@ table.data.sales-engine-table td.sales-engine-customer-col .btn-link {
   .update-page .table-wrap.update-tally-table-wrap {
     width: max-content;
     min-width: calc(100% + 2rem);
+  }
+
+  .update-page .table-wrap.update-transport-table-wrap {
+    width: calc(100% + 2rem);
+    min-width: calc(100% + 2rem);
+    max-height: calc(100dvh - var(--app-header-height) - 12rem);
+    overflow: auto;
   }
 }
 
@@ -8379,6 +8396,8 @@ table.data.update-sale-table .dispatch-edit-actions {
 }
 
 table.data.update-transport-table {
+  --update-transport-sticky-dispatch: 6rem;
+  --update-transport-sticky-date: 7rem;
   table-layout: fixed;
   width: max-content;
   min-width: 100%;
@@ -8387,23 +8406,23 @@ table.data.update-transport-table {
 }
 
 table.data.update-transport-table col.update-transport-col-dispatch {
-  width: 5rem;
+  width: var(--update-transport-sticky-dispatch);
 }
 
 table.data.update-transport-table col.update-transport-col-date {
-  width: 7rem;
+  width: var(--update-transport-sticky-date);
 }
 
 table.data.update-transport-table col.update-transport-col-invoice {
-  width: 7rem;
-}
-
-table.data.update-transport-table col.update-transport-col-lorry {
   width: 7.5rem;
 }
 
+table.data.update-transport-table col.update-transport-col-lorry {
+  width: 8rem;
+}
+
 table.data.update-transport-table col.update-transport-col-qty {
-  width: 6.75rem;
+  width: 7rem;
 }
 
 table.data.update-transport-table col.update-transport-col-name {
@@ -8415,31 +8434,31 @@ table.data.update-transport-table col.update-transport-col-transporter {
 }
 
 table.data.update-transport-table col.update-transport-col-port {
-  width: 8rem;
-}
-
-table.data.update-transport-table col.update-transport-col-place {
   width: 8.5rem;
 }
 
+table.data.update-transport-table col.update-transport-col-place {
+  width: 9rem;
+}
+
 table.data.update-transport-table col.update-transport-col-terms {
-  width: 7rem;
-}
-
-table.data.update-transport-table col.update-transport-col-amt {
-  width: 6.5rem;
-}
-
-table.data.update-transport-table col.update-transport-col-check {
-  width: 6.5rem;
-}
-
-table.data.update-transport-table col.update-transport-col-invoice-no {
   width: 8rem;
 }
 
+table.data.update-transport-table col.update-transport-col-amt {
+  width: 8.25rem;
+}
+
+table.data.update-transport-table col.update-transport-col-check {
+  width: 8rem;
+}
+
+table.data.update-transport-table col.update-transport-col-invoice-no {
+  width: 9rem;
+}
+
 table.data.update-transport-table col.update-transport-col-tally {
-  width: 7rem;
+  width: 8.5rem;
 }
 
 table.data.update-transport-table col.update-transport-col-actions {
@@ -8451,28 +8470,33 @@ table.data.update-transport-table thead th.cell-num,
 table.data.update-transport-table thead th.cell-center {
   position: sticky;
   top: 0;
-  z-index: 5;
-  padding: 0.75rem 0.85rem;
-  line-height: 1.35;
-  background: #f8fafb;
-  box-shadow: inset 0 -1px 0 var(--line);
-  white-space: normal;
+  z-index: 6;
+  padding: 0.75rem 0.65rem;
+  line-height: 1.25;
+  background: #f1f4f6;
+  box-shadow:
+    inset 0 -1px 0 var(--line),
+    0 2px 6px -1px rgba(20, 23, 28, 0.12);
+  white-space: nowrap;
   overflow: visible;
   text-overflow: clip;
   vertical-align: middle;
-  word-break: break-word;
   text-transform: none;
   letter-spacing: normal;
   font-size: 0.8125rem;
-  color: var(--ink-soft);
+  font-weight: 600;
+  color: var(--ink);
 }
 
 table.data.update-transport-table thead th button.th-sort {
   white-space: nowrap;
+  background: #f1f4f6;
+  color: var(--ink);
+  font-weight: 600;
 }
 
 table.data.update-transport-table tbody td {
-  padding: 0.55rem 0.85rem;
+  padding: 0.55rem 0.65rem;
   line-height: 1.35;
   background: #ffffff;
   overflow: hidden;
@@ -8485,20 +8509,18 @@ table.data.update-transport-table th.update-transport-dispatch-col,
 table.data.update-transport-table td.update-transport-dispatch-col {
   position: sticky;
   left: 0;
-  width: 5rem;
-  min-width: 5rem;
-  max-width: 5rem;
-  isolation: isolate;
+  width: var(--update-transport-sticky-dispatch);
+  min-width: var(--update-transport-sticky-dispatch);
+  max-width: var(--update-transport-sticky-dispatch);
 }
 
 table.data.update-transport-table th.update-transport-date-col,
 table.data.update-transport-table td.update-transport-date-col {
   position: sticky;
-  left: 5rem;
-  width: 7rem;
-  min-width: 7rem;
-  max-width: 7rem;
-  isolation: isolate;
+  left: var(--update-transport-sticky-dispatch);
+  width: var(--update-transport-sticky-date);
+  min-width: var(--update-transport-sticky-date);
+  max-width: var(--update-transport-sticky-date);
   box-shadow:
     1px 0 0 var(--line),
     4px 0 8px -2px rgba(20, 23, 28, 0.08);
@@ -8508,16 +8530,16 @@ table.data.update-transport-table td.update-transport-date-col {
 .app-main .table-wrap > table.data.update-transport-table thead th.update-transport-dispatch-col {
   top: 0;
   left: 0;
-  z-index: 8;
-  background: #f8fafb;
+  z-index: 12;
+  background: #f1f4f6;
 }
 
 .app-main .table-h-scroll > table.data.update-transport-table thead th.update-transport-date-col,
 .app-main .table-wrap > table.data.update-transport-table thead th.update-transport-date-col {
   top: 0;
-  left: 5rem;
-  z-index: 7;
-  background: #f8fafb;
+  left: var(--update-transport-sticky-dispatch);
+  z-index: 11;
+  background: #f1f4f6;
 }
 
 table.data.update-transport-table td.update-transport-dispatch-col,
@@ -8526,26 +8548,34 @@ table.data.update-transport-table td.update-transport-date-col {
   background: #ffffff;
 }
 
+.app-main .table-wrap.update-transport-table-wrap table.data.update-transport-table thead th {
+  z-index: 10;
+}
+
 table.data.update-transport-table:not(.update-table-hold-active) tbody tr:hover td,
 table.data.update-transport-table tbody tr.update-table-row-held td {
-  background: #d4e0dc;
+  background: #d4e0dc !important;
+  background-color: #d4e0dc !important;
 }
 
 table.data.update-transport-table tbody tr.update-table-row-held td {
   background: #d4e0dc !important;
+  background-color: #d4e0dc !important;
 }
 
 table.data.update-transport-table:not(.update-table-hold-active) tbody tr:hover td.update-transport-dispatch-col,
 table.data.update-transport-table:not(.update-table-hold-active) tbody tr:hover td.update-transport-date-col,
 table.data.update-transport-table tbody tr.update-table-row-held td.update-transport-dispatch-col,
 table.data.update-transport-table tbody tr.update-table-row-held td.update-transport-date-col {
-  background: #d4e0dc;
+  background: #d4e0dc !important;
+  background-color: #d4e0dc !important;
 }
 
 table.data.update-transport-table.update-table-hold-active tbody tr:not(.update-table-row-held):hover td,
 table.data.update-transport-table.update-table-hold-active tbody tr:not(.update-table-row-held):hover td.update-transport-dispatch-col,
 table.data.update-transport-table.update-table-hold-active tbody tr:not(.update-table-row-held):hover td.update-transport-date-col {
   background: #ffffff !important;
+  background-color: #ffffff !important;
 }
 
 table.data.update-transport-table .update-transport-name-cell {
@@ -9067,6 +9097,37 @@ table.data thead tr:not(.report-group-row) th button.th-sort,
   vertical-align: bottom !important;
 }
 
+/* Update Transport: keep sticky thead fully visible over shared thead defaults */
+.app-main table.data.update-transport-table thead tr:not(.report-group-row) > th,
+.app-main table.data.update-transport-table thead tr:not(.report-group-row) > th button.th-sort {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #f1f4f6 !important;
+  background-color: #f1f4f6 !important;
+  white-space: nowrap !important;
+  vertical-align: middle !important;
+  line-height: 1.25;
+  overflow: visible;
+  box-shadow:
+    inset 0 -1px 0 var(--line),
+    0 2px 6px -1px rgba(20, 23, 28, 0.12);
+}
+
+.app-main .update-transport-table-wrap table.data.update-transport-table thead th.update-transport-dispatch-col,
+.app-main .table-h-scroll > table.data.update-transport-table thead th.update-transport-dispatch-col {
+  z-index: 12;
+  background: #f1f4f6 !important;
+  background-color: #f1f4f6 !important;
+}
+
+.app-main .update-transport-table-wrap table.data.update-transport-table thead th.update-transport-date-col,
+.app-main .table-h-scroll > table.data.update-transport-table thead th.update-transport-date-col {
+  z-index: 11;
+  background: #f1f4f6 !important;
+  background-color: #f1f4f6 !important;
+}
+
 table.data thead tr.report-group-row th {
   background: #f8fafb !important;
   background-color: #f8fafb !important;
@@ -9293,7 +9354,6 @@ table.data tfoot td {
   .table-wrap.dispatches-table-wrap,
   .table-wrap.update-purchase-table-wrap,
   .table-wrap.update-sale-table-wrap,
-  .table-wrap.update-transport-table-wrap,
   .table-wrap.update-tally-table-wrap,
   .table-wrap.dispatch-register-table-wrap,
   .table-wrap.dispatch-analysis-table-wrap,
@@ -9316,12 +9376,23 @@ table.data tfoot td {
   .report-page .customer-analysis-list .table-wrap,
   .update-page .table-wrap.update-purchase-table-wrap,
   .update-page .table-wrap.update-sale-table-wrap,
-  .update-page .table-wrap.update-transport-table-wrap,
   .update-page .table-wrap.update-tally-table-wrap {
     margin-inline: 0;
     width: 100%;
     min-width: 0;
     max-width: 100%;
+    border-left: 1px solid var(--line);
+    border-right: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+
+  .update-page .table-wrap.update-transport-table-wrap {
+    margin-inline: 0;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    max-height: calc(100dvh - var(--app-header-height) - 12rem);
+    overflow: auto;
     border-left: 1px solid var(--line);
     border-right: 1px solid var(--line);
     border-radius: var(--radius);

@@ -240,7 +240,7 @@ export function EditTransportChecklistButton({
                 value={rowSummary.freightAmount}
               />
               <SummaryField
-                label="Transport GST"
+                label="GST on Freight"
                 value={rowSummary.transportGst}
               />
               <SummaryField
@@ -275,9 +275,7 @@ export function EditTransportChecklistButton({
           {showTransportInvoice ? (
             <>
               <label htmlFor={`te-invoice-no-${fieldId}`}>
-                {mode === "transportInvoice"
-                  ? "Transport Invoice"
-                  : "Transport Invoice No."}
+                Transport Invoice
               </label>
               <input
                 id={`te-invoice-no-${fieldId}`}

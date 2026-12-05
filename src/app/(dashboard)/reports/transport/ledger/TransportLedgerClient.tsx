@@ -55,6 +55,20 @@ function exportRsAmount(value: string | null | undefined): string {
   return exportBlank(formatAmount(value));
 }
 
+function formatTransportGst(row: TransportLedgerRow): {
+  text: string;
+  center: boolean;
+} {
+  if (row.transportGstIsDash) return { text: "-", center: true };
+  if (row.transportGst == null) return { text: "—", center: true };
+  return { text: formatAmount(row.transportGst), center: false };
+}
+
+function exportTransportGst(row: TransportLedgerRow): string {
+  if (row.transportGstIsDash) return "-";
+  return exportRsAmount(row.transportGst);
+}
+
 /** Fund paid and discount paid display as "- …". */
 function formatFundAmount(
   fundType: TransportLedgerRow["fundType"],
@@ -164,12 +178,21 @@ export function TransportLedgerClient({
         align: "right" as const,
       },
       {
+        key: "transportGst",
+        header: "GST on Freight",
+        align: "right" as const,
+      },
+      {
+        key: "totalFreightAmount",
+        header: "Total Freight Amt",
+        align: "right" as const,
+      },
+      {
         key: "freightAmountAfterTds",
         header: "Freight Amount after TDS",
         align: "right" as const,
       },
       { key: "port", header: "Loaded Place" },
-      { key: "unloadedPlace", header: "Unloaded Place" },
       { key: "customer", header: "Customer" },
       {
         key: "divider",
@@ -199,6 +222,10 @@ export function TransportLedgerClient({
         weight: dispatch ? exportWeight(dispatch.weight) : "",
         freightPerMt: dispatch ? exportRate(dispatch.freightPerMt) : "",
         freightAmount: dispatch ? exportRsAmount(dispatch.freightAmount) : "",
+        transportGst: dispatch ? exportTransportGst(dispatch) : "",
+        totalFreightAmount: dispatch
+          ? exportRsAmount(dispatch.totalFreightAmount)
+          : "",
         freightAmountAfterTds: dispatch
           ? exportRsAmount(dispatch.freightAmountAfterTds)
           : "",
@@ -206,9 +233,6 @@ export function TransportLedgerClient({
           ? (capitalizeName(dispatch.customerName) ?? dispatch.customerName)
           : "",
         port: dispatch?.portName ?? "",
-        unloadedPlace: dispatch?.customerCity
-          ? (capitalizeName(dispatch.customerCity) ?? dispatch.customerCity)
-          : "",
         divider: DIVIDER,
         fundDate: fund ? exportDate(fund.fundDate) : "",
         particular: fund?.fundType ?? "",
@@ -281,9 +305,6 @@ export function TransportLedgerClient({
             Ledger
           </p>
           <h1 className="page-title">Ledger</h1>
-          <p className="page-subtitle">
-            Transporter ledger of dispatches, funds, and discounts.
-          </p>
         </div>
         {transporterId ? (
           <div className="detail-stat-row">
@@ -418,6 +439,24 @@ export function TransportLedgerClient({
                       <th className="cell-num">
                         <span className="ledger-th-inner">
                           <span>
+                            GST on
+                            <br />
+                            Freight
+                          </span>
+                        </span>
+                      </th>
+                      <th className="cell-num">
+                        <span className="ledger-th-inner">
+                          <span>
+                            Total Freight
+                            <br />
+                            Amt
+                          </span>
+                        </span>
+                      </th>
+                      <th className="cell-num">
+                        <span className="ledger-th-inner">
+                          <span>
                             Freight Amount
                             <br />
                             after TDS
@@ -434,62 +473,62 @@ export function TransportLedgerClient({
                         </span>
                       </th>
                       <th>
-                        <span className="ledger-th-inner">
-                          <span>
-                            Unloaded
-                            <br />
-                            Place
-                          </span>
-                        </span>
-                      </th>
-                      <th>
                         <span className="ledger-th-inner">Customer</span>
                       </th>
                     </tr>
                   </thead>
                   <tbody>
-                    {dispatchRows.map((row) => (
-                      <tr key={row.id}>
-                        <td>{formatDateDdMmYyyy(row.date)}</td>
-                        <td>
-                          {row.lorryNumber?.trim()
-                            ? (formatLorryNumber(row.lorryNumber) ??
-                              row.lorryNumber)
-                            : "—"}
-                        </td>
-                        <td className="cell-num">
-                          {row.weight != null
-                            ? formatDispatchMt(row.weight)
-                            : "—"}
-                        </td>
-                        <td className="cell-num">
-                          {formatRate(row.freightPerMt)}
-                        </td>
-                        <td className="cell-num">
-                          {row.freightAmount != null
-                            ? formatAmount(row.freightAmount)
-                            : "—"}
-                        </td>
-                        <td className="cell-num">
-                          {row.freightAmountAfterTds != null
-                            ? formatAmount(row.freightAmountAfterTds)
-                            : "—"}
-                        </td>
-                        <td>{row.portName ?? "—"}</td>
-                        <td>
-                          {row.customerCity
-                            ? (capitalizeName(row.customerCity) ??
-                              row.customerCity)
-                            : "—"}
-                        </td>
-                        <td>
-                          {row.customerName
-                            ? (capitalizeName(row.customerName) ??
-                              row.customerName)
-                            : "—"}
-                        </td>
-                      </tr>
-                    ))}
+                    {dispatchRows.map((row) => {
+                      const transportGst = formatTransportGst(row);
+                      return (
+                        <tr key={row.id}>
+                          <td>{formatDateDdMmYyyy(row.date)}</td>
+                          <td>
+                            {row.lorryNumber?.trim()
+                              ? (formatLorryNumber(row.lorryNumber) ??
+                                row.lorryNumber)
+                              : "—"}
+                          </td>
+                          <td className="cell-num">
+                            {row.weight != null
+                              ? formatDispatchMt(row.weight)
+                              : "—"}
+                          </td>
+                          <td className="cell-num">
+                            {formatRate(row.freightPerMt)}
+                          </td>
+                          <td className="cell-num">
+                            {row.freightAmount != null
+                              ? formatAmount(row.freightAmount)
+                              : "—"}
+                          </td>
+                          <td
+                            className={
+                              transportGst.center ? "cell-center" : "cell-num"
+                            }
+                          >
+                            {transportGst.text}
+                          </td>
+                          <td className="cell-num">
+                            {row.totalFreightAmount != null
+                              ? formatAmount(row.totalFreightAmount)
+                              : "—"}
+                          </td>
+                          <td className="cell-num">
+                            {row.freightAmountAfterTds != null
+                              ? formatAmount(row.freightAmountAfterTds)
+                              : "—"}
+                          </td>
+                          <td>{row.portName ?? "—"}</td>
+                          <td>
+                            {row.customerName
+                              ? (capitalizeName(row.customerName) ??
+                                row.customerName)
+                              : "—"}
+                          </td>
+                        </tr>
+                      );
+                    })}
                   </tbody>
                 </table>
               </div>

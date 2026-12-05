@@ -184,14 +184,30 @@ model Transporter {
   state               String?
   /// Carry-forward balance before this system (manual). Treated as on 01/08/2026.
   openingDue          Decimal  @default(0) @db.Decimal(18, 2)
-  /// RCM shows no transport GST. FCM adds 18% of receiving weight × freight per ton.
+  /// Current GST method cache (latest history period). RCM / FCM.
   gstMethod           GstMethod @default(RCM)
   createdAt           DateTime @default(now())
   updatedAt           DateTime @updatedAt
 
-  dispatches Dispatch[]
-  payments   Payment[]
-  discounts  Discount[]
+  dispatches      Dispatch[]
+  payments        Payment[]
+  discounts       Discount[]
+  gstMethodHistory TransporterGstMethodHistory[]
+}
+
+/// Dated GST method changes for a transporter. New periods apply from that day onward.
+model TransporterGstMethodHistory {
+  id            String    @id @default(cuid())
+  transporterId String
+  gstMethod     GstMethod
+  /// Calendar day this method starts (India business day stored as UTC midnight).
+  effectiveFrom DateTime  @db.Date
+  createdAt     DateTime  @default(now())
+
+  transporter Transporter @relation(fields: [transporterId], references: [id], onDelete: Cascade)
+
+  @@unique([transporterId, effectiveFrom])
+  @@index([transporterId, effectiveFrom])
 }
 
 /// Managed list of origin names (Indonesia, Coal India, …).

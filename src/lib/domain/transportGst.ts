@@ -1,10 +1,19 @@
 import { Decimal } from "@prisma/client/runtime/library";
 import { toDecimal, type DecimalLike } from "@/lib/domain/computations";
+import type { GstMethodCode } from "@/lib/domain/transportGstMethod";
+
+export {
+  DEFAULT_GST_METHOD,
+  GST_METHOD_OPTIONS,
+  formatGstMethod,
+  normalizeGstMethod,
+  resolveGstMethodAsOf,
+  type GstMethodCode,
+  type GstMethodPeriod,
+} from "@/lib/domain/transportGstMethod";
 
 /** GST on FCM transport freight: 18% of receiving weight × freight per ton. */
 export const TRANSPORT_GST_RATE = new Decimal("0.18");
-
-export type GstMethodCode = "RCM" | "FCM";
 
 export type TransportFreightFigures = {
   /** Receiving weight × freight per ton, before GST. */

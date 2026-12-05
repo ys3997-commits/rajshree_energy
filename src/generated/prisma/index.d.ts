@@ -29,6 +29,11 @@ export type LoginSession = $Result.DefaultSelection<Prisma.$LoginSessionPayload>
  */
 export type Transporter = $Result.DefaultSelection<Prisma.$TransporterPayload>
 /**
+ * Model TransporterGstMethodHistory
+ * Dated GST method changes for a transporter. New periods apply from that day onward.
+ */
+export type TransporterGstMethodHistory = $Result.DefaultSelection<Prisma.$TransporterGstMethodHistoryPayload>
+/**
  * Model OriginOption
  * Managed list of origin names (Indonesia, Coal India, …).
  */
@@ -619,6 +624,16 @@ export class PrismaClient<
     * ```
     */
   get transporter(): Prisma.TransporterDelegate<ExtArgs>;
+
+  /**
+   * `prisma.transporterGstMethodHistory`: Exposes CRUD operations for the **TransporterGstMethodHistory** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more TransporterGstMethodHistories
+    * const transporterGstMethodHistories = await prisma.transporterGstMethodHistory.findMany()
+    * ```
+    */
+  get transporterGstMethodHistory(): Prisma.TransporterGstMethodHistoryDelegate<ExtArgs>;
 
   /**
    * `prisma.originOption`: Exposes CRUD operations for the **OriginOption** model.
@@ -1483,6 +1498,7 @@ export namespace Prisma {
     Staff: 'Staff',
     LoginSession: 'LoginSession',
     Transporter: 'Transporter',
+    TransporterGstMethodHistory: 'TransporterGstMethodHistory',
     OriginOption: 'OriginOption',
     QualityOption: 'QualityOption',
     PortOption: 'PortOption',
@@ -1540,7 +1556,7 @@ export namespace Prisma {
 
   export type TypeMap<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, ClientOptions = {}> = {
     meta: {
-      modelProps: "staff" | "loginSession" | "transporter" | "originOption" | "qualityOption" | "portOption" | "saleExecutiveOption" | "saleExecutiveCommissionRate" | "cityOption" | "stateOption" | "sectorOption" | "dealingCompanyOption" | "indirectExpenseOption" | "governmentTaxOption" | "documentOption" | "documentEntry" | "memberDocument" | "ownerOption" | "qualityClass" | "customer" | "customerTcsBasisHistory" | "veg" | "vessel" | "order" | "purchaseOrder" | "dispatch" | "dispatchCorrection" | "payment" | "discount" | "salesCommissionPayment" | "vegPayment" | "vegDiscount" | "bill" | "billFile" | "investmentCompany" | "investmentOpenDue" | "investmentPeriod" | "investmentPeriodValue" | "bankAccountTypeOption" | "bankAccount" | "bankTransfer" | "bookExpense" | "taxExpense" | "savingAccountTxn" | "unallocatedReceiptTxn"
+      modelProps: "staff" | "loginSession" | "transporter" | "transporterGstMethodHistory" | "originOption" | "qualityOption" | "portOption" | "saleExecutiveOption" | "saleExecutiveCommissionRate" | "cityOption" | "stateOption" | "sectorOption" | "dealingCompanyOption" | "indirectExpenseOption" | "governmentTaxOption" | "documentOption" | "documentEntry" | "memberDocument" | "ownerOption" | "qualityClass" | "customer" | "customerTcsBasisHistory" | "veg" | "vessel" | "order" | "purchaseOrder" | "dispatch" | "dispatchCorrection" | "payment" | "discount" | "salesCommissionPayment" | "vegPayment" | "vegDiscount" | "bill" | "billFile" | "investmentCompany" | "investmentOpenDue" | "investmentPeriod" | "investmentPeriodValue" | "bankAccountTypeOption" | "bankAccount" | "bankTransfer" | "bookExpense" | "taxExpense" | "savingAccountTxn" | "unallocatedReceiptTxn"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1751,6 +1767,76 @@ export namespace Prisma {
           count: {
             args: Prisma.TransporterCountArgs<ExtArgs>
             result: $Utils.Optional<TransporterCountAggregateOutputType> | number
+          }
+        }
+      }
+      TransporterGstMethodHistory: {
+        payload: Prisma.$TransporterGstMethodHistoryPayload<ExtArgs>
+        fields: Prisma.TransporterGstMethodHistoryFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.TransporterGstMethodHistoryFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TransporterGstMethodHistoryPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.TransporterGstMethodHistoryFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TransporterGstMethodHistoryPayload>
+          }
+          findFirst: {
+            args: Prisma.TransporterGstMethodHistoryFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TransporterGstMethodHistoryPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.TransporterGstMethodHistoryFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TransporterGstMethodHistoryPayload>
+          }
+          findMany: {
+            args: Prisma.TransporterGstMethodHistoryFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TransporterGstMethodHistoryPayload>[]
+          }
+          create: {
+            args: Prisma.TransporterGstMethodHistoryCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TransporterGstMethodHistoryPayload>
+          }
+          createMany: {
+            args: Prisma.TransporterGstMethodHistoryCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.TransporterGstMethodHistoryCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TransporterGstMethodHistoryPayload>[]
+          }
+          delete: {
+            args: Prisma.TransporterGstMethodHistoryDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TransporterGstMethodHistoryPayload>
+          }
+          update: {
+            args: Prisma.TransporterGstMethodHistoryUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TransporterGstMethodHistoryPayload>
+          }
+          deleteMany: {
+            args: Prisma.TransporterGstMethodHistoryDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.TransporterGstMethodHistoryUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.TransporterGstMethodHistoryUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TransporterGstMethodHistoryPayload>
+          }
+          aggregate: {
+            args: Prisma.TransporterGstMethodHistoryAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateTransporterGstMethodHistory>
+          }
+          groupBy: {
+            args: Prisma.TransporterGstMethodHistoryGroupByArgs<ExtArgs>
+            result: $Utils.Optional<TransporterGstMethodHistoryGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.TransporterGstMethodHistoryCountArgs<ExtArgs>
+            result: $Utils.Optional<TransporterGstMethodHistoryCountAggregateOutputType> | number
           }
         }
       }
@@ -5024,12 +5110,14 @@ export namespace Prisma {
     dispatches: number
     payments: number
     discounts: number
+    gstMethodHistory: number
   }
 
   export type TransporterCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     dispatches?: boolean | TransporterCountOutputTypeCountDispatchesArgs
     payments?: boolean | TransporterCountOutputTypeCountPaymentsArgs
     discounts?: boolean | TransporterCountOutputTypeCountDiscountsArgs
+    gstMethodHistory?: boolean | TransporterCountOutputTypeCountGstMethodHistoryArgs
   }
 
   // Custom InputTypes
@@ -5062,6 +5150,13 @@ export namespace Prisma {
    */
   export type TransporterCountOutputTypeCountDiscountsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: DiscountWhereInput
+  }
+
+  /**
+   * TransporterCountOutputType without action
+   */
+  export type TransporterCountOutputTypeCountGstMethodHistoryArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TransporterGstMethodHistoryWhereInput
   }
 
 
@@ -8483,6 +8578,7 @@ export namespace Prisma {
     dispatches?: boolean | Transporter$dispatchesArgs<ExtArgs>
     payments?: boolean | Transporter$paymentsArgs<ExtArgs>
     discounts?: boolean | Transporter$discountsArgs<ExtArgs>
+    gstMethodHistory?: boolean | Transporter$gstMethodHistoryArgs<ExtArgs>
     _count?: boolean | TransporterCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["transporter"]>
 
@@ -8520,6 +8616,7 @@ export namespace Prisma {
     dispatches?: boolean | Transporter$dispatchesArgs<ExtArgs>
     payments?: boolean | Transporter$paymentsArgs<ExtArgs>
     discounts?: boolean | Transporter$discountsArgs<ExtArgs>
+    gstMethodHistory?: boolean | Transporter$gstMethodHistoryArgs<ExtArgs>
     _count?: boolean | TransporterCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type TransporterIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -8530,6 +8627,7 @@ export namespace Prisma {
       dispatches: Prisma.$DispatchPayload<ExtArgs>[]
       payments: Prisma.$PaymentPayload<ExtArgs>[]
       discounts: Prisma.$DiscountPayload<ExtArgs>[]
+      gstMethodHistory: Prisma.$TransporterGstMethodHistoryPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -8548,7 +8646,7 @@ export namespace Prisma {
        */
       openingDue: Prisma.Decimal
       /**
-       * RCM shows no transport GST. FCM adds 18% of receiving weight × freight per ton.
+       * Current GST method cache (latest history period). RCM / FCM.
        */
       gstMethod: $Enums.GstMethod
       createdAt: Date
@@ -8920,6 +9018,7 @@ export namespace Prisma {
     dispatches<T extends Transporter$dispatchesArgs<ExtArgs> = {}>(args?: Subset<T, Transporter$dispatchesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DispatchPayload<ExtArgs>, T, "findMany"> | Null>
     payments<T extends Transporter$paymentsArgs<ExtArgs> = {}>(args?: Subset<T, Transporter$paymentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findMany"> | Null>
     discounts<T extends Transporter$discountsArgs<ExtArgs> = {}>(args?: Subset<T, Transporter$discountsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DiscountPayload<ExtArgs>, T, "findMany"> | Null>
+    gstMethodHistory<T extends Transporter$gstMethodHistoryArgs<ExtArgs> = {}>(args?: Subset<T, Transporter$gstMethodHistoryArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TransporterGstMethodHistoryPayload<ExtArgs>, T, "findMany"> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -9335,6 +9434,26 @@ export namespace Prisma {
   }
 
   /**
+   * Transporter.gstMethodHistory
+   */
+  export type Transporter$gstMethodHistoryArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TransporterGstMethodHistory
+     */
+    select?: TransporterGstMethodHistorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TransporterGstMethodHistoryInclude<ExtArgs> | null
+    where?: TransporterGstMethodHistoryWhereInput
+    orderBy?: TransporterGstMethodHistoryOrderByWithRelationInput | TransporterGstMethodHistoryOrderByWithRelationInput[]
+    cursor?: TransporterGstMethodHistoryWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: TransporterGstMethodHistoryScalarFieldEnum | TransporterGstMethodHistoryScalarFieldEnum[]
+  }
+
+  /**
    * Transporter without action
    */
   export type TransporterDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -9346,6 +9465,942 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: TransporterInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model TransporterGstMethodHistory
+   */
+
+  export type AggregateTransporterGstMethodHistory = {
+    _count: TransporterGstMethodHistoryCountAggregateOutputType | null
+    _min: TransporterGstMethodHistoryMinAggregateOutputType | null
+    _max: TransporterGstMethodHistoryMaxAggregateOutputType | null
+  }
+
+  export type TransporterGstMethodHistoryMinAggregateOutputType = {
+    id: string | null
+    transporterId: string | null
+    gstMethod: $Enums.GstMethod | null
+    effectiveFrom: Date | null
+    createdAt: Date | null
+  }
+
+  export type TransporterGstMethodHistoryMaxAggregateOutputType = {
+    id: string | null
+    transporterId: string | null
+    gstMethod: $Enums.GstMethod | null
+    effectiveFrom: Date | null
+    createdAt: Date | null
+  }
+
+  export type TransporterGstMethodHistoryCountAggregateOutputType = {
+    id: number
+    transporterId: number
+    gstMethod: number
+    effectiveFrom: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type TransporterGstMethodHistoryMinAggregateInputType = {
+    id?: true
+    transporterId?: true
+    gstMethod?: true
+    effectiveFrom?: true
+    createdAt?: true
+  }
+
+  export type TransporterGstMethodHistoryMaxAggregateInputType = {
+    id?: true
+    transporterId?: true
+    gstMethod?: true
+    effectiveFrom?: true
+    createdAt?: true
+  }
+
+  export type TransporterGstMethodHistoryCountAggregateInputType = {
+    id?: true
+    transporterId?: true
+    gstMethod?: true
+    effectiveFrom?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type TransporterGstMethodHistoryAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which TransporterGstMethodHistory to aggregate.
+     */
+    where?: TransporterGstMethodHistoryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TransporterGstMethodHistories to fetch.
+     */
+    orderBy?: TransporterGstMethodHistoryOrderByWithRelationInput | TransporterGstMethodHistoryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: TransporterGstMethodHistoryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TransporterGstMethodHistories from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TransporterGstMethodHistories.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned TransporterGstMethodHistories
+    **/
+    _count?: true | TransporterGstMethodHistoryCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: TransporterGstMethodHistoryMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: TransporterGstMethodHistoryMaxAggregateInputType
+  }
+
+  export type GetTransporterGstMethodHistoryAggregateType<T extends TransporterGstMethodHistoryAggregateArgs> = {
+        [P in keyof T & keyof AggregateTransporterGstMethodHistory]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateTransporterGstMethodHistory[P]>
+      : GetScalarType<T[P], AggregateTransporterGstMethodHistory[P]>
+  }
+
+
+
+
+  export type TransporterGstMethodHistoryGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TransporterGstMethodHistoryWhereInput
+    orderBy?: TransporterGstMethodHistoryOrderByWithAggregationInput | TransporterGstMethodHistoryOrderByWithAggregationInput[]
+    by: TransporterGstMethodHistoryScalarFieldEnum[] | TransporterGstMethodHistoryScalarFieldEnum
+    having?: TransporterGstMethodHistoryScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: TransporterGstMethodHistoryCountAggregateInputType | true
+    _min?: TransporterGstMethodHistoryMinAggregateInputType
+    _max?: TransporterGstMethodHistoryMaxAggregateInputType
+  }
+
+  export type TransporterGstMethodHistoryGroupByOutputType = {
+    id: string
+    transporterId: string
+    gstMethod: $Enums.GstMethod
+    effectiveFrom: Date
+    createdAt: Date
+    _count: TransporterGstMethodHistoryCountAggregateOutputType | null
+    _min: TransporterGstMethodHistoryMinAggregateOutputType | null
+    _max: TransporterGstMethodHistoryMaxAggregateOutputType | null
+  }
+
+  type GetTransporterGstMethodHistoryGroupByPayload<T extends TransporterGstMethodHistoryGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<TransporterGstMethodHistoryGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof TransporterGstMethodHistoryGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], TransporterGstMethodHistoryGroupByOutputType[P]>
+            : GetScalarType<T[P], TransporterGstMethodHistoryGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type TransporterGstMethodHistorySelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    transporterId?: boolean
+    gstMethod?: boolean
+    effectiveFrom?: boolean
+    createdAt?: boolean
+    transporter?: boolean | TransporterDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["transporterGstMethodHistory"]>
+
+  export type TransporterGstMethodHistorySelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    transporterId?: boolean
+    gstMethod?: boolean
+    effectiveFrom?: boolean
+    createdAt?: boolean
+    transporter?: boolean | TransporterDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["transporterGstMethodHistory"]>
+
+  export type TransporterGstMethodHistorySelectScalar = {
+    id?: boolean
+    transporterId?: boolean
+    gstMethod?: boolean
+    effectiveFrom?: boolean
+    createdAt?: boolean
+  }
+
+  export type TransporterGstMethodHistoryInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    transporter?: boolean | TransporterDefaultArgs<ExtArgs>
+  }
+  export type TransporterGstMethodHistoryIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    transporter?: boolean | TransporterDefaultArgs<ExtArgs>
+  }
+
+  export type $TransporterGstMethodHistoryPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "TransporterGstMethodHistory"
+    objects: {
+      transporter: Prisma.$TransporterPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      transporterId: string
+      gstMethod: $Enums.GstMethod
+      /**
+       * Calendar day this method starts (India business day stored as UTC midnight).
+       */
+      effectiveFrom: Date
+      createdAt: Date
+    }, ExtArgs["result"]["transporterGstMethodHistory"]>
+    composites: {}
+  }
+
+  type TransporterGstMethodHistoryGetPayload<S extends boolean | null | undefined | TransporterGstMethodHistoryDefaultArgs> = $Result.GetResult<Prisma.$TransporterGstMethodHistoryPayload, S>
+
+  type TransporterGstMethodHistoryCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<TransporterGstMethodHistoryFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: TransporterGstMethodHistoryCountAggregateInputType | true
+    }
+
+  export interface TransporterGstMethodHistoryDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['TransporterGstMethodHistory'], meta: { name: 'TransporterGstMethodHistory' } }
+    /**
+     * Find zero or one TransporterGstMethodHistory that matches the filter.
+     * @param {TransporterGstMethodHistoryFindUniqueArgs} args - Arguments to find a TransporterGstMethodHistory
+     * @example
+     * // Get one TransporterGstMethodHistory
+     * const transporterGstMethodHistory = await prisma.transporterGstMethodHistory.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends TransporterGstMethodHistoryFindUniqueArgs>(args: SelectSubset<T, TransporterGstMethodHistoryFindUniqueArgs<ExtArgs>>): Prisma__TransporterGstMethodHistoryClient<$Result.GetResult<Prisma.$TransporterGstMethodHistoryPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one TransporterGstMethodHistory that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {TransporterGstMethodHistoryFindUniqueOrThrowArgs} args - Arguments to find a TransporterGstMethodHistory
+     * @example
+     * // Get one TransporterGstMethodHistory
+     * const transporterGstMethodHistory = await prisma.transporterGstMethodHistory.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends TransporterGstMethodHistoryFindUniqueOrThrowArgs>(args: SelectSubset<T, TransporterGstMethodHistoryFindUniqueOrThrowArgs<ExtArgs>>): Prisma__TransporterGstMethodHistoryClient<$Result.GetResult<Prisma.$TransporterGstMethodHistoryPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first TransporterGstMethodHistory that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TransporterGstMethodHistoryFindFirstArgs} args - Arguments to find a TransporterGstMethodHistory
+     * @example
+     * // Get one TransporterGstMethodHistory
+     * const transporterGstMethodHistory = await prisma.transporterGstMethodHistory.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends TransporterGstMethodHistoryFindFirstArgs>(args?: SelectSubset<T, TransporterGstMethodHistoryFindFirstArgs<ExtArgs>>): Prisma__TransporterGstMethodHistoryClient<$Result.GetResult<Prisma.$TransporterGstMethodHistoryPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first TransporterGstMethodHistory that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TransporterGstMethodHistoryFindFirstOrThrowArgs} args - Arguments to find a TransporterGstMethodHistory
+     * @example
+     * // Get one TransporterGstMethodHistory
+     * const transporterGstMethodHistory = await prisma.transporterGstMethodHistory.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends TransporterGstMethodHistoryFindFirstOrThrowArgs>(args?: SelectSubset<T, TransporterGstMethodHistoryFindFirstOrThrowArgs<ExtArgs>>): Prisma__TransporterGstMethodHistoryClient<$Result.GetResult<Prisma.$TransporterGstMethodHistoryPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more TransporterGstMethodHistories that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TransporterGstMethodHistoryFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all TransporterGstMethodHistories
+     * const transporterGstMethodHistories = await prisma.transporterGstMethodHistory.findMany()
+     * 
+     * // Get first 10 TransporterGstMethodHistories
+     * const transporterGstMethodHistories = await prisma.transporterGstMethodHistory.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const transporterGstMethodHistoryWithIdOnly = await prisma.transporterGstMethodHistory.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends TransporterGstMethodHistoryFindManyArgs>(args?: SelectSubset<T, TransporterGstMethodHistoryFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TransporterGstMethodHistoryPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a TransporterGstMethodHistory.
+     * @param {TransporterGstMethodHistoryCreateArgs} args - Arguments to create a TransporterGstMethodHistory.
+     * @example
+     * // Create one TransporterGstMethodHistory
+     * const TransporterGstMethodHistory = await prisma.transporterGstMethodHistory.create({
+     *   data: {
+     *     // ... data to create a TransporterGstMethodHistory
+     *   }
+     * })
+     * 
+     */
+    create<T extends TransporterGstMethodHistoryCreateArgs>(args: SelectSubset<T, TransporterGstMethodHistoryCreateArgs<ExtArgs>>): Prisma__TransporterGstMethodHistoryClient<$Result.GetResult<Prisma.$TransporterGstMethodHistoryPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many TransporterGstMethodHistories.
+     * @param {TransporterGstMethodHistoryCreateManyArgs} args - Arguments to create many TransporterGstMethodHistories.
+     * @example
+     * // Create many TransporterGstMethodHistories
+     * const transporterGstMethodHistory = await prisma.transporterGstMethodHistory.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends TransporterGstMethodHistoryCreateManyArgs>(args?: SelectSubset<T, TransporterGstMethodHistoryCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many TransporterGstMethodHistories and returns the data saved in the database.
+     * @param {TransporterGstMethodHistoryCreateManyAndReturnArgs} args - Arguments to create many TransporterGstMethodHistories.
+     * @example
+     * // Create many TransporterGstMethodHistories
+     * const transporterGstMethodHistory = await prisma.transporterGstMethodHistory.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many TransporterGstMethodHistories and only return the `id`
+     * const transporterGstMethodHistoryWithIdOnly = await prisma.transporterGstMethodHistory.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends TransporterGstMethodHistoryCreateManyAndReturnArgs>(args?: SelectSubset<T, TransporterGstMethodHistoryCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TransporterGstMethodHistoryPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a TransporterGstMethodHistory.
+     * @param {TransporterGstMethodHistoryDeleteArgs} args - Arguments to delete one TransporterGstMethodHistory.
+     * @example
+     * // Delete one TransporterGstMethodHistory
+     * const TransporterGstMethodHistory = await prisma.transporterGstMethodHistory.delete({
+     *   where: {
+     *     // ... filter to delete one TransporterGstMethodHistory
+     *   }
+     * })
+     * 
+     */
+    delete<T extends TransporterGstMethodHistoryDeleteArgs>(args: SelectSubset<T, TransporterGstMethodHistoryDeleteArgs<ExtArgs>>): Prisma__TransporterGstMethodHistoryClient<$Result.GetResult<Prisma.$TransporterGstMethodHistoryPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one TransporterGstMethodHistory.
+     * @param {TransporterGstMethodHistoryUpdateArgs} args - Arguments to update one TransporterGstMethodHistory.
+     * @example
+     * // Update one TransporterGstMethodHistory
+     * const transporterGstMethodHistory = await prisma.transporterGstMethodHistory.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends TransporterGstMethodHistoryUpdateArgs>(args: SelectSubset<T, TransporterGstMethodHistoryUpdateArgs<ExtArgs>>): Prisma__TransporterGstMethodHistoryClient<$Result.GetResult<Prisma.$TransporterGstMethodHistoryPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more TransporterGstMethodHistories.
+     * @param {TransporterGstMethodHistoryDeleteManyArgs} args - Arguments to filter TransporterGstMethodHistories to delete.
+     * @example
+     * // Delete a few TransporterGstMethodHistories
+     * const { count } = await prisma.transporterGstMethodHistory.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends TransporterGstMethodHistoryDeleteManyArgs>(args?: SelectSubset<T, TransporterGstMethodHistoryDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more TransporterGstMethodHistories.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TransporterGstMethodHistoryUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many TransporterGstMethodHistories
+     * const transporterGstMethodHistory = await prisma.transporterGstMethodHistory.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends TransporterGstMethodHistoryUpdateManyArgs>(args: SelectSubset<T, TransporterGstMethodHistoryUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one TransporterGstMethodHistory.
+     * @param {TransporterGstMethodHistoryUpsertArgs} args - Arguments to update or create a TransporterGstMethodHistory.
+     * @example
+     * // Update or create a TransporterGstMethodHistory
+     * const transporterGstMethodHistory = await prisma.transporterGstMethodHistory.upsert({
+     *   create: {
+     *     // ... data to create a TransporterGstMethodHistory
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the TransporterGstMethodHistory we want to update
+     *   }
+     * })
+     */
+    upsert<T extends TransporterGstMethodHistoryUpsertArgs>(args: SelectSubset<T, TransporterGstMethodHistoryUpsertArgs<ExtArgs>>): Prisma__TransporterGstMethodHistoryClient<$Result.GetResult<Prisma.$TransporterGstMethodHistoryPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of TransporterGstMethodHistories.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TransporterGstMethodHistoryCountArgs} args - Arguments to filter TransporterGstMethodHistories to count.
+     * @example
+     * // Count the number of TransporterGstMethodHistories
+     * const count = await prisma.transporterGstMethodHistory.count({
+     *   where: {
+     *     // ... the filter for the TransporterGstMethodHistories we want to count
+     *   }
+     * })
+    **/
+    count<T extends TransporterGstMethodHistoryCountArgs>(
+      args?: Subset<T, TransporterGstMethodHistoryCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], TransporterGstMethodHistoryCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a TransporterGstMethodHistory.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TransporterGstMethodHistoryAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends TransporterGstMethodHistoryAggregateArgs>(args: Subset<T, TransporterGstMethodHistoryAggregateArgs>): Prisma.PrismaPromise<GetTransporterGstMethodHistoryAggregateType<T>>
+
+    /**
+     * Group by TransporterGstMethodHistory.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TransporterGstMethodHistoryGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends TransporterGstMethodHistoryGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: TransporterGstMethodHistoryGroupByArgs['orderBy'] }
+        : { orderBy?: TransporterGstMethodHistoryGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, TransporterGstMethodHistoryGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetTransporterGstMethodHistoryGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the TransporterGstMethodHistory model
+   */
+  readonly fields: TransporterGstMethodHistoryFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for TransporterGstMethodHistory.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__TransporterGstMethodHistoryClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    transporter<T extends TransporterDefaultArgs<ExtArgs> = {}>(args?: Subset<T, TransporterDefaultArgs<ExtArgs>>): Prisma__TransporterClient<$Result.GetResult<Prisma.$TransporterPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the TransporterGstMethodHistory model
+   */ 
+  interface TransporterGstMethodHistoryFieldRefs {
+    readonly id: FieldRef<"TransporterGstMethodHistory", 'String'>
+    readonly transporterId: FieldRef<"TransporterGstMethodHistory", 'String'>
+    readonly gstMethod: FieldRef<"TransporterGstMethodHistory", 'GstMethod'>
+    readonly effectiveFrom: FieldRef<"TransporterGstMethodHistory", 'DateTime'>
+    readonly createdAt: FieldRef<"TransporterGstMethodHistory", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * TransporterGstMethodHistory findUnique
+   */
+  export type TransporterGstMethodHistoryFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TransporterGstMethodHistory
+     */
+    select?: TransporterGstMethodHistorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TransporterGstMethodHistoryInclude<ExtArgs> | null
+    /**
+     * Filter, which TransporterGstMethodHistory to fetch.
+     */
+    where: TransporterGstMethodHistoryWhereUniqueInput
+  }
+
+  /**
+   * TransporterGstMethodHistory findUniqueOrThrow
+   */
+  export type TransporterGstMethodHistoryFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TransporterGstMethodHistory
+     */
+    select?: TransporterGstMethodHistorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TransporterGstMethodHistoryInclude<ExtArgs> | null
+    /**
+     * Filter, which TransporterGstMethodHistory to fetch.
+     */
+    where: TransporterGstMethodHistoryWhereUniqueInput
+  }
+
+  /**
+   * TransporterGstMethodHistory findFirst
+   */
+  export type TransporterGstMethodHistoryFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TransporterGstMethodHistory
+     */
+    select?: TransporterGstMethodHistorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TransporterGstMethodHistoryInclude<ExtArgs> | null
+    /**
+     * Filter, which TransporterGstMethodHistory to fetch.
+     */
+    where?: TransporterGstMethodHistoryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TransporterGstMethodHistories to fetch.
+     */
+    orderBy?: TransporterGstMethodHistoryOrderByWithRelationInput | TransporterGstMethodHistoryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for TransporterGstMethodHistories.
+     */
+    cursor?: TransporterGstMethodHistoryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TransporterGstMethodHistories from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TransporterGstMethodHistories.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of TransporterGstMethodHistories.
+     */
+    distinct?: TransporterGstMethodHistoryScalarFieldEnum | TransporterGstMethodHistoryScalarFieldEnum[]
+  }
+
+  /**
+   * TransporterGstMethodHistory findFirstOrThrow
+   */
+  export type TransporterGstMethodHistoryFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TransporterGstMethodHistory
+     */
+    select?: TransporterGstMethodHistorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TransporterGstMethodHistoryInclude<ExtArgs> | null
+    /**
+     * Filter, which TransporterGstMethodHistory to fetch.
+     */
+    where?: TransporterGstMethodHistoryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TransporterGstMethodHistories to fetch.
+     */
+    orderBy?: TransporterGstMethodHistoryOrderByWithRelationInput | TransporterGstMethodHistoryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for TransporterGstMethodHistories.
+     */
+    cursor?: TransporterGstMethodHistoryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TransporterGstMethodHistories from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TransporterGstMethodHistories.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of TransporterGstMethodHistories.
+     */
+    distinct?: TransporterGstMethodHistoryScalarFieldEnum | TransporterGstMethodHistoryScalarFieldEnum[]
+  }
+
+  /**
+   * TransporterGstMethodHistory findMany
+   */
+  export type TransporterGstMethodHistoryFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TransporterGstMethodHistory
+     */
+    select?: TransporterGstMethodHistorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TransporterGstMethodHistoryInclude<ExtArgs> | null
+    /**
+     * Filter, which TransporterGstMethodHistories to fetch.
+     */
+    where?: TransporterGstMethodHistoryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TransporterGstMethodHistories to fetch.
+     */
+    orderBy?: TransporterGstMethodHistoryOrderByWithRelationInput | TransporterGstMethodHistoryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing TransporterGstMethodHistories.
+     */
+    cursor?: TransporterGstMethodHistoryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TransporterGstMethodHistories from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TransporterGstMethodHistories.
+     */
+    skip?: number
+    distinct?: TransporterGstMethodHistoryScalarFieldEnum | TransporterGstMethodHistoryScalarFieldEnum[]
+  }
+
+  /**
+   * TransporterGstMethodHistory create
+   */
+  export type TransporterGstMethodHistoryCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TransporterGstMethodHistory
+     */
+    select?: TransporterGstMethodHistorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TransporterGstMethodHistoryInclude<ExtArgs> | null
+    /**
+     * The data needed to create a TransporterGstMethodHistory.
+     */
+    data: XOR<TransporterGstMethodHistoryCreateInput, TransporterGstMethodHistoryUncheckedCreateInput>
+  }
+
+  /**
+   * TransporterGstMethodHistory createMany
+   */
+  export type TransporterGstMethodHistoryCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many TransporterGstMethodHistories.
+     */
+    data: TransporterGstMethodHistoryCreateManyInput | TransporterGstMethodHistoryCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * TransporterGstMethodHistory createManyAndReturn
+   */
+  export type TransporterGstMethodHistoryCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TransporterGstMethodHistory
+     */
+    select?: TransporterGstMethodHistorySelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many TransporterGstMethodHistories.
+     */
+    data: TransporterGstMethodHistoryCreateManyInput | TransporterGstMethodHistoryCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TransporterGstMethodHistoryIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * TransporterGstMethodHistory update
+   */
+  export type TransporterGstMethodHistoryUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TransporterGstMethodHistory
+     */
+    select?: TransporterGstMethodHistorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TransporterGstMethodHistoryInclude<ExtArgs> | null
+    /**
+     * The data needed to update a TransporterGstMethodHistory.
+     */
+    data: XOR<TransporterGstMethodHistoryUpdateInput, TransporterGstMethodHistoryUncheckedUpdateInput>
+    /**
+     * Choose, which TransporterGstMethodHistory to update.
+     */
+    where: TransporterGstMethodHistoryWhereUniqueInput
+  }
+
+  /**
+   * TransporterGstMethodHistory updateMany
+   */
+  export type TransporterGstMethodHistoryUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update TransporterGstMethodHistories.
+     */
+    data: XOR<TransporterGstMethodHistoryUpdateManyMutationInput, TransporterGstMethodHistoryUncheckedUpdateManyInput>
+    /**
+     * Filter which TransporterGstMethodHistories to update
+     */
+    where?: TransporterGstMethodHistoryWhereInput
+  }
+
+  /**
+   * TransporterGstMethodHistory upsert
+   */
+  export type TransporterGstMethodHistoryUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TransporterGstMethodHistory
+     */
+    select?: TransporterGstMethodHistorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TransporterGstMethodHistoryInclude<ExtArgs> | null
+    /**
+     * The filter to search for the TransporterGstMethodHistory to update in case it exists.
+     */
+    where: TransporterGstMethodHistoryWhereUniqueInput
+    /**
+     * In case the TransporterGstMethodHistory found by the `where` argument doesn't exist, create a new TransporterGstMethodHistory with this data.
+     */
+    create: XOR<TransporterGstMethodHistoryCreateInput, TransporterGstMethodHistoryUncheckedCreateInput>
+    /**
+     * In case the TransporterGstMethodHistory was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<TransporterGstMethodHistoryUpdateInput, TransporterGstMethodHistoryUncheckedUpdateInput>
+  }
+
+  /**
+   * TransporterGstMethodHistory delete
+   */
+  export type TransporterGstMethodHistoryDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TransporterGstMethodHistory
+     */
+    select?: TransporterGstMethodHistorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TransporterGstMethodHistoryInclude<ExtArgs> | null
+    /**
+     * Filter which TransporterGstMethodHistory to delete.
+     */
+    where: TransporterGstMethodHistoryWhereUniqueInput
+  }
+
+  /**
+   * TransporterGstMethodHistory deleteMany
+   */
+  export type TransporterGstMethodHistoryDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which TransporterGstMethodHistories to delete
+     */
+    where?: TransporterGstMethodHistoryWhereInput
+  }
+
+  /**
+   * TransporterGstMethodHistory without action
+   */
+  export type TransporterGstMethodHistoryDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TransporterGstMethodHistory
+     */
+    select?: TransporterGstMethodHistorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TransporterGstMethodHistoryInclude<ExtArgs> | null
   }
 
 
@@ -53082,6 +54137,17 @@ export namespace Prisma {
   export type TransporterScalarFieldEnum = (typeof TransporterScalarFieldEnum)[keyof typeof TransporterScalarFieldEnum]
 
 
+  export const TransporterGstMethodHistoryScalarFieldEnum: {
+    id: 'id',
+    transporterId: 'transporterId',
+    gstMethod: 'gstMethod',
+    effectiveFrom: 'effectiveFrom',
+    createdAt: 'createdAt'
+  };
+
+  export type TransporterGstMethodHistoryScalarFieldEnum = (typeof TransporterGstMethodHistoryScalarFieldEnum)[keyof typeof TransporterGstMethodHistoryScalarFieldEnum]
+
+
   export const OriginOptionScalarFieldEnum: {
     id: 'id',
     name: 'name',
@@ -54328,6 +55394,7 @@ export namespace Prisma {
     dispatches?: DispatchListRelationFilter
     payments?: PaymentListRelationFilter
     discounts?: DiscountListRelationFilter
+    gstMethodHistory?: TransporterGstMethodHistoryListRelationFilter
   }
 
   export type TransporterOrderByWithRelationInput = {
@@ -54346,6 +55413,7 @@ export namespace Prisma {
     dispatches?: DispatchOrderByRelationAggregateInput
     payments?: PaymentOrderByRelationAggregateInput
     discounts?: DiscountOrderByRelationAggregateInput
+    gstMethodHistory?: TransporterGstMethodHistoryOrderByRelationAggregateInput
   }
 
   export type TransporterWhereUniqueInput = Prisma.AtLeast<{
@@ -54367,6 +55435,7 @@ export namespace Prisma {
     dispatches?: DispatchListRelationFilter
     payments?: PaymentListRelationFilter
     discounts?: DiscountListRelationFilter
+    gstMethodHistory?: TransporterGstMethodHistoryListRelationFilter
   }, "id">
 
   export type TransporterOrderByWithAggregationInput = {
@@ -54405,6 +55474,62 @@ export namespace Prisma {
     gstMethod?: EnumGstMethodWithAggregatesFilter<"Transporter"> | $Enums.GstMethod
     createdAt?: DateTimeWithAggregatesFilter<"Transporter"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Transporter"> | Date | string
+  }
+
+  export type TransporterGstMethodHistoryWhereInput = {
+    AND?: TransporterGstMethodHistoryWhereInput | TransporterGstMethodHistoryWhereInput[]
+    OR?: TransporterGstMethodHistoryWhereInput[]
+    NOT?: TransporterGstMethodHistoryWhereInput | TransporterGstMethodHistoryWhereInput[]
+    id?: StringFilter<"TransporterGstMethodHistory"> | string
+    transporterId?: StringFilter<"TransporterGstMethodHistory"> | string
+    gstMethod?: EnumGstMethodFilter<"TransporterGstMethodHistory"> | $Enums.GstMethod
+    effectiveFrom?: DateTimeFilter<"TransporterGstMethodHistory"> | Date | string
+    createdAt?: DateTimeFilter<"TransporterGstMethodHistory"> | Date | string
+    transporter?: XOR<TransporterRelationFilter, TransporterWhereInput>
+  }
+
+  export type TransporterGstMethodHistoryOrderByWithRelationInput = {
+    id?: SortOrder
+    transporterId?: SortOrder
+    gstMethod?: SortOrder
+    effectiveFrom?: SortOrder
+    createdAt?: SortOrder
+    transporter?: TransporterOrderByWithRelationInput
+  }
+
+  export type TransporterGstMethodHistoryWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    transporterId_effectiveFrom?: TransporterGstMethodHistoryTransporterIdEffectiveFromCompoundUniqueInput
+    AND?: TransporterGstMethodHistoryWhereInput | TransporterGstMethodHistoryWhereInput[]
+    OR?: TransporterGstMethodHistoryWhereInput[]
+    NOT?: TransporterGstMethodHistoryWhereInput | TransporterGstMethodHistoryWhereInput[]
+    transporterId?: StringFilter<"TransporterGstMethodHistory"> | string
+    gstMethod?: EnumGstMethodFilter<"TransporterGstMethodHistory"> | $Enums.GstMethod
+    effectiveFrom?: DateTimeFilter<"TransporterGstMethodHistory"> | Date | string
+    createdAt?: DateTimeFilter<"TransporterGstMethodHistory"> | Date | string
+    transporter?: XOR<TransporterRelationFilter, TransporterWhereInput>
+  }, "id" | "transporterId_effectiveFrom">
+
+  export type TransporterGstMethodHistoryOrderByWithAggregationInput = {
+    id?: SortOrder
+    transporterId?: SortOrder
+    gstMethod?: SortOrder
+    effectiveFrom?: SortOrder
+    createdAt?: SortOrder
+    _count?: TransporterGstMethodHistoryCountOrderByAggregateInput
+    _max?: TransporterGstMethodHistoryMaxOrderByAggregateInput
+    _min?: TransporterGstMethodHistoryMinOrderByAggregateInput
+  }
+
+  export type TransporterGstMethodHistoryScalarWhereWithAggregatesInput = {
+    AND?: TransporterGstMethodHistoryScalarWhereWithAggregatesInput | TransporterGstMethodHistoryScalarWhereWithAggregatesInput[]
+    OR?: TransporterGstMethodHistoryScalarWhereWithAggregatesInput[]
+    NOT?: TransporterGstMethodHistoryScalarWhereWithAggregatesInput | TransporterGstMethodHistoryScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"TransporterGstMethodHistory"> | string
+    transporterId?: StringWithAggregatesFilter<"TransporterGstMethodHistory"> | string
+    gstMethod?: EnumGstMethodWithAggregatesFilter<"TransporterGstMethodHistory"> | $Enums.GstMethod
+    effectiveFrom?: DateTimeWithAggregatesFilter<"TransporterGstMethodHistory"> | Date | string
+    createdAt?: DateTimeWithAggregatesFilter<"TransporterGstMethodHistory"> | Date | string
   }
 
   export type OriginOptionWhereInput = {
@@ -58054,6 +59179,7 @@ export namespace Prisma {
     dispatches?: DispatchCreateNestedManyWithoutTransporterInput
     payments?: PaymentCreateNestedManyWithoutTransporterInput
     discounts?: DiscountCreateNestedManyWithoutTransporterInput
+    gstMethodHistory?: TransporterGstMethodHistoryCreateNestedManyWithoutTransporterInput
   }
 
   export type TransporterUncheckedCreateInput = {
@@ -58072,6 +59198,7 @@ export namespace Prisma {
     dispatches?: DispatchUncheckedCreateNestedManyWithoutTransporterInput
     payments?: PaymentUncheckedCreateNestedManyWithoutTransporterInput
     discounts?: DiscountUncheckedCreateNestedManyWithoutTransporterInput
+    gstMethodHistory?: TransporterGstMethodHistoryUncheckedCreateNestedManyWithoutTransporterInput
   }
 
   export type TransporterUpdateInput = {
@@ -58090,6 +59217,7 @@ export namespace Prisma {
     dispatches?: DispatchUpdateManyWithoutTransporterNestedInput
     payments?: PaymentUpdateManyWithoutTransporterNestedInput
     discounts?: DiscountUpdateManyWithoutTransporterNestedInput
+    gstMethodHistory?: TransporterGstMethodHistoryUpdateManyWithoutTransporterNestedInput
   }
 
   export type TransporterUncheckedUpdateInput = {
@@ -58108,6 +59236,7 @@ export namespace Prisma {
     dispatches?: DispatchUncheckedUpdateManyWithoutTransporterNestedInput
     payments?: PaymentUncheckedUpdateManyWithoutTransporterNestedInput
     discounts?: DiscountUncheckedUpdateManyWithoutTransporterNestedInput
+    gstMethodHistory?: TransporterGstMethodHistoryUncheckedUpdateManyWithoutTransporterNestedInput
   }
 
   export type TransporterCreateManyInput = {
@@ -58153,6 +59282,61 @@ export namespace Prisma {
     gstMethod?: EnumGstMethodFieldUpdateOperationsInput | $Enums.GstMethod
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TransporterGstMethodHistoryCreateInput = {
+    id?: string
+    gstMethod: $Enums.GstMethod
+    effectiveFrom: Date | string
+    createdAt?: Date | string
+    transporter: TransporterCreateNestedOneWithoutGstMethodHistoryInput
+  }
+
+  export type TransporterGstMethodHistoryUncheckedCreateInput = {
+    id?: string
+    transporterId: string
+    gstMethod: $Enums.GstMethod
+    effectiveFrom: Date | string
+    createdAt?: Date | string
+  }
+
+  export type TransporterGstMethodHistoryUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    gstMethod?: EnumGstMethodFieldUpdateOperationsInput | $Enums.GstMethod
+    effectiveFrom?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    transporter?: TransporterUpdateOneRequiredWithoutGstMethodHistoryNestedInput
+  }
+
+  export type TransporterGstMethodHistoryUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    transporterId?: StringFieldUpdateOperationsInput | string
+    gstMethod?: EnumGstMethodFieldUpdateOperationsInput | $Enums.GstMethod
+    effectiveFrom?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TransporterGstMethodHistoryCreateManyInput = {
+    id?: string
+    transporterId: string
+    gstMethod: $Enums.GstMethod
+    effectiveFrom: Date | string
+    createdAt?: Date | string
+  }
+
+  export type TransporterGstMethodHistoryUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    gstMethod?: EnumGstMethodFieldUpdateOperationsInput | $Enums.GstMethod
+    effectiveFrom?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TransporterGstMethodHistoryUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    transporterId?: StringFieldUpdateOperationsInput | string
+    gstMethod?: EnumGstMethodFieldUpdateOperationsInput | $Enums.GstMethod
+    effectiveFrom?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type OriginOptionCreateInput = {
@@ -62182,6 +63366,16 @@ export namespace Prisma {
     not?: NestedEnumGstMethodFilter<$PrismaModel> | $Enums.GstMethod
   }
 
+  export type TransporterGstMethodHistoryListRelationFilter = {
+    every?: TransporterGstMethodHistoryWhereInput
+    some?: TransporterGstMethodHistoryWhereInput
+    none?: TransporterGstMethodHistoryWhereInput
+  }
+
+  export type TransporterGstMethodHistoryOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
   export type TransporterCountOrderByAggregateInput = {
     id?: SortOrder
     name?: SortOrder
@@ -62259,6 +63453,40 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumGstMethodFilter<$PrismaModel>
     _max?: NestedEnumGstMethodFilter<$PrismaModel>
+  }
+
+  export type TransporterRelationFilter = {
+    is?: TransporterWhereInput
+    isNot?: TransporterWhereInput
+  }
+
+  export type TransporterGstMethodHistoryTransporterIdEffectiveFromCompoundUniqueInput = {
+    transporterId: string
+    effectiveFrom: Date | string
+  }
+
+  export type TransporterGstMethodHistoryCountOrderByAggregateInput = {
+    id?: SortOrder
+    transporterId?: SortOrder
+    gstMethod?: SortOrder
+    effectiveFrom?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type TransporterGstMethodHistoryMaxOrderByAggregateInput = {
+    id?: SortOrder
+    transporterId?: SortOrder
+    gstMethod?: SortOrder
+    effectiveFrom?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type TransporterGstMethodHistoryMinOrderByAggregateInput = {
+    id?: SortOrder
+    transporterId?: SortOrder
+    gstMethod?: SortOrder
+    effectiveFrom?: SortOrder
+    createdAt?: SortOrder
   }
 
   export type QualityClassListRelationFilter = {
@@ -65543,6 +66771,13 @@ export namespace Prisma {
     connect?: DiscountWhereUniqueInput | DiscountWhereUniqueInput[]
   }
 
+  export type TransporterGstMethodHistoryCreateNestedManyWithoutTransporterInput = {
+    create?: XOR<TransporterGstMethodHistoryCreateWithoutTransporterInput, TransporterGstMethodHistoryUncheckedCreateWithoutTransporterInput> | TransporterGstMethodHistoryCreateWithoutTransporterInput[] | TransporterGstMethodHistoryUncheckedCreateWithoutTransporterInput[]
+    connectOrCreate?: TransporterGstMethodHistoryCreateOrConnectWithoutTransporterInput | TransporterGstMethodHistoryCreateOrConnectWithoutTransporterInput[]
+    createMany?: TransporterGstMethodHistoryCreateManyTransporterInputEnvelope
+    connect?: TransporterGstMethodHistoryWhereUniqueInput | TransporterGstMethodHistoryWhereUniqueInput[]
+  }
+
   export type DispatchUncheckedCreateNestedManyWithoutTransporterInput = {
     create?: XOR<DispatchCreateWithoutTransporterInput, DispatchUncheckedCreateWithoutTransporterInput> | DispatchCreateWithoutTransporterInput[] | DispatchUncheckedCreateWithoutTransporterInput[]
     connectOrCreate?: DispatchCreateOrConnectWithoutTransporterInput | DispatchCreateOrConnectWithoutTransporterInput[]
@@ -65562,6 +66797,13 @@ export namespace Prisma {
     connectOrCreate?: DiscountCreateOrConnectWithoutTransporterInput | DiscountCreateOrConnectWithoutTransporterInput[]
     createMany?: DiscountCreateManyTransporterInputEnvelope
     connect?: DiscountWhereUniqueInput | DiscountWhereUniqueInput[]
+  }
+
+  export type TransporterGstMethodHistoryUncheckedCreateNestedManyWithoutTransporterInput = {
+    create?: XOR<TransporterGstMethodHistoryCreateWithoutTransporterInput, TransporterGstMethodHistoryUncheckedCreateWithoutTransporterInput> | TransporterGstMethodHistoryCreateWithoutTransporterInput[] | TransporterGstMethodHistoryUncheckedCreateWithoutTransporterInput[]
+    connectOrCreate?: TransporterGstMethodHistoryCreateOrConnectWithoutTransporterInput | TransporterGstMethodHistoryCreateOrConnectWithoutTransporterInput[]
+    createMany?: TransporterGstMethodHistoryCreateManyTransporterInputEnvelope
+    connect?: TransporterGstMethodHistoryWhereUniqueInput | TransporterGstMethodHistoryWhereUniqueInput[]
   }
 
   export type DecimalFieldUpdateOperationsInput = {
@@ -65618,6 +66860,20 @@ export namespace Prisma {
     deleteMany?: DiscountScalarWhereInput | DiscountScalarWhereInput[]
   }
 
+  export type TransporterGstMethodHistoryUpdateManyWithoutTransporterNestedInput = {
+    create?: XOR<TransporterGstMethodHistoryCreateWithoutTransporterInput, TransporterGstMethodHistoryUncheckedCreateWithoutTransporterInput> | TransporterGstMethodHistoryCreateWithoutTransporterInput[] | TransporterGstMethodHistoryUncheckedCreateWithoutTransporterInput[]
+    connectOrCreate?: TransporterGstMethodHistoryCreateOrConnectWithoutTransporterInput | TransporterGstMethodHistoryCreateOrConnectWithoutTransporterInput[]
+    upsert?: TransporterGstMethodHistoryUpsertWithWhereUniqueWithoutTransporterInput | TransporterGstMethodHistoryUpsertWithWhereUniqueWithoutTransporterInput[]
+    createMany?: TransporterGstMethodHistoryCreateManyTransporterInputEnvelope
+    set?: TransporterGstMethodHistoryWhereUniqueInput | TransporterGstMethodHistoryWhereUniqueInput[]
+    disconnect?: TransporterGstMethodHistoryWhereUniqueInput | TransporterGstMethodHistoryWhereUniqueInput[]
+    delete?: TransporterGstMethodHistoryWhereUniqueInput | TransporterGstMethodHistoryWhereUniqueInput[]
+    connect?: TransporterGstMethodHistoryWhereUniqueInput | TransporterGstMethodHistoryWhereUniqueInput[]
+    update?: TransporterGstMethodHistoryUpdateWithWhereUniqueWithoutTransporterInput | TransporterGstMethodHistoryUpdateWithWhereUniqueWithoutTransporterInput[]
+    updateMany?: TransporterGstMethodHistoryUpdateManyWithWhereWithoutTransporterInput | TransporterGstMethodHistoryUpdateManyWithWhereWithoutTransporterInput[]
+    deleteMany?: TransporterGstMethodHistoryScalarWhereInput | TransporterGstMethodHistoryScalarWhereInput[]
+  }
+
   export type DispatchUncheckedUpdateManyWithoutTransporterNestedInput = {
     create?: XOR<DispatchCreateWithoutTransporterInput, DispatchUncheckedCreateWithoutTransporterInput> | DispatchCreateWithoutTransporterInput[] | DispatchUncheckedCreateWithoutTransporterInput[]
     connectOrCreate?: DispatchCreateOrConnectWithoutTransporterInput | DispatchCreateOrConnectWithoutTransporterInput[]
@@ -65658,6 +66914,34 @@ export namespace Prisma {
     update?: DiscountUpdateWithWhereUniqueWithoutTransporterInput | DiscountUpdateWithWhereUniqueWithoutTransporterInput[]
     updateMany?: DiscountUpdateManyWithWhereWithoutTransporterInput | DiscountUpdateManyWithWhereWithoutTransporterInput[]
     deleteMany?: DiscountScalarWhereInput | DiscountScalarWhereInput[]
+  }
+
+  export type TransporterGstMethodHistoryUncheckedUpdateManyWithoutTransporterNestedInput = {
+    create?: XOR<TransporterGstMethodHistoryCreateWithoutTransporterInput, TransporterGstMethodHistoryUncheckedCreateWithoutTransporterInput> | TransporterGstMethodHistoryCreateWithoutTransporterInput[] | TransporterGstMethodHistoryUncheckedCreateWithoutTransporterInput[]
+    connectOrCreate?: TransporterGstMethodHistoryCreateOrConnectWithoutTransporterInput | TransporterGstMethodHistoryCreateOrConnectWithoutTransporterInput[]
+    upsert?: TransporterGstMethodHistoryUpsertWithWhereUniqueWithoutTransporterInput | TransporterGstMethodHistoryUpsertWithWhereUniqueWithoutTransporterInput[]
+    createMany?: TransporterGstMethodHistoryCreateManyTransporterInputEnvelope
+    set?: TransporterGstMethodHistoryWhereUniqueInput | TransporterGstMethodHistoryWhereUniqueInput[]
+    disconnect?: TransporterGstMethodHistoryWhereUniqueInput | TransporterGstMethodHistoryWhereUniqueInput[]
+    delete?: TransporterGstMethodHistoryWhereUniqueInput | TransporterGstMethodHistoryWhereUniqueInput[]
+    connect?: TransporterGstMethodHistoryWhereUniqueInput | TransporterGstMethodHistoryWhereUniqueInput[]
+    update?: TransporterGstMethodHistoryUpdateWithWhereUniqueWithoutTransporterInput | TransporterGstMethodHistoryUpdateWithWhereUniqueWithoutTransporterInput[]
+    updateMany?: TransporterGstMethodHistoryUpdateManyWithWhereWithoutTransporterInput | TransporterGstMethodHistoryUpdateManyWithWhereWithoutTransporterInput[]
+    deleteMany?: TransporterGstMethodHistoryScalarWhereInput | TransporterGstMethodHistoryScalarWhereInput[]
+  }
+
+  export type TransporterCreateNestedOneWithoutGstMethodHistoryInput = {
+    create?: XOR<TransporterCreateWithoutGstMethodHistoryInput, TransporterUncheckedCreateWithoutGstMethodHistoryInput>
+    connectOrCreate?: TransporterCreateOrConnectWithoutGstMethodHistoryInput
+    connect?: TransporterWhereUniqueInput
+  }
+
+  export type TransporterUpdateOneRequiredWithoutGstMethodHistoryNestedInput = {
+    create?: XOR<TransporterCreateWithoutGstMethodHistoryInput, TransporterUncheckedCreateWithoutGstMethodHistoryInput>
+    connectOrCreate?: TransporterCreateOrConnectWithoutGstMethodHistoryInput
+    upsert?: TransporterUpsertWithoutGstMethodHistoryInput
+    connect?: TransporterWhereUniqueInput
+    update?: XOR<XOR<TransporterUpdateToOneWithWhereWithoutGstMethodHistoryInput, TransporterUpdateWithoutGstMethodHistoryInput>, TransporterUncheckedUpdateWithoutGstMethodHistoryInput>
   }
 
   export type QualityClassCreateNestedManyWithoutOriginInput = {
@@ -70596,6 +71880,30 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type TransporterGstMethodHistoryCreateWithoutTransporterInput = {
+    id?: string
+    gstMethod: $Enums.GstMethod
+    effectiveFrom: Date | string
+    createdAt?: Date | string
+  }
+
+  export type TransporterGstMethodHistoryUncheckedCreateWithoutTransporterInput = {
+    id?: string
+    gstMethod: $Enums.GstMethod
+    effectiveFrom: Date | string
+    createdAt?: Date | string
+  }
+
+  export type TransporterGstMethodHistoryCreateOrConnectWithoutTransporterInput = {
+    where: TransporterGstMethodHistoryWhereUniqueInput
+    create: XOR<TransporterGstMethodHistoryCreateWithoutTransporterInput, TransporterGstMethodHistoryUncheckedCreateWithoutTransporterInput>
+  }
+
+  export type TransporterGstMethodHistoryCreateManyTransporterInputEnvelope = {
+    data: TransporterGstMethodHistoryCreateManyTransporterInput | TransporterGstMethodHistoryCreateManyTransporterInput[]
+    skipDuplicates?: boolean
+  }
+
   export type DispatchUpsertWithWhereUniqueWithoutTransporterInput = {
     where: DispatchWhereUniqueInput
     update: XOR<DispatchUpdateWithoutTransporterInput, DispatchUncheckedUpdateWithoutTransporterInput>
@@ -70642,6 +71950,121 @@ export namespace Prisma {
   export type DiscountUpdateManyWithWhereWithoutTransporterInput = {
     where: DiscountScalarWhereInput
     data: XOR<DiscountUpdateManyMutationInput, DiscountUncheckedUpdateManyWithoutTransporterInput>
+  }
+
+  export type TransporterGstMethodHistoryUpsertWithWhereUniqueWithoutTransporterInput = {
+    where: TransporterGstMethodHistoryWhereUniqueInput
+    update: XOR<TransporterGstMethodHistoryUpdateWithoutTransporterInput, TransporterGstMethodHistoryUncheckedUpdateWithoutTransporterInput>
+    create: XOR<TransporterGstMethodHistoryCreateWithoutTransporterInput, TransporterGstMethodHistoryUncheckedCreateWithoutTransporterInput>
+  }
+
+  export type TransporterGstMethodHistoryUpdateWithWhereUniqueWithoutTransporterInput = {
+    where: TransporterGstMethodHistoryWhereUniqueInput
+    data: XOR<TransporterGstMethodHistoryUpdateWithoutTransporterInput, TransporterGstMethodHistoryUncheckedUpdateWithoutTransporterInput>
+  }
+
+  export type TransporterGstMethodHistoryUpdateManyWithWhereWithoutTransporterInput = {
+    where: TransporterGstMethodHistoryScalarWhereInput
+    data: XOR<TransporterGstMethodHistoryUpdateManyMutationInput, TransporterGstMethodHistoryUncheckedUpdateManyWithoutTransporterInput>
+  }
+
+  export type TransporterGstMethodHistoryScalarWhereInput = {
+    AND?: TransporterGstMethodHistoryScalarWhereInput | TransporterGstMethodHistoryScalarWhereInput[]
+    OR?: TransporterGstMethodHistoryScalarWhereInput[]
+    NOT?: TransporterGstMethodHistoryScalarWhereInput | TransporterGstMethodHistoryScalarWhereInput[]
+    id?: StringFilter<"TransporterGstMethodHistory"> | string
+    transporterId?: StringFilter<"TransporterGstMethodHistory"> | string
+    gstMethod?: EnumGstMethodFilter<"TransporterGstMethodHistory"> | $Enums.GstMethod
+    effectiveFrom?: DateTimeFilter<"TransporterGstMethodHistory"> | Date | string
+    createdAt?: DateTimeFilter<"TransporterGstMethodHistory"> | Date | string
+  }
+
+  export type TransporterCreateWithoutGstMethodHistoryInput = {
+    id?: string
+    name: string
+    ownerName?: string | null
+    ownerContactNumber1?: string | null
+    ownerContactNumber2?: string | null
+    email?: string | null
+    city?: string | null
+    state?: string | null
+    openingDue?: Decimal | DecimalJsLike | number | string
+    gstMethod?: $Enums.GstMethod
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    dispatches?: DispatchCreateNestedManyWithoutTransporterInput
+    payments?: PaymentCreateNestedManyWithoutTransporterInput
+    discounts?: DiscountCreateNestedManyWithoutTransporterInput
+  }
+
+  export type TransporterUncheckedCreateWithoutGstMethodHistoryInput = {
+    id?: string
+    name: string
+    ownerName?: string | null
+    ownerContactNumber1?: string | null
+    ownerContactNumber2?: string | null
+    email?: string | null
+    city?: string | null
+    state?: string | null
+    openingDue?: Decimal | DecimalJsLike | number | string
+    gstMethod?: $Enums.GstMethod
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    dispatches?: DispatchUncheckedCreateNestedManyWithoutTransporterInput
+    payments?: PaymentUncheckedCreateNestedManyWithoutTransporterInput
+    discounts?: DiscountUncheckedCreateNestedManyWithoutTransporterInput
+  }
+
+  export type TransporterCreateOrConnectWithoutGstMethodHistoryInput = {
+    where: TransporterWhereUniqueInput
+    create: XOR<TransporterCreateWithoutGstMethodHistoryInput, TransporterUncheckedCreateWithoutGstMethodHistoryInput>
+  }
+
+  export type TransporterUpsertWithoutGstMethodHistoryInput = {
+    update: XOR<TransporterUpdateWithoutGstMethodHistoryInput, TransporterUncheckedUpdateWithoutGstMethodHistoryInput>
+    create: XOR<TransporterCreateWithoutGstMethodHistoryInput, TransporterUncheckedCreateWithoutGstMethodHistoryInput>
+    where?: TransporterWhereInput
+  }
+
+  export type TransporterUpdateToOneWithWhereWithoutGstMethodHistoryInput = {
+    where?: TransporterWhereInput
+    data: XOR<TransporterUpdateWithoutGstMethodHistoryInput, TransporterUncheckedUpdateWithoutGstMethodHistoryInput>
+  }
+
+  export type TransporterUpdateWithoutGstMethodHistoryInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    ownerName?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerContactNumber1?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerContactNumber2?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    state?: NullableStringFieldUpdateOperationsInput | string | null
+    openingDue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    gstMethod?: EnumGstMethodFieldUpdateOperationsInput | $Enums.GstMethod
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    dispatches?: DispatchUpdateManyWithoutTransporterNestedInput
+    payments?: PaymentUpdateManyWithoutTransporterNestedInput
+    discounts?: DiscountUpdateManyWithoutTransporterNestedInput
+  }
+
+  export type TransporterUncheckedUpdateWithoutGstMethodHistoryInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    ownerName?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerContactNumber1?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerContactNumber2?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    state?: NullableStringFieldUpdateOperationsInput | string | null
+    openingDue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    gstMethod?: EnumGstMethodFieldUpdateOperationsInput | $Enums.GstMethod
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    dispatches?: DispatchUncheckedUpdateManyWithoutTransporterNestedInput
+    payments?: PaymentUncheckedUpdateManyWithoutTransporterNestedInput
+    discounts?: DiscountUncheckedUpdateManyWithoutTransporterNestedInput
   }
 
   export type QualityClassCreateWithoutOriginInput = {
@@ -74322,6 +75745,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     payments?: PaymentCreateNestedManyWithoutTransporterInput
     discounts?: DiscountCreateNestedManyWithoutTransporterInput
+    gstMethodHistory?: TransporterGstMethodHistoryCreateNestedManyWithoutTransporterInput
   }
 
   export type TransporterUncheckedCreateWithoutDispatchesInput = {
@@ -74339,6 +75763,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     payments?: PaymentUncheckedCreateNestedManyWithoutTransporterInput
     discounts?: DiscountUncheckedCreateNestedManyWithoutTransporterInput
+    gstMethodHistory?: TransporterGstMethodHistoryUncheckedCreateNestedManyWithoutTransporterInput
   }
 
   export type TransporterCreateOrConnectWithoutDispatchesInput = {
@@ -74729,6 +76154,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     payments?: PaymentUpdateManyWithoutTransporterNestedInput
     discounts?: DiscountUpdateManyWithoutTransporterNestedInput
+    gstMethodHistory?: TransporterGstMethodHistoryUpdateManyWithoutTransporterNestedInput
   }
 
   export type TransporterUncheckedUpdateWithoutDispatchesInput = {
@@ -74746,6 +76172,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     payments?: PaymentUncheckedUpdateManyWithoutTransporterNestedInput
     discounts?: DiscountUncheckedUpdateManyWithoutTransporterNestedInput
+    gstMethodHistory?: TransporterGstMethodHistoryUncheckedUpdateManyWithoutTransporterNestedInput
   }
 
   export type CustomerUpsertWithoutDispatchesInput = {
@@ -75368,6 +76795,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     dispatches?: DispatchCreateNestedManyWithoutTransporterInput
     discounts?: DiscountCreateNestedManyWithoutTransporterInput
+    gstMethodHistory?: TransporterGstMethodHistoryCreateNestedManyWithoutTransporterInput
   }
 
   export type TransporterUncheckedCreateWithoutPaymentsInput = {
@@ -75385,6 +76813,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     dispatches?: DispatchUncheckedCreateNestedManyWithoutTransporterInput
     discounts?: DiscountUncheckedCreateNestedManyWithoutTransporterInput
+    gstMethodHistory?: TransporterGstMethodHistoryUncheckedCreateNestedManyWithoutTransporterInput
   }
 
   export type TransporterCreateOrConnectWithoutPaymentsInput = {
@@ -75748,6 +77177,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     dispatches?: DispatchUpdateManyWithoutTransporterNestedInput
     discounts?: DiscountUpdateManyWithoutTransporterNestedInput
+    gstMethodHistory?: TransporterGstMethodHistoryUpdateManyWithoutTransporterNestedInput
   }
 
   export type TransporterUncheckedUpdateWithoutPaymentsInput = {
@@ -75765,6 +77195,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     dispatches?: DispatchUncheckedUpdateManyWithoutTransporterNestedInput
     discounts?: DiscountUncheckedUpdateManyWithoutTransporterNestedInput
+    gstMethodHistory?: TransporterGstMethodHistoryUncheckedUpdateManyWithoutTransporterNestedInput
   }
 
   export type InvestmentCompanyUpsertWithoutPaymentsInput = {
@@ -76136,6 +77567,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     dispatches?: DispatchCreateNestedManyWithoutTransporterInput
     payments?: PaymentCreateNestedManyWithoutTransporterInput
+    gstMethodHistory?: TransporterGstMethodHistoryCreateNestedManyWithoutTransporterInput
   }
 
   export type TransporterUncheckedCreateWithoutDiscountsInput = {
@@ -76153,6 +77585,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     dispatches?: DispatchUncheckedCreateNestedManyWithoutTransporterInput
     payments?: PaymentUncheckedCreateNestedManyWithoutTransporterInput
+    gstMethodHistory?: TransporterGstMethodHistoryUncheckedCreateNestedManyWithoutTransporterInput
   }
 
   export type TransporterCreateOrConnectWithoutDiscountsInput = {
@@ -76397,6 +77830,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     dispatches?: DispatchUpdateManyWithoutTransporterNestedInput
     payments?: PaymentUpdateManyWithoutTransporterNestedInput
+    gstMethodHistory?: TransporterGstMethodHistoryUpdateManyWithoutTransporterNestedInput
   }
 
   export type TransporterUncheckedUpdateWithoutDiscountsInput = {
@@ -76414,6 +77848,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     dispatches?: DispatchUncheckedUpdateManyWithoutTransporterNestedInput
     payments?: PaymentUncheckedUpdateManyWithoutTransporterNestedInput
+    gstMethodHistory?: TransporterGstMethodHistoryUncheckedUpdateManyWithoutTransporterNestedInput
   }
 
   export type InvestmentCompanyUpsertWithoutDiscountsInput = {
@@ -80647,6 +82082,13 @@ export namespace Prisma {
     updatedAt?: Date | string
   }
 
+  export type TransporterGstMethodHistoryCreateManyTransporterInput = {
+    id?: string
+    gstMethod: $Enums.GstMethod
+    effectiveFrom: Date | string
+    createdAt?: Date | string
+  }
+
   export type DispatchUpdateWithoutTransporterInput = {
     id?: StringFieldUpdateOperationsInput | string
     dispatchNumber?: NullableStringFieldUpdateOperationsInput | string | null
@@ -80836,6 +82278,27 @@ export namespace Prisma {
     remarks?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TransporterGstMethodHistoryUpdateWithoutTransporterInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    gstMethod?: EnumGstMethodFieldUpdateOperationsInput | $Enums.GstMethod
+    effectiveFrom?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TransporterGstMethodHistoryUncheckedUpdateWithoutTransporterInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    gstMethod?: EnumGstMethodFieldUpdateOperationsInput | $Enums.GstMethod
+    effectiveFrom?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TransporterGstMethodHistoryUncheckedUpdateManyWithoutTransporterInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    gstMethod?: EnumGstMethodFieldUpdateOperationsInput | $Enums.GstMethod
+    effectiveFrom?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type QualityClassCreateManyOriginInput = {
@@ -83499,6 +84962,10 @@ export namespace Prisma {
      * @deprecated Use TransporterDefaultArgs instead
      */
     export type TransporterArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = TransporterDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use TransporterGstMethodHistoryDefaultArgs instead
+     */
+    export type TransporterGstMethodHistoryArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = TransporterGstMethodHistoryDefaultArgs<ExtArgs>
     /**
      * @deprecated Use OriginOptionDefaultArgs instead
      */

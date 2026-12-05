@@ -339,11 +339,11 @@ export function TransportEngineClient({
             transporter: "Transporter Name",
             freightPerTon: "Freight PMT",
             freightAmount: "Freight Amount",
-            transportGst: "Transport GST",
+            transportGst: "GST on Freight",
             totalFreightAmount: "Total Freight Amt",
             biltyHardCopy: "Bilty Hard Copy",
             invoiceHardCopy: "Invoice Hard Copy",
-            transportInvoiceNo: "Transport Invoice No",
+            transportInvoiceNo: "Transport Invoice",
             transportEntryInTally: "Transport in Tally",
           };
           const header = titleCaseHeaders[column.key];
@@ -647,7 +647,9 @@ export function TransportEngineClient({
               </th>
               <th className="cell-num">Freight PMT</th>
               <th className="cell-num">Freight Amount</th>
-              <th className="cell-num">Transport GST</th>
+              <th className="cell-num">
+                {isUpdateLayout ? "GST on Freight" : "Transport GST"}
+              </th>
               <th className="cell-num">Total Freight Amt</th>
               <th className="cell-center">
                 {isUpdateLayout ? "Bilty Hard Copy" : "Bilty hard copy"}
@@ -656,7 +658,7 @@ export function TransportEngineClient({
                 {isUpdateLayout ? "Invoice Hard Copy" : "Invoice hard copy"}
               </th>
               <th>
-                {isUpdateLayout ? "Transport Invoice No" : "Transport invoice no"}
+                {isUpdateLayout ? "Transport Invoice" : "Transport invoice no"}
               </th>
               <th className="cell-center">Transport in Tally</th>
               <th className={isUpdateLayout ? "update-transport-actions-col" : undefined}>

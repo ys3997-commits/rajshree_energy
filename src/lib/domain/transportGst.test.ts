@@ -1,5 +1,33 @@
 import { describe, expect, it } from "vitest";
-import { transportFreightFigures } from "./transportGst";
+import {
+  resolveGstMethodAsOf,
+  transportFreightFigures,
+} from "./transportGst";
+
+describe("resolveGstMethodAsOf", () => {
+  const periods = [
+    { gstMethod: "RCM" as const, effectiveFrom: "2026-01-01" },
+    { gstMethod: "FCM" as const, effectiveFrom: "2026-06-01" },
+  ];
+
+  it("uses the period in force on the given day", () => {
+    expect(resolveGstMethodAsOf(periods, "2026-05-31")).toBe("RCM");
+    expect(resolveGstMethodAsOf(periods, "2026-06-01")).toBe("FCM");
+    expect(resolveGstMethodAsOf(periods, "2026-12-01")).toBe("FCM");
+  });
+
+  it("falls back to earliest period for dates before any change", () => {
+    expect(resolveGstMethodAsOf(periods, "2025-12-31")).toBe("RCM");
+  });
+
+  it("uses latest period when as-of date is missing", () => {
+    expect(resolveGstMethodAsOf(periods, null)).toBe("FCM");
+  });
+
+  it("uses fallback when history is empty", () => {
+    expect(resolveGstMethodAsOf([], "2026-01-01", "FCM")).toBe("FCM");
+  });
+});
 
 describe("transportFreightFigures", () => {
   it("charges no GST under RCM and bills receiving weight × freight", () => {
