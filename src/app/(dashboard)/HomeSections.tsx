@@ -76,6 +76,23 @@ export function HomeSectionFallback({ label }: { label: string }) {
   );
 }
 
+export function HomePageHeader() {
+  const today = new Date();
+  const label = today.toLocaleDateString("en-IN", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
+
+  return (
+    <header className="home-page-header">
+      <h1 className="page-title">Dashboard</h1>
+      <p className="home-page-date">{label}</p>
+    </header>
+  );
+}
+
 /** Activity + KPIs + pending bills + debtor due — first paint. */
 export async function HomeAboveFold() {
   const [
@@ -168,70 +185,65 @@ export async function HomeQuickActionsSection() {
     canAccessPath(access.kind === "none" ? [] : access.pageKeys, href);
 
   return (
-    <section className="home-section">
-      <div className="home-section-head">
-        <h2 className="home-section-title">Quick links</h2>
-      </div>
-      <HomeQuickActions
-        allowed={{
-          orders: canOpen("/orders"),
-          purchaseOrders: canOpen("/purchase-orders"),
-          dispatches: canOpen("/dispatches"),
-          customers: canOpen("/customers"),
-          vessels: canOpen("/vessels"),
-          qualities: canOpen("/qualities"),
-          transporters: canOpen("/transporters"),
-          doInHand: canOpen("/reports/do-in-hand"),
-        }}
-        customers={customers.map((c) => ({
-          id: c.id,
-          name: c.name,
-          category: c.category,
-          creditDays: c.creditDays,
-          tcsCalculationBasis: c.tcsCalculationBasis,
-          tcsBasisHistory: c.tcsBasisHistory,
-        }))}
-        importers={customers.map((c) => ({
-          id: c.id,
-          name: c.name,
-          tcsCalculationBasis: c.tcsCalculationBasis,
-          tcsBasisHistory: c.tcsBasisHistory,
-        }))}
-        ports={ports.map((p) => ({ id: p.id, name: p.name }))}
-        orders={balanceOrders.map((o) => ({
-          poNumber: o.poNumber,
-          balanceOrder: o.balanceOrder?.toString() ?? null,
-          rate: o.rate?.toString() ?? null,
-          customer: o.customer,
-        }))}
-        purchaseOrders={balancePurchases.map((p) => ({
-          poNumber: p.poNumber,
-          balanceOrder: p.balanceOrder?.toString() ?? null,
-          rate: p.rate?.toString() ?? null,
-          tcsCalculationBasis: p.tcsCalculationBasis,
-          importer: p.importer,
-          vessel: p.vessel,
-          qualityClass: p.qualityClass,
-        }))}
-        vessels={vessels.map((v) => ({
-          id: v.id,
-          vesselName: v.vesselName,
-          qualityClassId: v.qualityClassId,
-          qualityClass: v.qualityClass,
-          port: v.port,
-        }))}
-        transporters={transporters.map((t) => ({ id: t.id, name: t.name }))}
-        qualityClasses={qualityClasses.map((qc) => ({
-          id: qc.id,
-          domestic: qc.domestic,
-          origin: qc.origin,
-          qualityOption: qc.qualityOption,
-        }))}
-        suggestedPo={suggestedPo}
-        suggestedPurchasePo={suggestedPurchasePo}
-        suggestedDispatchNumber={suggestedDispatchNumber}
-      />
-    </section>
+    <HomeQuickActions
+      allowed={{
+        orders: canOpen("/orders"),
+        purchaseOrders: canOpen("/purchase-orders"),
+        dispatches: canOpen("/dispatches"),
+        customers: canOpen("/customers"),
+        vessels: canOpen("/vessels"),
+        qualities: canOpen("/qualities"),
+        transporters: canOpen("/transporters"),
+        doInHand: canOpen("/reports/do-in-hand"),
+      }}
+      customers={customers.map((c) => ({
+        id: c.id,
+        name: c.name,
+        category: c.category,
+        creditDays: c.creditDays,
+        tcsCalculationBasis: c.tcsCalculationBasis,
+        tcsBasisHistory: c.tcsBasisHistory,
+      }))}
+      importers={customers.map((c) => ({
+        id: c.id,
+        name: c.name,
+        tcsCalculationBasis: c.tcsCalculationBasis,
+        tcsBasisHistory: c.tcsBasisHistory,
+      }))}
+      ports={ports.map((p) => ({ id: p.id, name: p.name }))}
+      orders={balanceOrders.map((o) => ({
+        poNumber: o.poNumber,
+        balanceOrder: o.balanceOrder?.toString() ?? null,
+        rate: o.rate?.toString() ?? null,
+        customer: o.customer,
+      }))}
+      purchaseOrders={balancePurchases.map((p) => ({
+        poNumber: p.poNumber,
+        balanceOrder: p.balanceOrder?.toString() ?? null,
+        rate: p.rate?.toString() ?? null,
+        tcsCalculationBasis: p.tcsCalculationBasis,
+        importer: p.importer,
+        vessel: p.vessel,
+        qualityClass: p.qualityClass,
+      }))}
+      vessels={vessels.map((v) => ({
+        id: v.id,
+        vesselName: v.vesselName,
+        qualityClassId: v.qualityClassId,
+        qualityClass: v.qualityClass,
+        port: v.port,
+      }))}
+      transporters={transporters.map((t) => ({ id: t.id, name: t.name }))}
+      qualityClasses={qualityClasses.map((qc) => ({
+        id: qc.id,
+        domestic: qc.domestic,
+        origin: qc.origin,
+        qualityOption: qc.qualityOption,
+      }))}
+      suggestedPo={suggestedPo}
+      suggestedPurchasePo={suggestedPurchasePo}
+      suggestedDispatchNumber={suggestedDispatchNumber}
+    />
   );
 }
 
@@ -348,14 +360,6 @@ export async function HomeStockListsSection() {
   const importedDoInHand = doInHandLists.imported;
   const topDomesticCustomers = topCustomersByCoal.last30.domestic;
   const topImportedCustomers = topCustomersByCoal.last30.imported;
-  const maxDomestic = Math.max(
-    ...topDomesticCustomers.map((c) => Number(c.volume) || 0),
-    0,
-  );
-  const maxImported = Math.max(
-    ...topImportedCustomers.map((c) => Number(c.volume) || 0),
-    0,
-  );
 
   return (
     <>
@@ -659,30 +663,21 @@ export async function HomeStockListsSection() {
             <p className="home-empty">No domestic dispatches in the last month.</p>
           ) : (
             <ul className="home-rank-list">
-              {topDomesticCustomers.map((customer, index) => {
-                const volume = Number(customer.volume) || 0;
-                const width =
-                  maxDomestic > 0 ? (volume / maxDomestic) * 100 : 0;
-                return (
+              {topDomesticCustomers.map((customer, index) => (
                   <li key={customer.id}>
                     <div className="home-rank-row home-rank-row-static">
                       <span className="home-rank-index">{index + 1}</span>
                       <span className="home-rank-main">
                         <span className="home-rank-title">{customer.name}</span>
-                        <span className="home-inline-bar" aria-hidden="true">
-                          <span style={{ width: `${width}%` }} />
-                        </span>
                       </span>
                       <span className="home-rank-metric">
                         <span className="home-rank-metric-value">
                           {formatQty(customer.volume)}
                         </span>
-                        <span className="home-rank-metric-label">volume</span>
                       </span>
                     </div>
                   </li>
-                );
-              })}
+              ))}
             </ul>
           )}
         </section>
@@ -702,30 +697,21 @@ export async function HomeStockListsSection() {
             <p className="home-empty">No imported dispatches in the last month.</p>
           ) : (
             <ul className="home-rank-list">
-              {topImportedCustomers.map((customer, index) => {
-                const volume = Number(customer.volume) || 0;
-                const width =
-                  maxImported > 0 ? (volume / maxImported) * 100 : 0;
-                return (
+              {topImportedCustomers.map((customer, index) => (
                   <li key={customer.id}>
                     <div className="home-rank-row home-rank-row-static">
                       <span className="home-rank-index">{index + 1}</span>
                       <span className="home-rank-main">
                         <span className="home-rank-title">{customer.name}</span>
-                        <span className="home-inline-bar" aria-hidden="true">
-                          <span style={{ width: `${width}%` }} />
-                        </span>
                       </span>
                       <span className="home-rank-metric">
                         <span className="home-rank-metric-value">
                           {formatQty(customer.volume)}
                         </span>
-                        <span className="home-rank-metric-label">volume</span>
                       </span>
                     </div>
                   </li>
-                );
-              })}
+              ))}
             </ul>
           )}
         </section>

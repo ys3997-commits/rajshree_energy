@@ -99,7 +99,9 @@ export function HomeQuickActions({
           suggestedPo={suggestedPo}
         />
       </div>
-      <div className={allowed.purchaseOrders ? undefined : "is-locked-control"}>
+      <div
+        className={allowed.purchaseOrders ? undefined : "is-locked-control"}
+      >
         <CreatePurchaseOrderButton
           importers={importers}
           vessels={vessels}

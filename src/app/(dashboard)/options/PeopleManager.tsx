@@ -121,6 +121,7 @@ export function PeopleManager({
   const [customerLedgerSalesExecs, setCustomerLedgerSalesExecs] = useState<
     string[]
   >([]);
+  const [pagesExpanded, setPagesExpanded] = useState(false);
   const [updateExpanded, setUpdateExpanded] = useState(false);
   const [dispatchExpanded, setDispatchExpanded] = useState(false);
   const [bankExpanded, setBankExpanded] = useState(false);
@@ -182,6 +183,7 @@ export function PeopleManager({
     setPurchaseOrderSalesExecs([]);
     setAgeingReportSalesExecs([]);
     setCustomerLedgerSalesExecs([]);
+    setPagesExpanded(false);
     setUpdateExpanded(false);
     setDispatchExpanded(false);
     setBankExpanded(false);
@@ -203,6 +205,8 @@ export function PeopleManager({
     setPassword("");
     setDisableLogin(false);
     setPageKeys(expandStaffPageKeys(item.pageKeys));
+    const topPageKeys = orderedPagesTeamAccess().map((page) => page.key);
+    setPagesExpanded(topPageKeys.some((key) => item.pageKeys.includes(key)));
     setDispatchExpanded(
       DISPATCH_SUB_PAGE_KEYS.some((key) => item.pageKeys.includes(key)) ||
         item.pageKeys.includes("dispatches"),
@@ -267,6 +271,41 @@ export function PeopleManager({
     setPassword("");
     setDisableLogin(false);
   }
+
+  const pagesTopKeys = orderedPagesTeamAccess().map((page) => page.key);
+
+  function togglePagesParent() {
+    const turningOn = !pagesExpanded;
+    setPagesExpanded(turningOn);
+    if (!turningOn) {
+      setPageKeys((current) =>
+        current.filter((key) => !pagesTopKeys.includes(key)),
+      );
+      setSaleOrderSalesExecs([]);
+      setPurchaseOrderSalesExecs([]);
+    }
+  }
+
+  function togglePagesAll() {
+    const allOn = pagesTopKeys.every((key) => pageKeys.includes(key));
+    setPageKeys((current) => {
+      const without = current.filter((key) => !pagesTopKeys.includes(key));
+      return allOn ? without : [...without, ...pagesTopKeys];
+    });
+    if (allOn) {
+      setSaleOrderSalesExecs([]);
+      setPurchaseOrderSalesExecs([]);
+    } else {
+      if (!pageKeys.includes(SALE_ORDERS_PAGE_KEY)) {
+        setSaleOrderSalesExecs([REPORT_EXEC_ALL]);
+      }
+      if (!pageKeys.includes(PURCHASE_ORDERS_PAGE_KEY)) {
+        setPurchaseOrderSalesExecs([REPORT_EXEC_ALL]);
+      }
+    }
+  }
+
+  const pagesAllOn = pagesTopKeys.every((key) => pageKeys.includes(key));
 
   function toggleDispatchParent() {
     const turningOn = !dispatchExpanded;
@@ -1088,358 +1127,347 @@ export function PeopleManager({
             <fieldset className="people-pages">
               <legend>Page access</legend>
 
-              <div className="people-page-group">
-                <div className="people-page-group-head">
-                  <h3>Pages</h3>
-                  <button
-                    type="button"
-                    className="btn btn-secondary"
-                    onClick={() => toggleGroup("Pages")}
-                  >
-                    {[
-                      ...orderedPagesTeamAccess().map((page) => page.key),
-                      ...DISPATCH_SUB_PAGE_KEYS,
-                      ...UPDATE_SUB_PAGE_KEYS,
-                      ...BANK_SUB_PAGE_KEYS,
-                      ...MASTER_ALL_SUB_PAGE_KEYS,
-                      ...documentMenuKeys,
-                    ].every((key) => pageKeys.includes(key))
-                      ? "Clear"
-                      : "Select all"}
-                  </button>
-                </div>
+              <div className="people-access-panels people-access-panels-grid">
+                <AccessPanel
+                  title="Pages"
+                  expanded={pagesExpanded}
+                  onToggleExpanded={togglePagesParent}
+                  allOn={pagesAllOn}
+                  onToggleAll={togglePagesAll}
+                >
+                  <div className="people-access-simple-grid">
+                    {orderedPagesTeamAccess().map((page) => {
+                      const scoped =
+                        page.key === SALE_ORDERS_PAGE_KEY ||
+                        page.key === PURCHASE_ORDERS_PAGE_KEY;
+                      return (
+                        <div
+                          key={page.key}
+                          className={scoped ? "people-access-scoped" : undefined}
+                        >
+                          <AccessCheckbox
+                            checked={pageKeys.includes(page.key)}
+                            disabled={pagesAllOn}
+                            onChange={() => togglePage(page.key)}
+                            label={page.label}
+                          />
+                          {page.key === SALE_ORDERS_PAGE_KEY &&
+                            renderExecScope(
+                              SALE_ORDERS_PAGE_KEY,
+                              saleOrderSalesExecs,
+                              setSaleOrderSalesExecs,
+                            )}
+                          {page.key === PURCHASE_ORDERS_PAGE_KEY &&
+                            renderExecScope(
+                              PURCHASE_ORDERS_PAGE_KEY,
+                              purchaseOrderSalesExecs,
+                              setPurchaseOrderSalesExecs,
+                            )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                </AccessPanel>
 
-                <div className="people-access-simple-grid">
-                  {orderedPagesTeamAccess().map((page) => {
-                    const scoped =
-                      page.key === SALE_ORDERS_PAGE_KEY ||
-                      page.key === PURCHASE_ORDERS_PAGE_KEY;
+                <AccessPanel
+                  title="Dispatch"
+                  expanded={dispatchExpanded}
+                  onToggleExpanded={toggleDispatchParent}
+                  allOn={dispatchAllOn}
+                  onToggleAll={toggleDispatchAll}
+                >
+                  {DISPATCH_SUB_PAGES.map((subPage) => (
+                    <AccessCheckbox
+                      key={subPage.key}
+                      checked={pageKeys.includes(subPage.key)}
+                      disabled={dispatchAllOn}
+                      onChange={() => toggleDispatchSubPage(subPage.key)}
+                      label={subPage.label}
+                    />
+                  ))}
+                </AccessPanel>
+
+                <AccessPanel
+                  title="Update"
+                  expanded={updateExpanded}
+                  onToggleExpanded={toggleUpdateParent}
+                  allOn={updateAllOn}
+                  onToggleAll={toggleUpdateAll}
+                >
+                  {UPDATE_SUB_PAGES.map((subPage) => (
+                    <AccessCheckbox
+                      key={subPage.key}
+                      checked={pageKeys.includes(subPage.key)}
+                      disabled={updateAllOn}
+                      onChange={() => toggleUpdateSubPage(subPage.key)}
+                      label={subPage.label}
+                    />
+                  ))}
+                </AccessPanel>
+
+                <AccessPanel
+                  title="Bank"
+                  expanded={bankExpanded}
+                  onToggleExpanded={toggleBankParent}
+                  allOn={bankAllOn}
+                  onToggleAll={toggleBankAll}
+                >
+                  {BANK_SUB_PAGES.map((subPage) => (
+                    <AccessCheckbox
+                      key={subPage.key}
+                      checked={pageKeys.includes(subPage.key)}
+                      disabled={bankAllOn}
+                      onChange={() => toggleBankSubPage(subPage.key)}
+                      label={subPage.label}
+                    />
+                  ))}
+                </AccessPanel>
+
+                <AccessPanel
+                  title="Master"
+                  expanded={masterExpanded}
+                  onToggleExpanded={toggleMasterParent}
+                  allOn={masterAllOn}
+                  onToggleAll={toggleMasterAll}
+                >
+                  {MASTER_ENTITY_SUB_PAGES.map((subPage) => (
+                    <AccessCheckbox
+                      key={subPage.key}
+                      checked={pageKeys.includes(subPage.key)}
+                      disabled={masterAllOn}
+                      onChange={() => toggleMasterSubPage(subPage.key)}
+                      label={subPage.label}
+                    />
+                  ))}
+                  <div className="people-access-subpanel">
+                    <label className="people-access-subpanel-head">
+                      <input
+                        type="checkbox"
+                        checked={masterBankExpanded}
+                        onChange={toggleMasterBankParent}
+                      />
+                      {MASTER_BANK_GROUP.label}
+                    </label>
+                    {masterBankExpanded && (
+                      <div className="people-access-panel-body-nested">
+                        <label className="people-access-all">
+                          <input
+                            type="checkbox"
+                            checked={masterBankAllOn}
+                            disabled={masterAllOn}
+                            onChange={toggleMasterBankAll}
+                          />
+                          ALL
+                        </label>
+                        {MASTER_BANK_GROUP.pages.map((page) => (
+                          <AccessCheckbox
+                            key={page.key}
+                            checked={pageKeys.includes(page.key)}
+                            disabled={masterAllOn || masterBankAllOn}
+                            onChange={() => toggleMasterBankSubPage(page.key)}
+                            label={page.label}
+                          />
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                  <div className="people-access-subpanel">
+                    <label className="people-access-subpanel-head">
+                      <input
+                        type="checkbox"
+                        checked={masterOptionsExpanded}
+                        onChange={toggleMasterOptionsParent}
+                      />
+                      {MASTER_OPTIONS_GROUP.label}
+                    </label>
+                    {masterOptionsExpanded && (
+                      <div className="people-access-panel-body-nested">
+                        <label className="people-access-all">
+                          <input
+                            type="checkbox"
+                            checked={masterOptionsAllOn}
+                            disabled={masterAllOn}
+                            onChange={toggleMasterOptionsAll}
+                          />
+                          ALL
+                        </label>
+                        {MASTER_OPTIONS_GROUP.pages.map((page) => (
+                          <AccessCheckbox
+                            key={page.key}
+                            checked={pageKeys.includes(page.key)}
+                            disabled={masterAllOn || masterOptionsAllOn}
+                            onChange={() => toggleMasterOptionsSubPage(page.key)}
+                            label={page.label}
+                          />
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </AccessPanel>
+
+                <AccessPanel
+                  title="Documents"
+                  expanded={documentsExpanded}
+                  onToggleExpanded={toggleDocumentsParent}
+                  allOn={documentsAllOn}
+                  onToggleAll={toggleDocumentsAll}
+                  allDisabled={documentsCoveredByMaster}
+                >
+                  {documentGroups.map((group) => {
+                    const groupAllOn = documentGroupAllOn(group);
+                    const groupExpanded =
+                      documentGroupsExpanded[group.kind] ?? false;
                     return (
-                      <div
-                        key={page.key}
-                        className={scoped ? "people-access-scoped" : undefined}
-                      >
-                        <AccessCheckbox
-                          checked={pageKeys.includes(page.key)}
-                          onChange={() => togglePage(page.key)}
-                          label={page.label}
-                        />
-                        {page.key === SALE_ORDERS_PAGE_KEY &&
-                          renderExecScope(
-                            SALE_ORDERS_PAGE_KEY,
-                            saleOrderSalesExecs,
-                            setSaleOrderSalesExecs,
-                          )}
-                        {page.key === PURCHASE_ORDERS_PAGE_KEY &&
-                          renderExecScope(
-                            PURCHASE_ORDERS_PAGE_KEY,
-                            purchaseOrderSalesExecs,
-                            setPurchaseOrderSalesExecs,
-                          )}
+                      <div key={group.kind} className="people-access-subpanel">
+                        <label className="people-access-subpanel-head">
+                          <input
+                            type="checkbox"
+                            checked={groupExpanded}
+                            onChange={() => toggleDocumentGroupParent(group.kind)}
+                          />
+                          {group.label}
+                        </label>
+                        {groupExpanded && (
+                          <div className="people-access-panel-body-nested">
+                            <label className="people-access-all">
+                              <input
+                                type="checkbox"
+                                checked={groupAllOn}
+                                disabled={documentsCoveredByMaster}
+                                onChange={() => toggleDocumentGroupAll(group)}
+                              />
+                              ALL
+                            </label>
+                            {group.entities.map((entity) => (
+                              <AccessCheckbox
+                                key={entity.slug}
+                                checked={
+                                  documentsCoveredByMaster ||
+                                  pageKeys.includes(
+                                    documentGroupPageKey(group.kind),
+                                  ) ||
+                                  pageKeys.includes(
+                                    documentMemberPageKey(
+                                      group.kind,
+                                      entity.slug,
+                                    ),
+                                  )
+                                }
+                                disabled={
+                                  documentsCoveredByMaster || groupAllOn
+                                }
+                                onChange={() =>
+                                  toggleDocumentMember(group.kind, entity.slug)
+                                }
+                                label={entity.label}
+                              />
+                            ))}
+                          </div>
+                        )}
                       </div>
                     );
                   })}
-                </div>
+                </AccessPanel>
 
-                <div className="people-access-panels">
-                  <AccessPanel
-                    title="Dispatch"
-                    expanded={dispatchExpanded}
-                    onToggleExpanded={toggleDispatchParent}
-                    allOn={dispatchAllOn}
-                    onToggleAll={toggleDispatchAll}
-                  >
-                    {DISPATCH_SUB_PAGES.map((subPage) => (
-                      <AccessCheckbox
-                        key={subPage.key}
-                        checked={pageKeys.includes(subPage.key)}
-                        disabled={dispatchAllOn}
-                        onChange={() => toggleDispatchSubPage(subPage.key)}
-                        label={subPage.label}
-                      />
-                    ))}
-                  </AccessPanel>
-
-                  <AccessPanel
-                    title="Update"
-                    expanded={updateExpanded}
-                    onToggleExpanded={toggleUpdateParent}
-                    allOn={updateAllOn}
-                    onToggleAll={toggleUpdateAll}
-                  >
-                    {UPDATE_SUB_PAGES.map((subPage) => (
-                      <AccessCheckbox
-                        key={subPage.key}
-                        checked={pageKeys.includes(subPage.key)}
-                        disabled={updateAllOn}
-                        onChange={() => toggleUpdateSubPage(subPage.key)}
-                        label={subPage.label}
-                      />
-                    ))}
-                  </AccessPanel>
-
-                  <AccessPanel
-                    title="Bank"
-                    expanded={bankExpanded}
-                    onToggleExpanded={toggleBankParent}
-                    allOn={bankAllOn}
-                    onToggleAll={toggleBankAll}
-                  >
-                    {BANK_SUB_PAGES.map((subPage) => (
-                      <AccessCheckbox
-                        key={subPage.key}
-                        checked={pageKeys.includes(subPage.key)}
-                        disabled={bankAllOn}
-                        onChange={() => toggleBankSubPage(subPage.key)}
-                        label={subPage.label}
-                      />
-                    ))}
-                  </AccessPanel>
-
-                  <AccessPanel
-                    title="Master"
-                    expanded={masterExpanded}
-                    onToggleExpanded={toggleMasterParent}
-                    allOn={masterAllOn}
-                    onToggleAll={toggleMasterAll}
-                  >
-                    <div className="people-access-subpanel">
-                      <label className="people-access-subpanel-head">
-                        <input
-                          type="checkbox"
-                          checked={masterBankExpanded}
-                          onChange={toggleMasterBankParent}
-                        />
-                        {MASTER_BANK_GROUP.label}
-                      </label>
-                      {masterBankExpanded && (
-                        <div className="people-access-panel-body-nested">
-                          <label className="people-access-all">
-                            <input
-                              type="checkbox"
-                              checked={masterBankAllOn}
-                              disabled={masterAllOn}
-                              onChange={toggleMasterBankAll}
-                            />
-                            ALL
-                          </label>
-                          {MASTER_BANK_GROUP.pages.map((page) => (
-                            <AccessCheckbox
-                              key={page.key}
-                              checked={pageKeys.includes(page.key)}
-                              disabled={masterAllOn || masterBankAllOn}
-                              onChange={() => toggleMasterBankSubPage(page.key)}
-                              label={page.label}
-                            />
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                    {MASTER_ENTITY_SUB_PAGES.map((subPage) => (
-                      <AccessCheckbox
-                        key={subPage.key}
-                        checked={pageKeys.includes(subPage.key)}
-                        disabled={masterAllOn}
-                        onChange={() => toggleMasterSubPage(subPage.key)}
-                        label={subPage.label}
-                      />
-                    ))}
-                    <div className="people-access-subpanel">
-                      <label className="people-access-subpanel-head">
-                        <input
-                          type="checkbox"
-                          checked={masterOptionsExpanded}
-                          onChange={toggleMasterOptionsParent}
-                        />
-                        {MASTER_OPTIONS_GROUP.label}
-                      </label>
-                      {masterOptionsExpanded && (
-                        <div className="people-access-panel-body-nested">
-                          <label className="people-access-all">
-                            <input
-                              type="checkbox"
-                              checked={masterOptionsAllOn}
-                              disabled={masterAllOn}
-                              onChange={toggleMasterOptionsAll}
-                            />
-                            ALL
-                          </label>
-                          {MASTER_OPTIONS_GROUP.pages.map((page) => (
-                            <AccessCheckbox
-                              key={page.key}
-                              checked={pageKeys.includes(page.key)}
-                              disabled={masterAllOn || masterOptionsAllOn}
-                              onChange={() => toggleMasterOptionsSubPage(page.key)}
-                              label={page.label}
-                            />
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                  </AccessPanel>
-
-                  <AccessPanel
-                    title="Documents"
-                    expanded={documentsExpanded}
-                    onToggleExpanded={toggleDocumentsParent}
-                    allOn={documentsAllOn}
-                    onToggleAll={toggleDocumentsAll}
-                    allDisabled={documentsCoveredByMaster}
-                  >
-                    {documentGroups.map((group) => {
-                      const groupAllOn = documentGroupAllOn(group);
-                      const groupExpanded = documentGroupsExpanded[group.kind] ?? false;
+                <AccessPanel
+                  title="Reports"
+                  className="people-access-panel-span"
+                  expanded={reportsExpanded}
+                  onToggleExpanded={toggleReportsParent}
+                  allOn={reportsAllOn}
+                  onToggleAll={toggleReportsAll}
+                  action={
+                    <button
+                      type="button"
+                      className="btn btn-secondary"
+                      onClick={() => toggleGroup("Reports")}
+                    >
+                      {REPORT_SUB_PAGE_KEYS.every((key) =>
+                        pageKeys.includes(key),
+                      )
+                        ? "Clear"
+                        : "Select all"}
+                    </button>
+                  }
+                >
+                  {REPORT_ACCESS_ITEMS.map((item) => {
+                    if (item.kind === "leaf") {
                       return (
-                        <div key={group.kind} className="people-access-subpanel">
-                          <label className="people-access-subpanel-head">
-                            <input
-                              type="checkbox"
-                              checked={groupExpanded}
-                              onChange={() => toggleDocumentGroupParent(group.kind)}
-                            />
-                            {group.label}
-                          </label>
-                          {groupExpanded && (
-                            <div className="people-access-panel-body-nested">
-                              <label className="people-access-all">
-                                <input
-                                  type="checkbox"
-                                  checked={groupAllOn}
-                                  disabled={documentsCoveredByMaster}
-                                  onChange={() => toggleDocumentGroupAll(group)}
-                                />
-                                ALL
-                              </label>
-                              {group.entities.map((entity) => (
-                                <AccessCheckbox
-                                  key={entity.slug}
-                                  checked={
-                                    documentsCoveredByMaster ||
-                                    pageKeys.includes(
-                                      documentGroupPageKey(group.kind),
-                                    ) ||
-                                    pageKeys.includes(
-                                      documentMemberPageKey(group.kind, entity.slug),
-                                    )
-                                  }
-                                  disabled={
-                                    documentsCoveredByMaster || groupAllOn
-                                  }
-                                  onChange={() =>
-                                    toggleDocumentMember(group.kind, entity.slug)
-                                  }
-                                  label={entity.label}
-                                />
-                              ))}
-                            </div>
-                          )}
-                        </div>
+                        <AccessCheckbox
+                          key={item.key}
+                          checked={pageKeys.includes(item.key)}
+                          disabled={reportsAllOn}
+                          onChange={() =>
+                            toggleReportSubPage(item.key, reportsAllOn)
+                          }
+                          label={item.label}
+                        />
                       );
-                    })}
-                  </AccessPanel>
-                </div>
-              </div>
-
-              <div className="people-page-group">
-                <div className="people-access-panels">
-                  <AccessPanel
-                    title="Reports"
-                    expanded={reportsExpanded}
-                    onToggleExpanded={toggleReportsParent}
-                    allOn={reportsAllOn}
-                    onToggleAll={toggleReportsAll}
-                    action={
-                      <button
-                        type="button"
-                        className="btn btn-secondary"
-                        onClick={() => toggleGroup("Reports")}
-                      >
-                        {REPORT_SUB_PAGE_KEYS.every((key) =>
-                          pageKeys.includes(key),
-                        )
-                          ? "Clear"
-                          : "Select all"}
-                      </button>
                     }
-                  >
-                    {REPORT_ACCESS_ITEMS.map((item) => {
-                      if (item.kind === "leaf") {
-                        return (
-                          <AccessCheckbox
-                            key={item.key}
-                            checked={pageKeys.includes(item.key)}
-                            disabled={reportsAllOn}
-                            onChange={() =>
-                              toggleReportSubPage(item.key, reportsAllOn)
-                            }
-                            label={item.label}
+
+                    const groupAllOn = item.pages.every((page) =>
+                      pageKeys.includes(page.key),
+                    );
+                    const groupExpanded =
+                      reportGroupsExpanded[item.id] ?? false;
+
+                    return (
+                      <div key={item.id} className="people-access-subpanel">
+                        <label className="people-access-subpanel-head">
+                          <input
+                            type="checkbox"
+                            checked={groupExpanded}
+                            onChange={() => toggleReportGroupParent(item)}
                           />
-                        );
-                      }
-
-                      const groupAllOn = item.pages.every((page) =>
-                        pageKeys.includes(page.key),
-                      );
-                      const groupExpanded = reportGroupsExpanded[item.id] ?? false;
-
-                      return (
-                        <div key={item.id} className="people-access-subpanel">
-                          <label className="people-access-subpanel-head">
-                            <input
-                              type="checkbox"
-                              checked={groupExpanded}
-                              onChange={() => toggleReportGroupParent(item)}
-                            />
-                            {item.label}
-                          </label>
-                          {groupExpanded && (
-                            <div className="people-access-panel-body-nested">
-                              <label className="people-access-all">
-                                <input
-                                  type="checkbox"
-                                  checked={groupAllOn}
-                                  disabled={reportsAllOn}
-                                  onChange={() => toggleReportGroupAll(item)}
-                                />
-                                ALL
-                              </label>
-                              {item.pages.map((page) => {
-                                const scoped =
-                                  page.key === COLLECTION_ENGINE_PAGE_KEY ||
-                                  page.key === SALES_ENGINE_PAGE_KEY ||
-                                  page.key === AGEING_REPORT_PAGE_KEY ||
-                                  page.key === CUSTOMER_LEDGER_PAGE_KEY;
-                                return (
-                                  <div
-                                    key={page.key}
-                                    className={
-                                      scoped
-                                        ? "people-access-report-page people-access-scoped"
-                                        : "people-access-report-page"
+                          {item.label}
+                        </label>
+                        {groupExpanded && (
+                          <div className="people-access-panel-body-nested">
+                            <label className="people-access-all">
+                              <input
+                                type="checkbox"
+                                checked={groupAllOn}
+                                disabled={reportsAllOn}
+                                onChange={() => toggleReportGroupAll(item)}
+                              />
+                              ALL
+                            </label>
+                            {item.pages.map((page) => {
+                              const scoped =
+                                page.key === COLLECTION_ENGINE_PAGE_KEY ||
+                                page.key === SALES_ENGINE_PAGE_KEY ||
+                                page.key === AGEING_REPORT_PAGE_KEY ||
+                                page.key === CUSTOMER_LEDGER_PAGE_KEY;
+                              return (
+                                <div
+                                  key={page.key}
+                                  className={
+                                    scoped
+                                      ? "people-access-report-page people-access-scoped"
+                                      : "people-access-report-page"
+                                  }
+                                >
+                                  <AccessCheckbox
+                                    checked={pageKeys.includes(page.key)}
+                                    disabled={reportsAllOn || groupAllOn}
+                                    onChange={() =>
+                                      toggleReportSubPage(
+                                        page.key,
+                                        reportsAllOn || groupAllOn,
+                                      )
                                     }
-                                  >
-                                    <AccessCheckbox
-                                      checked={pageKeys.includes(page.key)}
-                                      disabled={reportsAllOn || groupAllOn}
-                                      onChange={() =>
-                                        toggleReportSubPage(
-                                          page.key,
-                                          reportsAllOn || groupAllOn,
-                                        )
-                                      }
-                                      label={page.label}
-                                    />
-                                    {renderReportExecScope(page.key)}
-                                  </div>
-                                );
-                              })}
-                            </div>
-                          )}
-                        </div>
-                      );
-                    })}
-                  </AccessPanel>
-                </div>
+                                    label={page.label}
+                                  />
+                                  {renderReportExecScope(page.key)}
+                                </div>
+                              );
+                            })}
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </AccessPanel>
               </div>
             </fieldset>
           )}
@@ -1494,6 +1522,7 @@ function AccessPanel({
   onToggleAll,
   allDisabled,
   action,
+  className,
   children,
 }: {
   title: string;
@@ -1503,10 +1532,13 @@ function AccessPanel({
   onToggleAll: () => void;
   allDisabled?: boolean;
   action?: ReactNode;
+  className?: string;
   children: ReactNode;
 }) {
   return (
-    <div className="people-access-panel">
+    <div
+      className={["people-access-panel", className].filter(Boolean).join(" ")}
+    >
       <div className="people-access-panel-toolbar">
         <label className="people-access-panel-head">
           <input type="checkbox" checked={expanded} onChange={onToggleExpanded} />

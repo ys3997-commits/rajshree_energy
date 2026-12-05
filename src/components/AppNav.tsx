@@ -418,6 +418,7 @@ export function AppNav({
   const [ordersOpen, setOrdersOpen] = useState(false);
   const [mastersOpen, setMastersOpen] = useState(false);
   const [documentsOpen, setDocumentsOpen] = useState(false);
+  const [toolsOpen, setToolsOpen] = useState(false);
   const [openSubmenuPath, setOpenSubmenuPath] = useState<string | null>(null);
   const [openMastersSubmenu, setOpenMastersSubmenu] = useState<string | null>(
     null,
@@ -431,12 +432,14 @@ export function AppNav({
   const ordersMenuId = useId();
   const mastersMenuId = useId();
   const documentsMenuId = useId();
+  const toolsMenuId = useId();
   const reportRef = useRef<HTMLDivElement>(null);
   const updateRef = useRef<HTMLDivElement>(null);
   const dispatchRef = useRef<HTMLDivElement>(null);
   const ordersRef = useRef<HTMLDivElement>(null);
   const mastersRef = useRef<HTMLDivElement>(null);
   const documentsRef = useRef<HTMLDivElement>(null);
+  const toolsRef = useRef<HTMLDivElement>(null);
   const reportActive =
     pathname === "/reports" || pathname.startsWith("/reports/");
   const updateActive =
@@ -473,6 +476,7 @@ export function AppNav({
     setOrdersOpen(false);
     setMastersOpen(false);
     setDocumentsOpen(false);
+    setToolsOpen(false);
     setOpenSubmenuPath(null);
     setOpenMastersSubmenu(null);
     setOpenDocumentsSubmenu(null);
@@ -667,9 +671,46 @@ export function AppNav({
     };
   }, [documentsOpen, openDocumentsSubmenu]);
 
+  useEffect(() => {
+    if (!toolsOpen) return;
+
+    function onPointerDown(event: MouseEvent) {
+      if (
+        toolsRef.current &&
+        !toolsRef.current.contains(event.target as Node)
+      ) {
+        setToolsOpen(false);
+      }
+    }
+
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setToolsOpen(false);
+      }
+    }
+
+    document.addEventListener("mousedown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [toolsOpen]);
+
   const bankHref =
     bankLinks.find((item) => allowed(item.href))?.href ?? "/payments";
   const linksAfterBank = links;
+  const toolsActive =
+    pathname === "/corrections" ||
+    pathname.startsWith("/corrections/") ||
+    pathname === "/time-tracking" ||
+    pathname.startsWith("/time-tracking/") ||
+    usersActive;
+  const toolsLinks: NavLeaf[] = [
+    { href: "/corrections", label: "Correction" },
+    { href: "/time-tracking", label: "Time Tracking" },
+    ...(showTeamNav ? [{ href: "/options/team", label: "Team Members" }] : []),
+  ];
 
   return (
     <header className={`app-header${mobileNavOpen ? " nav-open" : ""}`}>
@@ -696,6 +737,7 @@ export function AppNav({
           id="app-nav"
           className={`app-nav${mobileNavOpen ? " is-open" : ""}`}
         >
+            <div className="nav-cluster" aria-label="Operations">
             {leadingLinks.map((link) => {
               const active = isActivePath(pathname, link.href);
               return (
@@ -830,7 +872,11 @@ export function AppNav({
               </div>
             </div>
             )}
+            </div>
 
+            <span className="nav-divider" aria-hidden="true" />
+
+            <div className="nav-cluster" aria-label="Finance">
             {showBankNav && (
               <LockedLink
                 href={bankHref}
@@ -854,7 +900,11 @@ export function AppNav({
                 </LockedLink>
               );
             })}
+            </div>
 
+            <span className="nav-divider" aria-hidden="true" />
+
+            <div className="nav-cluster" aria-label="Reference">
             <div
               className={`nav-dropdown${mastersOpen ? " open" : ""}${mastersActive ? " active" : ""}`}
               ref={mastersRef}
@@ -1132,42 +1182,67 @@ export function AppNav({
                 })}
               </div>
             </div>
+            </div>
 
-            {showTeamNav && (
-              <LockedLink
-                href="/options/team"
-                allowed
-                className={usersActive ? "active" : undefined}
+            <span className="nav-divider" aria-hidden="true" />
+
+            <div
+              className={`nav-dropdown nav-dropdown-end${toolsOpen ? " open" : ""}${toolsActive ? " active" : ""}`}
+              ref={toolsRef}
+            >
+              <button
+                type="button"
+                className={`nav-dropdown-trigger${toolsActive ? " active" : ""}`}
+                aria-expanded={toolsOpen}
+                aria-controls={toolsMenuId}
+                aria-haspopup="menu"
+                onClick={() => setToolsOpen((open) => !open)}
               >
-                Team Members
-              </LockedLink>
-            )}
-            <LockedLink
-              href="/corrections"
-              allowed={allowed("/corrections")}
-              className={
-                pathname === "/corrections" ||
-                pathname.startsWith("/corrections/")
-                  ? "active"
-                  : undefined
-              }
-            >
-              {pendingCorrections > 0
-                ? `Correction (${pendingCorrections})`
-                : "Correction"}
-            </LockedLink>
-            <LockedLink
-              href="/time-tracking"
-              allowed={allowed("/time-tracking")}
-              className={
-                pathname === "/time-tracking" ||
-                pathname.startsWith("/time-tracking/")
-                  ? "active"
-                  : undefined
-              }
-            >
-              Time Tracking
-            </LockedLink>
+                Tools
+                {pendingCorrections > 0 ? (
+                  <span className="nav-badge" aria-label={`${pendingCorrections} pending corrections`}>
+                    {pendingCorrections > 99 ? "99+" : pendingCorrections}
+                  </span>
+                ) : null}
+                <span className="nav-dropdown-caret" aria-hidden="true" />
+              </button>
+              <div
+                id={toolsMenuId}
+                className="nav-dropdown-menu nav-dropdown-menu-end"
+                role="menu"
+                hidden={!toolsOpen}
+              >
+                {toolsLinks.map((item) => {
+                  const active =
+                    item.href === "/options/team"
+                      ? usersActive
+                      : isActivePath(pathname, item.href);
+                  const showBadge =
+                    item.href === "/corrections" && pendingCorrections > 0;
+                  return (
+                    <LockedLink
+                      key={item.href}
+                      href={item.href}
+                      allowed={
+                        item.href === "/options/team"
+                          ? true
+                          : allowed(item.href)
+                      }
+                      role="menuitem"
+                      className={active ? "active" : undefined}
+                      onClick={() => setToolsOpen(false)}
+                    >
+                      <span className="nav-menu-item-row">
+                        <span>{item.label}</span>
+                        {showBadge ? (
+                          <span className="nav-badge">{pendingCorrections}</span>
+                        ) : null}
+                      </span>
+                    </LockedLink>
+                  );
+                })}
+              </div>
+            </div>
           </nav>
         <div className="app-header-user">
           <span className="app-header-who">{access.name}</span>
