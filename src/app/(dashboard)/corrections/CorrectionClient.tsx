@@ -12,10 +12,10 @@ import {
   type CorrectionSerialOptionsByType,
 } from "@/lib/actions/corrections";
 import {
-  CORRECTION_STATUS_LABEL,
   CORRECTION_TRANSACTION_TYPE_LABEL,
   CORRECTION_TRANSACTION_TYPES,
   MAX_CORRECTION_MESSAGE_CHARS,
+  correctionStatusDisplayLabel,
   type CorrectionStatus,
   type CorrectionTransactionType,
 } from "@/lib/domain/corrections";
@@ -302,7 +302,7 @@ export function CorrectionClient({
               <tr>
                 <th>Transaction Type</th>
                 <th>Serial No</th>
-                <th>Correction Message</th>
+                <th>Correction message</th>
                 <th className="cell-center">Status</th>
                 <th></th>
               </tr>
@@ -346,13 +346,16 @@ export function CorrectionClient({
                           disabled={busy}
                           title={
                             pending
-                              ? "Click to mark done"
+                              ? "Click to mark corrected"
                               : "Click to reopen"
                           }
                         >
                           {busy
                             ? "…"
-                            : CORRECTION_STATUS_LABEL[row.status]}
+                            : correctionStatusDisplayLabel(
+                                row.status,
+                                row.resolvedAt,
+                              )}
                         </button>
                       </td>
                       <td className="cell-center">

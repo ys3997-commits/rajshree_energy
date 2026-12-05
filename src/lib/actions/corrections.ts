@@ -12,8 +12,8 @@ import {
 import { hasFullPower } from "@/lib/auth/fullPower";
 import { staffHasPageKey } from "@/lib/auth/pages";
 import {
-  CORRECTION_STATUS_LABEL,
   CORRECTION_TRANSACTION_TYPE_LABEL,
+  correctionStatusDisplayLabel,
   parseCorrectionStatus,
   parseCorrectionTransactionType,
   validateCorrectionMessage,
@@ -256,7 +256,10 @@ function mapCorrectionRow(row: CorrectionRecord): CorrectionRow {
     serialLabel,
     message: row.message,
     status: row.status,
-    statusLabel: CORRECTION_STATUS_LABEL[row.status],
+    statusLabel: correctionStatusDisplayLabel(
+      row.status,
+      row.resolvedAt?.toISOString() ?? null,
+    ),
     createdByName: row.createdByStaff?.name?.trim()
       ? (capitalizeName(row.createdByStaff.name) ?? row.createdByStaff.name)
       : "Owner",

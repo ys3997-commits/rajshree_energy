@@ -10,6 +10,19 @@ export const CORRECTION_STATUS_LABEL: Record<CorrectionStatus, string> = {
   DONE: "Done",
 };
 
+/** Pending stays "Pending"; Done shows "Corrected on DD/MM/YYYY" from the update date. */
+export function correctionStatusDisplayLabel(
+  status: CorrectionStatus,
+  resolvedAtIso: string | null | undefined,
+): string {
+  if (status === "PENDING") return CORRECTION_STATUS_LABEL.PENDING;
+  const datePart = resolvedAtIso?.trim().slice(0, 10) ?? "";
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(datePart);
+  if (!match) return "Corrected on —";
+  const [, year, month, day] = match;
+  return `Corrected on ${day}/${month}/${year}`;
+}
+
 export const CORRECTION_TRANSACTION_TYPE_LABEL: Record<
   CorrectionTransactionType,
   string

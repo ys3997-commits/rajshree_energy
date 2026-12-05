@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  correctionStatusDisplayLabel,
   parseCorrectionStatus,
   parseCorrectionTransactionType,
   validateCorrectionMessage,
@@ -30,5 +31,14 @@ describe("parseCorrectionTransactionType", () => {
     expect(parseCorrectionTransactionType("SALE_ORDER")).toBe("SALE_ORDER");
     expect(parseCorrectionTransactionType("DISPATCH")).toBe("DISPATCH");
     expect(parseCorrectionTransactionType("other")).toBeNull();
+  });
+});
+
+describe("correctionStatusDisplayLabel", () => {
+  it("keeps Pending and formats Done with the update date", () => {
+    expect(correctionStatusDisplayLabel("PENDING", null)).toBe("Pending");
+    expect(
+      correctionStatusDisplayLabel("DONE", "2026-03-06T10:15:00.000Z"),
+    ).toBe("Corrected on 06/03/2026");
   });
 });
