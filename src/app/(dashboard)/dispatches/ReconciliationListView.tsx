@@ -285,12 +285,14 @@ export function ReconciliationListView({
                       {formatPurchaseTcsAmount(
                         row.dispatchedQuantity,
                         row.purchaseBasicRate,
+                        row.purchaseTcsBasis,
                       )}
                     </td>
                     <td className="cell-num col-tight col-amt">
                       {formatPurchaseTotalAmount(
                         row.dispatchedQuantity,
                         row.purchaseBasicRate,
+                        row.purchaseTcsBasis,
                       )}
                     </td>
                     <td className="col-tight">
@@ -381,10 +383,12 @@ export function ReconciliationListView({
                             purchaseTcs: formatPurchaseTcsAmount(
                               row.dispatchedQuantity,
                               row.purchaseBasicRate,
+                              row.purchaseTcsBasis,
                             ),
                             purchaseInvoiceAmount: formatPurchaseTotalAmount(
                               row.dispatchedQuantity,
                               row.purchaseBasicRate,
+                              row.purchaseTcsBasis,
                             ),
                             salePo: salePoLabel,
                             saleInvoice: row.saleInvoiceNumber ?? "—",

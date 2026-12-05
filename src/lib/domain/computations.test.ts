@@ -189,6 +189,13 @@ describe("computed balances", () => {
     expect(computePurchaseFinalRate(null)).toBeNull();
   });
 
+  it("purchase finalRate with TCS on basic price = rate + GST + 2% of rate", () => {
+    // 1000 + 180 + 2% of 1000 = 1000 + 180 + 20 = 1200
+    expect(computePurchaseFinalRate(1000, "BASIC_PRICE")?.toString()).toBe(
+      "1200",
+    );
+  });
+
   it("sale finalRate for industry = rate + GST 18% (no TCS)", () => {
     // 1000 + 180 = 1180
     expect(

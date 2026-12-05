@@ -265,6 +265,7 @@ export async function getOrder(id: string) {
               id: true,
               poNumber: true,
               rate: true,
+              tcsCalculationBasis: true,
               importer: { select: { name: true } },
               qualityClass: {
                 select: {

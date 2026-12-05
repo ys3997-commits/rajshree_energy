@@ -12,18 +12,96 @@ import {
 } from "@/lib/domain/customerDue";
 import {
   clearCollectionCallsBeforePayment,
+  collectionChangeDate,
   isoDateOnly,
 } from "@/lib/domain/collectionFollowUps";
 import { amountRoundsToZero, capitalizeName } from "@/lib/domain/format";
+import {
+  normalizeTcsCalculationBasis,
+  resolveTcsBasisAsOf,
+  type TcsBasisPeriod,
+  type TcsCalculationBasis,
+} from "@/lib/domain/purchaseRate";
 import { Decimal } from "@prisma/client/runtime/library";
 import { memoize } from "@/lib/memoryCache";
 import { revalidatePath } from "next/cache";
-import { prisma } from "@/lib/prisma";
+import { prisma, type PrismaTx } from "@/lib/prisma";
 import { requireSignedIn, requirePage } from "@/lib/auth/access";
+
+export type CustomerTcsBasisHistoryRow = {
+  id: string;
+  basis: TcsCalculationBasis;
+  effectiveFrom: string;
+};
+
+function parseIsoDay(day: string): Date {
+  const trimmed = day.trim().slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) {
+    throw new Error("Enter a valid From date");
+  }
+  return new Date(`${trimmed}T00:00:00.000Z`);
+}
+
+function mapTcsHistory(
+  rows: Array<{ id: string; basis: string; effectiveFrom: Date }>,
+): CustomerTcsBasisHistoryRow[] {
+  return rows
+    .map((row) => ({
+      id: row.id,
+      basis: normalizeTcsCalculationBasis(row.basis),
+      effectiveFrom: isoDateOnly(row.effectiveFrom) ?? "",
+    }))
+    .filter((row) => row.effectiveFrom !== "")
+    .sort((a, b) => b.effectiveFrom.localeCompare(a.effectiveFrom));
+}
+
+async function syncCustomerTcsBasisCache(tx: PrismaTx, customerId: string) {
+  const latest = await tx.customerTcsBasisHistory.findFirst({
+    where: { customerId },
+    orderBy: { effectiveFrom: "desc" },
+    select: { basis: true },
+  });
+  if (!latest) return;
+  await tx.customer.update({
+    where: { id: customerId },
+    data: { tcsCalculationBasis: latest.basis },
+    select: { id: true },
+  });
+}
+
+function revalidateCustomerTcsPaths() {
+  revalidatePath("/customers");
+  revalidatePath("/payments");
+  revalidatePath("/purchase-orders");
+}
+
+async function recordTcsBasisPeriod(
+  tx: PrismaTx,
+  customerId: string,
+  basis: TcsCalculationBasis,
+  effectiveFrom = collectionChangeDate(),
+) {
+  const fromDate = parseIsoDay(effectiveFrom);
+  await tx.customerTcsBasisHistory.upsert({
+    where: {
+      customerId_effectiveFrom: {
+        customerId,
+        effectiveFrom: fromDate,
+      },
+    },
+    create: {
+      customerId,
+      basis,
+      effectiveFrom: fromDate,
+    },
+    update: { basis },
+  });
+  await syncCustomerTcsBasisCache(tx, customerId);
+}
 
 export async function listCustomers(options?: { activeOnly?: boolean }) {
   await requireSignedIn();
-  return prisma.customer.findMany({
+  const rows = await prisma.customer.findMany({
     where: options?.activeOnly ? { active: true } : undefined,
     orderBy: { name: "asc" },
     select: {
@@ -53,14 +131,23 @@ export async function listCustomers(options?: { activeOnly?: boolean }) {
       dealById: true,
       approachForFunds: true,
       dealingCompany: true,
+      tcsCalculationBasis: true,
       openingDue: true,
       due: true,
       plannedCollectionCallDate: true,
       plannedSaleCallDate: true,
       createdAt: true,
       updatedAt: true,
+      tcsBasisHistory: {
+        orderBy: { effectiveFrom: "desc" },
+        select: { id: true, basis: true, effectiveFrom: true },
+      },
     },
   });
+  return rows.map((row) => ({
+    ...row,
+    tcsBasisHistory: mapTcsHistory(row.tcsBasisHistory),
+  }));
 }
 
 /** Slim customer rows for selects / fund-flow — avoids shipping full customer payloads. */
@@ -70,10 +157,10 @@ export async function listCustomersForSelect(options?: {
   await requireSignedIn();
   const activeOnly = options?.activeOnly === true;
   return memoize(
-    `opts:customers-select:${activeOnly ? "1" : "0"}`,
+    `opts:customers-select-tcs:${activeOnly ? "1" : "0"}`,
     30_000,
-    () =>
-      prisma.customer.findMany({
+    async () => {
+      const rows = await prisma.customer.findMany({
         where: activeOnly ? { active: true } : undefined,
         orderBy: { name: "asc" },
         select: {
@@ -81,8 +168,46 @@ export async function listCustomersForSelect(options?: {
           name: true,
           category: true,
           creditDays: true,
+          tcsCalculationBasis: true,
+          tcsBasisHistory: {
+            orderBy: { effectiveFrom: "desc" },
+            select: { id: true, basis: true, effectiveFrom: true },
+          },
         },
-      }),
+      });
+      return rows.map((row) => ({
+        id: row.id,
+        name: row.name,
+        category: row.category,
+        creditDays: row.creditDays,
+        tcsCalculationBasis: row.tcsCalculationBasis,
+        tcsBasisHistory: mapTcsHistory(row.tcsBasisHistory),
+      }));
+    },
+  );
+}
+
+/** Vendor TCS basis in force on a calendar day (defaults to today IST). */
+export async function resolveCustomerTcsBasis(
+  customerId: string,
+  asOfDate?: string | null,
+): Promise<TcsCalculationBasis> {
+  await requireSignedIn();
+  const customer = await prisma.customer.findUnique({
+    where: { id: customerId },
+    select: {
+      tcsCalculationBasis: true,
+      tcsBasisHistory: {
+        orderBy: { effectiveFrom: "desc" },
+        select: { id: true, basis: true, effectiveFrom: true },
+      },
+    },
+  });
+  if (!customer) throw new Error("Vendor not found");
+  return resolveTcsBasisAsOf(
+    mapTcsHistory(customer.tcsBasisHistory) as TcsBasisPeriod[],
+    asOfDate ?? collectionChangeDate(),
+    customer.tcsCalculationBasis,
   );
 }
 
@@ -114,6 +239,8 @@ export type CustomerListRow = {
   saleExecutive: string | null;
   approachForFunds: string | null;
   dealingCompany: string | null;
+  tcsCalculationBasis: "BASIC_PLUS_GST" | "BASIC_PRICE";
+  tcsBasisHistory: CustomerTcsBasisHistoryRow[];
   openingDue: string;
 };
 
@@ -221,13 +348,19 @@ export async function listCustomersPage(options?: {
       saleExecutive: true,
       approachForFunds: true,
       dealingCompany: true,
+      tcsCalculationBasis: true,
       openingDue: true,
+      tcsBasisHistory: {
+        orderBy: { effectiveFrom: "desc" },
+        select: { id: true, basis: true, effectiveFrom: true },
+      },
     },
   });
 
   return {
     rows: rows.map((customer) => ({
       ...customer,
+      tcsBasisHistory: mapTcsHistory(customer.tcsBasisHistory),
       openingDue: customer.openingDue.toString(),
     })),
     total,
@@ -496,6 +629,7 @@ export type CustomerInput = {
   saleExecutive?: string | null;
   approachForFunds?: string | null;
   dealingCompany?: string | null;
+  tcsCalculationBasis?: "BASIC_PLUS_GST" | "BASIC_PRICE" | null;
   /** Carry-forward balance before this system; included in total due. */
   openingDue?: string | number | null;
 };
@@ -571,6 +705,7 @@ function toCustomerData(input: CustomerInput) {
     saleExecutive: input.saleExecutive || null,
     approachForFunds: input.approachForFunds || null,
     dealingCompany: input.dealingCompany || null,
+    tcsCalculationBasis: normalizeTcsCalculationBasis(input.tcsCalculationBasis),
   };
 }
 
@@ -578,40 +713,134 @@ export async function createCustomer(input: CustomerInput) {
   await requirePage("customers");
   await assertUniqueCustomerName(input.name);
   const openingDue = parseOpeningDue(input.openingDue);
+  const data = toCustomerData(input);
+  const fromDay = collectionChangeDate();
   await prisma.customer.create({
     data: {
-      ...toCustomerData(input),
+      ...data,
       openingDue,
       due: openingDue,
+      tcsBasisHistory: {
+        create: {
+          basis: data.tcsCalculationBasis,
+          effectiveFrom: parseIsoDay(fromDay),
+        },
+      },
     },
     select: { id: true },
   });
-  revalidatePath("/customers");
-  revalidatePath("/payments");
+  revalidateCustomerTcsPaths();
 }
 
 export async function updateCustomer(id: string, input: CustomerInput) {
   await requirePage("customers");
   await assertUniqueCustomerName(input.name, { excludeId: id });
   const openingDue = parseOpeningDue(input.openingDue);
+  const data = toCustomerData(input);
   await prisma.$transaction(async (tx) => {
     const existing = await tx.customer.findUniqueOrThrow({
       where: { id },
-      select: { openingDue: true },
+      select: {
+        openingDue: true,
+        tcsCalculationBasis: true,
+        createdAt: true,
+        _count: { select: { tcsBasisHistory: true } },
+      },
     });
     await tx.customer.update({
       where: { id },
       data: {
-        ...toCustomerData(input),
+        ...data,
         openingDue,
       },
       select: { id: true },
     });
+    if (existing._count.tcsBasisHistory === 0) {
+      await recordTcsBasisPeriod(
+        tx,
+        id,
+        data.tcsCalculationBasis,
+        isoDateOnly(existing.createdAt) ?? collectionChangeDate(),
+      );
+    } else if (data.tcsCalculationBasis !== existing.tcsCalculationBasis) {
+      await recordTcsBasisPeriod(tx, id, data.tcsCalculationBasis);
+    }
     const delta = openingDue.minus(toDecimal(existing.openingDue));
     await adjustCustomerDue(tx, id, delta);
   });
-  revalidatePath("/customers");
-  revalidatePath("/payments");
+  revalidateCustomerTcsPaths();
+}
+
+export async function updateCustomerTcsBasisHistory(
+  historyId: string,
+  input: {
+    basis: "BASIC_PLUS_GST" | "BASIC_PRICE";
+    effectiveFrom: string;
+  },
+) {
+  await requirePage("customers");
+  const basis = normalizeTcsCalculationBasis(input.basis);
+  const fromDate = parseIsoDay(input.effectiveFrom);
+
+  await prisma.$transaction(async (tx) => {
+    const existing = await tx.customerTcsBasisHistory.findUnique({
+      where: { id: historyId },
+      select: { id: true, customerId: true, effectiveFrom: true },
+    });
+    if (!existing) throw new Error("TCS history not found");
+
+    const nextDay = isoDateOnly(fromDate) ?? "";
+    const currentDay = isoDateOnly(existing.effectiveFrom) ?? "";
+    if (nextDay !== currentDay) {
+      const clash = await tx.customerTcsBasisHistory.findFirst({
+        where: {
+          customerId: existing.customerId,
+          effectiveFrom: fromDate,
+          id: { not: historyId },
+        },
+        select: { id: true },
+      });
+      if (clash) {
+        throw new Error("Another TCS change already starts on that date");
+      }
+    }
+
+    await tx.customerTcsBasisHistory.update({
+      where: { id: historyId },
+      data: { basis, effectiveFrom: fromDate },
+      select: { id: true },
+    });
+    await syncCustomerTcsBasisCache(tx, existing.customerId);
+  });
+
+  revalidateCustomerTcsPaths();
+}
+
+export async function deleteCustomerTcsBasisHistory(historyId: string) {
+  await requirePage("customers");
+
+  await prisma.$transaction(async (tx) => {
+    const existing = await tx.customerTcsBasisHistory.findUnique({
+      where: { id: historyId },
+      select: { id: true, customerId: true },
+    });
+    if (!existing) throw new Error("TCS history not found");
+
+    const count = await tx.customerTcsBasisHistory.count({
+      where: { customerId: existing.customerId },
+    });
+    if (count <= 1) {
+      throw new Error("Keep at least one TCS history entry");
+    }
+
+    await tx.customerTcsBasisHistory.delete({
+      where: { id: historyId },
+      select: { id: true },
+    });
+    await syncCustomerTcsBasisCache(tx, existing.customerId);
+  });
+
+  revalidateCustomerTcsPaths();
 }
 
 export async function deleteCustomer(id: string) {

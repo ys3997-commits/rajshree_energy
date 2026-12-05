@@ -115,6 +115,11 @@ export type QualityClass = $Result.DefaultSelection<Prisma.$QualityClassPayload>
  */
 export type Customer = $Result.DefaultSelection<Prisma.$CustomerPayload>
 /**
+ * Model CustomerTcsBasisHistory
+ * Dated TCS basis changes for a customer. New periods apply from that day onward.
+ */
+export type CustomerTcsBasisHistory = $Result.DefaultSelection<Prisma.$CustomerTcsBasisHistoryPayload>
+/**
  * Model Veg
  * Industry-customer veg contact and payment rate (Masters → Veg).
  * One row per veg-at-factory: the same veg name may be assigned to several
@@ -241,13 +246,29 @@ export type UnallocatedReceiptTxn = $Result.DefaultSelection<Prisma.$Unallocated
  * Enums
  */
 export namespace $Enums {
-  export const CustomerCategory: {
+  export const GstMethod: {
+  RCM: 'RCM',
+  FCM: 'FCM'
+};
+
+export type GstMethod = (typeof GstMethod)[keyof typeof GstMethod]
+
+
+export const CustomerCategory: {
   SUPPLIER: 'SUPPLIER',
   INDUSTRY: 'INDUSTRY',
   TRADER: 'TRADER'
 };
 
 export type CustomerCategory = (typeof CustomerCategory)[keyof typeof CustomerCategory]
+
+
+export const TcsCalculationBasis: {
+  BASIC_PLUS_GST: 'BASIC_PLUS_GST',
+  BASIC_PRICE: 'BASIC_PRICE'
+};
+
+export type TcsCalculationBasis = (typeof TcsCalculationBasis)[keyof typeof TcsCalculationBasis]
 
 
 export const CollectionThrough: {
@@ -374,9 +395,17 @@ export type BillStatus = (typeof BillStatus)[keyof typeof BillStatus]
 
 }
 
+export type GstMethod = $Enums.GstMethod
+
+export const GstMethod: typeof $Enums.GstMethod
+
 export type CustomerCategory = $Enums.CustomerCategory
 
 export const CustomerCategory: typeof $Enums.CustomerCategory
+
+export type TcsCalculationBasis = $Enums.TcsCalculationBasis
+
+export const TcsCalculationBasis: typeof $Enums.TcsCalculationBasis
 
 export type CollectionThrough = $Enums.CollectionThrough
 
@@ -760,6 +789,16 @@ export class PrismaClient<
     * ```
     */
   get customer(): Prisma.CustomerDelegate<ExtArgs>;
+
+  /**
+   * `prisma.customerTcsBasisHistory`: Exposes CRUD operations for the **CustomerTcsBasisHistory** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more CustomerTcsBasisHistories
+    * const customerTcsBasisHistories = await prisma.customerTcsBasisHistory.findMany()
+    * ```
+    */
+  get customerTcsBasisHistory(): Prisma.CustomerTcsBasisHistoryDelegate<ExtArgs>;
 
   /**
    * `prisma.veg`: Exposes CRUD operations for the **Veg** model.
@@ -1461,6 +1500,7 @@ export namespace Prisma {
     OwnerOption: 'OwnerOption',
     QualityClass: 'QualityClass',
     Customer: 'Customer',
+    CustomerTcsBasisHistory: 'CustomerTcsBasisHistory',
     Veg: 'Veg',
     Vessel: 'Vessel',
     Order: 'Order',
@@ -1500,7 +1540,7 @@ export namespace Prisma {
 
   export type TypeMap<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, ClientOptions = {}> = {
     meta: {
-      modelProps: "staff" | "loginSession" | "transporter" | "originOption" | "qualityOption" | "portOption" | "saleExecutiveOption" | "saleExecutiveCommissionRate" | "cityOption" | "stateOption" | "sectorOption" | "dealingCompanyOption" | "indirectExpenseOption" | "governmentTaxOption" | "documentOption" | "documentEntry" | "memberDocument" | "ownerOption" | "qualityClass" | "customer" | "veg" | "vessel" | "order" | "purchaseOrder" | "dispatch" | "dispatchCorrection" | "payment" | "discount" | "salesCommissionPayment" | "vegPayment" | "vegDiscount" | "bill" | "billFile" | "investmentCompany" | "investmentOpenDue" | "investmentPeriod" | "investmentPeriodValue" | "bankAccountTypeOption" | "bankAccount" | "bankTransfer" | "bookExpense" | "taxExpense" | "savingAccountTxn" | "unallocatedReceiptTxn"
+      modelProps: "staff" | "loginSession" | "transporter" | "originOption" | "qualityOption" | "portOption" | "saleExecutiveOption" | "saleExecutiveCommissionRate" | "cityOption" | "stateOption" | "sectorOption" | "dealingCompanyOption" | "indirectExpenseOption" | "governmentTaxOption" | "documentOption" | "documentEntry" | "memberDocument" | "ownerOption" | "qualityClass" | "customer" | "customerTcsBasisHistory" | "veg" | "vessel" | "order" | "purchaseOrder" | "dispatch" | "dispatchCorrection" | "payment" | "discount" | "salesCommissionPayment" | "vegPayment" | "vegDiscount" | "bill" | "billFile" | "investmentCompany" | "investmentOpenDue" | "investmentPeriod" | "investmentPeriodValue" | "bankAccountTypeOption" | "bankAccount" | "bankTransfer" | "bookExpense" | "taxExpense" | "savingAccountTxn" | "unallocatedReceiptTxn"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -2901,6 +2941,76 @@ export namespace Prisma {
           count: {
             args: Prisma.CustomerCountArgs<ExtArgs>
             result: $Utils.Optional<CustomerCountAggregateOutputType> | number
+          }
+        }
+      }
+      CustomerTcsBasisHistory: {
+        payload: Prisma.$CustomerTcsBasisHistoryPayload<ExtArgs>
+        fields: Prisma.CustomerTcsBasisHistoryFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.CustomerTcsBasisHistoryFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CustomerTcsBasisHistoryPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.CustomerTcsBasisHistoryFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CustomerTcsBasisHistoryPayload>
+          }
+          findFirst: {
+            args: Prisma.CustomerTcsBasisHistoryFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CustomerTcsBasisHistoryPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.CustomerTcsBasisHistoryFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CustomerTcsBasisHistoryPayload>
+          }
+          findMany: {
+            args: Prisma.CustomerTcsBasisHistoryFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CustomerTcsBasisHistoryPayload>[]
+          }
+          create: {
+            args: Prisma.CustomerTcsBasisHistoryCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CustomerTcsBasisHistoryPayload>
+          }
+          createMany: {
+            args: Prisma.CustomerTcsBasisHistoryCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.CustomerTcsBasisHistoryCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CustomerTcsBasisHistoryPayload>[]
+          }
+          delete: {
+            args: Prisma.CustomerTcsBasisHistoryDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CustomerTcsBasisHistoryPayload>
+          }
+          update: {
+            args: Prisma.CustomerTcsBasisHistoryUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CustomerTcsBasisHistoryPayload>
+          }
+          deleteMany: {
+            args: Prisma.CustomerTcsBasisHistoryDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.CustomerTcsBasisHistoryUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.CustomerTcsBasisHistoryUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CustomerTcsBasisHistoryPayload>
+          }
+          aggregate: {
+            args: Prisma.CustomerTcsBasisHistoryAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateCustomerTcsBasisHistory>
+          }
+          groupBy: {
+            args: Prisma.CustomerTcsBasisHistoryGroupByArgs<ExtArgs>
+            result: $Utils.Optional<CustomerTcsBasisHistoryGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.CustomerTcsBasisHistoryCountArgs<ExtArgs>
+            result: $Utils.Optional<CustomerTcsBasisHistoryCountAggregateOutputType> | number
           }
         }
       }
@@ -5272,6 +5382,7 @@ export namespace Prisma {
     payments: number
     discounts: number
     vegs: number
+    tcsBasisHistory: number
   }
 
   export type CustomerCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -5281,6 +5392,7 @@ export namespace Prisma {
     payments?: boolean | CustomerCountOutputTypeCountPaymentsArgs
     discounts?: boolean | CustomerCountOutputTypeCountDiscountsArgs
     vegs?: boolean | CustomerCountOutputTypeCountVegsArgs
+    tcsBasisHistory?: boolean | CustomerCountOutputTypeCountTcsBasisHistoryArgs
   }
 
   // Custom InputTypes
@@ -5334,6 +5446,13 @@ export namespace Prisma {
    */
   export type CustomerCountOutputTypeCountVegsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: VegWhereInput
+  }
+
+  /**
+   * CustomerCountOutputType without action
+   */
+  export type CustomerCountOutputTypeCountTcsBasisHistoryArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CustomerTcsBasisHistoryWhereInput
   }
 
 
@@ -8137,6 +8256,7 @@ export namespace Prisma {
     city: string | null
     state: string | null
     openingDue: Decimal | null
+    gstMethod: $Enums.GstMethod | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -8151,6 +8271,7 @@ export namespace Prisma {
     city: string | null
     state: string | null
     openingDue: Decimal | null
+    gstMethod: $Enums.GstMethod | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -8165,6 +8286,7 @@ export namespace Prisma {
     city: number
     state: number
     openingDue: number
+    gstMethod: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -8189,6 +8311,7 @@ export namespace Prisma {
     city?: true
     state?: true
     openingDue?: true
+    gstMethod?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -8203,6 +8326,7 @@ export namespace Prisma {
     city?: true
     state?: true
     openingDue?: true
+    gstMethod?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -8217,6 +8341,7 @@ export namespace Prisma {
     city?: true
     state?: true
     openingDue?: true
+    gstMethod?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -8318,6 +8443,7 @@ export namespace Prisma {
     city: string | null
     state: string | null
     openingDue: Decimal
+    gstMethod: $Enums.GstMethod
     createdAt: Date
     updatedAt: Date
     _count: TransporterCountAggregateOutputType | null
@@ -8351,6 +8477,7 @@ export namespace Prisma {
     city?: boolean
     state?: boolean
     openingDue?: boolean
+    gstMethod?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     dispatches?: boolean | Transporter$dispatchesArgs<ExtArgs>
@@ -8369,6 +8496,7 @@ export namespace Prisma {
     city?: boolean
     state?: boolean
     openingDue?: boolean
+    gstMethod?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }, ExtArgs["result"]["transporter"]>
@@ -8383,6 +8511,7 @@ export namespace Prisma {
     city?: boolean
     state?: boolean
     openingDue?: boolean
+    gstMethod?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
@@ -8418,6 +8547,10 @@ export namespace Prisma {
        * Carry-forward balance before this system (manual). Treated as on 01/08/2026.
        */
       openingDue: Prisma.Decimal
+      /**
+       * RCM shows no transport GST. FCM adds 18% of receiving weight × freight per ton.
+       */
+      gstMethod: $Enums.GstMethod
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["transporter"]>
@@ -8825,6 +8958,7 @@ export namespace Prisma {
     readonly city: FieldRef<"Transporter", 'String'>
     readonly state: FieldRef<"Transporter", 'String'>
     readonly openingDue: FieldRef<"Transporter", 'Decimal'>
+    readonly gstMethod: FieldRef<"Transporter", 'GstMethod'>
     readonly createdAt: FieldRef<"Transporter", 'DateTime'>
     readonly updatedAt: FieldRef<"Transporter", 'DateTime'>
   }
@@ -24236,6 +24370,7 @@ export namespace Prisma {
     dealById: string | null
     approachForFunds: string | null
     dealingCompany: string | null
+    tcsCalculationBasis: $Enums.TcsCalculationBasis | null
     openingDue: Decimal | null
     due: Decimal | null
     plannedCollectionCallDate: Date | null
@@ -24281,6 +24416,7 @@ export namespace Prisma {
     dealById: string | null
     approachForFunds: string | null
     dealingCompany: string | null
+    tcsCalculationBasis: $Enums.TcsCalculationBasis | null
     openingDue: Decimal | null
     due: Decimal | null
     plannedCollectionCallDate: Date | null
@@ -24326,6 +24462,7 @@ export namespace Prisma {
     dealById: number
     approachForFunds: number
     dealingCompany: number
+    tcsCalculationBasis: number
     openingDue: number
     due: number
     plannedCollectionCallDate: number
@@ -24389,6 +24526,7 @@ export namespace Prisma {
     dealById?: true
     approachForFunds?: true
     dealingCompany?: true
+    tcsCalculationBasis?: true
     openingDue?: true
     due?: true
     plannedCollectionCallDate?: true
@@ -24434,6 +24572,7 @@ export namespace Prisma {
     dealById?: true
     approachForFunds?: true
     dealingCompany?: true
+    tcsCalculationBasis?: true
     openingDue?: true
     due?: true
     plannedCollectionCallDate?: true
@@ -24479,6 +24618,7 @@ export namespace Prisma {
     dealById?: true
     approachForFunds?: true
     dealingCompany?: true
+    tcsCalculationBasis?: true
     openingDue?: true
     due?: true
     plannedCollectionCallDate?: true
@@ -24611,6 +24751,7 @@ export namespace Prisma {
     dealById: string | null
     approachForFunds: string | null
     dealingCompany: string | null
+    tcsCalculationBasis: $Enums.TcsCalculationBasis
     openingDue: Decimal
     due: Decimal
     plannedCollectionCallDate: Date | null
@@ -24675,6 +24816,7 @@ export namespace Prisma {
     dealById?: boolean
     approachForFunds?: boolean
     dealingCompany?: boolean
+    tcsCalculationBasis?: boolean
     openingDue?: boolean
     due?: boolean
     plannedCollectionCallDate?: boolean
@@ -24698,6 +24840,7 @@ export namespace Prisma {
     payments?: boolean | Customer$paymentsArgs<ExtArgs>
     discounts?: boolean | Customer$discountsArgs<ExtArgs>
     vegs?: boolean | Customer$vegsArgs<ExtArgs>
+    tcsBasisHistory?: boolean | Customer$tcsBasisHistoryArgs<ExtArgs>
     _count?: boolean | CustomerCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["customer"]>
 
@@ -24728,6 +24871,7 @@ export namespace Prisma {
     dealById?: boolean
     approachForFunds?: boolean
     dealingCompany?: boolean
+    tcsCalculationBasis?: boolean
     openingDue?: boolean
     due?: boolean
     plannedCollectionCallDate?: boolean
@@ -24774,6 +24918,7 @@ export namespace Prisma {
     dealById?: boolean
     approachForFunds?: boolean
     dealingCompany?: boolean
+    tcsCalculationBasis?: boolean
     openingDue?: boolean
     due?: boolean
     plannedCollectionCallDate?: boolean
@@ -24800,6 +24945,7 @@ export namespace Prisma {
     payments?: boolean | Customer$paymentsArgs<ExtArgs>
     discounts?: boolean | Customer$discountsArgs<ExtArgs>
     vegs?: boolean | Customer$vegsArgs<ExtArgs>
+    tcsBasisHistory?: boolean | Customer$tcsBasisHistoryArgs<ExtArgs>
     _count?: boolean | CustomerCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type CustomerIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -24816,6 +24962,7 @@ export namespace Prisma {
       payments: Prisma.$PaymentPayload<ExtArgs>[]
       discounts: Prisma.$DiscountPayload<ExtArgs>[]
       vegs: Prisma.$VegPayload<ExtArgs>[]
+      tcsBasisHistory: Prisma.$CustomerTcsBasisHistoryPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -24847,6 +24994,10 @@ export namespace Prisma {
        * Suggested dealing company name (from Options list; stored as text).
        */
       dealingCompany: string | null
+      /**
+       * Purchase TCS basis. Default matches the existing all-in formula.
+       */
+      tcsCalculationBasis: $Enums.TcsCalculationBasis
       /**
        * Carry-forward balance from before this system (manual). Included in `due`.
        */
@@ -25268,6 +25419,7 @@ export namespace Prisma {
     payments<T extends Customer$paymentsArgs<ExtArgs> = {}>(args?: Subset<T, Customer$paymentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findMany"> | Null>
     discounts<T extends Customer$discountsArgs<ExtArgs> = {}>(args?: Subset<T, Customer$discountsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DiscountPayload<ExtArgs>, T, "findMany"> | Null>
     vegs<T extends Customer$vegsArgs<ExtArgs> = {}>(args?: Subset<T, Customer$vegsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VegPayload<ExtArgs>, T, "findMany"> | Null>
+    tcsBasisHistory<T extends Customer$tcsBasisHistoryArgs<ExtArgs> = {}>(args?: Subset<T, Customer$tcsBasisHistoryArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CustomerTcsBasisHistoryPayload<ExtArgs>, T, "findMany"> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -25323,6 +25475,7 @@ export namespace Prisma {
     readonly dealById: FieldRef<"Customer", 'String'>
     readonly approachForFunds: FieldRef<"Customer", 'String'>
     readonly dealingCompany: FieldRef<"Customer", 'String'>
+    readonly tcsCalculationBasis: FieldRef<"Customer", 'TcsCalculationBasis'>
     readonly openingDue: FieldRef<"Customer", 'Decimal'>
     readonly due: FieldRef<"Customer", 'Decimal'>
     readonly plannedCollectionCallDate: FieldRef<"Customer", 'DateTime'>
@@ -25792,6 +25945,26 @@ export namespace Prisma {
   }
 
   /**
+   * Customer.tcsBasisHistory
+   */
+  export type Customer$tcsBasisHistoryArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CustomerTcsBasisHistory
+     */
+    select?: CustomerTcsBasisHistorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomerTcsBasisHistoryInclude<ExtArgs> | null
+    where?: CustomerTcsBasisHistoryWhereInput
+    orderBy?: CustomerTcsBasisHistoryOrderByWithRelationInput | CustomerTcsBasisHistoryOrderByWithRelationInput[]
+    cursor?: CustomerTcsBasisHistoryWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: CustomerTcsBasisHistoryScalarFieldEnum | CustomerTcsBasisHistoryScalarFieldEnum[]
+  }
+
+  /**
    * Customer without action
    */
   export type CustomerDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -25803,6 +25976,942 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: CustomerInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model CustomerTcsBasisHistory
+   */
+
+  export type AggregateCustomerTcsBasisHistory = {
+    _count: CustomerTcsBasisHistoryCountAggregateOutputType | null
+    _min: CustomerTcsBasisHistoryMinAggregateOutputType | null
+    _max: CustomerTcsBasisHistoryMaxAggregateOutputType | null
+  }
+
+  export type CustomerTcsBasisHistoryMinAggregateOutputType = {
+    id: string | null
+    customerId: string | null
+    basis: $Enums.TcsCalculationBasis | null
+    effectiveFrom: Date | null
+    createdAt: Date | null
+  }
+
+  export type CustomerTcsBasisHistoryMaxAggregateOutputType = {
+    id: string | null
+    customerId: string | null
+    basis: $Enums.TcsCalculationBasis | null
+    effectiveFrom: Date | null
+    createdAt: Date | null
+  }
+
+  export type CustomerTcsBasisHistoryCountAggregateOutputType = {
+    id: number
+    customerId: number
+    basis: number
+    effectiveFrom: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type CustomerTcsBasisHistoryMinAggregateInputType = {
+    id?: true
+    customerId?: true
+    basis?: true
+    effectiveFrom?: true
+    createdAt?: true
+  }
+
+  export type CustomerTcsBasisHistoryMaxAggregateInputType = {
+    id?: true
+    customerId?: true
+    basis?: true
+    effectiveFrom?: true
+    createdAt?: true
+  }
+
+  export type CustomerTcsBasisHistoryCountAggregateInputType = {
+    id?: true
+    customerId?: true
+    basis?: true
+    effectiveFrom?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type CustomerTcsBasisHistoryAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which CustomerTcsBasisHistory to aggregate.
+     */
+    where?: CustomerTcsBasisHistoryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CustomerTcsBasisHistories to fetch.
+     */
+    orderBy?: CustomerTcsBasisHistoryOrderByWithRelationInput | CustomerTcsBasisHistoryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: CustomerTcsBasisHistoryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CustomerTcsBasisHistories from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CustomerTcsBasisHistories.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned CustomerTcsBasisHistories
+    **/
+    _count?: true | CustomerTcsBasisHistoryCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: CustomerTcsBasisHistoryMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: CustomerTcsBasisHistoryMaxAggregateInputType
+  }
+
+  export type GetCustomerTcsBasisHistoryAggregateType<T extends CustomerTcsBasisHistoryAggregateArgs> = {
+        [P in keyof T & keyof AggregateCustomerTcsBasisHistory]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateCustomerTcsBasisHistory[P]>
+      : GetScalarType<T[P], AggregateCustomerTcsBasisHistory[P]>
+  }
+
+
+
+
+  export type CustomerTcsBasisHistoryGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CustomerTcsBasisHistoryWhereInput
+    orderBy?: CustomerTcsBasisHistoryOrderByWithAggregationInput | CustomerTcsBasisHistoryOrderByWithAggregationInput[]
+    by: CustomerTcsBasisHistoryScalarFieldEnum[] | CustomerTcsBasisHistoryScalarFieldEnum
+    having?: CustomerTcsBasisHistoryScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: CustomerTcsBasisHistoryCountAggregateInputType | true
+    _min?: CustomerTcsBasisHistoryMinAggregateInputType
+    _max?: CustomerTcsBasisHistoryMaxAggregateInputType
+  }
+
+  export type CustomerTcsBasisHistoryGroupByOutputType = {
+    id: string
+    customerId: string
+    basis: $Enums.TcsCalculationBasis
+    effectiveFrom: Date
+    createdAt: Date
+    _count: CustomerTcsBasisHistoryCountAggregateOutputType | null
+    _min: CustomerTcsBasisHistoryMinAggregateOutputType | null
+    _max: CustomerTcsBasisHistoryMaxAggregateOutputType | null
+  }
+
+  type GetCustomerTcsBasisHistoryGroupByPayload<T extends CustomerTcsBasisHistoryGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<CustomerTcsBasisHistoryGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof CustomerTcsBasisHistoryGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], CustomerTcsBasisHistoryGroupByOutputType[P]>
+            : GetScalarType<T[P], CustomerTcsBasisHistoryGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type CustomerTcsBasisHistorySelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    customerId?: boolean
+    basis?: boolean
+    effectiveFrom?: boolean
+    createdAt?: boolean
+    customer?: boolean | CustomerDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["customerTcsBasisHistory"]>
+
+  export type CustomerTcsBasisHistorySelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    customerId?: boolean
+    basis?: boolean
+    effectiveFrom?: boolean
+    createdAt?: boolean
+    customer?: boolean | CustomerDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["customerTcsBasisHistory"]>
+
+  export type CustomerTcsBasisHistorySelectScalar = {
+    id?: boolean
+    customerId?: boolean
+    basis?: boolean
+    effectiveFrom?: boolean
+    createdAt?: boolean
+  }
+
+  export type CustomerTcsBasisHistoryInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    customer?: boolean | CustomerDefaultArgs<ExtArgs>
+  }
+  export type CustomerTcsBasisHistoryIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    customer?: boolean | CustomerDefaultArgs<ExtArgs>
+  }
+
+  export type $CustomerTcsBasisHistoryPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "CustomerTcsBasisHistory"
+    objects: {
+      customer: Prisma.$CustomerPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      customerId: string
+      basis: $Enums.TcsCalculationBasis
+      /**
+       * Calendar day this basis starts (India business day stored as UTC midnight).
+       */
+      effectiveFrom: Date
+      createdAt: Date
+    }, ExtArgs["result"]["customerTcsBasisHistory"]>
+    composites: {}
+  }
+
+  type CustomerTcsBasisHistoryGetPayload<S extends boolean | null | undefined | CustomerTcsBasisHistoryDefaultArgs> = $Result.GetResult<Prisma.$CustomerTcsBasisHistoryPayload, S>
+
+  type CustomerTcsBasisHistoryCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<CustomerTcsBasisHistoryFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: CustomerTcsBasisHistoryCountAggregateInputType | true
+    }
+
+  export interface CustomerTcsBasisHistoryDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['CustomerTcsBasisHistory'], meta: { name: 'CustomerTcsBasisHistory' } }
+    /**
+     * Find zero or one CustomerTcsBasisHistory that matches the filter.
+     * @param {CustomerTcsBasisHistoryFindUniqueArgs} args - Arguments to find a CustomerTcsBasisHistory
+     * @example
+     * // Get one CustomerTcsBasisHistory
+     * const customerTcsBasisHistory = await prisma.customerTcsBasisHistory.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends CustomerTcsBasisHistoryFindUniqueArgs>(args: SelectSubset<T, CustomerTcsBasisHistoryFindUniqueArgs<ExtArgs>>): Prisma__CustomerTcsBasisHistoryClient<$Result.GetResult<Prisma.$CustomerTcsBasisHistoryPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one CustomerTcsBasisHistory that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {CustomerTcsBasisHistoryFindUniqueOrThrowArgs} args - Arguments to find a CustomerTcsBasisHistory
+     * @example
+     * // Get one CustomerTcsBasisHistory
+     * const customerTcsBasisHistory = await prisma.customerTcsBasisHistory.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends CustomerTcsBasisHistoryFindUniqueOrThrowArgs>(args: SelectSubset<T, CustomerTcsBasisHistoryFindUniqueOrThrowArgs<ExtArgs>>): Prisma__CustomerTcsBasisHistoryClient<$Result.GetResult<Prisma.$CustomerTcsBasisHistoryPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first CustomerTcsBasisHistory that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CustomerTcsBasisHistoryFindFirstArgs} args - Arguments to find a CustomerTcsBasisHistory
+     * @example
+     * // Get one CustomerTcsBasisHistory
+     * const customerTcsBasisHistory = await prisma.customerTcsBasisHistory.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends CustomerTcsBasisHistoryFindFirstArgs>(args?: SelectSubset<T, CustomerTcsBasisHistoryFindFirstArgs<ExtArgs>>): Prisma__CustomerTcsBasisHistoryClient<$Result.GetResult<Prisma.$CustomerTcsBasisHistoryPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first CustomerTcsBasisHistory that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CustomerTcsBasisHistoryFindFirstOrThrowArgs} args - Arguments to find a CustomerTcsBasisHistory
+     * @example
+     * // Get one CustomerTcsBasisHistory
+     * const customerTcsBasisHistory = await prisma.customerTcsBasisHistory.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends CustomerTcsBasisHistoryFindFirstOrThrowArgs>(args?: SelectSubset<T, CustomerTcsBasisHistoryFindFirstOrThrowArgs<ExtArgs>>): Prisma__CustomerTcsBasisHistoryClient<$Result.GetResult<Prisma.$CustomerTcsBasisHistoryPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more CustomerTcsBasisHistories that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CustomerTcsBasisHistoryFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all CustomerTcsBasisHistories
+     * const customerTcsBasisHistories = await prisma.customerTcsBasisHistory.findMany()
+     * 
+     * // Get first 10 CustomerTcsBasisHistories
+     * const customerTcsBasisHistories = await prisma.customerTcsBasisHistory.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const customerTcsBasisHistoryWithIdOnly = await prisma.customerTcsBasisHistory.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends CustomerTcsBasisHistoryFindManyArgs>(args?: SelectSubset<T, CustomerTcsBasisHistoryFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CustomerTcsBasisHistoryPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a CustomerTcsBasisHistory.
+     * @param {CustomerTcsBasisHistoryCreateArgs} args - Arguments to create a CustomerTcsBasisHistory.
+     * @example
+     * // Create one CustomerTcsBasisHistory
+     * const CustomerTcsBasisHistory = await prisma.customerTcsBasisHistory.create({
+     *   data: {
+     *     // ... data to create a CustomerTcsBasisHistory
+     *   }
+     * })
+     * 
+     */
+    create<T extends CustomerTcsBasisHistoryCreateArgs>(args: SelectSubset<T, CustomerTcsBasisHistoryCreateArgs<ExtArgs>>): Prisma__CustomerTcsBasisHistoryClient<$Result.GetResult<Prisma.$CustomerTcsBasisHistoryPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many CustomerTcsBasisHistories.
+     * @param {CustomerTcsBasisHistoryCreateManyArgs} args - Arguments to create many CustomerTcsBasisHistories.
+     * @example
+     * // Create many CustomerTcsBasisHistories
+     * const customerTcsBasisHistory = await prisma.customerTcsBasisHistory.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends CustomerTcsBasisHistoryCreateManyArgs>(args?: SelectSubset<T, CustomerTcsBasisHistoryCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many CustomerTcsBasisHistories and returns the data saved in the database.
+     * @param {CustomerTcsBasisHistoryCreateManyAndReturnArgs} args - Arguments to create many CustomerTcsBasisHistories.
+     * @example
+     * // Create many CustomerTcsBasisHistories
+     * const customerTcsBasisHistory = await prisma.customerTcsBasisHistory.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many CustomerTcsBasisHistories and only return the `id`
+     * const customerTcsBasisHistoryWithIdOnly = await prisma.customerTcsBasisHistory.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends CustomerTcsBasisHistoryCreateManyAndReturnArgs>(args?: SelectSubset<T, CustomerTcsBasisHistoryCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CustomerTcsBasisHistoryPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a CustomerTcsBasisHistory.
+     * @param {CustomerTcsBasisHistoryDeleteArgs} args - Arguments to delete one CustomerTcsBasisHistory.
+     * @example
+     * // Delete one CustomerTcsBasisHistory
+     * const CustomerTcsBasisHistory = await prisma.customerTcsBasisHistory.delete({
+     *   where: {
+     *     // ... filter to delete one CustomerTcsBasisHistory
+     *   }
+     * })
+     * 
+     */
+    delete<T extends CustomerTcsBasisHistoryDeleteArgs>(args: SelectSubset<T, CustomerTcsBasisHistoryDeleteArgs<ExtArgs>>): Prisma__CustomerTcsBasisHistoryClient<$Result.GetResult<Prisma.$CustomerTcsBasisHistoryPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one CustomerTcsBasisHistory.
+     * @param {CustomerTcsBasisHistoryUpdateArgs} args - Arguments to update one CustomerTcsBasisHistory.
+     * @example
+     * // Update one CustomerTcsBasisHistory
+     * const customerTcsBasisHistory = await prisma.customerTcsBasisHistory.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends CustomerTcsBasisHistoryUpdateArgs>(args: SelectSubset<T, CustomerTcsBasisHistoryUpdateArgs<ExtArgs>>): Prisma__CustomerTcsBasisHistoryClient<$Result.GetResult<Prisma.$CustomerTcsBasisHistoryPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more CustomerTcsBasisHistories.
+     * @param {CustomerTcsBasisHistoryDeleteManyArgs} args - Arguments to filter CustomerTcsBasisHistories to delete.
+     * @example
+     * // Delete a few CustomerTcsBasisHistories
+     * const { count } = await prisma.customerTcsBasisHistory.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends CustomerTcsBasisHistoryDeleteManyArgs>(args?: SelectSubset<T, CustomerTcsBasisHistoryDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more CustomerTcsBasisHistories.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CustomerTcsBasisHistoryUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many CustomerTcsBasisHistories
+     * const customerTcsBasisHistory = await prisma.customerTcsBasisHistory.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends CustomerTcsBasisHistoryUpdateManyArgs>(args: SelectSubset<T, CustomerTcsBasisHistoryUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one CustomerTcsBasisHistory.
+     * @param {CustomerTcsBasisHistoryUpsertArgs} args - Arguments to update or create a CustomerTcsBasisHistory.
+     * @example
+     * // Update or create a CustomerTcsBasisHistory
+     * const customerTcsBasisHistory = await prisma.customerTcsBasisHistory.upsert({
+     *   create: {
+     *     // ... data to create a CustomerTcsBasisHistory
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the CustomerTcsBasisHistory we want to update
+     *   }
+     * })
+     */
+    upsert<T extends CustomerTcsBasisHistoryUpsertArgs>(args: SelectSubset<T, CustomerTcsBasisHistoryUpsertArgs<ExtArgs>>): Prisma__CustomerTcsBasisHistoryClient<$Result.GetResult<Prisma.$CustomerTcsBasisHistoryPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of CustomerTcsBasisHistories.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CustomerTcsBasisHistoryCountArgs} args - Arguments to filter CustomerTcsBasisHistories to count.
+     * @example
+     * // Count the number of CustomerTcsBasisHistories
+     * const count = await prisma.customerTcsBasisHistory.count({
+     *   where: {
+     *     // ... the filter for the CustomerTcsBasisHistories we want to count
+     *   }
+     * })
+    **/
+    count<T extends CustomerTcsBasisHistoryCountArgs>(
+      args?: Subset<T, CustomerTcsBasisHistoryCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], CustomerTcsBasisHistoryCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a CustomerTcsBasisHistory.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CustomerTcsBasisHistoryAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends CustomerTcsBasisHistoryAggregateArgs>(args: Subset<T, CustomerTcsBasisHistoryAggregateArgs>): Prisma.PrismaPromise<GetCustomerTcsBasisHistoryAggregateType<T>>
+
+    /**
+     * Group by CustomerTcsBasisHistory.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CustomerTcsBasisHistoryGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends CustomerTcsBasisHistoryGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: CustomerTcsBasisHistoryGroupByArgs['orderBy'] }
+        : { orderBy?: CustomerTcsBasisHistoryGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, CustomerTcsBasisHistoryGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetCustomerTcsBasisHistoryGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the CustomerTcsBasisHistory model
+   */
+  readonly fields: CustomerTcsBasisHistoryFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for CustomerTcsBasisHistory.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__CustomerTcsBasisHistoryClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    customer<T extends CustomerDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CustomerDefaultArgs<ExtArgs>>): Prisma__CustomerClient<$Result.GetResult<Prisma.$CustomerPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the CustomerTcsBasisHistory model
+   */ 
+  interface CustomerTcsBasisHistoryFieldRefs {
+    readonly id: FieldRef<"CustomerTcsBasisHistory", 'String'>
+    readonly customerId: FieldRef<"CustomerTcsBasisHistory", 'String'>
+    readonly basis: FieldRef<"CustomerTcsBasisHistory", 'TcsCalculationBasis'>
+    readonly effectiveFrom: FieldRef<"CustomerTcsBasisHistory", 'DateTime'>
+    readonly createdAt: FieldRef<"CustomerTcsBasisHistory", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * CustomerTcsBasisHistory findUnique
+   */
+  export type CustomerTcsBasisHistoryFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CustomerTcsBasisHistory
+     */
+    select?: CustomerTcsBasisHistorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomerTcsBasisHistoryInclude<ExtArgs> | null
+    /**
+     * Filter, which CustomerTcsBasisHistory to fetch.
+     */
+    where: CustomerTcsBasisHistoryWhereUniqueInput
+  }
+
+  /**
+   * CustomerTcsBasisHistory findUniqueOrThrow
+   */
+  export type CustomerTcsBasisHistoryFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CustomerTcsBasisHistory
+     */
+    select?: CustomerTcsBasisHistorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomerTcsBasisHistoryInclude<ExtArgs> | null
+    /**
+     * Filter, which CustomerTcsBasisHistory to fetch.
+     */
+    where: CustomerTcsBasisHistoryWhereUniqueInput
+  }
+
+  /**
+   * CustomerTcsBasisHistory findFirst
+   */
+  export type CustomerTcsBasisHistoryFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CustomerTcsBasisHistory
+     */
+    select?: CustomerTcsBasisHistorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomerTcsBasisHistoryInclude<ExtArgs> | null
+    /**
+     * Filter, which CustomerTcsBasisHistory to fetch.
+     */
+    where?: CustomerTcsBasisHistoryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CustomerTcsBasisHistories to fetch.
+     */
+    orderBy?: CustomerTcsBasisHistoryOrderByWithRelationInput | CustomerTcsBasisHistoryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for CustomerTcsBasisHistories.
+     */
+    cursor?: CustomerTcsBasisHistoryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CustomerTcsBasisHistories from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CustomerTcsBasisHistories.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CustomerTcsBasisHistories.
+     */
+    distinct?: CustomerTcsBasisHistoryScalarFieldEnum | CustomerTcsBasisHistoryScalarFieldEnum[]
+  }
+
+  /**
+   * CustomerTcsBasisHistory findFirstOrThrow
+   */
+  export type CustomerTcsBasisHistoryFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CustomerTcsBasisHistory
+     */
+    select?: CustomerTcsBasisHistorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomerTcsBasisHistoryInclude<ExtArgs> | null
+    /**
+     * Filter, which CustomerTcsBasisHistory to fetch.
+     */
+    where?: CustomerTcsBasisHistoryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CustomerTcsBasisHistories to fetch.
+     */
+    orderBy?: CustomerTcsBasisHistoryOrderByWithRelationInput | CustomerTcsBasisHistoryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for CustomerTcsBasisHistories.
+     */
+    cursor?: CustomerTcsBasisHistoryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CustomerTcsBasisHistories from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CustomerTcsBasisHistories.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CustomerTcsBasisHistories.
+     */
+    distinct?: CustomerTcsBasisHistoryScalarFieldEnum | CustomerTcsBasisHistoryScalarFieldEnum[]
+  }
+
+  /**
+   * CustomerTcsBasisHistory findMany
+   */
+  export type CustomerTcsBasisHistoryFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CustomerTcsBasisHistory
+     */
+    select?: CustomerTcsBasisHistorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomerTcsBasisHistoryInclude<ExtArgs> | null
+    /**
+     * Filter, which CustomerTcsBasisHistories to fetch.
+     */
+    where?: CustomerTcsBasisHistoryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CustomerTcsBasisHistories to fetch.
+     */
+    orderBy?: CustomerTcsBasisHistoryOrderByWithRelationInput | CustomerTcsBasisHistoryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing CustomerTcsBasisHistories.
+     */
+    cursor?: CustomerTcsBasisHistoryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CustomerTcsBasisHistories from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CustomerTcsBasisHistories.
+     */
+    skip?: number
+    distinct?: CustomerTcsBasisHistoryScalarFieldEnum | CustomerTcsBasisHistoryScalarFieldEnum[]
+  }
+
+  /**
+   * CustomerTcsBasisHistory create
+   */
+  export type CustomerTcsBasisHistoryCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CustomerTcsBasisHistory
+     */
+    select?: CustomerTcsBasisHistorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomerTcsBasisHistoryInclude<ExtArgs> | null
+    /**
+     * The data needed to create a CustomerTcsBasisHistory.
+     */
+    data: XOR<CustomerTcsBasisHistoryCreateInput, CustomerTcsBasisHistoryUncheckedCreateInput>
+  }
+
+  /**
+   * CustomerTcsBasisHistory createMany
+   */
+  export type CustomerTcsBasisHistoryCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many CustomerTcsBasisHistories.
+     */
+    data: CustomerTcsBasisHistoryCreateManyInput | CustomerTcsBasisHistoryCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * CustomerTcsBasisHistory createManyAndReturn
+   */
+  export type CustomerTcsBasisHistoryCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CustomerTcsBasisHistory
+     */
+    select?: CustomerTcsBasisHistorySelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many CustomerTcsBasisHistories.
+     */
+    data: CustomerTcsBasisHistoryCreateManyInput | CustomerTcsBasisHistoryCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomerTcsBasisHistoryIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * CustomerTcsBasisHistory update
+   */
+  export type CustomerTcsBasisHistoryUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CustomerTcsBasisHistory
+     */
+    select?: CustomerTcsBasisHistorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomerTcsBasisHistoryInclude<ExtArgs> | null
+    /**
+     * The data needed to update a CustomerTcsBasisHistory.
+     */
+    data: XOR<CustomerTcsBasisHistoryUpdateInput, CustomerTcsBasisHistoryUncheckedUpdateInput>
+    /**
+     * Choose, which CustomerTcsBasisHistory to update.
+     */
+    where: CustomerTcsBasisHistoryWhereUniqueInput
+  }
+
+  /**
+   * CustomerTcsBasisHistory updateMany
+   */
+  export type CustomerTcsBasisHistoryUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update CustomerTcsBasisHistories.
+     */
+    data: XOR<CustomerTcsBasisHistoryUpdateManyMutationInput, CustomerTcsBasisHistoryUncheckedUpdateManyInput>
+    /**
+     * Filter which CustomerTcsBasisHistories to update
+     */
+    where?: CustomerTcsBasisHistoryWhereInput
+  }
+
+  /**
+   * CustomerTcsBasisHistory upsert
+   */
+  export type CustomerTcsBasisHistoryUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CustomerTcsBasisHistory
+     */
+    select?: CustomerTcsBasisHistorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomerTcsBasisHistoryInclude<ExtArgs> | null
+    /**
+     * The filter to search for the CustomerTcsBasisHistory to update in case it exists.
+     */
+    where: CustomerTcsBasisHistoryWhereUniqueInput
+    /**
+     * In case the CustomerTcsBasisHistory found by the `where` argument doesn't exist, create a new CustomerTcsBasisHistory with this data.
+     */
+    create: XOR<CustomerTcsBasisHistoryCreateInput, CustomerTcsBasisHistoryUncheckedCreateInput>
+    /**
+     * In case the CustomerTcsBasisHistory was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<CustomerTcsBasisHistoryUpdateInput, CustomerTcsBasisHistoryUncheckedUpdateInput>
+  }
+
+  /**
+   * CustomerTcsBasisHistory delete
+   */
+  export type CustomerTcsBasisHistoryDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CustomerTcsBasisHistory
+     */
+    select?: CustomerTcsBasisHistorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomerTcsBasisHistoryInclude<ExtArgs> | null
+    /**
+     * Filter which CustomerTcsBasisHistory to delete.
+     */
+    where: CustomerTcsBasisHistoryWhereUniqueInput
+  }
+
+  /**
+   * CustomerTcsBasisHistory deleteMany
+   */
+  export type CustomerTcsBasisHistoryDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which CustomerTcsBasisHistories to delete
+     */
+    where?: CustomerTcsBasisHistoryWhereInput
+  }
+
+  /**
+   * CustomerTcsBasisHistory without action
+   */
+  export type CustomerTcsBasisHistoryDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CustomerTcsBasisHistory
+     */
+    select?: CustomerTcsBasisHistorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomerTcsBasisHistoryInclude<ExtArgs> | null
   }
 
 
@@ -29293,6 +30402,7 @@ export namespace Prisma {
     qualityClassId: string | null
     rate: Decimal | null
     finalRate: Decimal | null
+    tcsCalculationBasis: $Enums.TcsCalculationBasis | null
     doCalculationAsPer: $Enums.DoCalculationAsPer | null
     handlingCharge: Decimal | null
     doRate: Decimal | null
@@ -29315,6 +30425,7 @@ export namespace Prisma {
     qualityClassId: string | null
     rate: Decimal | null
     finalRate: Decimal | null
+    tcsCalculationBasis: $Enums.TcsCalculationBasis | null
     doCalculationAsPer: $Enums.DoCalculationAsPer | null
     handlingCharge: Decimal | null
     doRate: Decimal | null
@@ -29337,6 +30448,7 @@ export namespace Prisma {
     qualityClassId: number
     rate: number
     finalRate: number
+    tcsCalculationBasis: number
     doCalculationAsPer: number
     handlingCharge: number
     doRate: number
@@ -29383,6 +30495,7 @@ export namespace Prisma {
     qualityClassId?: true
     rate?: true
     finalRate?: true
+    tcsCalculationBasis?: true
     doCalculationAsPer?: true
     handlingCharge?: true
     doRate?: true
@@ -29405,6 +30518,7 @@ export namespace Prisma {
     qualityClassId?: true
     rate?: true
     finalRate?: true
+    tcsCalculationBasis?: true
     doCalculationAsPer?: true
     handlingCharge?: true
     doRate?: true
@@ -29427,6 +30541,7 @@ export namespace Prisma {
     qualityClassId?: true
     rate?: true
     finalRate?: true
+    tcsCalculationBasis?: true
     doCalculationAsPer?: true
     handlingCharge?: true
     doRate?: true
@@ -29536,6 +30651,7 @@ export namespace Prisma {
     qualityClassId: string | null
     rate: Decimal | null
     finalRate: Decimal | null
+    tcsCalculationBasis: $Enums.TcsCalculationBasis
     doCalculationAsPer: $Enums.DoCalculationAsPer | null
     handlingCharge: Decimal | null
     doRate: Decimal | null
@@ -29577,6 +30693,7 @@ export namespace Prisma {
     qualityClassId?: boolean
     rate?: boolean
     finalRate?: boolean
+    tcsCalculationBasis?: boolean
     doCalculationAsPer?: boolean
     handlingCharge?: boolean
     doRate?: boolean
@@ -29605,6 +30722,7 @@ export namespace Prisma {
     qualityClassId?: boolean
     rate?: boolean
     finalRate?: boolean
+    tcsCalculationBasis?: boolean
     doCalculationAsPer?: boolean
     handlingCharge?: boolean
     doRate?: boolean
@@ -29630,6 +30748,7 @@ export namespace Prisma {
     qualityClassId?: boolean
     rate?: boolean
     finalRate?: boolean
+    tcsCalculationBasis?: boolean
     doCalculationAsPer?: boolean
     handlingCharge?: boolean
     doRate?: boolean
@@ -29678,9 +30797,13 @@ export namespace Prisma {
        */
       rate: Prisma.Decimal | null
       /**
-       * All-in cost: rate + GST(18%) + TCS(2% of rate+GST).
+       * All-in cost: rate + GST(18%) + TCS. TCS is 2% of (rate+GST), or 2% of rate when the snapshotted basis is basic price only.
        */
       finalRate: Prisma.Decimal | null
+      /**
+       * Vendor TCS basis copied onto the order so later edits keep the same total.
+       */
+      tcsCalculationBasis: $Enums.TcsCalculationBasis
       /**
        * How DO rate is calculated from basic / final / handling.
        */
@@ -30119,6 +31242,7 @@ export namespace Prisma {
     readonly qualityClassId: FieldRef<"PurchaseOrder", 'String'>
     readonly rate: FieldRef<"PurchaseOrder", 'Decimal'>
     readonly finalRate: FieldRef<"PurchaseOrder", 'Decimal'>
+    readonly tcsCalculationBasis: FieldRef<"PurchaseOrder", 'TcsCalculationBasis'>
     readonly doCalculationAsPer: FieldRef<"PurchaseOrder", 'DoCalculationAsPer'>
     readonly handlingCharge: FieldRef<"PurchaseOrder", 'Decimal'>
     readonly doRate: FieldRef<"PurchaseOrder", 'Decimal'>
@@ -51950,6 +53074,7 @@ export namespace Prisma {
     city: 'city',
     state: 'state',
     openingDue: 'openingDue',
+    gstMethod: 'gstMethod',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -52160,6 +53285,7 @@ export namespace Prisma {
     dealById: 'dealById',
     approachForFunds: 'approachForFunds',
     dealingCompany: 'dealingCompany',
+    tcsCalculationBasis: 'tcsCalculationBasis',
     openingDue: 'openingDue',
     due: 'due',
     plannedCollectionCallDate: 'plannedCollectionCallDate',
@@ -52179,6 +53305,17 @@ export namespace Prisma {
   };
 
   export type CustomerScalarFieldEnum = (typeof CustomerScalarFieldEnum)[keyof typeof CustomerScalarFieldEnum]
+
+
+  export const CustomerTcsBasisHistoryScalarFieldEnum: {
+    id: 'id',
+    customerId: 'customerId',
+    basis: 'basis',
+    effectiveFrom: 'effectiveFrom',
+    createdAt: 'createdAt'
+  };
+
+  export type CustomerTcsBasisHistoryScalarFieldEnum = (typeof CustomerTcsBasisHistoryScalarFieldEnum)[keyof typeof CustomerTcsBasisHistoryScalarFieldEnum]
 
 
   export const VegScalarFieldEnum: {
@@ -52247,6 +53384,7 @@ export namespace Prisma {
     qualityClassId: 'qualityClassId',
     rate: 'rate',
     finalRate: 'finalRate',
+    tcsCalculationBasis: 'tcsCalculationBasis',
     doCalculationAsPer: 'doCalculationAsPer',
     handlingCharge: 'handlingCharge',
     doRate: 'doRate',
@@ -52666,6 +53804,20 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'GstMethod'
+   */
+  export type EnumGstMethodFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'GstMethod'>
+    
+
+
+  /**
+   * Reference to a field of type 'GstMethod[]'
+   */
+  export type ListEnumGstMethodFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'GstMethod[]'>
+    
+
+
+  /**
    * Reference to a field of type 'Bytes'
    */
   export type BytesFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Bytes'>
@@ -52711,6 +53863,20 @@ export namespace Prisma {
    * Reference to a field of type 'Int[]'
    */
   export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'TcsCalculationBasis'
+   */
+  export type EnumTcsCalculationBasisFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TcsCalculationBasis'>
+    
+
+
+  /**
+   * Reference to a field of type 'TcsCalculationBasis[]'
+   */
+  export type ListEnumTcsCalculationBasisFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TcsCalculationBasis[]'>
     
 
 
@@ -53156,6 +54322,7 @@ export namespace Prisma {
     city?: StringNullableFilter<"Transporter"> | string | null
     state?: StringNullableFilter<"Transporter"> | string | null
     openingDue?: DecimalFilter<"Transporter"> | Decimal | DecimalJsLike | number | string
+    gstMethod?: EnumGstMethodFilter<"Transporter"> | $Enums.GstMethod
     createdAt?: DateTimeFilter<"Transporter"> | Date | string
     updatedAt?: DateTimeFilter<"Transporter"> | Date | string
     dispatches?: DispatchListRelationFilter
@@ -53173,6 +54340,7 @@ export namespace Prisma {
     city?: SortOrderInput | SortOrder
     state?: SortOrderInput | SortOrder
     openingDue?: SortOrder
+    gstMethod?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     dispatches?: DispatchOrderByRelationAggregateInput
@@ -53193,6 +54361,7 @@ export namespace Prisma {
     city?: StringNullableFilter<"Transporter"> | string | null
     state?: StringNullableFilter<"Transporter"> | string | null
     openingDue?: DecimalFilter<"Transporter"> | Decimal | DecimalJsLike | number | string
+    gstMethod?: EnumGstMethodFilter<"Transporter"> | $Enums.GstMethod
     createdAt?: DateTimeFilter<"Transporter"> | Date | string
     updatedAt?: DateTimeFilter<"Transporter"> | Date | string
     dispatches?: DispatchListRelationFilter
@@ -53210,6 +54379,7 @@ export namespace Prisma {
     city?: SortOrderInput | SortOrder
     state?: SortOrderInput | SortOrder
     openingDue?: SortOrder
+    gstMethod?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: TransporterCountOrderByAggregateInput
@@ -53232,6 +54402,7 @@ export namespace Prisma {
     city?: StringNullableWithAggregatesFilter<"Transporter"> | string | null
     state?: StringNullableWithAggregatesFilter<"Transporter"> | string | null
     openingDue?: DecimalWithAggregatesFilter<"Transporter"> | Decimal | DecimalJsLike | number | string
+    gstMethod?: EnumGstMethodWithAggregatesFilter<"Transporter"> | $Enums.GstMethod
     createdAt?: DateTimeWithAggregatesFilter<"Transporter"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Transporter"> | Date | string
   }
@@ -54156,6 +55327,7 @@ export namespace Prisma {
     dealById?: StringNullableFilter<"Customer"> | string | null
     approachForFunds?: StringNullableFilter<"Customer"> | string | null
     dealingCompany?: StringNullableFilter<"Customer"> | string | null
+    tcsCalculationBasis?: EnumTcsCalculationBasisFilter<"Customer"> | $Enums.TcsCalculationBasis
     openingDue?: DecimalFilter<"Customer"> | Decimal | DecimalJsLike | number | string
     due?: DecimalFilter<"Customer"> | Decimal | DecimalJsLike | number | string
     plannedCollectionCallDate?: DateTimeNullableFilter<"Customer"> | Date | string | null
@@ -54179,6 +55351,7 @@ export namespace Prisma {
     payments?: PaymentListRelationFilter
     discounts?: DiscountListRelationFilter
     vegs?: VegListRelationFilter
+    tcsBasisHistory?: CustomerTcsBasisHistoryListRelationFilter
   }
 
   export type CustomerOrderByWithRelationInput = {
@@ -54208,6 +55381,7 @@ export namespace Prisma {
     dealById?: SortOrderInput | SortOrder
     approachForFunds?: SortOrderInput | SortOrder
     dealingCompany?: SortOrderInput | SortOrder
+    tcsCalculationBasis?: SortOrder
     openingDue?: SortOrder
     due?: SortOrder
     plannedCollectionCallDate?: SortOrderInput | SortOrder
@@ -54231,6 +55405,7 @@ export namespace Prisma {
     payments?: PaymentOrderByRelationAggregateInput
     discounts?: DiscountOrderByRelationAggregateInput
     vegs?: VegOrderByRelationAggregateInput
+    tcsBasisHistory?: CustomerTcsBasisHistoryOrderByRelationAggregateInput
   }
 
   export type CustomerWhereUniqueInput = Prisma.AtLeast<{
@@ -54263,6 +55438,7 @@ export namespace Prisma {
     dealById?: StringNullableFilter<"Customer"> | string | null
     approachForFunds?: StringNullableFilter<"Customer"> | string | null
     dealingCompany?: StringNullableFilter<"Customer"> | string | null
+    tcsCalculationBasis?: EnumTcsCalculationBasisFilter<"Customer"> | $Enums.TcsCalculationBasis
     openingDue?: DecimalFilter<"Customer"> | Decimal | DecimalJsLike | number | string
     due?: DecimalFilter<"Customer"> | Decimal | DecimalJsLike | number | string
     plannedCollectionCallDate?: DateTimeNullableFilter<"Customer"> | Date | string | null
@@ -54286,6 +55462,7 @@ export namespace Prisma {
     payments?: PaymentListRelationFilter
     discounts?: DiscountListRelationFilter
     vegs?: VegListRelationFilter
+    tcsBasisHistory?: CustomerTcsBasisHistoryListRelationFilter
   }, "id">
 
   export type CustomerOrderByWithAggregationInput = {
@@ -54315,6 +55492,7 @@ export namespace Prisma {
     dealById?: SortOrderInput | SortOrder
     approachForFunds?: SortOrderInput | SortOrder
     dealingCompany?: SortOrderInput | SortOrder
+    tcsCalculationBasis?: SortOrder
     openingDue?: SortOrder
     due?: SortOrder
     plannedCollectionCallDate?: SortOrderInput | SortOrder
@@ -54368,6 +55546,7 @@ export namespace Prisma {
     dealById?: StringNullableWithAggregatesFilter<"Customer"> | string | null
     approachForFunds?: StringNullableWithAggregatesFilter<"Customer"> | string | null
     dealingCompany?: StringNullableWithAggregatesFilter<"Customer"> | string | null
+    tcsCalculationBasis?: EnumTcsCalculationBasisWithAggregatesFilter<"Customer"> | $Enums.TcsCalculationBasis
     openingDue?: DecimalWithAggregatesFilter<"Customer"> | Decimal | DecimalJsLike | number | string
     due?: DecimalWithAggregatesFilter<"Customer"> | Decimal | DecimalJsLike | number | string
     plannedCollectionCallDate?: DateTimeNullableWithAggregatesFilter<"Customer"> | Date | string | null
@@ -54384,6 +55563,62 @@ export namespace Prisma {
     smsType?: EnumSalesSmsTypeNullableWithAggregatesFilter<"Customer"> | $Enums.SalesSmsType | null
     createdAt?: DateTimeWithAggregatesFilter<"Customer"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Customer"> | Date | string
+  }
+
+  export type CustomerTcsBasisHistoryWhereInput = {
+    AND?: CustomerTcsBasisHistoryWhereInput | CustomerTcsBasisHistoryWhereInput[]
+    OR?: CustomerTcsBasisHistoryWhereInput[]
+    NOT?: CustomerTcsBasisHistoryWhereInput | CustomerTcsBasisHistoryWhereInput[]
+    id?: StringFilter<"CustomerTcsBasisHistory"> | string
+    customerId?: StringFilter<"CustomerTcsBasisHistory"> | string
+    basis?: EnumTcsCalculationBasisFilter<"CustomerTcsBasisHistory"> | $Enums.TcsCalculationBasis
+    effectiveFrom?: DateTimeFilter<"CustomerTcsBasisHistory"> | Date | string
+    createdAt?: DateTimeFilter<"CustomerTcsBasisHistory"> | Date | string
+    customer?: XOR<CustomerRelationFilter, CustomerWhereInput>
+  }
+
+  export type CustomerTcsBasisHistoryOrderByWithRelationInput = {
+    id?: SortOrder
+    customerId?: SortOrder
+    basis?: SortOrder
+    effectiveFrom?: SortOrder
+    createdAt?: SortOrder
+    customer?: CustomerOrderByWithRelationInput
+  }
+
+  export type CustomerTcsBasisHistoryWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    customerId_effectiveFrom?: CustomerTcsBasisHistoryCustomerIdEffectiveFromCompoundUniqueInput
+    AND?: CustomerTcsBasisHistoryWhereInput | CustomerTcsBasisHistoryWhereInput[]
+    OR?: CustomerTcsBasisHistoryWhereInput[]
+    NOT?: CustomerTcsBasisHistoryWhereInput | CustomerTcsBasisHistoryWhereInput[]
+    customerId?: StringFilter<"CustomerTcsBasisHistory"> | string
+    basis?: EnumTcsCalculationBasisFilter<"CustomerTcsBasisHistory"> | $Enums.TcsCalculationBasis
+    effectiveFrom?: DateTimeFilter<"CustomerTcsBasisHistory"> | Date | string
+    createdAt?: DateTimeFilter<"CustomerTcsBasisHistory"> | Date | string
+    customer?: XOR<CustomerRelationFilter, CustomerWhereInput>
+  }, "id" | "customerId_effectiveFrom">
+
+  export type CustomerTcsBasisHistoryOrderByWithAggregationInput = {
+    id?: SortOrder
+    customerId?: SortOrder
+    basis?: SortOrder
+    effectiveFrom?: SortOrder
+    createdAt?: SortOrder
+    _count?: CustomerTcsBasisHistoryCountOrderByAggregateInput
+    _max?: CustomerTcsBasisHistoryMaxOrderByAggregateInput
+    _min?: CustomerTcsBasisHistoryMinOrderByAggregateInput
+  }
+
+  export type CustomerTcsBasisHistoryScalarWhereWithAggregatesInput = {
+    AND?: CustomerTcsBasisHistoryScalarWhereWithAggregatesInput | CustomerTcsBasisHistoryScalarWhereWithAggregatesInput[]
+    OR?: CustomerTcsBasisHistoryScalarWhereWithAggregatesInput[]
+    NOT?: CustomerTcsBasisHistoryScalarWhereWithAggregatesInput | CustomerTcsBasisHistoryScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"CustomerTcsBasisHistory"> | string
+    customerId?: StringWithAggregatesFilter<"CustomerTcsBasisHistory"> | string
+    basis?: EnumTcsCalculationBasisWithAggregatesFilter<"CustomerTcsBasisHistory"> | $Enums.TcsCalculationBasis
+    effectiveFrom?: DateTimeWithAggregatesFilter<"CustomerTcsBasisHistory"> | Date | string
+    createdAt?: DateTimeWithAggregatesFilter<"CustomerTcsBasisHistory"> | Date | string
   }
 
   export type VegWhereInput = {
@@ -54714,6 +55949,7 @@ export namespace Prisma {
     qualityClassId?: StringNullableFilter<"PurchaseOrder"> | string | null
     rate?: DecimalNullableFilter<"PurchaseOrder"> | Decimal | DecimalJsLike | number | string | null
     finalRate?: DecimalNullableFilter<"PurchaseOrder"> | Decimal | DecimalJsLike | number | string | null
+    tcsCalculationBasis?: EnumTcsCalculationBasisFilter<"PurchaseOrder"> | $Enums.TcsCalculationBasis
     doCalculationAsPer?: EnumDoCalculationAsPerNullableFilter<"PurchaseOrder"> | $Enums.DoCalculationAsPer | null
     handlingCharge?: DecimalNullableFilter<"PurchaseOrder"> | Decimal | DecimalJsLike | number | string | null
     doRate?: DecimalNullableFilter<"PurchaseOrder"> | Decimal | DecimalJsLike | number | string | null
@@ -54741,6 +55977,7 @@ export namespace Prisma {
     qualityClassId?: SortOrderInput | SortOrder
     rate?: SortOrderInput | SortOrder
     finalRate?: SortOrderInput | SortOrder
+    tcsCalculationBasis?: SortOrder
     doCalculationAsPer?: SortOrderInput | SortOrder
     handlingCharge?: SortOrderInput | SortOrder
     doRate?: SortOrderInput | SortOrder
@@ -54771,6 +56008,7 @@ export namespace Prisma {
     qualityClassId?: StringNullableFilter<"PurchaseOrder"> | string | null
     rate?: DecimalNullableFilter<"PurchaseOrder"> | Decimal | DecimalJsLike | number | string | null
     finalRate?: DecimalNullableFilter<"PurchaseOrder"> | Decimal | DecimalJsLike | number | string | null
+    tcsCalculationBasis?: EnumTcsCalculationBasisFilter<"PurchaseOrder"> | $Enums.TcsCalculationBasis
     doCalculationAsPer?: EnumDoCalculationAsPerNullableFilter<"PurchaseOrder"> | $Enums.DoCalculationAsPer | null
     handlingCharge?: DecimalNullableFilter<"PurchaseOrder"> | Decimal | DecimalJsLike | number | string | null
     doRate?: DecimalNullableFilter<"PurchaseOrder"> | Decimal | DecimalJsLike | number | string | null
@@ -54798,6 +56036,7 @@ export namespace Prisma {
     qualityClassId?: SortOrderInput | SortOrder
     rate?: SortOrderInput | SortOrder
     finalRate?: SortOrderInput | SortOrder
+    tcsCalculationBasis?: SortOrder
     doCalculationAsPer?: SortOrderInput | SortOrder
     handlingCharge?: SortOrderInput | SortOrder
     doRate?: SortOrderInput | SortOrder
@@ -54828,6 +56067,7 @@ export namespace Prisma {
     qualityClassId?: StringNullableWithAggregatesFilter<"PurchaseOrder"> | string | null
     rate?: DecimalNullableWithAggregatesFilter<"PurchaseOrder"> | Decimal | DecimalJsLike | number | string | null
     finalRate?: DecimalNullableWithAggregatesFilter<"PurchaseOrder"> | Decimal | DecimalJsLike | number | string | null
+    tcsCalculationBasis?: EnumTcsCalculationBasisWithAggregatesFilter<"PurchaseOrder"> | $Enums.TcsCalculationBasis
     doCalculationAsPer?: EnumDoCalculationAsPerNullableWithAggregatesFilter<"PurchaseOrder"> | $Enums.DoCalculationAsPer | null
     handlingCharge?: DecimalNullableWithAggregatesFilter<"PurchaseOrder"> | Decimal | DecimalJsLike | number | string | null
     doRate?: DecimalNullableWithAggregatesFilter<"PurchaseOrder"> | Decimal | DecimalJsLike | number | string | null
@@ -56808,6 +58048,7 @@ export namespace Prisma {
     city?: string | null
     state?: string | null
     openingDue?: Decimal | DecimalJsLike | number | string
+    gstMethod?: $Enums.GstMethod
     createdAt?: Date | string
     updatedAt?: Date | string
     dispatches?: DispatchCreateNestedManyWithoutTransporterInput
@@ -56825,6 +58066,7 @@ export namespace Prisma {
     city?: string | null
     state?: string | null
     openingDue?: Decimal | DecimalJsLike | number | string
+    gstMethod?: $Enums.GstMethod
     createdAt?: Date | string
     updatedAt?: Date | string
     dispatches?: DispatchUncheckedCreateNestedManyWithoutTransporterInput
@@ -56842,6 +58084,7 @@ export namespace Prisma {
     city?: NullableStringFieldUpdateOperationsInput | string | null
     state?: NullableStringFieldUpdateOperationsInput | string | null
     openingDue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    gstMethod?: EnumGstMethodFieldUpdateOperationsInput | $Enums.GstMethod
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     dispatches?: DispatchUpdateManyWithoutTransporterNestedInput
@@ -56859,6 +58102,7 @@ export namespace Prisma {
     city?: NullableStringFieldUpdateOperationsInput | string | null
     state?: NullableStringFieldUpdateOperationsInput | string | null
     openingDue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    gstMethod?: EnumGstMethodFieldUpdateOperationsInput | $Enums.GstMethod
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     dispatches?: DispatchUncheckedUpdateManyWithoutTransporterNestedInput
@@ -56876,6 +58120,7 @@ export namespace Prisma {
     city?: string | null
     state?: string | null
     openingDue?: Decimal | DecimalJsLike | number | string
+    gstMethod?: $Enums.GstMethod
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -56890,6 +58135,7 @@ export namespace Prisma {
     city?: NullableStringFieldUpdateOperationsInput | string | null
     state?: NullableStringFieldUpdateOperationsInput | string | null
     openingDue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    gstMethod?: EnumGstMethodFieldUpdateOperationsInput | $Enums.GstMethod
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -56904,6 +58150,7 @@ export namespace Prisma {
     city?: NullableStringFieldUpdateOperationsInput | string | null
     state?: NullableStringFieldUpdateOperationsInput | string | null
     openingDue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    gstMethod?: EnumGstMethodFieldUpdateOperationsInput | $Enums.GstMethod
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -57873,6 +59120,7 @@ export namespace Prisma {
     saleExecutive?: string | null
     approachForFunds?: string | null
     dealingCompany?: string | null
+    tcsCalculationBasis?: $Enums.TcsCalculationBasis
     openingDue?: Decimal | DecimalJsLike | number | string
     due?: Decimal | DecimalJsLike | number | string
     plannedCollectionCallDate?: Date | string | null
@@ -57896,6 +59144,7 @@ export namespace Prisma {
     payments?: PaymentCreateNestedManyWithoutCustomerInput
     discounts?: DiscountCreateNestedManyWithoutCustomerInput
     vegs?: VegCreateNestedManyWithoutCustomerInput
+    tcsBasisHistory?: CustomerTcsBasisHistoryCreateNestedManyWithoutCustomerInput
   }
 
   export type CustomerUncheckedCreateInput = {
@@ -57925,6 +59174,7 @@ export namespace Prisma {
     dealById?: string | null
     approachForFunds?: string | null
     dealingCompany?: string | null
+    tcsCalculationBasis?: $Enums.TcsCalculationBasis
     openingDue?: Decimal | DecimalJsLike | number | string
     due?: Decimal | DecimalJsLike | number | string
     plannedCollectionCallDate?: Date | string | null
@@ -57947,6 +59197,7 @@ export namespace Prisma {
     payments?: PaymentUncheckedCreateNestedManyWithoutCustomerInput
     discounts?: DiscountUncheckedCreateNestedManyWithoutCustomerInput
     vegs?: VegUncheckedCreateNestedManyWithoutCustomerInput
+    tcsBasisHistory?: CustomerTcsBasisHistoryUncheckedCreateNestedManyWithoutCustomerInput
   }
 
   export type CustomerUpdateInput = {
@@ -57975,6 +59226,7 @@ export namespace Prisma {
     saleExecutive?: NullableStringFieldUpdateOperationsInput | string | null
     approachForFunds?: NullableStringFieldUpdateOperationsInput | string | null
     dealingCompany?: NullableStringFieldUpdateOperationsInput | string | null
+    tcsCalculationBasis?: EnumTcsCalculationBasisFieldUpdateOperationsInput | $Enums.TcsCalculationBasis
     openingDue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     due?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     plannedCollectionCallDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -57998,6 +59250,7 @@ export namespace Prisma {
     payments?: PaymentUpdateManyWithoutCustomerNestedInput
     discounts?: DiscountUpdateManyWithoutCustomerNestedInput
     vegs?: VegUpdateManyWithoutCustomerNestedInput
+    tcsBasisHistory?: CustomerTcsBasisHistoryUpdateManyWithoutCustomerNestedInput
   }
 
   export type CustomerUncheckedUpdateInput = {
@@ -58027,6 +59280,7 @@ export namespace Prisma {
     dealById?: NullableStringFieldUpdateOperationsInput | string | null
     approachForFunds?: NullableStringFieldUpdateOperationsInput | string | null
     dealingCompany?: NullableStringFieldUpdateOperationsInput | string | null
+    tcsCalculationBasis?: EnumTcsCalculationBasisFieldUpdateOperationsInput | $Enums.TcsCalculationBasis
     openingDue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     due?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     plannedCollectionCallDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -58049,6 +59303,7 @@ export namespace Prisma {
     payments?: PaymentUncheckedUpdateManyWithoutCustomerNestedInput
     discounts?: DiscountUncheckedUpdateManyWithoutCustomerNestedInput
     vegs?: VegUncheckedUpdateManyWithoutCustomerNestedInput
+    tcsBasisHistory?: CustomerTcsBasisHistoryUncheckedUpdateManyWithoutCustomerNestedInput
   }
 
   export type CustomerCreateManyInput = {
@@ -58078,6 +59333,7 @@ export namespace Prisma {
     dealById?: string | null
     approachForFunds?: string | null
     dealingCompany?: string | null
+    tcsCalculationBasis?: $Enums.TcsCalculationBasis
     openingDue?: Decimal | DecimalJsLike | number | string
     due?: Decimal | DecimalJsLike | number | string
     plannedCollectionCallDate?: Date | string | null
@@ -58122,6 +59378,7 @@ export namespace Prisma {
     saleExecutive?: NullableStringFieldUpdateOperationsInput | string | null
     approachForFunds?: NullableStringFieldUpdateOperationsInput | string | null
     dealingCompany?: NullableStringFieldUpdateOperationsInput | string | null
+    tcsCalculationBasis?: EnumTcsCalculationBasisFieldUpdateOperationsInput | $Enums.TcsCalculationBasis
     openingDue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     due?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     plannedCollectionCallDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -58167,6 +59424,7 @@ export namespace Prisma {
     dealById?: NullableStringFieldUpdateOperationsInput | string | null
     approachForFunds?: NullableStringFieldUpdateOperationsInput | string | null
     dealingCompany?: NullableStringFieldUpdateOperationsInput | string | null
+    tcsCalculationBasis?: EnumTcsCalculationBasisFieldUpdateOperationsInput | $Enums.TcsCalculationBasis
     openingDue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     due?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     plannedCollectionCallDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -58183,6 +59441,61 @@ export namespace Prisma {
     smsType?: NullableEnumSalesSmsTypeFieldUpdateOperationsInput | $Enums.SalesSmsType | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CustomerTcsBasisHistoryCreateInput = {
+    id?: string
+    basis: $Enums.TcsCalculationBasis
+    effectiveFrom: Date | string
+    createdAt?: Date | string
+    customer: CustomerCreateNestedOneWithoutTcsBasisHistoryInput
+  }
+
+  export type CustomerTcsBasisHistoryUncheckedCreateInput = {
+    id?: string
+    customerId: string
+    basis: $Enums.TcsCalculationBasis
+    effectiveFrom: Date | string
+    createdAt?: Date | string
+  }
+
+  export type CustomerTcsBasisHistoryUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    basis?: EnumTcsCalculationBasisFieldUpdateOperationsInput | $Enums.TcsCalculationBasis
+    effectiveFrom?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    customer?: CustomerUpdateOneRequiredWithoutTcsBasisHistoryNestedInput
+  }
+
+  export type CustomerTcsBasisHistoryUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    customerId?: StringFieldUpdateOperationsInput | string
+    basis?: EnumTcsCalculationBasisFieldUpdateOperationsInput | $Enums.TcsCalculationBasis
+    effectiveFrom?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CustomerTcsBasisHistoryCreateManyInput = {
+    id?: string
+    customerId: string
+    basis: $Enums.TcsCalculationBasis
+    effectiveFrom: Date | string
+    createdAt?: Date | string
+  }
+
+  export type CustomerTcsBasisHistoryUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    basis?: EnumTcsCalculationBasisFieldUpdateOperationsInput | $Enums.TcsCalculationBasis
+    effectiveFrom?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CustomerTcsBasisHistoryUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    customerId?: StringFieldUpdateOperationsInput | string
+    basis?: EnumTcsCalculationBasisFieldUpdateOperationsInput | $Enums.TcsCalculationBasis
+    effectiveFrom?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type VegCreateInput = {
@@ -58538,6 +59851,7 @@ export namespace Prisma {
     orderDate?: Date | string | null
     rate?: Decimal | DecimalJsLike | number | string | null
     finalRate?: Decimal | DecimalJsLike | number | string | null
+    tcsCalculationBasis?: $Enums.TcsCalculationBasis
     doCalculationAsPer?: $Enums.DoCalculationAsPer | null
     handlingCharge?: Decimal | DecimalJsLike | number | string | null
     doRate?: Decimal | DecimalJsLike | number | string | null
@@ -58565,6 +59879,7 @@ export namespace Prisma {
     qualityClassId?: string | null
     rate?: Decimal | DecimalJsLike | number | string | null
     finalRate?: Decimal | DecimalJsLike | number | string | null
+    tcsCalculationBasis?: $Enums.TcsCalculationBasis
     doCalculationAsPer?: $Enums.DoCalculationAsPer | null
     handlingCharge?: Decimal | DecimalJsLike | number | string | null
     doRate?: Decimal | DecimalJsLike | number | string | null
@@ -58586,6 +59901,7 @@ export namespace Prisma {
     orderDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     rate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     finalRate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    tcsCalculationBasis?: EnumTcsCalculationBasisFieldUpdateOperationsInput | $Enums.TcsCalculationBasis
     doCalculationAsPer?: NullableEnumDoCalculationAsPerFieldUpdateOperationsInput | $Enums.DoCalculationAsPer | null
     handlingCharge?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     doRate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -58613,6 +59929,7 @@ export namespace Prisma {
     qualityClassId?: NullableStringFieldUpdateOperationsInput | string | null
     rate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     finalRate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    tcsCalculationBasis?: EnumTcsCalculationBasisFieldUpdateOperationsInput | $Enums.TcsCalculationBasis
     doCalculationAsPer?: NullableEnumDoCalculationAsPerFieldUpdateOperationsInput | $Enums.DoCalculationAsPer | null
     handlingCharge?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     doRate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -58637,6 +59954,7 @@ export namespace Prisma {
     qualityClassId?: string | null
     rate?: Decimal | DecimalJsLike | number | string | null
     finalRate?: Decimal | DecimalJsLike | number | string | null
+    tcsCalculationBasis?: $Enums.TcsCalculationBasis
     doCalculationAsPer?: $Enums.DoCalculationAsPer | null
     handlingCharge?: Decimal | DecimalJsLike | number | string | null
     doRate?: Decimal | DecimalJsLike | number | string | null
@@ -58656,6 +59974,7 @@ export namespace Prisma {
     orderDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     rate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     finalRate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    tcsCalculationBasis?: EnumTcsCalculationBasisFieldUpdateOperationsInput | $Enums.TcsCalculationBasis
     doCalculationAsPer?: NullableEnumDoCalculationAsPerFieldUpdateOperationsInput | $Enums.DoCalculationAsPer | null
     handlingCharge?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     doRate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -58678,6 +59997,7 @@ export namespace Prisma {
     qualityClassId?: NullableStringFieldUpdateOperationsInput | string | null
     rate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     finalRate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    tcsCalculationBasis?: EnumTcsCalculationBasisFieldUpdateOperationsInput | $Enums.TcsCalculationBasis
     doCalculationAsPer?: NullableEnumDoCalculationAsPerFieldUpdateOperationsInput | $Enums.DoCalculationAsPer | null
     handlingCharge?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     doRate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -60855,6 +62175,13 @@ export namespace Prisma {
     not?: NestedDecimalFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string
   }
 
+  export type EnumGstMethodFilter<$PrismaModel = never> = {
+    equals?: $Enums.GstMethod | EnumGstMethodFieldRefInput<$PrismaModel>
+    in?: $Enums.GstMethod[] | ListEnumGstMethodFieldRefInput<$PrismaModel>
+    notIn?: $Enums.GstMethod[] | ListEnumGstMethodFieldRefInput<$PrismaModel>
+    not?: NestedEnumGstMethodFilter<$PrismaModel> | $Enums.GstMethod
+  }
+
   export type TransporterCountOrderByAggregateInput = {
     id?: SortOrder
     name?: SortOrder
@@ -60865,6 +62192,7 @@ export namespace Prisma {
     city?: SortOrder
     state?: SortOrder
     openingDue?: SortOrder
+    gstMethod?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -60883,6 +62211,7 @@ export namespace Prisma {
     city?: SortOrder
     state?: SortOrder
     openingDue?: SortOrder
+    gstMethod?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -60897,6 +62226,7 @@ export namespace Prisma {
     city?: SortOrder
     state?: SortOrder
     openingDue?: SortOrder
+    gstMethod?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -60919,6 +62249,16 @@ export namespace Prisma {
     _sum?: NestedDecimalFilter<$PrismaModel>
     _min?: NestedDecimalFilter<$PrismaModel>
     _max?: NestedDecimalFilter<$PrismaModel>
+  }
+
+  export type EnumGstMethodWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.GstMethod | EnumGstMethodFieldRefInput<$PrismaModel>
+    in?: $Enums.GstMethod[] | ListEnumGstMethodFieldRefInput<$PrismaModel>
+    notIn?: $Enums.GstMethod[] | ListEnumGstMethodFieldRefInput<$PrismaModel>
+    not?: NestedEnumGstMethodWithAggregatesFilter<$PrismaModel> | $Enums.GstMethod
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumGstMethodFilter<$PrismaModel>
+    _max?: NestedEnumGstMethodFilter<$PrismaModel>
   }
 
   export type QualityClassListRelationFilter = {
@@ -61460,6 +62800,13 @@ export namespace Prisma {
     not?: NestedIntNullableFilter<$PrismaModel> | number | null
   }
 
+  export type EnumTcsCalculationBasisFilter<$PrismaModel = never> = {
+    equals?: $Enums.TcsCalculationBasis | EnumTcsCalculationBasisFieldRefInput<$PrismaModel>
+    in?: $Enums.TcsCalculationBasis[] | ListEnumTcsCalculationBasisFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TcsCalculationBasis[] | ListEnumTcsCalculationBasisFieldRefInput<$PrismaModel>
+    not?: NestedEnumTcsCalculationBasisFilter<$PrismaModel> | $Enums.TcsCalculationBasis
+  }
+
   export type EnumCollectionThroughNullableFilter<$PrismaModel = never> = {
     equals?: $Enums.CollectionThrough | EnumCollectionThroughFieldRefInput<$PrismaModel> | null
     in?: $Enums.CollectionThrough[] | ListEnumCollectionThroughFieldRefInput<$PrismaModel> | null
@@ -61496,7 +62843,17 @@ export namespace Prisma {
     none?: VegWhereInput
   }
 
+  export type CustomerTcsBasisHistoryListRelationFilter = {
+    every?: CustomerTcsBasisHistoryWhereInput
+    some?: CustomerTcsBasisHistoryWhereInput
+    none?: CustomerTcsBasisHistoryWhereInput
+  }
+
   export type VegOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type CustomerTcsBasisHistoryOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -61527,6 +62884,7 @@ export namespace Prisma {
     dealById?: SortOrder
     approachForFunds?: SortOrder
     dealingCompany?: SortOrder
+    tcsCalculationBasis?: SortOrder
     openingDue?: SortOrder
     due?: SortOrder
     plannedCollectionCallDate?: SortOrder
@@ -61580,6 +62938,7 @@ export namespace Prisma {
     dealById?: SortOrder
     approachForFunds?: SortOrder
     dealingCompany?: SortOrder
+    tcsCalculationBasis?: SortOrder
     openingDue?: SortOrder
     due?: SortOrder
     plannedCollectionCallDate?: SortOrder
@@ -61625,6 +62984,7 @@ export namespace Prisma {
     dealById?: SortOrder
     approachForFunds?: SortOrder
     dealingCompany?: SortOrder
+    tcsCalculationBasis?: SortOrder
     openingDue?: SortOrder
     due?: SortOrder
     plannedCollectionCallDate?: SortOrder
@@ -61677,6 +63037,16 @@ export namespace Prisma {
     _max?: NestedIntNullableFilter<$PrismaModel>
   }
 
+  export type EnumTcsCalculationBasisWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.TcsCalculationBasis | EnumTcsCalculationBasisFieldRefInput<$PrismaModel>
+    in?: $Enums.TcsCalculationBasis[] | ListEnumTcsCalculationBasisFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TcsCalculationBasis[] | ListEnumTcsCalculationBasisFieldRefInput<$PrismaModel>
+    not?: NestedEnumTcsCalculationBasisWithAggregatesFilter<$PrismaModel> | $Enums.TcsCalculationBasis
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumTcsCalculationBasisFilter<$PrismaModel>
+    _max?: NestedEnumTcsCalculationBasisFilter<$PrismaModel>
+  }
+
   export type EnumCollectionThroughNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: $Enums.CollectionThrough | EnumCollectionThroughFieldRefInput<$PrismaModel> | null
     in?: $Enums.CollectionThrough[] | ListEnumCollectionThroughFieldRefInput<$PrismaModel> | null
@@ -61713,16 +63083,45 @@ export namespace Prisma {
     _max?: NestedEnumSalesSmsTypeNullableFilter<$PrismaModel>
   }
 
+  export type CustomerRelationFilter = {
+    is?: CustomerWhereInput
+    isNot?: CustomerWhereInput
+  }
+
+  export type CustomerTcsBasisHistoryCustomerIdEffectiveFromCompoundUniqueInput = {
+    customerId: string
+    effectiveFrom: Date | string
+  }
+
+  export type CustomerTcsBasisHistoryCountOrderByAggregateInput = {
+    id?: SortOrder
+    customerId?: SortOrder
+    basis?: SortOrder
+    effectiveFrom?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type CustomerTcsBasisHistoryMaxOrderByAggregateInput = {
+    id?: SortOrder
+    customerId?: SortOrder
+    basis?: SortOrder
+    effectiveFrom?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type CustomerTcsBasisHistoryMinOrderByAggregateInput = {
+    id?: SortOrder
+    customerId?: SortOrder
+    basis?: SortOrder
+    effectiveFrom?: SortOrder
+    createdAt?: SortOrder
+  }
+
   export type EnumVegPaymentBasisFilter<$PrismaModel = never> = {
     equals?: $Enums.VegPaymentBasis | EnumVegPaymentBasisFieldRefInput<$PrismaModel>
     in?: $Enums.VegPaymentBasis[] | ListEnumVegPaymentBasisFieldRefInput<$PrismaModel>
     notIn?: $Enums.VegPaymentBasis[] | ListEnumVegPaymentBasisFieldRefInput<$PrismaModel>
     not?: NestedEnumVegPaymentBasisFilter<$PrismaModel> | $Enums.VegPaymentBasis
-  }
-
-  export type CustomerRelationFilter = {
-    is?: CustomerWhereInput
-    isNot?: CustomerWhereInput
   }
 
   export type VegCustomerIdNameCompoundUniqueInput = {
@@ -61999,6 +63398,7 @@ export namespace Prisma {
     qualityClassId?: SortOrder
     rate?: SortOrder
     finalRate?: SortOrder
+    tcsCalculationBasis?: SortOrder
     doCalculationAsPer?: SortOrder
     handlingCharge?: SortOrder
     doRate?: SortOrder
@@ -62032,6 +63432,7 @@ export namespace Prisma {
     qualityClassId?: SortOrder
     rate?: SortOrder
     finalRate?: SortOrder
+    tcsCalculationBasis?: SortOrder
     doCalculationAsPer?: SortOrder
     handlingCharge?: SortOrder
     doRate?: SortOrder
@@ -62054,6 +63455,7 @@ export namespace Prisma {
     qualityClassId?: SortOrder
     rate?: SortOrder
     finalRate?: SortOrder
+    tcsCalculationBasis?: SortOrder
     doCalculationAsPer?: SortOrder
     handlingCharge?: SortOrder
     doRate?: SortOrder
@@ -64170,6 +65572,10 @@ export namespace Prisma {
     divide?: Decimal | DecimalJsLike | number | string
   }
 
+  export type EnumGstMethodFieldUpdateOperationsInput = {
+    set?: $Enums.GstMethod
+  }
+
   export type DispatchUpdateManyWithoutTransporterNestedInput = {
     create?: XOR<DispatchCreateWithoutTransporterInput, DispatchUncheckedCreateWithoutTransporterInput> | DispatchCreateWithoutTransporterInput[] | DispatchUncheckedCreateWithoutTransporterInput[]
     connectOrCreate?: DispatchCreateOrConnectWithoutTransporterInput | DispatchCreateOrConnectWithoutTransporterInput[]
@@ -64884,6 +66290,13 @@ export namespace Prisma {
     connect?: VegWhereUniqueInput | VegWhereUniqueInput[]
   }
 
+  export type CustomerTcsBasisHistoryCreateNestedManyWithoutCustomerInput = {
+    create?: XOR<CustomerTcsBasisHistoryCreateWithoutCustomerInput, CustomerTcsBasisHistoryUncheckedCreateWithoutCustomerInput> | CustomerTcsBasisHistoryCreateWithoutCustomerInput[] | CustomerTcsBasisHistoryUncheckedCreateWithoutCustomerInput[]
+    connectOrCreate?: CustomerTcsBasisHistoryCreateOrConnectWithoutCustomerInput | CustomerTcsBasisHistoryCreateOrConnectWithoutCustomerInput[]
+    createMany?: CustomerTcsBasisHistoryCreateManyCustomerInputEnvelope
+    connect?: CustomerTcsBasisHistoryWhereUniqueInput | CustomerTcsBasisHistoryWhereUniqueInput[]
+  }
+
   export type OrderUncheckedCreateNestedManyWithoutCustomerInput = {
     create?: XOR<OrderCreateWithoutCustomerInput, OrderUncheckedCreateWithoutCustomerInput> | OrderCreateWithoutCustomerInput[] | OrderUncheckedCreateWithoutCustomerInput[]
     connectOrCreate?: OrderCreateOrConnectWithoutCustomerInput | OrderCreateOrConnectWithoutCustomerInput[]
@@ -64926,6 +66339,13 @@ export namespace Prisma {
     connect?: VegWhereUniqueInput | VegWhereUniqueInput[]
   }
 
+  export type CustomerTcsBasisHistoryUncheckedCreateNestedManyWithoutCustomerInput = {
+    create?: XOR<CustomerTcsBasisHistoryCreateWithoutCustomerInput, CustomerTcsBasisHistoryUncheckedCreateWithoutCustomerInput> | CustomerTcsBasisHistoryCreateWithoutCustomerInput[] | CustomerTcsBasisHistoryUncheckedCreateWithoutCustomerInput[]
+    connectOrCreate?: CustomerTcsBasisHistoryCreateOrConnectWithoutCustomerInput | CustomerTcsBasisHistoryCreateOrConnectWithoutCustomerInput[]
+    createMany?: CustomerTcsBasisHistoryCreateManyCustomerInputEnvelope
+    connect?: CustomerTcsBasisHistoryWhereUniqueInput | CustomerTcsBasisHistoryWhereUniqueInput[]
+  }
+
   export type EnumCustomerCategoryFieldUpdateOperationsInput = {
     set?: $Enums.CustomerCategory
   }
@@ -64936,6 +66356,10 @@ export namespace Prisma {
     decrement?: number
     multiply?: number
     divide?: number
+  }
+
+  export type EnumTcsCalculationBasisFieldUpdateOperationsInput = {
+    set?: $Enums.TcsCalculationBasis
   }
 
   export type NullableEnumCollectionThroughFieldUpdateOperationsInput = {
@@ -65048,6 +66472,20 @@ export namespace Prisma {
     deleteMany?: VegScalarWhereInput | VegScalarWhereInput[]
   }
 
+  export type CustomerTcsBasisHistoryUpdateManyWithoutCustomerNestedInput = {
+    create?: XOR<CustomerTcsBasisHistoryCreateWithoutCustomerInput, CustomerTcsBasisHistoryUncheckedCreateWithoutCustomerInput> | CustomerTcsBasisHistoryCreateWithoutCustomerInput[] | CustomerTcsBasisHistoryUncheckedCreateWithoutCustomerInput[]
+    connectOrCreate?: CustomerTcsBasisHistoryCreateOrConnectWithoutCustomerInput | CustomerTcsBasisHistoryCreateOrConnectWithoutCustomerInput[]
+    upsert?: CustomerTcsBasisHistoryUpsertWithWhereUniqueWithoutCustomerInput | CustomerTcsBasisHistoryUpsertWithWhereUniqueWithoutCustomerInput[]
+    createMany?: CustomerTcsBasisHistoryCreateManyCustomerInputEnvelope
+    set?: CustomerTcsBasisHistoryWhereUniqueInput | CustomerTcsBasisHistoryWhereUniqueInput[]
+    disconnect?: CustomerTcsBasisHistoryWhereUniqueInput | CustomerTcsBasisHistoryWhereUniqueInput[]
+    delete?: CustomerTcsBasisHistoryWhereUniqueInput | CustomerTcsBasisHistoryWhereUniqueInput[]
+    connect?: CustomerTcsBasisHistoryWhereUniqueInput | CustomerTcsBasisHistoryWhereUniqueInput[]
+    update?: CustomerTcsBasisHistoryUpdateWithWhereUniqueWithoutCustomerInput | CustomerTcsBasisHistoryUpdateWithWhereUniqueWithoutCustomerInput[]
+    updateMany?: CustomerTcsBasisHistoryUpdateManyWithWhereWithoutCustomerInput | CustomerTcsBasisHistoryUpdateManyWithWhereWithoutCustomerInput[]
+    deleteMany?: CustomerTcsBasisHistoryScalarWhereInput | CustomerTcsBasisHistoryScalarWhereInput[]
+  }
+
   export type OrderUncheckedUpdateManyWithoutCustomerNestedInput = {
     create?: XOR<OrderCreateWithoutCustomerInput, OrderUncheckedCreateWithoutCustomerInput> | OrderCreateWithoutCustomerInput[] | OrderUncheckedCreateWithoutCustomerInput[]
     connectOrCreate?: OrderCreateOrConnectWithoutCustomerInput | OrderCreateOrConnectWithoutCustomerInput[]
@@ -65130,6 +66568,34 @@ export namespace Prisma {
     update?: VegUpdateWithWhereUniqueWithoutCustomerInput | VegUpdateWithWhereUniqueWithoutCustomerInput[]
     updateMany?: VegUpdateManyWithWhereWithoutCustomerInput | VegUpdateManyWithWhereWithoutCustomerInput[]
     deleteMany?: VegScalarWhereInput | VegScalarWhereInput[]
+  }
+
+  export type CustomerTcsBasisHistoryUncheckedUpdateManyWithoutCustomerNestedInput = {
+    create?: XOR<CustomerTcsBasisHistoryCreateWithoutCustomerInput, CustomerTcsBasisHistoryUncheckedCreateWithoutCustomerInput> | CustomerTcsBasisHistoryCreateWithoutCustomerInput[] | CustomerTcsBasisHistoryUncheckedCreateWithoutCustomerInput[]
+    connectOrCreate?: CustomerTcsBasisHistoryCreateOrConnectWithoutCustomerInput | CustomerTcsBasisHistoryCreateOrConnectWithoutCustomerInput[]
+    upsert?: CustomerTcsBasisHistoryUpsertWithWhereUniqueWithoutCustomerInput | CustomerTcsBasisHistoryUpsertWithWhereUniqueWithoutCustomerInput[]
+    createMany?: CustomerTcsBasisHistoryCreateManyCustomerInputEnvelope
+    set?: CustomerTcsBasisHistoryWhereUniqueInput | CustomerTcsBasisHistoryWhereUniqueInput[]
+    disconnect?: CustomerTcsBasisHistoryWhereUniqueInput | CustomerTcsBasisHistoryWhereUniqueInput[]
+    delete?: CustomerTcsBasisHistoryWhereUniqueInput | CustomerTcsBasisHistoryWhereUniqueInput[]
+    connect?: CustomerTcsBasisHistoryWhereUniqueInput | CustomerTcsBasisHistoryWhereUniqueInput[]
+    update?: CustomerTcsBasisHistoryUpdateWithWhereUniqueWithoutCustomerInput | CustomerTcsBasisHistoryUpdateWithWhereUniqueWithoutCustomerInput[]
+    updateMany?: CustomerTcsBasisHistoryUpdateManyWithWhereWithoutCustomerInput | CustomerTcsBasisHistoryUpdateManyWithWhereWithoutCustomerInput[]
+    deleteMany?: CustomerTcsBasisHistoryScalarWhereInput | CustomerTcsBasisHistoryScalarWhereInput[]
+  }
+
+  export type CustomerCreateNestedOneWithoutTcsBasisHistoryInput = {
+    create?: XOR<CustomerCreateWithoutTcsBasisHistoryInput, CustomerUncheckedCreateWithoutTcsBasisHistoryInput>
+    connectOrCreate?: CustomerCreateOrConnectWithoutTcsBasisHistoryInput
+    connect?: CustomerWhereUniqueInput
+  }
+
+  export type CustomerUpdateOneRequiredWithoutTcsBasisHistoryNestedInput = {
+    create?: XOR<CustomerCreateWithoutTcsBasisHistoryInput, CustomerUncheckedCreateWithoutTcsBasisHistoryInput>
+    connectOrCreate?: CustomerCreateOrConnectWithoutTcsBasisHistoryInput
+    upsert?: CustomerUpsertWithoutTcsBasisHistoryInput
+    connect?: CustomerWhereUniqueInput
+    update?: XOR<XOR<CustomerUpdateToOneWithWhereWithoutTcsBasisHistoryInput, CustomerUpdateWithoutTcsBasisHistoryInput>, CustomerUncheckedUpdateWithoutTcsBasisHistoryInput>
   }
 
   export type CustomerCreateNestedOneWithoutVegsInput = {
@@ -67113,6 +68579,13 @@ export namespace Prisma {
     not?: NestedDecimalFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string
   }
 
+  export type NestedEnumGstMethodFilter<$PrismaModel = never> = {
+    equals?: $Enums.GstMethod | EnumGstMethodFieldRefInput<$PrismaModel>
+    in?: $Enums.GstMethod[] | ListEnumGstMethodFieldRefInput<$PrismaModel>
+    notIn?: $Enums.GstMethod[] | ListEnumGstMethodFieldRefInput<$PrismaModel>
+    not?: NestedEnumGstMethodFilter<$PrismaModel> | $Enums.GstMethod
+  }
+
   export type NestedDecimalWithAggregatesFilter<$PrismaModel = never> = {
     equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
     in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel>
@@ -67127,6 +68600,16 @@ export namespace Prisma {
     _sum?: NestedDecimalFilter<$PrismaModel>
     _min?: NestedDecimalFilter<$PrismaModel>
     _max?: NestedDecimalFilter<$PrismaModel>
+  }
+
+  export type NestedEnumGstMethodWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.GstMethod | EnumGstMethodFieldRefInput<$PrismaModel>
+    in?: $Enums.GstMethod[] | ListEnumGstMethodFieldRefInput<$PrismaModel>
+    notIn?: $Enums.GstMethod[] | ListEnumGstMethodFieldRefInput<$PrismaModel>
+    not?: NestedEnumGstMethodWithAggregatesFilter<$PrismaModel> | $Enums.GstMethod
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumGstMethodFilter<$PrismaModel>
+    _max?: NestedEnumGstMethodFilter<$PrismaModel>
   }
 
   export type NestedBytesFilter<$PrismaModel = never> = {
@@ -67164,6 +68647,13 @@ export namespace Prisma {
     in?: $Enums.CustomerCategory[] | ListEnumCustomerCategoryFieldRefInput<$PrismaModel>
     notIn?: $Enums.CustomerCategory[] | ListEnumCustomerCategoryFieldRefInput<$PrismaModel>
     not?: NestedEnumCustomerCategoryFilter<$PrismaModel> | $Enums.CustomerCategory
+  }
+
+  export type NestedEnumTcsCalculationBasisFilter<$PrismaModel = never> = {
+    equals?: $Enums.TcsCalculationBasis | EnumTcsCalculationBasisFieldRefInput<$PrismaModel>
+    in?: $Enums.TcsCalculationBasis[] | ListEnumTcsCalculationBasisFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TcsCalculationBasis[] | ListEnumTcsCalculationBasisFieldRefInput<$PrismaModel>
+    not?: NestedEnumTcsCalculationBasisFilter<$PrismaModel> | $Enums.TcsCalculationBasis
   }
 
   export type NestedEnumCollectionThroughNullableFilter<$PrismaModel = never> = {
@@ -67226,6 +68716,16 @@ export namespace Prisma {
     gt?: number | FloatFieldRefInput<$PrismaModel>
     gte?: number | FloatFieldRefInput<$PrismaModel>
     not?: NestedFloatNullableFilter<$PrismaModel> | number | null
+  }
+
+  export type NestedEnumTcsCalculationBasisWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.TcsCalculationBasis | EnumTcsCalculationBasisFieldRefInput<$PrismaModel>
+    in?: $Enums.TcsCalculationBasis[] | ListEnumTcsCalculationBasisFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TcsCalculationBasis[] | ListEnumTcsCalculationBasisFieldRefInput<$PrismaModel>
+    not?: NestedEnumTcsCalculationBasisWithAggregatesFilter<$PrismaModel> | $Enums.TcsCalculationBasis
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumTcsCalculationBasisFilter<$PrismaModel>
+    _max?: NestedEnumTcsCalculationBasisFilter<$PrismaModel>
   }
 
   export type NestedEnumCollectionThroughNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -67577,6 +69077,7 @@ export namespace Prisma {
     saleExecutive?: string | null
     approachForFunds?: string | null
     dealingCompany?: string | null
+    tcsCalculationBasis?: $Enums.TcsCalculationBasis
     openingDue?: Decimal | DecimalJsLike | number | string
     due?: Decimal | DecimalJsLike | number | string
     plannedCollectionCallDate?: Date | string | null
@@ -67599,6 +69100,7 @@ export namespace Prisma {
     payments?: PaymentCreateNestedManyWithoutCustomerInput
     discounts?: DiscountCreateNestedManyWithoutCustomerInput
     vegs?: VegCreateNestedManyWithoutCustomerInput
+    tcsBasisHistory?: CustomerTcsBasisHistoryCreateNestedManyWithoutCustomerInput
   }
 
   export type CustomerUncheckedCreateWithoutDealByInput = {
@@ -67627,6 +69129,7 @@ export namespace Prisma {
     saleExecutive?: string | null
     approachForFunds?: string | null
     dealingCompany?: string | null
+    tcsCalculationBasis?: $Enums.TcsCalculationBasis
     openingDue?: Decimal | DecimalJsLike | number | string
     due?: Decimal | DecimalJsLike | number | string
     plannedCollectionCallDate?: Date | string | null
@@ -67649,6 +69152,7 @@ export namespace Prisma {
     payments?: PaymentUncheckedCreateNestedManyWithoutCustomerInput
     discounts?: DiscountUncheckedCreateNestedManyWithoutCustomerInput
     vegs?: VegUncheckedCreateNestedManyWithoutCustomerInput
+    tcsBasisHistory?: CustomerTcsBasisHistoryUncheckedCreateNestedManyWithoutCustomerInput
   }
 
   export type CustomerCreateOrConnectWithoutDealByInput = {
@@ -68271,6 +69775,7 @@ export namespace Prisma {
     dealById?: StringNullableFilter<"Customer"> | string | null
     approachForFunds?: StringNullableFilter<"Customer"> | string | null
     dealingCompany?: StringNullableFilter<"Customer"> | string | null
+    tcsCalculationBasis?: EnumTcsCalculationBasisFilter<"Customer"> | $Enums.TcsCalculationBasis
     openingDue?: DecimalFilter<"Customer"> | Decimal | DecimalJsLike | number | string
     due?: DecimalFilter<"Customer"> | Decimal | DecimalJsLike | number | string
     plannedCollectionCallDate?: DateTimeNullableFilter<"Customer"> | Date | string | null
@@ -69931,6 +71436,7 @@ export namespace Prisma {
     orderDate?: Date | string | null
     rate?: Decimal | DecimalJsLike | number | string | null
     finalRate?: Decimal | DecimalJsLike | number | string | null
+    tcsCalculationBasis?: $Enums.TcsCalculationBasis
     doCalculationAsPer?: $Enums.DoCalculationAsPer | null
     handlingCharge?: Decimal | DecimalJsLike | number | string | null
     doRate?: Decimal | DecimalJsLike | number | string | null
@@ -69956,6 +71462,7 @@ export namespace Prisma {
     orderDate?: Date | string | null
     rate?: Decimal | DecimalJsLike | number | string | null
     finalRate?: Decimal | DecimalJsLike | number | string | null
+    tcsCalculationBasis?: $Enums.TcsCalculationBasis
     doCalculationAsPer?: $Enums.DoCalculationAsPer | null
     handlingCharge?: Decimal | DecimalJsLike | number | string | null
     doRate?: Decimal | DecimalJsLike | number | string | null
@@ -70091,6 +71598,7 @@ export namespace Prisma {
     qualityClassId?: StringNullableFilter<"PurchaseOrder"> | string | null
     rate?: DecimalNullableFilter<"PurchaseOrder"> | Decimal | DecimalJsLike | number | string | null
     finalRate?: DecimalNullableFilter<"PurchaseOrder"> | Decimal | DecimalJsLike | number | string | null
+    tcsCalculationBasis?: EnumTcsCalculationBasisFilter<"PurchaseOrder"> | $Enums.TcsCalculationBasis
     doCalculationAsPer?: EnumDoCalculationAsPerNullableFilter<"PurchaseOrder"> | $Enums.DoCalculationAsPer | null
     handlingCharge?: DecimalNullableFilter<"PurchaseOrder"> | Decimal | DecimalJsLike | number | string | null
     doRate?: DecimalNullableFilter<"PurchaseOrder"> | Decimal | DecimalJsLike | number | string | null
@@ -70231,6 +71739,7 @@ export namespace Prisma {
     orderDate?: Date | string | null
     rate?: Decimal | DecimalJsLike | number | string | null
     finalRate?: Decimal | DecimalJsLike | number | string | null
+    tcsCalculationBasis?: $Enums.TcsCalculationBasis
     doCalculationAsPer?: $Enums.DoCalculationAsPer | null
     handlingCharge?: Decimal | DecimalJsLike | number | string | null
     doRate?: Decimal | DecimalJsLike | number | string | null
@@ -70256,6 +71765,7 @@ export namespace Prisma {
     qualityClassId?: string | null
     rate?: Decimal | DecimalJsLike | number | string | null
     finalRate?: Decimal | DecimalJsLike | number | string | null
+    tcsCalculationBasis?: $Enums.TcsCalculationBasis
     doCalculationAsPer?: $Enums.DoCalculationAsPer | null
     handlingCharge?: Decimal | DecimalJsLike | number | string | null
     doRate?: Decimal | DecimalJsLike | number | string | null
@@ -70480,6 +71990,30 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type CustomerTcsBasisHistoryCreateWithoutCustomerInput = {
+    id?: string
+    basis: $Enums.TcsCalculationBasis
+    effectiveFrom: Date | string
+    createdAt?: Date | string
+  }
+
+  export type CustomerTcsBasisHistoryUncheckedCreateWithoutCustomerInput = {
+    id?: string
+    basis: $Enums.TcsCalculationBasis
+    effectiveFrom: Date | string
+    createdAt?: Date | string
+  }
+
+  export type CustomerTcsBasisHistoryCreateOrConnectWithoutCustomerInput = {
+    where: CustomerTcsBasisHistoryWhereUniqueInput
+    create: XOR<CustomerTcsBasisHistoryCreateWithoutCustomerInput, CustomerTcsBasisHistoryUncheckedCreateWithoutCustomerInput>
+  }
+
+  export type CustomerTcsBasisHistoryCreateManyCustomerInputEnvelope = {
+    data: CustomerTcsBasisHistoryCreateManyCustomerInput | CustomerTcsBasisHistoryCreateManyCustomerInput[]
+    skipDuplicates?: boolean
+  }
+
   export type StaffUpsertWithoutDealByCustomersInput = {
     update: XOR<StaffUpdateWithoutDealByCustomersInput, StaffUncheckedUpdateWithoutDealByCustomersInput>
     create: XOR<StaffCreateWithoutDealByCustomersInput, StaffUncheckedCreateWithoutDealByCustomersInput>
@@ -70667,6 +72201,257 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"Veg"> | Date | string
   }
 
+  export type CustomerTcsBasisHistoryUpsertWithWhereUniqueWithoutCustomerInput = {
+    where: CustomerTcsBasisHistoryWhereUniqueInput
+    update: XOR<CustomerTcsBasisHistoryUpdateWithoutCustomerInput, CustomerTcsBasisHistoryUncheckedUpdateWithoutCustomerInput>
+    create: XOR<CustomerTcsBasisHistoryCreateWithoutCustomerInput, CustomerTcsBasisHistoryUncheckedCreateWithoutCustomerInput>
+  }
+
+  export type CustomerTcsBasisHistoryUpdateWithWhereUniqueWithoutCustomerInput = {
+    where: CustomerTcsBasisHistoryWhereUniqueInput
+    data: XOR<CustomerTcsBasisHistoryUpdateWithoutCustomerInput, CustomerTcsBasisHistoryUncheckedUpdateWithoutCustomerInput>
+  }
+
+  export type CustomerTcsBasisHistoryUpdateManyWithWhereWithoutCustomerInput = {
+    where: CustomerTcsBasisHistoryScalarWhereInput
+    data: XOR<CustomerTcsBasisHistoryUpdateManyMutationInput, CustomerTcsBasisHistoryUncheckedUpdateManyWithoutCustomerInput>
+  }
+
+  export type CustomerTcsBasisHistoryScalarWhereInput = {
+    AND?: CustomerTcsBasisHistoryScalarWhereInput | CustomerTcsBasisHistoryScalarWhereInput[]
+    OR?: CustomerTcsBasisHistoryScalarWhereInput[]
+    NOT?: CustomerTcsBasisHistoryScalarWhereInput | CustomerTcsBasisHistoryScalarWhereInput[]
+    id?: StringFilter<"CustomerTcsBasisHistory"> | string
+    customerId?: StringFilter<"CustomerTcsBasisHistory"> | string
+    basis?: EnumTcsCalculationBasisFilter<"CustomerTcsBasisHistory"> | $Enums.TcsCalculationBasis
+    effectiveFrom?: DateTimeFilter<"CustomerTcsBasisHistory"> | Date | string
+    createdAt?: DateTimeFilter<"CustomerTcsBasisHistory"> | Date | string
+  }
+
+  export type CustomerCreateWithoutTcsBasisHistoryInput = {
+    id?: string
+    name: string
+    category: $Enums.CustomerCategory
+    active?: boolean
+    ownerName?: string | null
+    ownerContact?: string | null
+    purchaserName?: string | null
+    purchaserContact?: string | null
+    purchaserRole?: string | null
+    paymentInChargeName?: string | null
+    paymentInChargeContact?: string | null
+    paymentInChargeRole?: string | null
+    accountantName?: string | null
+    accountantContact?: string | null
+    factoryContactName?: string | null
+    factoryContactContact?: string | null
+    factoryContactRole?: string | null
+    email?: string | null
+    city?: string | null
+    state?: string | null
+    creditDays?: number | null
+    sector?: string | null
+    saleExecutive?: string | null
+    approachForFunds?: string | null
+    dealingCompany?: string | null
+    tcsCalculationBasis?: $Enums.TcsCalculationBasis
+    openingDue?: Decimal | DecimalJsLike | number | string
+    due?: Decimal | DecimalJsLike | number | string
+    plannedCollectionCallDate?: Date | string | null
+    collectionFollowUp1?: Date | string | null
+    collectionFollowUp2?: Date | string | null
+    collectionFollowUp3?: Date | string | null
+    collectionThrough?: $Enums.CollectionThrough | null
+    plannedSaleCallDate?: Date | string | null
+    saleFollowUp1?: Date | string | null
+    saleFollowUp2?: Date | string | null
+    saleFollowUp3?: Date | string | null
+    offerPrice?: Decimal | DecimalJsLike | number | string | null
+    offerFreight?: Decimal | DecimalJsLike | number | string | null
+    smsType?: $Enums.SalesSmsType | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    dealBy?: StaffCreateNestedOneWithoutDealByCustomersInput
+    orders?: OrderCreateNestedManyWithoutCustomerInput
+    purchaseOrders?: PurchaseOrderCreateNestedManyWithoutImporterInput
+    dispatches?: DispatchCreateNestedManyWithoutImporterInput
+    payments?: PaymentCreateNestedManyWithoutCustomerInput
+    discounts?: DiscountCreateNestedManyWithoutCustomerInput
+    vegs?: VegCreateNestedManyWithoutCustomerInput
+  }
+
+  export type CustomerUncheckedCreateWithoutTcsBasisHistoryInput = {
+    id?: string
+    name: string
+    category: $Enums.CustomerCategory
+    active?: boolean
+    ownerName?: string | null
+    ownerContact?: string | null
+    purchaserName?: string | null
+    purchaserContact?: string | null
+    purchaserRole?: string | null
+    paymentInChargeName?: string | null
+    paymentInChargeContact?: string | null
+    paymentInChargeRole?: string | null
+    accountantName?: string | null
+    accountantContact?: string | null
+    factoryContactName?: string | null
+    factoryContactContact?: string | null
+    factoryContactRole?: string | null
+    email?: string | null
+    city?: string | null
+    state?: string | null
+    creditDays?: number | null
+    sector?: string | null
+    saleExecutive?: string | null
+    dealById?: string | null
+    approachForFunds?: string | null
+    dealingCompany?: string | null
+    tcsCalculationBasis?: $Enums.TcsCalculationBasis
+    openingDue?: Decimal | DecimalJsLike | number | string
+    due?: Decimal | DecimalJsLike | number | string
+    plannedCollectionCallDate?: Date | string | null
+    collectionFollowUp1?: Date | string | null
+    collectionFollowUp2?: Date | string | null
+    collectionFollowUp3?: Date | string | null
+    collectionThrough?: $Enums.CollectionThrough | null
+    plannedSaleCallDate?: Date | string | null
+    saleFollowUp1?: Date | string | null
+    saleFollowUp2?: Date | string | null
+    saleFollowUp3?: Date | string | null
+    offerPrice?: Decimal | DecimalJsLike | number | string | null
+    offerFreight?: Decimal | DecimalJsLike | number | string | null
+    smsType?: $Enums.SalesSmsType | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    orders?: OrderUncheckedCreateNestedManyWithoutCustomerInput
+    purchaseOrders?: PurchaseOrderUncheckedCreateNestedManyWithoutImporterInput
+    dispatches?: DispatchUncheckedCreateNestedManyWithoutImporterInput
+    payments?: PaymentUncheckedCreateNestedManyWithoutCustomerInput
+    discounts?: DiscountUncheckedCreateNestedManyWithoutCustomerInput
+    vegs?: VegUncheckedCreateNestedManyWithoutCustomerInput
+  }
+
+  export type CustomerCreateOrConnectWithoutTcsBasisHistoryInput = {
+    where: CustomerWhereUniqueInput
+    create: XOR<CustomerCreateWithoutTcsBasisHistoryInput, CustomerUncheckedCreateWithoutTcsBasisHistoryInput>
+  }
+
+  export type CustomerUpsertWithoutTcsBasisHistoryInput = {
+    update: XOR<CustomerUpdateWithoutTcsBasisHistoryInput, CustomerUncheckedUpdateWithoutTcsBasisHistoryInput>
+    create: XOR<CustomerCreateWithoutTcsBasisHistoryInput, CustomerUncheckedCreateWithoutTcsBasisHistoryInput>
+    where?: CustomerWhereInput
+  }
+
+  export type CustomerUpdateToOneWithWhereWithoutTcsBasisHistoryInput = {
+    where?: CustomerWhereInput
+    data: XOR<CustomerUpdateWithoutTcsBasisHistoryInput, CustomerUncheckedUpdateWithoutTcsBasisHistoryInput>
+  }
+
+  export type CustomerUpdateWithoutTcsBasisHistoryInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    category?: EnumCustomerCategoryFieldUpdateOperationsInput | $Enums.CustomerCategory
+    active?: BoolFieldUpdateOperationsInput | boolean
+    ownerName?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerContact?: NullableStringFieldUpdateOperationsInput | string | null
+    purchaserName?: NullableStringFieldUpdateOperationsInput | string | null
+    purchaserContact?: NullableStringFieldUpdateOperationsInput | string | null
+    purchaserRole?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentInChargeName?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentInChargeContact?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentInChargeRole?: NullableStringFieldUpdateOperationsInput | string | null
+    accountantName?: NullableStringFieldUpdateOperationsInput | string | null
+    accountantContact?: NullableStringFieldUpdateOperationsInput | string | null
+    factoryContactName?: NullableStringFieldUpdateOperationsInput | string | null
+    factoryContactContact?: NullableStringFieldUpdateOperationsInput | string | null
+    factoryContactRole?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    state?: NullableStringFieldUpdateOperationsInput | string | null
+    creditDays?: NullableIntFieldUpdateOperationsInput | number | null
+    sector?: NullableStringFieldUpdateOperationsInput | string | null
+    saleExecutive?: NullableStringFieldUpdateOperationsInput | string | null
+    approachForFunds?: NullableStringFieldUpdateOperationsInput | string | null
+    dealingCompany?: NullableStringFieldUpdateOperationsInput | string | null
+    tcsCalculationBasis?: EnumTcsCalculationBasisFieldUpdateOperationsInput | $Enums.TcsCalculationBasis
+    openingDue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    due?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    plannedCollectionCallDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    collectionFollowUp1?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    collectionFollowUp2?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    collectionFollowUp3?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    collectionThrough?: NullableEnumCollectionThroughFieldUpdateOperationsInput | $Enums.CollectionThrough | null
+    plannedSaleCallDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    saleFollowUp1?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    saleFollowUp2?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    saleFollowUp3?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    offerPrice?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    offerFreight?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    smsType?: NullableEnumSalesSmsTypeFieldUpdateOperationsInput | $Enums.SalesSmsType | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    dealBy?: StaffUpdateOneWithoutDealByCustomersNestedInput
+    orders?: OrderUpdateManyWithoutCustomerNestedInput
+    purchaseOrders?: PurchaseOrderUpdateManyWithoutImporterNestedInput
+    dispatches?: DispatchUpdateManyWithoutImporterNestedInput
+    payments?: PaymentUpdateManyWithoutCustomerNestedInput
+    discounts?: DiscountUpdateManyWithoutCustomerNestedInput
+    vegs?: VegUpdateManyWithoutCustomerNestedInput
+  }
+
+  export type CustomerUncheckedUpdateWithoutTcsBasisHistoryInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    category?: EnumCustomerCategoryFieldUpdateOperationsInput | $Enums.CustomerCategory
+    active?: BoolFieldUpdateOperationsInput | boolean
+    ownerName?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerContact?: NullableStringFieldUpdateOperationsInput | string | null
+    purchaserName?: NullableStringFieldUpdateOperationsInput | string | null
+    purchaserContact?: NullableStringFieldUpdateOperationsInput | string | null
+    purchaserRole?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentInChargeName?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentInChargeContact?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentInChargeRole?: NullableStringFieldUpdateOperationsInput | string | null
+    accountantName?: NullableStringFieldUpdateOperationsInput | string | null
+    accountantContact?: NullableStringFieldUpdateOperationsInput | string | null
+    factoryContactName?: NullableStringFieldUpdateOperationsInput | string | null
+    factoryContactContact?: NullableStringFieldUpdateOperationsInput | string | null
+    factoryContactRole?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    state?: NullableStringFieldUpdateOperationsInput | string | null
+    creditDays?: NullableIntFieldUpdateOperationsInput | number | null
+    sector?: NullableStringFieldUpdateOperationsInput | string | null
+    saleExecutive?: NullableStringFieldUpdateOperationsInput | string | null
+    dealById?: NullableStringFieldUpdateOperationsInput | string | null
+    approachForFunds?: NullableStringFieldUpdateOperationsInput | string | null
+    dealingCompany?: NullableStringFieldUpdateOperationsInput | string | null
+    tcsCalculationBasis?: EnumTcsCalculationBasisFieldUpdateOperationsInput | $Enums.TcsCalculationBasis
+    openingDue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    due?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    plannedCollectionCallDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    collectionFollowUp1?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    collectionFollowUp2?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    collectionFollowUp3?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    collectionThrough?: NullableEnumCollectionThroughFieldUpdateOperationsInput | $Enums.CollectionThrough | null
+    plannedSaleCallDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    saleFollowUp1?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    saleFollowUp2?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    saleFollowUp3?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    offerPrice?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    offerFreight?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    smsType?: NullableEnumSalesSmsTypeFieldUpdateOperationsInput | $Enums.SalesSmsType | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    orders?: OrderUncheckedUpdateManyWithoutCustomerNestedInput
+    purchaseOrders?: PurchaseOrderUncheckedUpdateManyWithoutImporterNestedInput
+    dispatches?: DispatchUncheckedUpdateManyWithoutImporterNestedInput
+    payments?: PaymentUncheckedUpdateManyWithoutCustomerNestedInput
+    discounts?: DiscountUncheckedUpdateManyWithoutCustomerNestedInput
+    vegs?: VegUncheckedUpdateManyWithoutCustomerNestedInput
+  }
+
   export type CustomerCreateWithoutVegsInput = {
     id?: string
     name: string
@@ -70693,6 +72478,7 @@ export namespace Prisma {
     saleExecutive?: string | null
     approachForFunds?: string | null
     dealingCompany?: string | null
+    tcsCalculationBasis?: $Enums.TcsCalculationBasis
     openingDue?: Decimal | DecimalJsLike | number | string
     due?: Decimal | DecimalJsLike | number | string
     plannedCollectionCallDate?: Date | string | null
@@ -70715,6 +72501,7 @@ export namespace Prisma {
     dispatches?: DispatchCreateNestedManyWithoutImporterInput
     payments?: PaymentCreateNestedManyWithoutCustomerInput
     discounts?: DiscountCreateNestedManyWithoutCustomerInput
+    tcsBasisHistory?: CustomerTcsBasisHistoryCreateNestedManyWithoutCustomerInput
   }
 
   export type CustomerUncheckedCreateWithoutVegsInput = {
@@ -70744,6 +72531,7 @@ export namespace Prisma {
     dealById?: string | null
     approachForFunds?: string | null
     dealingCompany?: string | null
+    tcsCalculationBasis?: $Enums.TcsCalculationBasis
     openingDue?: Decimal | DecimalJsLike | number | string
     due?: Decimal | DecimalJsLike | number | string
     plannedCollectionCallDate?: Date | string | null
@@ -70765,6 +72553,7 @@ export namespace Prisma {
     dispatches?: DispatchUncheckedCreateNestedManyWithoutImporterInput
     payments?: PaymentUncheckedCreateNestedManyWithoutCustomerInput
     discounts?: DiscountUncheckedCreateNestedManyWithoutCustomerInput
+    tcsBasisHistory?: CustomerTcsBasisHistoryUncheckedCreateNestedManyWithoutCustomerInput
   }
 
   export type CustomerCreateOrConnectWithoutVegsInput = {
@@ -70869,6 +72658,7 @@ export namespace Prisma {
     saleExecutive?: NullableStringFieldUpdateOperationsInput | string | null
     approachForFunds?: NullableStringFieldUpdateOperationsInput | string | null
     dealingCompany?: NullableStringFieldUpdateOperationsInput | string | null
+    tcsCalculationBasis?: EnumTcsCalculationBasisFieldUpdateOperationsInput | $Enums.TcsCalculationBasis
     openingDue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     due?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     plannedCollectionCallDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -70891,6 +72681,7 @@ export namespace Prisma {
     dispatches?: DispatchUpdateManyWithoutImporterNestedInput
     payments?: PaymentUpdateManyWithoutCustomerNestedInput
     discounts?: DiscountUpdateManyWithoutCustomerNestedInput
+    tcsBasisHistory?: CustomerTcsBasisHistoryUpdateManyWithoutCustomerNestedInput
   }
 
   export type CustomerUncheckedUpdateWithoutVegsInput = {
@@ -70920,6 +72711,7 @@ export namespace Prisma {
     dealById?: NullableStringFieldUpdateOperationsInput | string | null
     approachForFunds?: NullableStringFieldUpdateOperationsInput | string | null
     dealingCompany?: NullableStringFieldUpdateOperationsInput | string | null
+    tcsCalculationBasis?: EnumTcsCalculationBasisFieldUpdateOperationsInput | $Enums.TcsCalculationBasis
     openingDue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     due?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     plannedCollectionCallDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -70941,6 +72733,7 @@ export namespace Prisma {
     dispatches?: DispatchUncheckedUpdateManyWithoutImporterNestedInput
     payments?: PaymentUncheckedUpdateManyWithoutCustomerNestedInput
     discounts?: DiscountUncheckedUpdateManyWithoutCustomerNestedInput
+    tcsBasisHistory?: CustomerTcsBasisHistoryUncheckedUpdateManyWithoutCustomerNestedInput
   }
 
   export type VegPaymentUpsertWithWhereUniqueWithoutVegInput = {
@@ -71032,6 +72825,7 @@ export namespace Prisma {
     orderDate?: Date | string | null
     rate?: Decimal | DecimalJsLike | number | string | null
     finalRate?: Decimal | DecimalJsLike | number | string | null
+    tcsCalculationBasis?: $Enums.TcsCalculationBasis
     doCalculationAsPer?: $Enums.DoCalculationAsPer | null
     handlingCharge?: Decimal | DecimalJsLike | number | string | null
     doRate?: Decimal | DecimalJsLike | number | string | null
@@ -71057,6 +72851,7 @@ export namespace Prisma {
     qualityClassId?: string | null
     rate?: Decimal | DecimalJsLike | number | string | null
     finalRate?: Decimal | DecimalJsLike | number | string | null
+    tcsCalculationBasis?: $Enums.TcsCalculationBasis
     doCalculationAsPer?: $Enums.DoCalculationAsPer | null
     handlingCharge?: Decimal | DecimalJsLike | number | string | null
     doRate?: Decimal | DecimalJsLike | number | string | null
@@ -71337,6 +73132,7 @@ export namespace Prisma {
     saleExecutive?: string | null
     approachForFunds?: string | null
     dealingCompany?: string | null
+    tcsCalculationBasis?: $Enums.TcsCalculationBasis
     openingDue?: Decimal | DecimalJsLike | number | string
     due?: Decimal | DecimalJsLike | number | string
     plannedCollectionCallDate?: Date | string | null
@@ -71359,6 +73155,7 @@ export namespace Prisma {
     payments?: PaymentCreateNestedManyWithoutCustomerInput
     discounts?: DiscountCreateNestedManyWithoutCustomerInput
     vegs?: VegCreateNestedManyWithoutCustomerInput
+    tcsBasisHistory?: CustomerTcsBasisHistoryCreateNestedManyWithoutCustomerInput
   }
 
   export type CustomerUncheckedCreateWithoutOrdersInput = {
@@ -71388,6 +73185,7 @@ export namespace Prisma {
     dealById?: string | null
     approachForFunds?: string | null
     dealingCompany?: string | null
+    tcsCalculationBasis?: $Enums.TcsCalculationBasis
     openingDue?: Decimal | DecimalJsLike | number | string
     due?: Decimal | DecimalJsLike | number | string
     plannedCollectionCallDate?: Date | string | null
@@ -71409,6 +73207,7 @@ export namespace Prisma {
     payments?: PaymentUncheckedCreateNestedManyWithoutCustomerInput
     discounts?: DiscountUncheckedCreateNestedManyWithoutCustomerInput
     vegs?: VegUncheckedCreateNestedManyWithoutCustomerInput
+    tcsBasisHistory?: CustomerTcsBasisHistoryUncheckedCreateNestedManyWithoutCustomerInput
   }
 
   export type CustomerCreateOrConnectWithoutOrdersInput = {
@@ -71648,6 +73447,7 @@ export namespace Prisma {
     saleExecutive?: NullableStringFieldUpdateOperationsInput | string | null
     approachForFunds?: NullableStringFieldUpdateOperationsInput | string | null
     dealingCompany?: NullableStringFieldUpdateOperationsInput | string | null
+    tcsCalculationBasis?: EnumTcsCalculationBasisFieldUpdateOperationsInput | $Enums.TcsCalculationBasis
     openingDue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     due?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     plannedCollectionCallDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -71670,6 +73470,7 @@ export namespace Prisma {
     payments?: PaymentUpdateManyWithoutCustomerNestedInput
     discounts?: DiscountUpdateManyWithoutCustomerNestedInput
     vegs?: VegUpdateManyWithoutCustomerNestedInput
+    tcsBasisHistory?: CustomerTcsBasisHistoryUpdateManyWithoutCustomerNestedInput
   }
 
   export type CustomerUncheckedUpdateWithoutOrdersInput = {
@@ -71699,6 +73500,7 @@ export namespace Prisma {
     dealById?: NullableStringFieldUpdateOperationsInput | string | null
     approachForFunds?: NullableStringFieldUpdateOperationsInput | string | null
     dealingCompany?: NullableStringFieldUpdateOperationsInput | string | null
+    tcsCalculationBasis?: EnumTcsCalculationBasisFieldUpdateOperationsInput | $Enums.TcsCalculationBasis
     openingDue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     due?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     plannedCollectionCallDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -71720,6 +73522,7 @@ export namespace Prisma {
     payments?: PaymentUncheckedUpdateManyWithoutCustomerNestedInput
     discounts?: DiscountUncheckedUpdateManyWithoutCustomerNestedInput
     vegs?: VegUncheckedUpdateManyWithoutCustomerNestedInput
+    tcsBasisHistory?: CustomerTcsBasisHistoryUncheckedUpdateManyWithoutCustomerNestedInput
   }
 
   export type StaffUpsertWithoutOrdersInput = {
@@ -71899,6 +73702,7 @@ export namespace Prisma {
     saleExecutive?: string | null
     approachForFunds?: string | null
     dealingCompany?: string | null
+    tcsCalculationBasis?: $Enums.TcsCalculationBasis
     openingDue?: Decimal | DecimalJsLike | number | string
     due?: Decimal | DecimalJsLike | number | string
     plannedCollectionCallDate?: Date | string | null
@@ -71921,6 +73725,7 @@ export namespace Prisma {
     payments?: PaymentCreateNestedManyWithoutCustomerInput
     discounts?: DiscountCreateNestedManyWithoutCustomerInput
     vegs?: VegCreateNestedManyWithoutCustomerInput
+    tcsBasisHistory?: CustomerTcsBasisHistoryCreateNestedManyWithoutCustomerInput
   }
 
   export type CustomerUncheckedCreateWithoutPurchaseOrdersInput = {
@@ -71950,6 +73755,7 @@ export namespace Prisma {
     dealById?: string | null
     approachForFunds?: string | null
     dealingCompany?: string | null
+    tcsCalculationBasis?: $Enums.TcsCalculationBasis
     openingDue?: Decimal | DecimalJsLike | number | string
     due?: Decimal | DecimalJsLike | number | string
     plannedCollectionCallDate?: Date | string | null
@@ -71971,6 +73777,7 @@ export namespace Prisma {
     payments?: PaymentUncheckedCreateNestedManyWithoutCustomerInput
     discounts?: DiscountUncheckedCreateNestedManyWithoutCustomerInput
     vegs?: VegUncheckedCreateNestedManyWithoutCustomerInput
+    tcsBasisHistory?: CustomerTcsBasisHistoryUncheckedCreateNestedManyWithoutCustomerInput
   }
 
   export type CustomerCreateOrConnectWithoutPurchaseOrdersInput = {
@@ -72191,6 +73998,7 @@ export namespace Prisma {
     saleExecutive?: NullableStringFieldUpdateOperationsInput | string | null
     approachForFunds?: NullableStringFieldUpdateOperationsInput | string | null
     dealingCompany?: NullableStringFieldUpdateOperationsInput | string | null
+    tcsCalculationBasis?: EnumTcsCalculationBasisFieldUpdateOperationsInput | $Enums.TcsCalculationBasis
     openingDue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     due?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     plannedCollectionCallDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -72213,6 +74021,7 @@ export namespace Prisma {
     payments?: PaymentUpdateManyWithoutCustomerNestedInput
     discounts?: DiscountUpdateManyWithoutCustomerNestedInput
     vegs?: VegUpdateManyWithoutCustomerNestedInput
+    tcsBasisHistory?: CustomerTcsBasisHistoryUpdateManyWithoutCustomerNestedInput
   }
 
   export type CustomerUncheckedUpdateWithoutPurchaseOrdersInput = {
@@ -72242,6 +74051,7 @@ export namespace Prisma {
     dealById?: NullableStringFieldUpdateOperationsInput | string | null
     approachForFunds?: NullableStringFieldUpdateOperationsInput | string | null
     dealingCompany?: NullableStringFieldUpdateOperationsInput | string | null
+    tcsCalculationBasis?: EnumTcsCalculationBasisFieldUpdateOperationsInput | $Enums.TcsCalculationBasis
     openingDue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     due?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     plannedCollectionCallDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -72263,6 +74073,7 @@ export namespace Prisma {
     payments?: PaymentUncheckedUpdateManyWithoutCustomerNestedInput
     discounts?: DiscountUncheckedUpdateManyWithoutCustomerNestedInput
     vegs?: VegUncheckedUpdateManyWithoutCustomerNestedInput
+    tcsBasisHistory?: CustomerTcsBasisHistoryUncheckedUpdateManyWithoutCustomerNestedInput
   }
 
   export type VesselUpsertWithoutPurchaseOrdersInput = {
@@ -72421,6 +74232,7 @@ export namespace Prisma {
     orderDate?: Date | string | null
     rate?: Decimal | DecimalJsLike | number | string | null
     finalRate?: Decimal | DecimalJsLike | number | string | null
+    tcsCalculationBasis?: $Enums.TcsCalculationBasis
     doCalculationAsPer?: $Enums.DoCalculationAsPer | null
     handlingCharge?: Decimal | DecimalJsLike | number | string | null
     doRate?: Decimal | DecimalJsLike | number | string | null
@@ -72447,6 +74259,7 @@ export namespace Prisma {
     qualityClassId?: string | null
     rate?: Decimal | DecimalJsLike | number | string | null
     finalRate?: Decimal | DecimalJsLike | number | string | null
+    tcsCalculationBasis?: $Enums.TcsCalculationBasis
     doCalculationAsPer?: $Enums.DoCalculationAsPer | null
     handlingCharge?: Decimal | DecimalJsLike | number | string | null
     doRate?: Decimal | DecimalJsLike | number | string | null
@@ -72504,6 +74317,7 @@ export namespace Prisma {
     city?: string | null
     state?: string | null
     openingDue?: Decimal | DecimalJsLike | number | string
+    gstMethod?: $Enums.GstMethod
     createdAt?: Date | string
     updatedAt?: Date | string
     payments?: PaymentCreateNestedManyWithoutTransporterInput
@@ -72520,6 +74334,7 @@ export namespace Prisma {
     city?: string | null
     state?: string | null
     openingDue?: Decimal | DecimalJsLike | number | string
+    gstMethod?: $Enums.GstMethod
     createdAt?: Date | string
     updatedAt?: Date | string
     payments?: PaymentUncheckedCreateNestedManyWithoutTransporterInput
@@ -72557,6 +74372,7 @@ export namespace Prisma {
     saleExecutive?: string | null
     approachForFunds?: string | null
     dealingCompany?: string | null
+    tcsCalculationBasis?: $Enums.TcsCalculationBasis
     openingDue?: Decimal | DecimalJsLike | number | string
     due?: Decimal | DecimalJsLike | number | string
     plannedCollectionCallDate?: Date | string | null
@@ -72579,6 +74395,7 @@ export namespace Prisma {
     payments?: PaymentCreateNestedManyWithoutCustomerInput
     discounts?: DiscountCreateNestedManyWithoutCustomerInput
     vegs?: VegCreateNestedManyWithoutCustomerInput
+    tcsBasisHistory?: CustomerTcsBasisHistoryCreateNestedManyWithoutCustomerInput
   }
 
   export type CustomerUncheckedCreateWithoutDispatchesInput = {
@@ -72608,6 +74425,7 @@ export namespace Prisma {
     dealById?: string | null
     approachForFunds?: string | null
     dealingCompany?: string | null
+    tcsCalculationBasis?: $Enums.TcsCalculationBasis
     openingDue?: Decimal | DecimalJsLike | number | string
     due?: Decimal | DecimalJsLike | number | string
     plannedCollectionCallDate?: Date | string | null
@@ -72629,6 +74447,7 @@ export namespace Prisma {
     payments?: PaymentUncheckedCreateNestedManyWithoutCustomerInput
     discounts?: DiscountUncheckedCreateNestedManyWithoutCustomerInput
     vegs?: VegUncheckedCreateNestedManyWithoutCustomerInput
+    tcsBasisHistory?: CustomerTcsBasisHistoryUncheckedCreateNestedManyWithoutCustomerInput
   }
 
   export type CustomerCreateOrConnectWithoutDispatchesInput = {
@@ -72808,6 +74627,7 @@ export namespace Prisma {
     orderDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     rate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     finalRate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    tcsCalculationBasis?: EnumTcsCalculationBasisFieldUpdateOperationsInput | $Enums.TcsCalculationBasis
     doCalculationAsPer?: NullableEnumDoCalculationAsPerFieldUpdateOperationsInput | $Enums.DoCalculationAsPer | null
     handlingCharge?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     doRate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -72834,6 +74654,7 @@ export namespace Prisma {
     qualityClassId?: NullableStringFieldUpdateOperationsInput | string | null
     rate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     finalRate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    tcsCalculationBasis?: EnumTcsCalculationBasisFieldUpdateOperationsInput | $Enums.TcsCalculationBasis
     doCalculationAsPer?: NullableEnumDoCalculationAsPerFieldUpdateOperationsInput | $Enums.DoCalculationAsPer | null
     handlingCharge?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     doRate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -72903,6 +74724,7 @@ export namespace Prisma {
     city?: NullableStringFieldUpdateOperationsInput | string | null
     state?: NullableStringFieldUpdateOperationsInput | string | null
     openingDue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    gstMethod?: EnumGstMethodFieldUpdateOperationsInput | $Enums.GstMethod
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     payments?: PaymentUpdateManyWithoutTransporterNestedInput
@@ -72919,6 +74741,7 @@ export namespace Prisma {
     city?: NullableStringFieldUpdateOperationsInput | string | null
     state?: NullableStringFieldUpdateOperationsInput | string | null
     openingDue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    gstMethod?: EnumGstMethodFieldUpdateOperationsInput | $Enums.GstMethod
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     payments?: PaymentUncheckedUpdateManyWithoutTransporterNestedInput
@@ -72962,6 +74785,7 @@ export namespace Prisma {
     saleExecutive?: NullableStringFieldUpdateOperationsInput | string | null
     approachForFunds?: NullableStringFieldUpdateOperationsInput | string | null
     dealingCompany?: NullableStringFieldUpdateOperationsInput | string | null
+    tcsCalculationBasis?: EnumTcsCalculationBasisFieldUpdateOperationsInput | $Enums.TcsCalculationBasis
     openingDue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     due?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     plannedCollectionCallDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -72984,6 +74808,7 @@ export namespace Prisma {
     payments?: PaymentUpdateManyWithoutCustomerNestedInput
     discounts?: DiscountUpdateManyWithoutCustomerNestedInput
     vegs?: VegUpdateManyWithoutCustomerNestedInput
+    tcsBasisHistory?: CustomerTcsBasisHistoryUpdateManyWithoutCustomerNestedInput
   }
 
   export type CustomerUncheckedUpdateWithoutDispatchesInput = {
@@ -73013,6 +74838,7 @@ export namespace Prisma {
     dealById?: NullableStringFieldUpdateOperationsInput | string | null
     approachForFunds?: NullableStringFieldUpdateOperationsInput | string | null
     dealingCompany?: NullableStringFieldUpdateOperationsInput | string | null
+    tcsCalculationBasis?: EnumTcsCalculationBasisFieldUpdateOperationsInput | $Enums.TcsCalculationBasis
     openingDue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     due?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     plannedCollectionCallDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -73034,6 +74860,7 @@ export namespace Prisma {
     payments?: PaymentUncheckedUpdateManyWithoutCustomerNestedInput
     discounts?: DiscountUncheckedUpdateManyWithoutCustomerNestedInput
     vegs?: VegUncheckedUpdateManyWithoutCustomerNestedInput
+    tcsBasisHistory?: CustomerTcsBasisHistoryUncheckedUpdateManyWithoutCustomerNestedInput
   }
 
   export type StaffUpsertWithoutCreatedDispatchesInput = {
@@ -73443,6 +75270,7 @@ export namespace Prisma {
     saleExecutive?: string | null
     approachForFunds?: string | null
     dealingCompany?: string | null
+    tcsCalculationBasis?: $Enums.TcsCalculationBasis
     openingDue?: Decimal | DecimalJsLike | number | string
     due?: Decimal | DecimalJsLike | number | string
     plannedCollectionCallDate?: Date | string | null
@@ -73465,6 +75293,7 @@ export namespace Prisma {
     dispatches?: DispatchCreateNestedManyWithoutImporterInput
     discounts?: DiscountCreateNestedManyWithoutCustomerInput
     vegs?: VegCreateNestedManyWithoutCustomerInput
+    tcsBasisHistory?: CustomerTcsBasisHistoryCreateNestedManyWithoutCustomerInput
   }
 
   export type CustomerUncheckedCreateWithoutPaymentsInput = {
@@ -73494,6 +75323,7 @@ export namespace Prisma {
     dealById?: string | null
     approachForFunds?: string | null
     dealingCompany?: string | null
+    tcsCalculationBasis?: $Enums.TcsCalculationBasis
     openingDue?: Decimal | DecimalJsLike | number | string
     due?: Decimal | DecimalJsLike | number | string
     plannedCollectionCallDate?: Date | string | null
@@ -73515,6 +75345,7 @@ export namespace Prisma {
     dispatches?: DispatchUncheckedCreateNestedManyWithoutImporterInput
     discounts?: DiscountUncheckedCreateNestedManyWithoutCustomerInput
     vegs?: VegUncheckedCreateNestedManyWithoutCustomerInput
+    tcsBasisHistory?: CustomerTcsBasisHistoryUncheckedCreateNestedManyWithoutCustomerInput
   }
 
   export type CustomerCreateOrConnectWithoutPaymentsInput = {
@@ -73532,6 +75363,7 @@ export namespace Prisma {
     city?: string | null
     state?: string | null
     openingDue?: Decimal | DecimalJsLike | number | string
+    gstMethod?: $Enums.GstMethod
     createdAt?: Date | string
     updatedAt?: Date | string
     dispatches?: DispatchCreateNestedManyWithoutTransporterInput
@@ -73548,6 +75380,7 @@ export namespace Prisma {
     city?: string | null
     state?: string | null
     openingDue?: Decimal | DecimalJsLike | number | string
+    gstMethod?: $Enums.GstMethod
     createdAt?: Date | string
     updatedAt?: Date | string
     dispatches?: DispatchUncheckedCreateNestedManyWithoutTransporterInput
@@ -73728,6 +75561,7 @@ export namespace Prisma {
     orderDate?: Date | string | null
     rate?: Decimal | DecimalJsLike | number | string | null
     finalRate?: Decimal | DecimalJsLike | number | string | null
+    tcsCalculationBasis?: $Enums.TcsCalculationBasis
     doCalculationAsPer?: $Enums.DoCalculationAsPer | null
     handlingCharge?: Decimal | DecimalJsLike | number | string | null
     doRate?: Decimal | DecimalJsLike | number | string | null
@@ -73754,6 +75588,7 @@ export namespace Prisma {
     qualityClassId?: string | null
     rate?: Decimal | DecimalJsLike | number | string | null
     finalRate?: Decimal | DecimalJsLike | number | string | null
+    tcsCalculationBasis?: $Enums.TcsCalculationBasis
     doCalculationAsPer?: $Enums.DoCalculationAsPer | null
     handlingCharge?: Decimal | DecimalJsLike | number | string | null
     doRate?: Decimal | DecimalJsLike | number | string | null
@@ -73809,6 +75644,7 @@ export namespace Prisma {
     saleExecutive?: NullableStringFieldUpdateOperationsInput | string | null
     approachForFunds?: NullableStringFieldUpdateOperationsInput | string | null
     dealingCompany?: NullableStringFieldUpdateOperationsInput | string | null
+    tcsCalculationBasis?: EnumTcsCalculationBasisFieldUpdateOperationsInput | $Enums.TcsCalculationBasis
     openingDue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     due?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     plannedCollectionCallDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -73831,6 +75667,7 @@ export namespace Prisma {
     dispatches?: DispatchUpdateManyWithoutImporterNestedInput
     discounts?: DiscountUpdateManyWithoutCustomerNestedInput
     vegs?: VegUpdateManyWithoutCustomerNestedInput
+    tcsBasisHistory?: CustomerTcsBasisHistoryUpdateManyWithoutCustomerNestedInput
   }
 
   export type CustomerUncheckedUpdateWithoutPaymentsInput = {
@@ -73860,6 +75697,7 @@ export namespace Prisma {
     dealById?: NullableStringFieldUpdateOperationsInput | string | null
     approachForFunds?: NullableStringFieldUpdateOperationsInput | string | null
     dealingCompany?: NullableStringFieldUpdateOperationsInput | string | null
+    tcsCalculationBasis?: EnumTcsCalculationBasisFieldUpdateOperationsInput | $Enums.TcsCalculationBasis
     openingDue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     due?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     plannedCollectionCallDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -73881,6 +75719,7 @@ export namespace Prisma {
     dispatches?: DispatchUncheckedUpdateManyWithoutImporterNestedInput
     discounts?: DiscountUncheckedUpdateManyWithoutCustomerNestedInput
     vegs?: VegUncheckedUpdateManyWithoutCustomerNestedInput
+    tcsBasisHistory?: CustomerTcsBasisHistoryUncheckedUpdateManyWithoutCustomerNestedInput
   }
 
   export type TransporterUpsertWithoutPaymentsInput = {
@@ -73904,6 +75743,7 @@ export namespace Prisma {
     city?: NullableStringFieldUpdateOperationsInput | string | null
     state?: NullableStringFieldUpdateOperationsInput | string | null
     openingDue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    gstMethod?: EnumGstMethodFieldUpdateOperationsInput | $Enums.GstMethod
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     dispatches?: DispatchUpdateManyWithoutTransporterNestedInput
@@ -73920,6 +75760,7 @@ export namespace Prisma {
     city?: NullableStringFieldUpdateOperationsInput | string | null
     state?: NullableStringFieldUpdateOperationsInput | string | null
     openingDue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    gstMethod?: EnumGstMethodFieldUpdateOperationsInput | $Enums.GstMethod
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     dispatches?: DispatchUncheckedUpdateManyWithoutTransporterNestedInput
@@ -74130,6 +75971,7 @@ export namespace Prisma {
     orderDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     rate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     finalRate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    tcsCalculationBasis?: EnumTcsCalculationBasisFieldUpdateOperationsInput | $Enums.TcsCalculationBasis
     doCalculationAsPer?: NullableEnumDoCalculationAsPerFieldUpdateOperationsInput | $Enums.DoCalculationAsPer | null
     handlingCharge?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     doRate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -74156,6 +75998,7 @@ export namespace Prisma {
     qualityClassId?: NullableStringFieldUpdateOperationsInput | string | null
     rate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     finalRate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    tcsCalculationBasis?: EnumTcsCalculationBasisFieldUpdateOperationsInput | $Enums.TcsCalculationBasis
     doCalculationAsPer?: NullableEnumDoCalculationAsPerFieldUpdateOperationsInput | $Enums.DoCalculationAsPer | null
     handlingCharge?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     doRate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -74195,6 +76038,7 @@ export namespace Prisma {
     saleExecutive?: string | null
     approachForFunds?: string | null
     dealingCompany?: string | null
+    tcsCalculationBasis?: $Enums.TcsCalculationBasis
     openingDue?: Decimal | DecimalJsLike | number | string
     due?: Decimal | DecimalJsLike | number | string
     plannedCollectionCallDate?: Date | string | null
@@ -74217,6 +76061,7 @@ export namespace Prisma {
     dispatches?: DispatchCreateNestedManyWithoutImporterInput
     payments?: PaymentCreateNestedManyWithoutCustomerInput
     vegs?: VegCreateNestedManyWithoutCustomerInput
+    tcsBasisHistory?: CustomerTcsBasisHistoryCreateNestedManyWithoutCustomerInput
   }
 
   export type CustomerUncheckedCreateWithoutDiscountsInput = {
@@ -74246,6 +76091,7 @@ export namespace Prisma {
     dealById?: string | null
     approachForFunds?: string | null
     dealingCompany?: string | null
+    tcsCalculationBasis?: $Enums.TcsCalculationBasis
     openingDue?: Decimal | DecimalJsLike | number | string
     due?: Decimal | DecimalJsLike | number | string
     plannedCollectionCallDate?: Date | string | null
@@ -74267,6 +76113,7 @@ export namespace Prisma {
     dispatches?: DispatchUncheckedCreateNestedManyWithoutImporterInput
     payments?: PaymentUncheckedCreateNestedManyWithoutCustomerInput
     vegs?: VegUncheckedCreateNestedManyWithoutCustomerInput
+    tcsBasisHistory?: CustomerTcsBasisHistoryUncheckedCreateNestedManyWithoutCustomerInput
   }
 
   export type CustomerCreateOrConnectWithoutDiscountsInput = {
@@ -74284,6 +76131,7 @@ export namespace Prisma {
     city?: string | null
     state?: string | null
     openingDue?: Decimal | DecimalJsLike | number | string
+    gstMethod?: $Enums.GstMethod
     createdAt?: Date | string
     updatedAt?: Date | string
     dispatches?: DispatchCreateNestedManyWithoutTransporterInput
@@ -74300,6 +76148,7 @@ export namespace Prisma {
     city?: string | null
     state?: string | null
     openingDue?: Decimal | DecimalJsLike | number | string
+    gstMethod?: $Enums.GstMethod
     createdAt?: Date | string
     updatedAt?: Date | string
     dispatches?: DispatchUncheckedCreateNestedManyWithoutTransporterInput
@@ -74444,6 +76293,7 @@ export namespace Prisma {
     saleExecutive?: NullableStringFieldUpdateOperationsInput | string | null
     approachForFunds?: NullableStringFieldUpdateOperationsInput | string | null
     dealingCompany?: NullableStringFieldUpdateOperationsInput | string | null
+    tcsCalculationBasis?: EnumTcsCalculationBasisFieldUpdateOperationsInput | $Enums.TcsCalculationBasis
     openingDue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     due?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     plannedCollectionCallDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -74466,6 +76316,7 @@ export namespace Prisma {
     dispatches?: DispatchUpdateManyWithoutImporterNestedInput
     payments?: PaymentUpdateManyWithoutCustomerNestedInput
     vegs?: VegUpdateManyWithoutCustomerNestedInput
+    tcsBasisHistory?: CustomerTcsBasisHistoryUpdateManyWithoutCustomerNestedInput
   }
 
   export type CustomerUncheckedUpdateWithoutDiscountsInput = {
@@ -74495,6 +76346,7 @@ export namespace Prisma {
     dealById?: NullableStringFieldUpdateOperationsInput | string | null
     approachForFunds?: NullableStringFieldUpdateOperationsInput | string | null
     dealingCompany?: NullableStringFieldUpdateOperationsInput | string | null
+    tcsCalculationBasis?: EnumTcsCalculationBasisFieldUpdateOperationsInput | $Enums.TcsCalculationBasis
     openingDue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     due?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     plannedCollectionCallDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -74516,6 +76368,7 @@ export namespace Prisma {
     dispatches?: DispatchUncheckedUpdateManyWithoutImporterNestedInput
     payments?: PaymentUncheckedUpdateManyWithoutCustomerNestedInput
     vegs?: VegUncheckedUpdateManyWithoutCustomerNestedInput
+    tcsBasisHistory?: CustomerTcsBasisHistoryUncheckedUpdateManyWithoutCustomerNestedInput
   }
 
   export type TransporterUpsertWithoutDiscountsInput = {
@@ -74539,6 +76392,7 @@ export namespace Prisma {
     city?: NullableStringFieldUpdateOperationsInput | string | null
     state?: NullableStringFieldUpdateOperationsInput | string | null
     openingDue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    gstMethod?: EnumGstMethodFieldUpdateOperationsInput | $Enums.GstMethod
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     dispatches?: DispatchUpdateManyWithoutTransporterNestedInput
@@ -74555,6 +76409,7 @@ export namespace Prisma {
     city?: NullableStringFieldUpdateOperationsInput | string | null
     state?: NullableStringFieldUpdateOperationsInput | string | null
     openingDue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    gstMethod?: EnumGstMethodFieldUpdateOperationsInput | $Enums.GstMethod
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     dispatches?: DispatchUncheckedUpdateManyWithoutTransporterNestedInput
@@ -77739,6 +79594,7 @@ export namespace Prisma {
     saleExecutive?: string | null
     approachForFunds?: string | null
     dealingCompany?: string | null
+    tcsCalculationBasis?: $Enums.TcsCalculationBasis
     openingDue?: Decimal | DecimalJsLike | number | string
     due?: Decimal | DecimalJsLike | number | string
     plannedCollectionCallDate?: Date | string | null
@@ -77987,6 +79843,7 @@ export namespace Prisma {
     saleExecutive?: NullableStringFieldUpdateOperationsInput | string | null
     approachForFunds?: NullableStringFieldUpdateOperationsInput | string | null
     dealingCompany?: NullableStringFieldUpdateOperationsInput | string | null
+    tcsCalculationBasis?: EnumTcsCalculationBasisFieldUpdateOperationsInput | $Enums.TcsCalculationBasis
     openingDue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     due?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     plannedCollectionCallDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -78009,6 +79866,7 @@ export namespace Prisma {
     payments?: PaymentUpdateManyWithoutCustomerNestedInput
     discounts?: DiscountUpdateManyWithoutCustomerNestedInput
     vegs?: VegUpdateManyWithoutCustomerNestedInput
+    tcsBasisHistory?: CustomerTcsBasisHistoryUpdateManyWithoutCustomerNestedInput
   }
 
   export type CustomerUncheckedUpdateWithoutDealByInput = {
@@ -78037,6 +79895,7 @@ export namespace Prisma {
     saleExecutive?: NullableStringFieldUpdateOperationsInput | string | null
     approachForFunds?: NullableStringFieldUpdateOperationsInput | string | null
     dealingCompany?: NullableStringFieldUpdateOperationsInput | string | null
+    tcsCalculationBasis?: EnumTcsCalculationBasisFieldUpdateOperationsInput | $Enums.TcsCalculationBasis
     openingDue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     due?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     plannedCollectionCallDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -78059,6 +79918,7 @@ export namespace Prisma {
     payments?: PaymentUncheckedUpdateManyWithoutCustomerNestedInput
     discounts?: DiscountUncheckedUpdateManyWithoutCustomerNestedInput
     vegs?: VegUncheckedUpdateManyWithoutCustomerNestedInput
+    tcsBasisHistory?: CustomerTcsBasisHistoryUncheckedUpdateManyWithoutCustomerNestedInput
   }
 
   export type CustomerUncheckedUpdateManyWithoutDealByInput = {
@@ -78087,6 +79947,7 @@ export namespace Prisma {
     saleExecutive?: NullableStringFieldUpdateOperationsInput | string | null
     approachForFunds?: NullableStringFieldUpdateOperationsInput | string | null
     dealingCompany?: NullableStringFieldUpdateOperationsInput | string | null
+    tcsCalculationBasis?: EnumTcsCalculationBasisFieldUpdateOperationsInput | $Enums.TcsCalculationBasis
     openingDue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     due?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     plannedCollectionCallDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -79444,6 +81305,7 @@ export namespace Prisma {
     orderDate?: Date | string | null
     rate?: Decimal | DecimalJsLike | number | string | null
     finalRate?: Decimal | DecimalJsLike | number | string | null
+    tcsCalculationBasis?: $Enums.TcsCalculationBasis
     doCalculationAsPer?: $Enums.DoCalculationAsPer | null
     handlingCharge?: Decimal | DecimalJsLike | number | string | null
     doRate?: Decimal | DecimalJsLike | number | string | null
@@ -79561,6 +81423,7 @@ export namespace Prisma {
     orderDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     rate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     finalRate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    tcsCalculationBasis?: EnumTcsCalculationBasisFieldUpdateOperationsInput | $Enums.TcsCalculationBasis
     doCalculationAsPer?: NullableEnumDoCalculationAsPerFieldUpdateOperationsInput | $Enums.DoCalculationAsPer | null
     handlingCharge?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     doRate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -79586,6 +81449,7 @@ export namespace Prisma {
     orderDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     rate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     finalRate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    tcsCalculationBasis?: EnumTcsCalculationBasisFieldUpdateOperationsInput | $Enums.TcsCalculationBasis
     doCalculationAsPer?: NullableEnumDoCalculationAsPerFieldUpdateOperationsInput | $Enums.DoCalculationAsPer | null
     handlingCharge?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     doRate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -79609,6 +81473,7 @@ export namespace Prisma {
     orderDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     rate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     finalRate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    tcsCalculationBasis?: EnumTcsCalculationBasisFieldUpdateOperationsInput | $Enums.TcsCalculationBasis
     doCalculationAsPer?: NullableEnumDoCalculationAsPerFieldUpdateOperationsInput | $Enums.DoCalculationAsPer | null
     handlingCharge?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     doRate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -79651,6 +81516,7 @@ export namespace Prisma {
     qualityClassId?: string | null
     rate?: Decimal | DecimalJsLike | number | string | null
     finalRate?: Decimal | DecimalJsLike | number | string | null
+    tcsCalculationBasis?: $Enums.TcsCalculationBasis
     doCalculationAsPer?: $Enums.DoCalculationAsPer | null
     handlingCharge?: Decimal | DecimalJsLike | number | string | null
     doRate?: Decimal | DecimalJsLike | number | string | null
@@ -79740,6 +81606,13 @@ export namespace Prisma {
     updatedAt?: Date | string
   }
 
+  export type CustomerTcsBasisHistoryCreateManyCustomerInput = {
+    id?: string
+    basis: $Enums.TcsCalculationBasis
+    effectiveFrom: Date | string
+    createdAt?: Date | string
+  }
+
   export type OrderUpdateWithoutCustomerInput = {
     id?: StringFieldUpdateOperationsInput | string
     poNumber?: StringFieldUpdateOperationsInput | string
@@ -79812,6 +81685,7 @@ export namespace Prisma {
     orderDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     rate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     finalRate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    tcsCalculationBasis?: EnumTcsCalculationBasisFieldUpdateOperationsInput | $Enums.TcsCalculationBasis
     doCalculationAsPer?: NullableEnumDoCalculationAsPerFieldUpdateOperationsInput | $Enums.DoCalculationAsPer | null
     handlingCharge?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     doRate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -79837,6 +81711,7 @@ export namespace Prisma {
     qualityClassId?: NullableStringFieldUpdateOperationsInput | string | null
     rate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     finalRate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    tcsCalculationBasis?: EnumTcsCalculationBasisFieldUpdateOperationsInput | $Enums.TcsCalculationBasis
     doCalculationAsPer?: NullableEnumDoCalculationAsPerFieldUpdateOperationsInput | $Enums.DoCalculationAsPer | null
     handlingCharge?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     doRate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -79860,6 +81735,7 @@ export namespace Prisma {
     qualityClassId?: NullableStringFieldUpdateOperationsInput | string | null
     rate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     finalRate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    tcsCalculationBasis?: EnumTcsCalculationBasisFieldUpdateOperationsInput | $Enums.TcsCalculationBasis
     doCalculationAsPer?: NullableEnumDoCalculationAsPerFieldUpdateOperationsInput | $Enums.DoCalculationAsPer | null
     handlingCharge?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     doRate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -80109,6 +81985,27 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type CustomerTcsBasisHistoryUpdateWithoutCustomerInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    basis?: EnumTcsCalculationBasisFieldUpdateOperationsInput | $Enums.TcsCalculationBasis
+    effectiveFrom?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CustomerTcsBasisHistoryUncheckedUpdateWithoutCustomerInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    basis?: EnumTcsCalculationBasisFieldUpdateOperationsInput | $Enums.TcsCalculationBasis
+    effectiveFrom?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CustomerTcsBasisHistoryUncheckedUpdateManyWithoutCustomerInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    basis?: EnumTcsCalculationBasisFieldUpdateOperationsInput | $Enums.TcsCalculationBasis
+    effectiveFrom?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type VegPaymentCreateManyVegInput = {
     id?: string
     date: Date | string
@@ -80198,6 +82095,7 @@ export namespace Prisma {
     qualityClassId?: string | null
     rate?: Decimal | DecimalJsLike | number | string | null
     finalRate?: Decimal | DecimalJsLike | number | string | null
+    tcsCalculationBasis?: $Enums.TcsCalculationBasis
     doCalculationAsPer?: $Enums.DoCalculationAsPer | null
     handlingCharge?: Decimal | DecimalJsLike | number | string | null
     doRate?: Decimal | DecimalJsLike | number | string | null
@@ -80266,6 +82164,7 @@ export namespace Prisma {
     orderDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     rate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     finalRate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    tcsCalculationBasis?: EnumTcsCalculationBasisFieldUpdateOperationsInput | $Enums.TcsCalculationBasis
     doCalculationAsPer?: NullableEnumDoCalculationAsPerFieldUpdateOperationsInput | $Enums.DoCalculationAsPer | null
     handlingCharge?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     doRate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -80291,6 +82190,7 @@ export namespace Prisma {
     qualityClassId?: NullableStringFieldUpdateOperationsInput | string | null
     rate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     finalRate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    tcsCalculationBasis?: EnumTcsCalculationBasisFieldUpdateOperationsInput | $Enums.TcsCalculationBasis
     doCalculationAsPer?: NullableEnumDoCalculationAsPerFieldUpdateOperationsInput | $Enums.DoCalculationAsPer | null
     handlingCharge?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     doRate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -80314,6 +82214,7 @@ export namespace Prisma {
     qualityClassId?: NullableStringFieldUpdateOperationsInput | string | null
     rate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     finalRate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    tcsCalculationBasis?: EnumTcsCalculationBasisFieldUpdateOperationsInput | $Enums.TcsCalculationBasis
     doCalculationAsPer?: NullableEnumDoCalculationAsPerFieldUpdateOperationsInput | $Enums.DoCalculationAsPer | null
     handlingCharge?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     doRate?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -81666,6 +83567,10 @@ export namespace Prisma {
      * @deprecated Use CustomerDefaultArgs instead
      */
     export type CustomerArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = CustomerDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use CustomerTcsBasisHistoryDefaultArgs instead
+     */
+    export type CustomerTcsBasisHistoryArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = CustomerTcsBasisHistoryDefaultArgs<ExtArgs>
     /**
      * @deprecated Use VegDefaultArgs instead
      */

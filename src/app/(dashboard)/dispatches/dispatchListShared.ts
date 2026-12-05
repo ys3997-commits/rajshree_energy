@@ -26,7 +26,10 @@ import {
   parsePurchaseOrderSequence,
   parseSaleOrderSequence,
 } from "@/lib/domain/orderNumbers";
-import { PURCHASE_TCS_RATE } from "@/lib/domain/purchaseRate";
+import {
+  normalizeTcsCalculationBasis,
+  PURCHASE_TCS_RATE,
+} from "@/lib/domain/purchaseRate";
 import { SALE_TCS_RATE, saleTcsApplies } from "@/lib/domain/saleRate";
 import { displayDispatchNumber } from "@/lib/domain/dispatchNumbers";
 
@@ -85,22 +88,25 @@ export function formatPurchaseGstAmount(
 export function formatPurchaseTcsAmount(
   weight: DecimalLike,
   basicRate: DecimalLike | null | undefined,
+  tcsBasis?: string | null,
 ): string {
   const gst = computeGst({
     rate: basicRate != null ? toDecimal(basicRate) : null,
     quantity: toDecimal(weight),
   });
   if (gst == null || basicRate == null) return "—";
-  const tcs = toDecimal(weight)
-    .mul(toDecimal(basicRate))
-    .plus(gst)
-    .mul(PURCHASE_TCS_RATE);
-  return formatAmount(tcs);
+  const basicAmount = toDecimal(weight).mul(toDecimal(basicRate));
+  const tcsBase =
+    normalizeTcsCalculationBasis(tcsBasis) === "BASIC_PRICE"
+      ? basicAmount
+      : basicAmount.plus(gst);
+  return formatAmount(tcsBase.mul(PURCHASE_TCS_RATE));
 }
 
 export function formatPurchaseTotalAmount(
   weight: DecimalLike,
   basicRate: DecimalLike | null | undefined,
+  tcsBasis?: string | null,
 ): string {
   if (basicRate == null) return "—";
   const basicAmount = toDecimal(weight).mul(basicRate);
@@ -109,7 +115,11 @@ export function formatPurchaseTotalAmount(
     quantity: toDecimal(weight),
   });
   if (gst == null) return "—";
-  const tcs = basicAmount.plus(gst).mul(PURCHASE_TCS_RATE);
+  const tcsBase =
+    normalizeTcsCalculationBasis(tcsBasis) === "BASIC_PRICE"
+      ? basicAmount
+      : basicAmount.plus(gst);
+  const tcs = tcsBase.mul(PURCHASE_TCS_RATE);
   // Invoice total rounds to the nearest rupee; 50 paisa and above rounds up.
   return formatAmount(basicAmount.plus(gst).plus(tcs));
 }
@@ -446,10 +456,12 @@ export function buildDispatchExportRows(dispatches: DispatchRow[]) {
       purchaseTcsAmount: formatPurchaseTcsAmount(
         row.dispatchedQuantity,
         row.purchaseBasicRate,
+        row.purchaseTcsBasis,
       ),
       purchaseTotalAmount: formatPurchaseTotalAmount(
         row.dispatchedQuantity,
         row.purchaseBasicRate,
+        row.purchaseTcsBasis,
       ),
       purchaseTotal: formatAmount(row.purchaseTotalRate),
       salePo: displayOrderDigits(row.salePoNumber, "sale"),
@@ -560,6 +572,8 @@ export async function loadDispatchListData(sp: DispatchSearchParams) {
     id: c.id,
     name: c.name,
     category: c.category,
+    tcsCalculationBasis: c.tcsCalculationBasis,
+    tcsBasisHistory: c.tcsBasisHistory,
   }));
   const activeVessels = vessels
     .filter((v) => v.active)
@@ -581,6 +595,7 @@ export async function loadDispatchListData(sp: DispatchSearchParams) {
       poNumber: p.poNumber,
       balanceOrder: p.balanceOrder?.toString() ?? null,
       rate: p.rate?.toString() ?? null,
+      tcsCalculationBasis: p.tcsCalculationBasis,
       importer: p.importer,
       vessel: p.vessel,
       qualityClass: p.qualityClass,

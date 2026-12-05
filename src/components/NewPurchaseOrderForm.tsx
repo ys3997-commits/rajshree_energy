@@ -8,14 +8,23 @@ import {
   computeDoRateMinusHandling,
   computePurchaseRateBreakdown,
   DO_CALCULATION_OPTIONS,
+  formatTcsCalculationBasis,
   isBlockAmountRequired,
   resolveDoRate,
+  resolveTcsBasisAsOf,
   type DoCalculationAsPer,
+  type TcsBasisPeriod,
+  type TcsCalculationBasis,
 } from "@/lib/domain/purchaseRate";
 import { formatQualityClass, type QualityClassLabel } from "@/lib/domain/format";
 import { RateBreakdownFields } from "@/components/RateBreakdownFields";
 
-type Option = { id: string; name: string };
+type Option = {
+  id: string;
+  name: string;
+  tcsCalculationBasis?: TcsCalculationBasis | null;
+  tcsBasisHistory?: TcsBasisPeriod[] | null;
+};
 
 type VesselOpt = {
   id: string;
@@ -40,6 +49,9 @@ export function NewPurchaseOrderForm({
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [poNumber, setPoNumber] = useState(suggestedPo);
+  const [orderDate, setOrderDate] = useState(
+    () => new Date().toISOString().slice(0, 10),
+  );
   const [vesselId, setVesselId] = useState("");
   const [importerId, setImporterId] = useState("");
   const [rate, setRate] = useState("");
@@ -52,11 +64,24 @@ export function NewPurchaseOrderForm({
     () => vessels.find((v) => v.id === vesselId) ?? null,
     [vessels, vesselId],
   );
+  const selectedImporter = useMemo(
+    () => importers.find((importer) => importer.id === importerId) ?? null,
+    [importers, importerId],
+  );
+  const tcsBasis = useMemo(
+    () =>
+      resolveTcsBasisAsOf(
+        selectedImporter?.tcsBasisHistory,
+        orderDate,
+        selectedImporter?.tcsCalculationBasis,
+      ),
+    [selectedImporter, orderDate],
+  );
 
   const rateBreakdown = useMemo(() => {
     if (rate === "") return null;
-    return computePurchaseRateBreakdown(rate);
-  }, [rate]);
+    return computePurchaseRateBreakdown(rate, tcsBasis);
+  }, [rate, tcsBasis]);
 
   const needsHandling = doCalculationAsPer === "BASIC_MINUS_HANDLING";
   const blockRequired = isBlockAmountRequired(
@@ -74,8 +99,9 @@ export function NewPurchaseOrderForm({
       doCalculationAsPer,
       rate,
       needsHandling ? handlingCharge : null,
+      tcsBasis,
     );
-  }, [doCalculationAsPer, rate, needsHandling, handlingCharge]);
+  }, [doCalculationAsPer, rate, needsHandling, handlingCharge, tcsBasis]);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -140,7 +166,8 @@ export function NewPurchaseOrderForm({
         <input
           name="orderDate"
           type="date"
-          defaultValue={new Date().toISOString().slice(0, 10)}
+          value={orderDate}
+          onChange={(e) => setOrderDate(e.target.value)}
         />
 
         <label>Vendor</label>
@@ -214,6 +241,13 @@ export function NewPurchaseOrderForm({
             onChange={(e) => setRate(e.target.value)}
           />
         </div>
+
+        {importerId && (
+          <>
+            <label>TCS Calculation Basis</label>
+            <div className="text-sm">{formatTcsCalculationBasis(tcsBasis)}</div>
+          </>
+        )}
 
         {rateBreakdown != null && (
           <RateBreakdownFields breakdown={rateBreakdown} />

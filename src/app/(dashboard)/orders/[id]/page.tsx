@@ -117,10 +117,12 @@ export default async function OrderDetailPage({
             tcs: formatPurchaseTcsAmount(
               d.dispatchedQuantity,
               d.purchaseOrder?.rate,
+              d.purchaseOrder?.tcsCalculationBasis,
             ),
             invoiceAmount: formatPurchaseTotalAmount(
               d.dispatchedQuantity,
               d.purchaseOrder?.rate,
+              d.purchaseOrder?.tcsCalculationBasis,
             ),
           };
         }),

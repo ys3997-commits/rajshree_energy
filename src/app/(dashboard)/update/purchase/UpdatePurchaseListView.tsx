@@ -153,10 +153,12 @@ export function UpdatePurchaseListView({ data }: { data: DispatchListData }) {
                   tcs: formatPurchaseTcsAmount(
                     row.dispatchedQuantity,
                     row.purchaseBasicRate,
+                    row.purchaseTcsBasis,
                   ),
                   totalAmount: formatPurchaseTotalAmount(
                     row.dispatchedQuantity,
                     row.purchaseBasicRate,
+                    row.purchaseTcsBasis,
                   ),
                   vendor: row.vendorName ?? "—",
                   gstState: row.gstState ?? "—",

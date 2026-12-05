@@ -40,13 +40,20 @@ export default async function PurchaseOrderDetailPage({
     ? (await listCustomers({ activeOnly: true })).map((customer) => ({
         id: customer.id,
         name: customer.name,
+        tcsCalculationBasis: customer.tcsCalculationBasis,
+        tcsBasisHistory: customer.tcsBasisHistory,
       }))
     : [];
   if (
     canEdit &&
     !vendors.some((vendor) => vendor.id === order.importerId)
   ) {
-    vendors.unshift({ id: order.importer.id, name: order.importer.name });
+    vendors.unshift({
+      id: order.importer.id,
+      name: order.importer.name,
+      tcsCalculationBasis: order.importer.tcsCalculationBasis,
+      tcsBasisHistory: [],
+    });
   }
 
   return (
@@ -71,6 +78,7 @@ export default async function PurchaseOrderDetailPage({
         balanceOrder: order.balanceOrder?.toString() ?? null,
         rate: order.rate?.toString() ?? null,
         finalRate: order.finalRate?.toString() ?? null,
+        tcsCalculationBasis: order.tcsCalculationBasis,
         doCalculationAsPer: order.doCalculationAsPer ?? null,
         handlingCharge: order.handlingCharge?.toString() ?? null,
         doRate: order.doRate?.toString() ?? null,

@@ -156,6 +156,7 @@ exports.Prisma.TransporterScalarFieldEnum = {
   city: 'city',
   state: 'state',
   openingDue: 'openingDue',
+  gstMethod: 'gstMethod',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -315,6 +316,7 @@ exports.Prisma.CustomerScalarFieldEnum = {
   dealById: 'dealById',
   approachForFunds: 'approachForFunds',
   dealingCompany: 'dealingCompany',
+  tcsCalculationBasis: 'tcsCalculationBasis',
   openingDue: 'openingDue',
   due: 'due',
   plannedCollectionCallDate: 'plannedCollectionCallDate',
@@ -331,6 +333,14 @@ exports.Prisma.CustomerScalarFieldEnum = {
   smsType: 'smsType',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
+};
+
+exports.Prisma.CustomerTcsBasisHistoryScalarFieldEnum = {
+  id: 'id',
+  customerId: 'customerId',
+  basis: 'basis',
+  effectiveFrom: 'effectiveFrom',
+  createdAt: 'createdAt'
 };
 
 exports.Prisma.VegScalarFieldEnum = {
@@ -390,6 +400,7 @@ exports.Prisma.PurchaseOrderScalarFieldEnum = {
   qualityClassId: 'qualityClassId',
   rate: 'rate',
   finalRate: 'finalRate',
+  tcsCalculationBasis: 'tcsCalculationBasis',
   doCalculationAsPer: 'doCalculationAsPer',
   handlingCharge: 'handlingCharge',
   doRate: 'doRate',
@@ -682,10 +693,20 @@ exports.Prisma.JsonNullValueFilter = {
   JsonNull: Prisma.JsonNull,
   AnyNull: Prisma.AnyNull
 };
+exports.GstMethod = exports.$Enums.GstMethod = {
+  RCM: 'RCM',
+  FCM: 'FCM'
+};
+
 exports.CustomerCategory = exports.$Enums.CustomerCategory = {
   SUPPLIER: 'SUPPLIER',
   INDUSTRY: 'INDUSTRY',
   TRADER: 'TRADER'
+};
+
+exports.TcsCalculationBasis = exports.$Enums.TcsCalculationBasis = {
+  BASIC_PLUS_GST: 'BASIC_PLUS_GST',
+  BASIC_PRICE: 'BASIC_PRICE'
 };
 
 exports.CollectionThrough = exports.$Enums.CollectionThrough = {
@@ -787,6 +808,7 @@ exports.Prisma.ModelName = {
   OwnerOption: 'OwnerOption',
   QualityClass: 'QualityClass',
   Customer: 'Customer',
+  CustomerTcsBasisHistory: 'CustomerTcsBasisHistory',
   Veg: 'Veg',
   Vessel: 'Vessel',
   Order: 'Order',

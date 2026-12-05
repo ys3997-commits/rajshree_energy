@@ -4,6 +4,10 @@ import { useState } from "react";
 import dynamic from "next/dynamic";
 import { Modal } from "@/components/Modal";
 import type { QualityClassLabel } from "@/lib/domain/format";
+import type {
+  TcsBasisPeriod,
+  TcsCalculationBasis,
+} from "@/lib/domain/purchaseRate";
 
 const NewPurchaseOrderForm = dynamic(
   () =>
@@ -13,7 +17,12 @@ const NewPurchaseOrderForm = dynamic(
   { ssr: false },
 );
 
-type Option = { id: string; name: string };
+type Option = {
+  id: string;
+  name: string;
+  tcsCalculationBasis?: TcsCalculationBasis | null;
+  tcsBasisHistory?: TcsBasisPeriod[] | null;
+};
 
 type VesselOpt = {
   id: string;

@@ -18,6 +18,10 @@ import {
   assertCanEditTransportChecklist,
   canEditTransportChecklist,
 } from "@/lib/auth/checklistEditAccess";
+import {
+  transportFreightFigures,
+  type GstMethodCode,
+} from "@/lib/domain/transportGst";
 
 export type TransportEngineRow = {
   id: string;
@@ -32,9 +36,18 @@ export type TransportEngineRow = {
   customerCity: string | null;
   portName: string | null;
   transporterName: string | null;
+  gstMethod: GstMethodCode | null;
   dispatchTerms: DispatchTerms;
   freightPerTon: string | null;
   freightAmount: string | null;
+  /** Receiving weight × freight per ton (before GST), two decimals. */
+  freightBaseAmount: string | null;
+  /** FCM only: 18% GST, two decimals. Null under RCM or when not computable. */
+  transportGst: string | null;
+  /** True when GST Method is RCM and freight is computable (show "-"). */
+  transportGstIsDash: boolean;
+  /** Report freight: (receiving weight × freight per ton) + Transport GST, two decimals. */
+  reportFreightAmount: string | null;
   biltyHardCopy: boolean;
   transportInvoiceNo: string | null;
   invoiceHardCopy: boolean;
@@ -76,7 +89,7 @@ export async function listTransportEngineRows(): Promise<TransportEngineRow[]> {
       softCopyStatus: true,
       transportEntryInTally: true,
       transportChecklistCompletedAt: true,
-      transporter: { select: { name: true } },
+      transporter: { select: { name: true, gstMethod: true } },
       vessel: {
         select: {
           port: { select: { name: true } },
@@ -103,6 +116,11 @@ export async function listTransportEngineRows(): Promise<TransportEngineRow[]> {
           )
         : null;
     const diff = diffInQuantity(row);
+    const gstFigures = transportFreightFigures({
+      gstMethod: row.transporter?.gstMethod,
+      receivingWeight,
+      freightPerTon,
+    });
 
     return {
       id: row.id,
@@ -117,9 +135,14 @@ export async function listTransportEngineRows(): Promise<TransportEngineRow[]> {
       customerCity: row.order?.customer?.city ?? null,
       portName: row.order?.port?.name ?? row.vessel?.port?.name ?? null,
       transporterName: row.transporter?.name ?? null,
+      gstMethod: row.transporter?.gstMethod ?? null,
       dispatchTerms: row.dispatchTerms,
       freightPerTon: freightPerTon?.toString() ?? null,
       freightAmount: freightAmount?.toString() ?? null,
+      freightBaseAmount: gstFigures.baseAmount?.toFixed(2) ?? null,
+      transportGst: gstFigures.transportGst?.toFixed(2) ?? null,
+      transportGstIsDash: gstFigures.rcmDash,
+      reportFreightAmount: gstFigures.freightAmount?.toFixed(2) ?? null,
       biltyHardCopy: row.biltyHardCopy,
       transportInvoiceNo: row.transportInvoiceNo,
       invoiceHardCopy: row.invoiceHardCopy,

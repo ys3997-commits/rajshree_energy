@@ -2917,7 +2917,8 @@ input[type="number"]::-webkit-inner-spin-button {
   gap: 0.15rem;
 }
 
-.form-grid .status-toggle {
+.form-grid .status-toggle,
+.form-grid .segment-control {
   justify-self: start;
   width: fit-content;
 }
@@ -3471,11 +3472,21 @@ table.data.transport-engine-table tbody tr:hover td {
 }
 
 .transport-engine-table th:nth-child(13),
-.transport-engine-table td:nth-child(13),
+.transport-engine-table td:nth-child(13) {
+  min-width: 8rem; /* Transport GST */
+}
+
 .transport-engine-table th:nth-child(14),
-.transport-engine-table td:nth-child(14),
+.transport-engine-table td:nth-child(14) {
+  min-width: 9rem; /* Total freight amt */
+}
+
 .transport-engine-table th:nth-child(15),
-.transport-engine-table td:nth-child(15) {
+.transport-engine-table td:nth-child(15),
+.transport-engine-table th:nth-child(16),
+.transport-engine-table td:nth-child(16),
+.transport-engine-table th:nth-child(17),
+.transport-engine-table td:nth-child(17) {
   min-width: 6.5rem; /* Checklist columns */
 }
 
@@ -4513,6 +4524,151 @@ table.data tbody tr.veg-row-inactive:hover td {
   font-size: 0.8125rem;
 }
 
+.customer-add-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  max-width: 960px;
+  margin: 0 0 1.75rem;
+  padding: 1.5rem 1.75rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-solid);
+  box-shadow: var(--shadow);
+}
+
+.customer-add-form.is-disabled {
+  opacity: 0.62;
+  pointer-events: none;
+}
+
+.customer-form-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.customer-form-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.customer-form-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.customer-form-section:first-of-type {
+  padding-top: 0;
+  border-top: none;
+}
+
+.customer-form-section-title {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.customer-form-section-grid {
+  margin: 0;
+  max-width: none;
+}
+
+.customer-form-actions {
+  display: flex;
+  gap: 0.65rem;
+  padding-top: 0.25rem;
+}
+
+.customer-edit-panels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem 1.75rem;
+}
+
+.customer-edit-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(248, 250, 249, 0.96) 100%
+  );
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.8) inset;
+}
+
+.customer-edit-panel-tcs {
+  gap: 0.95rem;
+}
+
+.customer-tcs-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.customer-tcs-current {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: 0.65rem 0.85rem;
+  align-items: center;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid rgba(31, 92, 85, 0.14);
+  border-radius: var(--radius-sm);
+  background: rgba(31, 92, 85, 0.05);
+}
+
+.customer-tcs-current-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.customer-tcs-history-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.customer-tcs-history-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.customer-tcs-history-card {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: #fff;
+}
+
+@media (max-width: 900px) {
+  .customer-edit-panels {
+    grid-template-columns: 1fr;
+  }
+
+  .customer-tcs-current {
+    grid-template-columns: 1fr;
+  }
+}
+
 .customers-table-toolbar {
   display: flex;
   flex-wrap: wrap;
@@ -4631,7 +4787,7 @@ table.data tbody tr.payment-editing-row .customer-edit-extra select {
 
 .customer-edit-extra {
   margin: 0;
-  max-width: 56rem;
+  max-width: 64rem;
 }
 
 .customers-table:has(.payment-editing-row) th.customer-col-company,
@@ -4674,6 +4830,12 @@ table.data tbody tr.payment-editing-row .customer-edit-extra select {
   width: 11.5rem;
   min-width: 11.5rem;
   max-width: 11.5rem;
+}
+
+.customers-table th.customer-col-tcs,
+.customers-table td.customer-col-tcs {
+  min-width: 11rem;
+  white-space: nowrap;
 }
 
 .customers-table:has(.payment-editing-row) td.customer-col-credit .field-with-unit,
@@ -8265,7 +8427,7 @@ table.data.update-transport-table col.update-transport-col-terms {
 }
 
 table.data.update-transport-table col.update-transport-col-amt {
-  width: 5.75rem;
+  width: 6.5rem;
 }
 
 table.data.update-transport-table col.update-transport-col-check {
@@ -9944,6 +10106,83 @@ table.data tfoot td {
 }
 
 .sales-commission-rate-current-tag {
+  display: inline-block;
+  margin-left: 0.45rem;
+  padding: 0.1rem 0.4rem;
+  border-radius: 999px;
+  background: rgba(31, 92, 85, 0.12);
+  color: var(--accent);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+
+.customer-tcs-history-empty {
+  margin: 0;
+  padding: 0.75rem 0.85rem;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.customer-tcs-history-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.customer-tcs-history-table th,
+.customer-tcs-history-table td {
+  padding: 0.55rem 0.7rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.customer-tcs-history-table th {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: rgba(20, 23, 28, 0.03);
+}
+
+.customer-tcs-history-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.customer-tcs-history-table tr.is-current td {
+  background: rgba(31, 92, 85, 0.05);
+  font-weight: 600;
+}
+
+.customer-tcs-history-table tr.is-editing td {
+  background: #fff8e1;
+}
+
+.customer-tcs-history-table .field-input,
+.customer-tcs-history-table select {
+  width: 100%;
+  min-width: 0;
+}
+
+.customer-tcs-history-actions-col {
+  width: 1%;
+  white-space: nowrap;
+}
+
+.customer-tcs-history-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.4rem;
+  white-space: nowrap;
+}
+
+.customer-tcs-history-current {
   display: inline-block;
   margin-left: 0.45rem;
   padding: 0.1rem 0.4rem;

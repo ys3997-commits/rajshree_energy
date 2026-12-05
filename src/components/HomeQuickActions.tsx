@@ -7,14 +7,25 @@ import { CreateDispatchButton } from "@/components/CreateDispatchButton";
 import { LockedLink } from "@/components/LockedLink";
 import type { QualityClassOpt } from "@/components/QualityClassSelect";
 import type { QualityClassLabel } from "@/lib/domain/format";
+import type {
+  TcsBasisPeriod,
+  TcsCalculationBasis,
+} from "@/lib/domain/purchaseRate";
 
 type Option = { id: string; name: string };
+
+type ImporterOpt = Option & {
+  tcsCalculationBasis?: TcsCalculationBasis | null;
+  tcsBasisHistory?: TcsBasisPeriod[] | null;
+};
 
 type CustomerOpt = {
   id: string;
   name: string;
   category: CustomerCategory;
   creditDays: number | null;
+  tcsCalculationBasis?: TcsCalculationBasis | null;
+  tcsBasisHistory?: TcsBasisPeriod[] | null;
 };
 
 type OrderOpt = {
@@ -28,6 +39,7 @@ type PurchaseOpt = {
   poNumber: string;
   balanceOrder: string | null;
   rate: string | null;
+  tcsCalculationBasis?: TcsCalculationBasis | null;
   importer: { name: string } | null;
   vessel: { vesselName: string } | null;
   qualityClass: QualityClassLabel | null;
@@ -56,7 +68,7 @@ export function HomeQuickActions({
   allowed,
 }: {
   customers: CustomerOpt[];
-  importers: Option[];
+  importers: ImporterOpt[];
   ports: Option[];
   orders: OrderOpt[];
   purchaseOrders: PurchaseOpt[];
@@ -103,6 +115,8 @@ export function HomeQuickActions({
             id: c.id,
             name: c.name,
             category: c.category,
+            tcsCalculationBasis: c.tcsCalculationBasis,
+            tcsBasisHistory: c.tcsBasisHistory,
           }))}
           vessels={vessels}
           suggestedPo={suggestedPo}

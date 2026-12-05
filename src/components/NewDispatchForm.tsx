@@ -14,7 +14,12 @@ import {
   formatRateBreakdownLine,
   normalizeLorryNumber,
 } from "@/lib/domain/format";
-import { computePurchaseRateBreakdown } from "@/lib/domain/purchaseRate";
+import {
+  computePurchaseRateBreakdown,
+  resolveTcsBasisAsOf,
+  type TcsBasisPeriod,
+  type TcsCalculationBasis,
+} from "@/lib/domain/purchaseRate";
 import { computeSaleRateBreakdown } from "@/lib/domain/saleRate";
 
 type OrderOpt = {
@@ -34,6 +39,7 @@ type PurchaseOpt = {
   poNumber: string;
   balanceOrder: string | null;
   rate: string | null;
+  tcsCalculationBasis?: TcsCalculationBasis | null;
   importer: { name: string } | null;
   vessel: { vesselName: string } | null;
   qualityClass: QualityClassOpt | null;
@@ -45,6 +51,8 @@ type CustomerOpt = {
   id: string;
   name: string;
   category: CustomerCategory;
+  tcsCalculationBasis?: TcsCalculationBasis | null;
+  tcsBasisHistory?: TcsBasisPeriod[] | null;
 };
 
 type VesselOpt = {
@@ -116,14 +124,28 @@ export function NewDispatchForm({
     [purchaseOrders, purchasePoNumber],
   );
 
+  const openVendorTcsBasis = useMemo(() => {
+    const vendor = customers.find((c) => c.id === vendorId);
+    if (!vendor) return null;
+    return resolveTcsBasisAsOf(
+      vendor.tcsBasisHistory,
+      dispatchDate,
+      vendor.tcsCalculationBasis,
+    );
+  }, [customers, vendorId, dispatchDate]);
+
   const purchaseRateBreakdown = useMemo(
-    () => computePurchaseRateBreakdown(purchaseRate),
-    [purchaseRate],
+    () => computePurchaseRateBreakdown(purchaseRate, openVendorTcsBasis),
+    [purchaseRate, openVendorTcsBasis],
   );
 
   const selectedPurchaseRateBreakdown = useMemo(
-    () => computePurchaseRateBreakdown(selectedPurchase?.rate),
-    [selectedPurchase?.rate],
+    () =>
+      computePurchaseRateBreakdown(
+        selectedPurchase?.rate,
+        selectedPurchase?.tcsCalculationBasis,
+      ),
+    [selectedPurchase?.rate, selectedPurchase?.tcsCalculationBasis],
   );
 
   const selectedCustomer = useMemo(

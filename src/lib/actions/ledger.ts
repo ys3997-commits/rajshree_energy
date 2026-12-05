@@ -157,9 +157,13 @@ function purchaseDispatchRow(args: {
   weight: Decimal;
   rate: Decimal | null;
   finalRate: Decimal | null;
+  tcsBasis?: string | null;
   createdAt: Date;
 }): LedgerRow {
-  const breakdown = computePurchaseRateBreakdown(args.rate?.toString() ?? null);
+  const breakdown = computePurchaseRateBreakdown(
+    args.rate?.toString() ?? null,
+    args.tcsBasis,
+  );
   const finalRate =
     args.finalRate != null
       ? args.finalRate
@@ -259,7 +263,7 @@ export async function getCustomerLedger(
         dispatchedQuantity: true,
         createdAt: true,
         purchaseOrder: {
-          select: { rate: true, finalRate: true },
+          select: { rate: true, finalRate: true, tcsCalculationBasis: true },
         },
       },
       orderBy: [{ dispatchDate: "asc" }, { createdAt: "asc" }],
@@ -319,6 +323,7 @@ export async function getCustomerLedger(
         weight: d.dispatchedQuantity,
         rate: d.purchaseOrder.rate,
         finalRate: d.purchaseOrder.finalRate,
+        tcsBasis: d.purchaseOrder.tcsCalculationBasis,
         createdAt: d.createdAt,
       }),
     );

@@ -10,6 +10,7 @@ import {
   type TransporterListRow,
 } from "@/lib/actions/transporters";
 import { capitalizeName, formatRs } from "@/lib/domain/format";
+import type { GstMethodCode } from "@/lib/domain/transportGst";
 import { OptionSelect } from "@/components/OptionSelect";
 
 type FormState = {
@@ -21,6 +22,7 @@ type FormState = {
   city: string;
   state: string;
   openingDue: string;
+  gstMethod: GstMethodCode;
 };
 
 function emptyForm(): FormState {
@@ -33,6 +35,7 @@ function emptyForm(): FormState {
     city: "",
     state: "",
     openingDue: "0",
+    gstMethod: "RCM",
   };
 }
 
@@ -46,7 +49,45 @@ function formFromRow(row: TransporterListRow): FormState {
     city: row.city ?? "",
     state: row.state ?? "",
     openingDue: row.openingDue,
+    gstMethod: row.gstMethod,
   };
+}
+
+function GstMethodSwitch({
+  value,
+  onChange,
+  disabled,
+  label = "GST Method",
+}: {
+  value: GstMethodCode;
+  onChange: (value: GstMethodCode) => void;
+  disabled?: boolean;
+  label?: string;
+}) {
+  return (
+    <div className="segment-control" role="radiogroup" aria-label={label}>
+      <button
+        type="button"
+        role="radio"
+        disabled={disabled}
+        aria-checked={value === "RCM"}
+        className={`segment-option${value === "RCM" ? " segment-option-selected" : ""}`}
+        onClick={() => onChange("RCM")}
+      >
+        RCM
+      </button>
+      <button
+        type="button"
+        role="radio"
+        disabled={disabled}
+        aria-checked={value === "FCM"}
+        className={`segment-option${value === "FCM" ? " segment-option-selected" : ""}`}
+        onClick={() => onChange("FCM")}
+      >
+        FCM
+      </button>
+    </div>
+  );
 }
 
 function formatNameField(value: string): string {
@@ -261,6 +302,12 @@ export function TransportersClient({
           />
           <span className="field-unit">Rs</span>
         </div>
+        <label>GST Method</label>
+        <GstMethodSwitch
+          value={addForm.gstMethod}
+          onChange={(gstMethod) => patchAdd({ gstMethod })}
+          disabled={pending || editingId != null}
+        />
         <div />
         <div className="flex gap-2">
           <button
@@ -286,6 +333,7 @@ export function TransportersClient({
                 <th>City</th>
                 <th>State</th>
                 <th className="num">Opening due</th>
+                <th>GST Method</th>
                 <th />
               </tr>
             </thead>
@@ -392,6 +440,13 @@ export function TransportersClient({
                             <span className="field-unit">Rs</span>
                           </div>
                         </td>
+                        <td>
+                          <GstMethodSwitch
+                            value={editForm.gstMethod}
+                            onChange={(gstMethod) => patchEdit({ gstMethod })}
+                            disabled={pending}
+                          />
+                        </td>
                         <td className="space-x-2 whitespace-nowrap">
                           <button
                             type="button"
@@ -432,6 +487,7 @@ export function TransportersClient({
                         <td>{row.city ?? "—"}</td>
                         <td>{row.state ?? "—"}</td>
                         <td className="num">{formatRs(row.openingDue)}</td>
+                        <td>{row.gstMethod}</td>
                         <td className="space-x-2 whitespace-nowrap">
                           <button
                             type="button"
@@ -457,7 +513,7 @@ export function TransportersClient({
               })}
               {rows.length === 0 && (
                 <tr>
-                  <td colSpan={9}>No transporters yet.</td>
+                  <td colSpan={10}>No transporters yet.</td>
                 </tr>
               )}
             </tbody>

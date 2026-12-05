@@ -4,6 +4,10 @@ import { useState } from "react";
 import dynamic from "next/dynamic";
 import { CustomerCategory } from "@/generated/prisma";
 import { Modal } from "@/components/Modal";
+import type {
+  TcsBasisPeriod,
+  TcsCalculationBasis,
+} from "@/lib/domain/purchaseRate";
 
 const NewDispatchForm = dynamic(
   () =>
@@ -30,6 +34,7 @@ type PurchaseOpt = {
   poNumber: string;
   balanceOrder: string | null;
   rate: string | null;
+  tcsCalculationBasis?: TcsCalculationBasis | null;
   importer: { name: string } | null;
   vessel: { vesselName: string } | null;
   qualityClass: QualityClassOpt | null;
@@ -41,6 +46,8 @@ type CustomerOpt = {
   id: string;
   name: string;
   category: CustomerCategory;
+  tcsCalculationBasis?: TcsCalculationBasis | null;
+  tcsBasisHistory?: TcsBasisPeriod[] | null;
 };
 
 type VesselOpt = {

@@ -1,9 +1,11 @@
 "use server";
 
 import { Decimal } from "@prisma/client/runtime/library";
+import { GstMethod } from "@/generated/prisma";
 import { capitalizeName } from "@/lib/domain/format";
 import { toDecimal } from "@/lib/domain/computations";
-import { memoize } from "@/lib/memoryCache";
+import type { GstMethodCode } from "@/lib/domain/transportGst";
+import { forgetMemo, memoize } from "@/lib/memoryCache";
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { requireSignedIn, requirePage } from "@/lib/auth/access";
@@ -18,6 +20,7 @@ export type TransporterListRow = {
   city: string | null;
   state: string | null;
   openingDue: string;
+  gstMethod: GstMethodCode;
 };
 
 export async function listTransporters(): Promise<TransporterListRow[]> {
@@ -35,11 +38,13 @@ export async function listTransporters(): Promise<TransporterListRow[]> {
         city: true,
         state: true,
         openingDue: true,
+        gstMethod: true,
       },
     });
     return rows.map((row) => ({
       ...row,
       openingDue: row.openingDue.toString(),
+      gstMethod: row.gstMethod,
     }));
   });
 }
@@ -88,6 +93,8 @@ export type TransporterInput = {
   state?: string | null;
   /** Carry-forward balance; treated as on 01/08/2026. */
   openingDue?: string | number | null;
+  /** RCM (default) or FCM. */
+  gstMethod?: GstMethodCode | null;
 };
 
 function normalizePhone(value: string | null | undefined): string | null {
@@ -107,6 +114,10 @@ function parseOpeningDue(value: string | number | null | undefined): Decimal {
   return d.toDecimalPlaces(2);
 }
 
+function parseGstMethod(value: GstMethodCode | null | undefined): GstMethod {
+  return value === "FCM" ? GstMethod.FCM : GstMethod.RCM;
+}
+
 function toTransporterData(input: TransporterInput) {
   return {
     name: capitalizeName(input.name) ?? input.name.trim(),
@@ -117,7 +128,17 @@ function toTransporterData(input: TransporterInput) {
     city: input.city || null,
     state: input.state || null,
     openingDue: parseOpeningDue(input.openingDue),
+    gstMethod: parseGstMethod(input.gstMethod),
   };
+}
+
+function revalidateTransporterPages(id?: string) {
+  forgetMemo("opts:transporters");
+  revalidatePath("/transporters");
+  if (id) revalidatePath(`/transporters/${id}`);
+  revalidatePath("/reports/transport");
+  revalidatePath("/reports/transport/due");
+  revalidatePath("/reports/transport/ledger");
 }
 
 export async function createTransporter(input: TransporterInput) {
@@ -126,9 +147,7 @@ export async function createTransporter(input: TransporterInput) {
     data: toTransporterData(input),
     select: { id: true },
   });
-  revalidatePath("/transporters");
-  revalidatePath("/reports/transport/due");
-  revalidatePath("/reports/transport/ledger");
+  revalidateTransporterPages();
 }
 
 export async function updateTransporter(id: string, input: TransporterInput) {
@@ -138,10 +157,7 @@ export async function updateTransporter(id: string, input: TransporterInput) {
     data: toTransporterData(input),
     select: { id: true },
   });
-  revalidatePath("/transporters");
-  revalidatePath(`/transporters/${id}`);
-  revalidatePath("/reports/transport/due");
-  revalidatePath("/reports/transport/ledger");
+  revalidateTransporterPages(id);
 }
 
 export async function deleteTransporter(id: string) {
@@ -162,7 +178,5 @@ export async function deleteTransporter(id: string) {
     );
   }
   await prisma.transporter.delete({ where: { id } });
-  revalidatePath("/transporters");
-  revalidatePath("/reports/transport/due");
-  revalidatePath("/reports/transport/ledger");
+  revalidateTransporterPages(id);
 }

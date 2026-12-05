@@ -37,6 +37,8 @@ export type TransportEditRowSummary = {
   transporter: string;
   freightPerTon: string;
   freightAmount: string;
+  transportGst: string;
+  totalFreightAmount: string;
 };
 
 function SummaryField({ label, value }: { label: string; value: string }) {
@@ -234,8 +236,16 @@ export function EditTransportChecklistButton({
                 value={rowSummary.freightPerTon}
               />
               <SummaryField
-                label="Freight amount"
+                label="Freight Amount"
                 value={rowSummary.freightAmount}
+              />
+              <SummaryField
+                label="Transport GST"
+                value={rowSummary.transportGst}
+              />
+              <SummaryField
+                label="Total Freight Amt"
+                value={rowSummary.totalFreightAmount}
               />
             </div>
           </section>

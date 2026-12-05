@@ -188,8 +188,15 @@ export async function HomeQuickActionsSection() {
           name: c.name,
           category: c.category,
           creditDays: c.creditDays,
+          tcsCalculationBasis: c.tcsCalculationBasis,
+          tcsBasisHistory: c.tcsBasisHistory,
         }))}
-        importers={customers.map((c) => ({ id: c.id, name: c.name }))}
+        importers={customers.map((c) => ({
+          id: c.id,
+          name: c.name,
+          tcsCalculationBasis: c.tcsCalculationBasis,
+          tcsBasisHistory: c.tcsBasisHistory,
+        }))}
         ports={ports.map((p) => ({ id: p.id, name: p.name }))}
         orders={balanceOrders.map((o) => ({
           poNumber: o.poNumber,
@@ -201,6 +208,7 @@ export async function HomeQuickActionsSection() {
           poNumber: p.poNumber,
           balanceOrder: p.balanceOrder?.toString() ?? null,
           rate: p.rate?.toString() ?? null,
+          tcsCalculationBasis: p.tcsCalculationBasis,
           importer: p.importer,
           vessel: p.vessel,
           qualityClass: p.qualityClass,

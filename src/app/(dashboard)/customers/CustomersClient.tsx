@@ -3,23 +3,40 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { CustomerCategory } from "@/generated/prisma";
-import { FormEvent, Fragment, useEffect, useRef, useState, useTransition } from "react";
+import {
+  FormEvent,
+  Fragment,
+  useEffect,
+  useRef,
+  useState,
+  useTransition,
+  type ReactNode,
+} from "react";
 import {
   createCustomer,
   deleteCustomer,
+  deleteCustomerTcsBasisHistory,
   updateCustomer,
+  updateCustomerTcsBasisHistory,
   type CustomerListResult,
   type CustomerListRow,
+  type CustomerTcsBasisHistoryRow,
 } from "@/lib/actions/customers";
 import {
   capitalizeName,
   formatCreditPeriod,
   formatCustomerCategory,
+  formatDateDdMmYyyy,
   formatRs,
 } from "@/lib/domain/format";
 import { FormStatusToggle } from "@/components/FormStatusToggle";
 import { Modal } from "@/components/Modal";
 import { OptionSelect } from "@/components/OptionSelect";
+import {
+  formatTcsCalculationBasis,
+  TCS_CALCULATION_BASIS_OPTIONS,
+  type TcsCalculationBasis,
+} from "@/lib/domain/purchaseRate";
 
 const COLLECTION_OFFICER = "Collection Officer";
 
@@ -72,6 +89,7 @@ type FormState = {
   approachForFunds: string;
   openingDue: string;
   dealingCompany: string;
+  tcsCalculationBasis: TcsCalculationBasis;
 };
 
 type CustomerFilters = {
@@ -124,6 +142,7 @@ function emptyForm(): FormState {
     approachForFunds: "",
     openingDue: "0",
     dealingCompany: "",
+    tcsCalculationBasis: "BASIC_PLUS_GST",
   };
 }
 
@@ -154,7 +173,254 @@ function formFromRow(row: Row): FormState {
     approachForFunds: row.approachForFunds ?? "",
     openingDue: row.openingDue,
     dealingCompany: row.dealingCompany ?? "",
+    tcsCalculationBasis:
+      row.tcsCalculationBasis === "BASIC_PRICE"
+        ? "BASIC_PRICE"
+        : "BASIC_PLUS_GST",
   };
+}
+
+function TcsBasisSelect({
+  value,
+  onChange,
+  ariaLabel,
+  className,
+  disabled,
+}: {
+  value: TcsCalculationBasis;
+  onChange: (value: TcsCalculationBasis) => void;
+  ariaLabel?: string;
+  className?: string;
+  disabled?: boolean;
+}) {
+  return (
+    <select
+      className={className}
+      aria-label={ariaLabel}
+      value={value}
+      disabled={disabled}
+      onChange={(e) =>
+        onChange(
+          e.target.value === "BASIC_PRICE" ? "BASIC_PRICE" : "BASIC_PLUS_GST",
+        )
+      }
+    >
+      {TCS_CALCULATION_BASIS_OPTIONS.map((opt) => (
+        <option key={opt.value} value={opt.value}>
+          {opt.title}
+        </option>
+      ))}
+    </select>
+  );
+}
+
+function latestTcsBasis(
+  rows: CustomerTcsBasisHistoryRow[],
+): TcsCalculationBasis | undefined {
+  if (rows.length === 0) return undefined;
+  return [...rows].sort((a, b) =>
+    b.effectiveFrom.localeCompare(a.effectiveFrom),
+  )[0]?.basis;
+}
+
+function TcsBasisHistoryEditor({
+  history,
+  pending,
+  onChanged,
+  onError,
+}: {
+  history: CustomerTcsBasisHistoryRow[];
+  pending: boolean;
+  onChanged: (currentBasis?: TcsCalculationBasis) => void;
+  onError: (message: string) => void;
+}) {
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [editFrom, setEditFrom] = useState("");
+  const [editBasis, setEditBasis] =
+    useState<TcsCalculationBasis>("BASIC_PLUS_GST");
+  const [rowPending, setRowPending] = useState(false);
+  const busy = pending || rowPending;
+  const canDelete = history.length > 1;
+
+  function startEdit(row: CustomerTcsBasisHistoryRow) {
+    setEditingId(row.id);
+    setEditFrom(row.effectiveFrom);
+    setEditBasis(row.basis);
+  }
+
+  function cancelRowEdit() {
+    setEditingId(null);
+    setEditFrom("");
+    setEditBasis("BASIC_PLUS_GST");
+  }
+
+  async function saveEdit(row: CustomerTcsBasisHistoryRow) {
+    setRowPending(true);
+    try {
+      await updateCustomerTcsBasisHistory(row.id, {
+        basis: editBasis,
+        effectiveFrom: editFrom,
+      });
+      const nextCurrent = latestTcsBasis(
+        history.map((item) =>
+          item.id === row.id
+            ? { ...item, basis: editBasis, effectiveFrom: editFrom }
+            : item,
+        ),
+      );
+      cancelRowEdit();
+      onChanged(nextCurrent);
+    } catch (err) {
+      onError(err instanceof Error ? err.message : "Update failed");
+    } finally {
+      setRowPending(false);
+    }
+  }
+
+  async function removeRow(row: CustomerTcsBasisHistoryRow) {
+    if (!canDelete) {
+      onError("Keep at least one TCS history entry");
+      return;
+    }
+    if (
+      !window.confirm(
+        `Delete TCS change from ${formatDateDdMmYyyy(row.effectiveFrom)}?`,
+      )
+    ) {
+      return;
+    }
+    setRowPending(true);
+    try {
+      await deleteCustomerTcsBasisHistory(row.id);
+      const nextCurrent = latestTcsBasis(
+        history.filter((item) => item.id !== row.id),
+      );
+      if (editingId === row.id) cancelRowEdit();
+      onChanged(nextCurrent);
+    } catch (err) {
+      onError(err instanceof Error ? err.message : "Delete failed");
+    } finally {
+      setRowPending(false);
+    }
+  }
+
+  if (history.length === 0) {
+    return <p className="customer-tcs-history-empty">No history yet.</p>;
+  }
+
+  return (
+    <div className="customer-tcs-history-card">
+      <table className="customer-tcs-history-table">
+        <thead>
+          <tr>
+            <th>From</th>
+            <th>Basis</th>
+            <th className="customer-tcs-history-actions-col" />
+          </tr>
+        </thead>
+        <tbody>
+          {history.map((row, index) =>
+            editingId === row.id ? (
+              <tr key={row.id} className="is-editing">
+                <td>
+                  <input
+                    type="date"
+                    className="field-input"
+                    aria-label="From date"
+                    value={editFrom}
+                    onChange={(e) => setEditFrom(e.target.value)}
+                    disabled={busy}
+                  />
+                </td>
+                <td>
+                  <TcsBasisSelect
+                    className="field-input"
+                    ariaLabel="TCS Calculation Basis"
+                    value={editBasis}
+                    onChange={setEditBasis}
+                    disabled={busy}
+                  />
+                </td>
+                <td className="customer-tcs-history-actions">
+                  <button
+                    type="button"
+                    className="btn btn-sm"
+                    disabled={busy}
+                    onClick={() => saveEdit(row)}
+                  >
+                    Save
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-secondary btn-sm"
+                    disabled={busy}
+                    onClick={cancelRowEdit}
+                  >
+                    Cancel
+                  </button>
+                </td>
+              </tr>
+            ) : (
+              <tr
+                key={row.id}
+                className={index === 0 ? "is-current" : undefined}
+              >
+                <td>{formatDateDdMmYyyy(row.effectiveFrom)}</td>
+                <td>
+                  {formatTcsCalculationBasis(row.basis)}
+                  {index === 0 ? (
+                    <span className="customer-tcs-history-current">
+                      Current
+                    </span>
+                  ) : null}
+                </td>
+                <td className="customer-tcs-history-actions">
+                  <button
+                    type="button"
+                    className="btn btn-secondary btn-sm"
+                    disabled={busy}
+                    onClick={() => startEdit(row)}
+                  >
+                    Edit
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-danger btn-sm"
+                    disabled={busy || !canDelete}
+                    title={
+                      canDelete
+                        ? "Delete this TCS change"
+                        : "Keep at least one TCS history entry"
+                    }
+                    onClick={() => removeRow(row)}
+                  >
+                    Delete
+                  </button>
+                </td>
+              </tr>
+            ),
+          )}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function CustomerFormSection({
+  title,
+  children,
+}: {
+  title: string;
+  children: ReactNode;
+}) {
+  return (
+    <section className="customer-form-section">
+      <h3 className="customer-form-section-title">{title}</h3>
+      <div className="form-grid form-grid-wide customer-form-section-grid">
+        {children}
+      </div>
+    </section>
+  );
 }
 
 function parseCreditDays(value: string): number | null {
@@ -320,6 +586,7 @@ export function CustomersClient({
       approachForFunds: form.approachForFunds || null,
       openingDue: parseOpeningDueInput(form.openingDue),
       dealingCompany: form.dealingCompany || null,
+      tcsCalculationBasis: form.tcsCalculationBasis,
     };
   }
 
@@ -458,7 +725,11 @@ export function CustomersClient({
 
   return (
     <div>
-      <h1 className="page-title">Customers</h1>
+      <div className="page-header">
+        <div>
+          <h1 className="page-title">Customers</h1>
+        </div>
+      </div>
       <Modal open={error !== null} title="Message" onClose={() => setError(null)}>
         <p className="mb-4">{error}</p>
         <div className="modal-actions">
@@ -468,236 +739,261 @@ export function CustomersClient({
         </div>
       </Modal>
 
-      <form onSubmit={onAdd} className="mb-6 form-grid form-grid-wide">
-        <label>Company Name</label>
-        <input
-          required
-          value={addForm.name}
-          onChange={(e) => setAddNameField("name", e.target.value)}
-          onBlur={() => blurAddNameField("name")}
-        />
-
-        <label>Category</label>
-        <select
-          required
-          value={addForm.category}
-          onChange={(e) =>
-            onCategoryChange(
-              e.target.value as CustomerCategory | "",
-              patchAdd,
-            )
-          }
-        >
-          <option value="" disabled>
-            Select
-          </option>
-          <option value={CustomerCategory.INDUSTRY}>Industry</option>
-          <option value={CustomerCategory.TRADER}>Trader</option>
-          <option value={CustomerCategory.SUPPLIER}>Vendor</option>
-        </select>
-
-        <label>Owner</label>
-        <div className="role-fields">
-          <input
-            placeholder="Name"
-            value={addForm.ownerName}
-            onChange={(e) => setAddNameField("ownerName", e.target.value)}
-            onBlur={() => blurAddNameField("ownerName")}
-          />
-          <input
-            placeholder="Phone"
-            inputMode="numeric"
-            pattern="[0-9]*"
-            value={addForm.ownerContact}
-            onChange={(e) => setAddPhoneField("ownerContact", e.target.value)}
-          />
+      <form
+        onSubmit={onAdd}
+        className={`customer-add-form${editingId != null ? " is-disabled" : ""}`}
+      >
+        <div className="customer-form-head">
+          <h2 className="customer-form-title">New customer</h2>
         </div>
 
-        <label>Purchaser</label>
-        <div className="role-fields role-fields-3">
+        <CustomerFormSection title="Company">
+          <label>Company Name</label>
           <input
-            placeholder="Name"
-            value={addForm.purchaserName}
-            onChange={(e) => setAddNameField("purchaserName", e.target.value)}
-            onBlur={() => blurAddNameField("purchaserName")}
+            required
+            value={addForm.name}
+            onChange={(e) => setAddNameField("name", e.target.value)}
+            onBlur={() => blurAddNameField("name")}
+            disabled={editingId != null}
           />
-          <input
-            placeholder="Phone"
-            inputMode="numeric"
-            pattern="[0-9]*"
-            value={addForm.purchaserContact}
+
+          <label>Category</label>
+          <select
+            required
+            value={addForm.category}
             onChange={(e) =>
-              setAddPhoneField("purchaserContact", e.target.value)
+              onCategoryChange(
+                e.target.value as CustomerCategory | "",
+                patchAdd,
+              )
+            }
+            disabled={editingId != null}
+          >
+            <option value="" disabled>
+              Select
+            </option>
+            <option value={CustomerCategory.INDUSTRY}>Industry</option>
+            <option value={CustomerCategory.TRADER}>Trader</option>
+            <option value={CustomerCategory.SUPPLIER}>Vendor</option>
+          </select>
+
+          <label>Sector</label>
+          <OptionSelect
+            value={addForm.sector}
+            onChange={(sector) => patchAdd({ sector })}
+            options={sectors}
+          />
+
+          <label>Dealing Company</label>
+          <OptionSelect
+            value={addForm.dealingCompany}
+            onChange={(dealingCompany) => patchAdd({ dealingCompany })}
+            options={dealingCompanies}
+          />
+
+          <label>TCS Calculation Basis</label>
+          <TcsBasisSelect
+            ariaLabel="TCS Calculation Basis"
+            value={addForm.tcsCalculationBasis}
+            onChange={(tcsCalculationBasis) =>
+              patchAdd({ tcsCalculationBasis })
             }
           />
+        </CustomerFormSection>
+
+        <CustomerFormSection title="Contacts">
+          <label>Owner</label>
+          <div className="role-fields">
+            <input
+              placeholder="Name"
+              value={addForm.ownerName}
+              onChange={(e) => setAddNameField("ownerName", e.target.value)}
+              onBlur={() => blurAddNameField("ownerName")}
+            />
+            <input
+              placeholder="Phone"
+              inputMode="numeric"
+              pattern="[0-9]*"
+              value={addForm.ownerContact}
+              onChange={(e) => setAddPhoneField("ownerContact", e.target.value)}
+            />
+          </div>
+
+          <label>Purchaser</label>
+          <div className="role-fields role-fields-3">
+            <input
+              placeholder="Name"
+              value={addForm.purchaserName}
+              onChange={(e) => setAddNameField("purchaserName", e.target.value)}
+              onBlur={() => blurAddNameField("purchaserName")}
+            />
+            <input
+              placeholder="Phone"
+              inputMode="numeric"
+              pattern="[0-9]*"
+              value={addForm.purchaserContact}
+              onChange={(e) =>
+                setAddPhoneField("purchaserContact", e.target.value)
+              }
+            />
+            <input
+              placeholder="Role"
+              value={addForm.purchaserRole}
+              onChange={(e) => patchAdd({ purchaserRole: e.target.value })}
+            />
+          </div>
+
+          <label>Payment In-Charge</label>
+          <div className="role-fields role-fields-3">
+            <input
+              placeholder="Name"
+              value={addForm.paymentInChargeName}
+              onChange={(e) =>
+                setAddNameField("paymentInChargeName", e.target.value)
+              }
+              onBlur={() => blurAddNameField("paymentInChargeName")}
+            />
+            <input
+              placeholder="Phone"
+              inputMode="numeric"
+              pattern="[0-9]*"
+              value={addForm.paymentInChargeContact}
+              onChange={(e) =>
+                setAddPhoneField("paymentInChargeContact", e.target.value)
+              }
+            />
+            <input
+              placeholder="Role"
+              value={addForm.paymentInChargeRole}
+              onChange={(e) =>
+                patchAdd({ paymentInChargeRole: e.target.value })
+              }
+            />
+          </div>
+
+          <label>Accountant</label>
+          <div className="role-fields">
+            <input
+              placeholder="Name"
+              value={addForm.accountantName}
+              onChange={(e) => setAddNameField("accountantName", e.target.value)}
+              onBlur={() => blurAddNameField("accountantName")}
+            />
+            <input
+              placeholder="Phone"
+              inputMode="numeric"
+              pattern="[0-9]*"
+              value={addForm.accountantContact}
+              onChange={(e) =>
+                setAddPhoneField("accountantContact", e.target.value)
+              }
+            />
+          </div>
+
+          <label
+            className={addFactoryEditable ? undefined : "field-label-muted"}
+          >
+            Factory Contact
+          </label>
+          <div
+            className={`role-fields role-fields-3${
+              addFactoryEditable ? "" : " role-fields-disabled"
+            }`}
+          >
+            <input
+              placeholder="Name"
+              disabled={!addFactoryEditable}
+              value={addForm.factoryContactName}
+              onChange={(e) =>
+                setAddNameField("factoryContactName", e.target.value)
+              }
+              onBlur={() => blurAddNameField("factoryContactName")}
+            />
+            <input
+              placeholder="Phone"
+              inputMode="numeric"
+              pattern="[0-9]*"
+              disabled={!addFactoryEditable}
+              value={addForm.factoryContactContact}
+              onChange={(e) =>
+                setAddPhoneField("factoryContactContact", e.target.value)
+              }
+            />
+            <input
+              placeholder="Role"
+              disabled={!addFactoryEditable}
+              value={addForm.factoryContactRole}
+              onChange={(e) =>
+                patchAdd({ factoryContactRole: e.target.value })
+              }
+            />
+          </div>
+
+          <label>Email</label>
           <input
-            placeholder="Role"
-            value={addForm.purchaserRole}
-            onChange={(e) => patchAdd({ purchaserRole: e.target.value })}
+            type="email"
+            value={addForm.email}
+            onChange={(e) => patchAdd({ email: e.target.value })}
           />
-        </div>
+        </CustomerFormSection>
 
-        <label>Payment In-Charge</label>
-        <div className="role-fields role-fields-3">
+        <CustomerFormSection title="Location & terms">
+          <label>City</label>
+          <OptionSelect
+            value={addForm.city}
+            onChange={(city) => onCityChange(city, patchAdd)}
+            options={cityNames}
+          />
+
+          <label>State</label>
           <input
-            placeholder="Name"
-            value={addForm.paymentInChargeName}
-            onChange={(e) =>
-              setAddNameField("paymentInChargeName", e.target.value)
-            }
-            onBlur={() => blurAddNameField("paymentInChargeName")}
+            readOnly
+            className="field-input"
+            value={addForm.state}
+            placeholder={addForm.city ? "—" : "Select city first"}
           />
-          <input
-            placeholder="Phone"
-            inputMode="numeric"
-            pattern="[0-9]*"
-            value={addForm.paymentInChargeContact}
-            onChange={(e) =>
-              setAddPhoneField("paymentInChargeContact", e.target.value)
-            }
+
+          <label>Credit Period</label>
+          <div className="field-with-unit">
+            <input
+              type="number"
+              min={0}
+              step={1}
+              placeholder="0"
+              value={addForm.creditDays}
+              onChange={(e) => patchAdd({ creditDays: e.target.value })}
+            />
+            <span className="field-unit">days</span>
+          </div>
+
+          <label>Sales Executive</label>
+          <OptionSelect
+            value={addForm.saleExecutive}
+            onChange={(saleExecutive) => patchAdd({ saleExecutive })}
+            options={saleExecutives}
           />
-          <input
-            placeholder="Role"
-            value={addForm.paymentInChargeRole}
-            onChange={(e) =>
-              patchAdd({ paymentInChargeRole: e.target.value })
-            }
+
+          <label>Approach For Funds</label>
+          <OptionSelect
+            value={addForm.approachForFunds}
+            onChange={(approachForFunds) => patchAdd({ approachForFunds })}
+            options={approachOptions}
           />
-        </div>
 
-        <label>Accountant</label>
-        <div className="role-fields">
-          <input
-            placeholder="Name"
-            value={addForm.accountantName}
-            onChange={(e) => setAddNameField("accountantName", e.target.value)}
-            onBlur={() => blurAddNameField("accountantName")}
-          />
-          <input
-            placeholder="Phone"
-            inputMode="numeric"
-            pattern="[0-9]*"
-            value={addForm.accountantContact}
-            onChange={(e) =>
-              setAddPhoneField("accountantContact", e.target.value)
-            }
-          />
-        </div>
+          <label>Opening Due</label>
+          <div className="field-with-unit">
+            <input
+              type="number"
+              step="0.01"
+              placeholder="0"
+              value={addForm.openingDue}
+              onChange={(e) => patchAdd({ openingDue: e.target.value })}
+            />
+            <span className="field-unit">Rs</span>
+          </div>
+        </CustomerFormSection>
 
-        <label
-          className={addFactoryEditable ? undefined : "field-label-muted"}
-        >Factory Contact</label>
-        <div
-          className={`role-fields role-fields-3${
-            addFactoryEditable ? "" : " role-fields-disabled"
-          }`}
-        >
-          <input
-            placeholder="Name"
-            disabled={!addFactoryEditable}
-            value={addForm.factoryContactName}
-            onChange={(e) =>
-              setAddNameField("factoryContactName", e.target.value)
-            }
-            onBlur={() => blurAddNameField("factoryContactName")}
-          />
-          <input
-            placeholder="Phone"
-            inputMode="numeric"
-            pattern="[0-9]*"
-            disabled={!addFactoryEditable}
-            value={addForm.factoryContactContact}
-            onChange={(e) =>
-              setAddPhoneField("factoryContactContact", e.target.value)
-            }
-          />
-          <input
-            placeholder="Role"
-            disabled={!addFactoryEditable}
-            value={addForm.factoryContactRole}
-            onChange={(e) =>
-              patchAdd({ factoryContactRole: e.target.value })
-            }
-          />
-        </div>
-
-        <label>Email</label>
-        <input
-          type="email"
-          value={addForm.email}
-          onChange={(e) => patchAdd({ email: e.target.value })}
-        />
-
-        <label>City</label>
-        <OptionSelect
-          value={addForm.city}
-          onChange={(city) => onCityChange(city, patchAdd)}
-          options={cityNames}
-        />
-
-        <label>State</label>
-        <input
-          readOnly
-          className="field-input"
-          value={addForm.state}
-          placeholder={addForm.city ? "—" : "Select city first"}
-        />
-
-        <label>Credit Period</label>
-        <div className="field-with-unit">
-          <input
-            type="number"
-            min={0}
-            step={1}
-            placeholder="0"
-            value={addForm.creditDays}
-            onChange={(e) => patchAdd({ creditDays: e.target.value })}
-          />
-          <span className="field-unit">days</span>
-        </div>
-
-        <label>Sales Executive</label>
-        <OptionSelect
-          value={addForm.saleExecutive}
-          onChange={(saleExecutive) => patchAdd({ saleExecutive })}
-          options={saleExecutives}
-        />
-
-        <label>Approach For Funds</label>
-        <OptionSelect
-          value={addForm.approachForFunds}
-          onChange={(approachForFunds) => patchAdd({ approachForFunds })}
-          options={approachOptions}
-        />
-
-        <label>Sector</label>
-        <OptionSelect
-          value={addForm.sector}
-          onChange={(sector) => patchAdd({ sector })}
-          options={sectors}
-        />
-
-        <label>Opening Due</label>
-        <div className="field-with-unit">
-          <input
-            type="number"
-            step="0.01"
-            placeholder="0"
-            value={addForm.openingDue}
-            onChange={(e) => patchAdd({ openingDue: e.target.value })}
-          />
-          <span className="field-unit">Rs</span>
-        </div>
-
-        <label>Dealing Company</label>
-        <OptionSelect
-          value={addForm.dealingCompany}
-          onChange={(dealingCompany) => patchAdd({ dealingCompany })}
-          options={dealingCompanies}
-        />
-
-        <div />
-        <div className="flex gap-2">
+        <div className="customer-form-actions">
           <button
             type="submit"
             className="btn"
@@ -825,6 +1121,7 @@ export function CustomersClient({
               <th className="customer-col-sales-exec">Sales Executive</th>
               <th>Approach for funds</th>
               <th>Dealing company</th>
+              <th className="customer-col-tcs">TCS basis</th>
               <th />
             </tr>
           </thead>
@@ -1120,6 +1417,11 @@ export function CustomersClient({
                             options={dealingCompanies}
                           />
                         </td>
+                        <td className="customer-col-tcs">
+                          {formatTcsCalculationBasis(
+                            editForm.tcsCalculationBasis,
+                          )}
+                        </td>
                         <td className="space-x-2 whitespace-nowrap">
                           <button
                             type="button"
@@ -1185,6 +1487,9 @@ export function CustomersClient({
                         <td className="customer-col-sales-exec">{row.saleExecutive ?? "—"}</td>
                         <td>{row.approachForFunds ?? "—"}</td>
                         <td>{row.dealingCompany ?? "—"}</td>
+                        <td className="customer-col-tcs">
+                          {formatTcsCalculationBasis(row.tcsCalculationBasis)}
+                        </td>
                         <td className="space-x-2 whitespace-nowrap">
                           <Link
                             href={`/reports/customer-analysis/${row.id}`}
@@ -1214,74 +1519,123 @@ export function CustomersClient({
                   </tr>
                   {isEditing && (
                     <tr className="payment-editing-row customer-edit-extra-row">
-                      <td colSpan={14}>
-                        <div className="customer-edit-extra form-grid form-grid-wide">
-                          <label
-                            className={
-                              editFactoryEditable
-                                ? undefined
-                                : "field-label-muted"
-                            }
-                          >Factory Contact</label>
-                          <div
-                            className={`role-fields role-fields-3${
-                              editFactoryEditable
-                                ? ""
-                                : " role-fields-disabled"
-                            }`}
-                          >
-                            <input
-                              className="field-input"
-                              placeholder="Name"
-                              disabled={!editFactoryEditable}
-                              value={editForm.factoryContactName}
-                              onChange={(e) =>
-                                setEditNameField(
-                                  "factoryContactName",
-                                  e.target.value,
-                                )
-                              }
-                              onBlur={() =>
-                                blurEditNameField("factoryContactName")
-                              }
-                            />
-                            <input
-                              className="field-input"
-                              placeholder="Phone"
-                              inputMode="numeric"
-                              pattern="[0-9]*"
-                              disabled={!editFactoryEditable}
-                              value={editForm.factoryContactContact}
-                              onChange={(e) =>
-                                setEditPhoneField(
-                                  "factoryContactContact",
-                                  e.target.value,
-                                )
-                              }
-                            />
-                            <input
-                              className="field-input"
-                              placeholder="Role"
-                              disabled={!editFactoryEditable}
-                              value={editForm.factoryContactRole}
-                              onChange={(e) =>
-                                patchEdit({
-                                  factoryContactRole: e.target.value,
-                                })
-                              }
-                            />
+                      <td colSpan={15}>
+                        <div className="customer-edit-extra">
+                          <div className="customer-edit-panels">
+                            <section className="customer-edit-panel">
+                              <h3 className="customer-form-section-title">
+                                More details
+                              </h3>
+                              <div className="form-grid form-grid-wide customer-form-section-grid">
+                                <label
+                                  className={
+                                    editFactoryEditable
+                                      ? undefined
+                                      : "field-label-muted"
+                                  }
+                                >
+                                  Factory Contact
+                                </label>
+                                <div
+                                  className={`role-fields role-fields-3${
+                                    editFactoryEditable
+                                      ? ""
+                                      : " role-fields-disabled"
+                                  }`}
+                                >
+                                  <input
+                                    className="field-input"
+                                    placeholder="Name"
+                                    disabled={!editFactoryEditable}
+                                    value={editForm.factoryContactName}
+                                    onChange={(e) =>
+                                      setEditNameField(
+                                        "factoryContactName",
+                                        e.target.value,
+                                      )
+                                    }
+                                    onBlur={() =>
+                                      blurEditNameField("factoryContactName")
+                                    }
+                                  />
+                                  <input
+                                    className="field-input"
+                                    placeholder="Phone"
+                                    inputMode="numeric"
+                                    pattern="[0-9]*"
+                                    disabled={!editFactoryEditable}
+                                    value={editForm.factoryContactContact}
+                                    onChange={(e) =>
+                                      setEditPhoneField(
+                                        "factoryContactContact",
+                                        e.target.value,
+                                      )
+                                    }
+                                  />
+                                  <input
+                                    className="field-input"
+                                    placeholder="Role"
+                                    disabled={!editFactoryEditable}
+                                    value={editForm.factoryContactRole}
+                                    onChange={(e) =>
+                                      patchEdit({
+                                        factoryContactRole: e.target.value,
+                                      })
+                                    }
+                                  />
+                                </div>
+
+                                <label>Email</label>
+                                <input
+                                  className="field-input"
+                                  type="email"
+                                  value={editForm.email}
+                                  onChange={(e) =>
+                                    patchEdit({ email: e.target.value })
+                                  }
+                                />
+                              </div>
+                            </section>
+
+                            <section className="customer-edit-panel customer-edit-panel-tcs">
+                              <div className="customer-tcs-panel-head">
+                                <h3 className="customer-form-section-title">
+                                  TCS Calculation Basis
+                                </h3>
+                              </div>
+                              <div className="customer-tcs-current">
+                                <span className="customer-tcs-current-label">
+                                  Current basis
+                                </span>
+                                <TcsBasisSelect
+                                  className="field-input"
+                                  ariaLabel="TCS Calculation Basis"
+                                  value={editForm.tcsCalculationBasis}
+                                  onChange={(tcsCalculationBasis) =>
+                                    patchEdit({ tcsCalculationBasis })
+                                  }
+                                />
+                              </div>
+                              <div className="customer-tcs-history-block">
+                                <div className="customer-tcs-history-label">
+                                  History
+                                </div>
+                                <TcsBasisHistoryEditor
+                                  history={row.tcsBasisHistory}
+                                  pending={pending}
+                                  onChanged={(currentBasis) => {
+                                    if (currentBasis) {
+                                      patchEdit({
+                                        tcsCalculationBasis: currentBasis,
+                                      });
+                                    }
+                                    router.refresh();
+                                  }}
+                                  onError={setError}
+                                />
+                              </div>
+                            </section>
                           </div>
-
-                          <label>Email</label>
-                          <input
-                            className="field-input"
-                            type="email"
-                            value={editForm.email}
-                            onChange={(e) =>
-                              patchEdit({ email: e.target.value })
-                            }
-                          />
-
                         </div>
                       </td>
                     </tr>
@@ -1292,7 +1646,7 @@ export function CustomersClient({
 
             {rows.length === 0 && (
               <tr>
-                <td colSpan={14}>
+                <td colSpan={15}>
                   {hasActiveFilters
                     ? "No customers match these filters."
                     : "No customers yet."}

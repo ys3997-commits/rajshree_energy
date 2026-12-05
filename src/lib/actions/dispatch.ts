@@ -30,7 +30,9 @@ import {
   purchaseDispatchDueDelta,
   saleDispatchDueDelta,
 } from "@/lib/domain/customerDue";
+import { isoDateOnly } from "@/lib/domain/collectionFollowUps";
 import { normalizeLorryNumber } from "@/lib/domain/format";
+import { resolveTcsBasisAsOf } from "@/lib/domain/purchaseRate";
 import {
   nextDispatchNumber,
   normalizeDispatchNumber,
@@ -276,7 +278,27 @@ async function resolvePurchaseForDispatch(
       input.openPurchase.rate === undefined || input.openPurchase.rate === null
         ? null
         : toDecimal(input.openPurchase.rate);
-    const finalRate = computePurchaseFinalRate(rate);
+    const importer = await tx.customer.findUnique({
+      where: { id: input.openPurchase.importerId },
+      select: {
+        tcsCalculationBasis: true,
+        tcsBasisHistory: {
+          orderBy: { effectiveFrom: "desc" },
+          select: { basis: true, effectiveFrom: true },
+        },
+      },
+    });
+    if (!importer) throw new Error("Vendor not found");
+    const dispatchDay = asDate(input.dispatchDate);
+    const tcsCalculationBasis = resolveTcsBasisAsOf(
+      importer.tcsBasisHistory.map((row) => ({
+        basis: row.basis,
+        effectiveFrom: isoDateOnly(row.effectiveFrom) ?? "",
+      })),
+      isoDateOnly(dispatchDay),
+      importer.tcsCalculationBasis,
+    );
+    const finalRate = computePurchaseFinalRate(rate, tcsCalculationBasis);
     const qualityClassId =
       input.openPurchase.qualityClassId || vessel.qualityClassId || null;
 
@@ -290,6 +312,7 @@ async function resolvePurchaseForDispatch(
         qualityClassId,
         rate,
         finalRate,
+        tcsCalculationBasis,
         quantity: null,
         orderStatus: PurchaseOrderStatus.RUNNING,
         dispatchedOrder: new Decimal(0),

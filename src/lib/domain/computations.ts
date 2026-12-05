@@ -8,7 +8,11 @@ import {
   type PurchaseOrder,
 } from "@/generated/prisma";
 import { Decimal } from "@prisma/client/runtime/library";
-import { PURCHASE_GST_RATE, PURCHASE_TCS_RATE } from "@/lib/domain/purchaseRate";
+import {
+  normalizeTcsCalculationBasis,
+  PURCHASE_GST_RATE,
+  PURCHASE_TCS_RATE,
+} from "@/lib/domain/purchaseRate";
 import { SALE_GST_RATE, SALE_TCS_RATE, saleTcsApplies } from "@/lib/domain/saleRate";
 
 export type DecimalLike = Decimal | number | string;
@@ -43,16 +47,22 @@ const SALE_GST = new Decimal(String(SALE_GST_RATE));
 const SALE_TCS = new Decimal(String(SALE_TCS_RATE));
 
 /**
- * Purchase all-in rate per MT from base rate:
- * GST = 18% of rate; TCS = 2% of (rate + GST); final = rate + GST + TCS.
+ * Purchase all-in rate per MT from base rate.
+ * GST = 18% of rate.
+ * Default TCS = 2% of (rate + GST). Basic-price basis uses 2% of rate.
+ * Final = rate + GST + TCS.
  */
 export function computePurchaseFinalRate(
   rate: DecimalLike | null | undefined,
+  tcsBasis?: string | null,
 ): Decimal | null {
   if (rate === undefined || rate === null || rate === "") return null;
   const base = toDecimal(rate);
   const gst = base.mul(GST_RATE);
-  const tcs = base.plus(gst).mul(TCS_RATE);
+  const tcs =
+    normalizeTcsCalculationBasis(tcsBasis) === "BASIC_PRICE"
+      ? base.mul(TCS_RATE)
+      : base.plus(gst).mul(TCS_RATE);
   return base.plus(gst).plus(tcs);
 }
 

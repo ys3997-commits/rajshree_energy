@@ -2,6 +2,77 @@
 export const PURCHASE_GST_RATE = 0.18;
 export const PURCHASE_TCS_RATE = 0.02;
 
+/** How 2% TCS is applied on a vendor purchase. */
+export type TcsCalculationBasis = "BASIC_PLUS_GST" | "BASIC_PRICE";
+
+export const DEFAULT_TCS_CALCULATION_BASIS: TcsCalculationBasis =
+  "BASIC_PLUS_GST";
+
+export const TCS_CALCULATION_BASIS_OPTIONS: ReadonlyArray<{
+  value: TcsCalculationBasis;
+  title: string;
+}> = [
+  {
+    value: "BASIC_PLUS_GST",
+    title: "TCS on Basic Price + GST",
+  },
+  {
+    value: "BASIC_PRICE",
+    title: "TCS on Basic Price",
+  },
+];
+
+export type TcsBasisPeriod = {
+  basis: TcsCalculationBasis;
+  /** ISO calendar day YYYY-MM-DD when this basis starts. */
+  effectiveFrom: string;
+};
+
+export function normalizeTcsCalculationBasis(
+  value: string | null | undefined,
+): TcsCalculationBasis {
+  return value === "BASIC_PRICE"
+    ? "BASIC_PRICE"
+    : DEFAULT_TCS_CALCULATION_BASIS;
+}
+
+export function formatTcsCalculationBasis(
+  value: string | null | undefined,
+): string {
+  return (
+    TCS_CALCULATION_BASIS_OPTIONS.find((opt) => opt.value === value)?.title ??
+    TCS_CALCULATION_BASIS_OPTIONS[0].title
+  );
+}
+
+/**
+ * Basis in force on a calendar day.
+ * Uses the latest period whose effectiveFrom is on or before that day.
+ */
+export function resolveTcsBasisAsOf(
+  periods: ReadonlyArray<TcsBasisPeriod> | null | undefined,
+  asOfDate: string | null | undefined,
+  fallback: string | null | undefined = DEFAULT_TCS_CALCULATION_BASIS,
+): TcsCalculationBasis {
+  const asOf = (asOfDate ?? "").trim().slice(0, 10);
+  const rows = (periods ?? [])
+    .map((row) => ({
+      basis: normalizeTcsCalculationBasis(row.basis),
+      effectiveFrom: (row.effectiveFrom ?? "").trim().slice(0, 10),
+    }))
+    .filter((row) => /^\d{4}-\d{2}-\d{2}$/.test(row.effectiveFrom))
+    .sort((a, b) => b.effectiveFrom.localeCompare(a.effectiveFrom));
+
+  if (rows.length === 0) {
+    return normalizeTcsCalculationBasis(fallback);
+  }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(asOf)) {
+    return rows[0].basis;
+  }
+  const match = rows.find((row) => row.effectiveFrom <= asOf);
+  return match?.basis ?? rows[rows.length - 1].basis;
+}
+
 export type RateBreakdown = {
   base: string;
   gst: string;
@@ -14,18 +85,26 @@ function roundAmount(n: number): string {
 }
 
 /**
- * Purchase all-in rate breakdown from base rate:
- * GST = 18% of rate; TCS = 2% of (rate + GST); final = rate + GST + TCS.
+ * Purchase all-in rate breakdown from base rate.
+ * GST = 18% of rate.
+ * TCS on Basic Price + GST: 2% of (rate + GST).
+ * TCS on Basic Price: 2% of rate.
+ * Final = rate + GST + TCS.
  * Safe to import from Client Components.
  */
 export function computePurchaseRateBreakdown(
   rate: string | number | null | undefined,
+  tcsBasis?: string | null,
 ): RateBreakdown | null {
   if (rate === undefined || rate === null || rate === "") return null;
   const base = typeof rate === "number" ? rate : Number(rate);
   if (!Number.isFinite(base)) return null;
   const gst = base * PURCHASE_GST_RATE;
-  const tcs = (base + gst) * PURCHASE_TCS_RATE;
+  const basis = normalizeTcsCalculationBasis(tcsBasis);
+  const tcs =
+    basis === "BASIC_PRICE"
+      ? base * PURCHASE_TCS_RATE
+      : (base + gst) * PURCHASE_TCS_RATE;
   const final = base + gst + tcs;
   return {
     base: roundAmount(base),
@@ -137,11 +216,12 @@ export function resolveDoRate(
   doCalculationAsPer: DoCalculationAsPer,
   basicRate: string | number | null | undefined,
   handlingCharge: string | number | null | undefined,
+  tcsBasis?: string | null,
 ): string | null {
   if (doCalculationAsPer === "BASIC_MINUS_HANDLING") {
     return computeDoRateMinusHandling(basicRate, handlingCharge)?.doRate ?? null;
   }
-  const breakdown = computePurchaseRateBreakdown(basicRate);
+  const breakdown = computePurchaseRateBreakdown(basicRate, tcsBasis);
   if (!breakdown) return null;
   if (doCalculationAsPer === "BASIC_PRICE") return breakdown.base;
   return breakdown.final;

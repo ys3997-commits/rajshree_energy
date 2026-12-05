@@ -382,12 +382,14 @@ export function DispatchListView({
                       {formatPurchaseTcsAmount(
                         row.dispatchedQuantity,
                         row.purchaseBasicRate,
+                        row.purchaseTcsBasis,
                       )}
                     </td>
                     <td className="cell-num col-tight col-amt">
                       {formatPurchaseTotalAmount(
                         row.dispatchedQuantity,
                         row.purchaseBasicRate,
+                        row.purchaseTcsBasis,
                       )}
                     </td>
                     <td className="col-tight">

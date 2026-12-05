@@ -11,7 +11,10 @@ import {
   formatIndianNumber,
   formatLorryNumber,
 } from "@/lib/domain/format";
-import { PURCHASE_TCS_RATE } from "@/lib/domain/purchaseRate";
+import {
+  normalizeTcsCalculationBasis,
+  PURCHASE_TCS_RATE,
+} from "@/lib/domain/purchaseRate";
 import type { DispatchListData } from "../../dispatches/dispatchListShared";
 
 const COLUMNS = [
@@ -60,6 +63,7 @@ const TOTAL_KEYS = new Set([
 function purchaseAmountValue(
   quantity: DecimalLike,
   basicRate: DecimalLike | null | undefined,
+  tcsBasis?: string | null,
 ): Decimal | null {
   if (basicRate == null) return null;
   const weight = toDecimal(quantity);
@@ -67,7 +71,11 @@ function purchaseAmountValue(
   const basicAmount = weight.mul(rate);
   const gst = computeGst({ rate, quantity: weight });
   if (gst == null) return null;
-  return basicAmount.plus(gst).plus(basicAmount.plus(gst).mul(PURCHASE_TCS_RATE));
+  const tcsBase =
+    normalizeTcsCalculationBasis(tcsBasis) === "BASIC_PRICE"
+      ? basicAmount
+      : basicAmount.plus(gst);
+  return basicAmount.plus(gst).plus(tcsBase.mul(PURCHASE_TCS_RATE));
 }
 
 function roundedAmount(value: Decimal | null): number {
@@ -124,7 +132,11 @@ export function TallyEntryListView({ data }: { data: DispatchListData }) {
       salePrice == null
         ? null
         : toDecimal(quantity).mul(toDecimal(salePrice));
-    const purchaseAmount = purchaseAmountValue(quantity, row.purchaseBasicRate);
+    const purchaseAmount = purchaseAmountValue(
+      quantity,
+      row.purchaseBasicRate,
+      row.purchaseTcsBasis,
+    );
     const freightAmount =
       row.freightAmount == null ? null : toDecimal(row.freightAmount);
 

@@ -44,6 +44,12 @@ enum DispatchTerms {
   EX_PORT
 }
 
+/// Who pays GST on transport freight. RCM: recipient (no GST on the bill). FCM: transporter charges 18%.
+enum GstMethod {
+  RCM
+  FCM
+}
+
 enum PaymentDirection {
   RECEIVED
   SENT
@@ -61,6 +67,14 @@ enum DoCalculationAsPer {
   BASIC_MINUS_HANDLING
   BASIC_PRICE
   FINAL_PRICE
+}
+
+/// How 2% TCS is applied on a purchase from this vendor.
+enum TcsCalculationBasis {
+  /// TCS = 2% of (basic price + GST)
+  BASIC_PLUS_GST
+  /// TCS = 2% of basic price
+  BASIC_PRICE
 }
 
 enum DiscountStatus {
@@ -159,7 +173,7 @@ model LoginSession {
 }
 
 model Transporter {
-  id                  String   @id @default(cuid())
+  id                  String    @id @default(cuid())
   /// Transport company name
   name                String
   ownerName           String?
@@ -169,9 +183,11 @@ model Transporter {
   city                String?
   state               String?
   /// Carry-forward balance before this system (manual). Treated as on 01/08/2026.
-  openingDue          Decimal  @default(0) @db.Decimal(18, 2)
-  createdAt           DateTime @default(now())
-  updatedAt           DateTime @updatedAt
+  openingDue          Decimal   @default(0) @db.Decimal(18, 2)
+  /// RCM shows no transport GST. FCM adds 18% of receiving weight × freight per ton.
+  gstMethod           GstMethod @default(RCM)
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
 
   dispatches Dispatch[]
   payments   Payment[]
@@ -370,10 +386,10 @@ model QualityClass {
 }
 
 model Customer {
-  id                        String             @id @default(cuid())
+  id                        String              @id @default(cuid())
   name                      String
   category                  CustomerCategory
-  active                    Boolean            @default(true)
+  active                    Boolean             @default(true)
   ownerName                 String?
   ownerContact              String?
   purchaserName             String?
@@ -397,10 +413,12 @@ model Customer {
   approachForFunds          String?
   /// Suggested dealing company name (from Options list; stored as text).
   dealingCompany            String?
+  /// Purchase TCS basis. Default matches the existing all-in formula.
+  tcsCalculationBasis       TcsCalculationBasis @default(BASIC_PLUS_GST)
   /// Carry-forward balance from before this system (manual). Included in `due`.
-  openingDue                Decimal            @default(0) @db.Decimal(18, 2)
+  openingDue                Decimal             @default(0) @db.Decimal(18, 2)
   /// Net amount owed by the customer to Rajshree (openingDue + sales − purchases − received + sent − discount paid + discount received).
-  due                       Decimal            @default(0) @db.Decimal(18, 2)
+  due                       Decimal             @default(0) @db.Decimal(18, 2)
   /// Next planned collection phone call date (calendar day).
   plannedCollectionCallDate DateTime?
   /// Earlier planned collection dates, oldest first. A date moves here only
@@ -420,25 +438,41 @@ model Customer {
   saleFollowUp2             DateTime?
   saleFollowUp3             DateTime?
   /// Latest offer price (Rs/MT) noted on Sales Engine.
-  offerPrice                Decimal?           @db.Decimal(18, 3)
+  offerPrice                Decimal?            @db.Decimal(18, 3)
   /// Latest offer freight (Rs/MT) noted on Sales Engine.
-  offerFreight              Decimal?           @db.Decimal(18, 3)
+  offerFreight              Decimal?            @db.Decimal(18, 3)
   /// SMS template type for Sales Engine follow-up.
   smsType                   SalesSmsType?
-  createdAt                 DateTime           @default(now())
-  updatedAt                 DateTime           @updatedAt
+  createdAt                 DateTime            @default(now())
+  updatedAt                 DateTime            @updatedAt
 
-  dealBy         Staff?          @relation("DealBy", fields: [dealById], references: [id])
-  orders         Order[]
-  purchaseOrders PurchaseOrder[]
-  dispatches     Dispatch[]      @relation("DispatchImporter")
-  payments       Payment[]
-  discounts      Discount[]
-  vegs           Veg[]
+  dealBy          Staff?                    @relation("DealBy", fields: [dealById], references: [id])
+  orders          Order[]
+  purchaseOrders  PurchaseOrder[]
+  dispatches      Dispatch[]                @relation("DispatchImporter")
+  payments        Payment[]
+  discounts       Discount[]
+  vegs            Veg[]
+  tcsBasisHistory CustomerTcsBasisHistory[]
 
   @@index([category])
   @@index([active])
   @@index([due])
+}
+
+/// Dated TCS basis changes for a customer. New periods apply from that day onward.
+model CustomerTcsBasisHistory {
+  id            String              @id @default(cuid())
+  customerId    String
+  basis         TcsCalculationBasis
+  /// Calendar day this basis starts (India business day stored as UTC midnight).
+  effectiveFrom DateTime            @db.Date
+  createdAt     DateTime            @default(now())
+
+  customer Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+
+  @@unique([customerId, effectiveFrom])
+  @@index([customerId, effectiveFrom])
 }
 
 /// Industry-customer veg contact and payment rate (Masters → Veg).
@@ -528,34 +562,36 @@ model Order {
 
 /// Purchase order (vendor / costing side). Linked to a vessel.
 model PurchaseOrder {
-  id                 String              @id @default(cuid())
-  poNumber           String              @unique
-  orderType          OrderType           @default(REGULAR)
-  importerId         String
-  vesselId           String
-  orderDate          DateTime?
-  qualityClassId     String?
+  id                  String              @id @default(cuid())
+  poNumber            String              @unique
+  orderType           OrderType           @default(REGULAR)
+  importerId          String
+  vesselId            String
+  orderDate           DateTime?
+  qualityClassId      String?
   /// Base cost rate entered by user (Rs/MT), before GST/TCS.
-  rate               Decimal?            @db.Decimal(18, 3)
-  /// All-in cost: rate + GST(18%) + TCS(2% of rate+GST).
-  finalRate          Decimal?            @db.Decimal(18, 3)
+  rate                Decimal?            @db.Decimal(18, 3)
+  /// All-in cost: rate + GST(18%) + TCS. TCS is 2% of (rate+GST), or 2% of rate when the snapshotted basis is basic price only.
+  finalRate           Decimal?            @db.Decimal(18, 3)
+  /// Vendor TCS basis copied onto the order so later edits keep the same total.
+  tcsCalculationBasis TcsCalculationBasis @default(BASIC_PLUS_GST)
   /// How DO rate is calculated from basic / final / handling.
-  doCalculationAsPer DoCalculationAsPer?
+  doCalculationAsPer  DoCalculationAsPer?
   /// Handling charge (Rs) — used when doCalculationAsPer is BASIC_MINUS_HANDLING.
-  handlingCharge     Decimal?            @db.Decimal(18, 3)
+  handlingCharge      Decimal?            @db.Decimal(18, 3)
   /// Resolved DO rate after applying doCalculationAsPer.
-  doRate             Decimal?            @db.Decimal(18, 3)
+  doRate              Decimal?            @db.Decimal(18, 3)
   /// Block / advance amount; required for BASIC_MINUS_HANDLING and BASIC_PRICE.
-  blockAmount        Decimal?            @db.Decimal(18, 3)
+  blockAmount         Decimal?            @db.Decimal(18, 3)
   /// Null for open purchase orders until completed.
-  quantity           Decimal?            @db.Decimal(18, 3)
+  quantity            Decimal?            @db.Decimal(18, 3)
   /// Accumulated by dispatch transactions only — never write from forms.
-  dispatchedOrder    Decimal             @default(0) @db.Decimal(18, 3)
+  dispatchedOrder     Decimal             @default(0) @db.Decimal(18, 3)
   /// Undispatchable remainder written off via "close quantity"; zeros balance.
-  closingQuantity    Decimal?            @db.Decimal(18, 3)
-  orderStatus        PurchaseOrderStatus @default(RUNNING)
-  createdAt          DateTime            @default(now())
-  updatedAt          DateTime            @updatedAt
+  closingQuantity     Decimal?            @db.Decimal(18, 3)
+  orderStatus         PurchaseOrderStatus @default(RUNNING)
+  createdAt           DateTime            @default(now())
+  updatedAt           DateTime            @updatedAt
 
   importer     Customer      @relation(fields: [importerId], references: [id])
   vessel       Vessel        @relation(fields: [vesselId], references: [id])

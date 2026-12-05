@@ -13,10 +13,14 @@ import {
   computeDoRateMinusHandling,
   computePurchaseRateBreakdown,
   DO_CALCULATION_OPTIONS,
+  formatTcsCalculationBasis,
   isBlockAmountRequired,
   isDoCalculationAsPer,
   resolveDoRate,
+  resolveTcsBasisAsOf,
   type DoCalculationAsPer,
+  type TcsBasisPeriod,
+  type TcsCalculationBasis,
 } from "@/lib/domain/purchaseRate";
 import {
   formatOrderStatusForDisplay,
@@ -56,7 +60,12 @@ type QualityClassOpt = {
   qualityOption: { name: string };
 };
 
-type VendorOpt = { id: string; name: string };
+type VendorOpt = {
+  id: string;
+  name: string;
+  tcsCalculationBasis?: TcsCalculationBasis | null;
+  tcsBasisHistory?: TcsBasisPeriod[] | null;
+};
 
 type PurchaseOrderData = {
   id: string;
@@ -70,6 +79,7 @@ type PurchaseOrderData = {
   balanceOrder: string | null;
   rate: string | null;
   finalRate: string | null;
+  tcsCalculationBasis: TcsCalculationBasis;
   doCalculationAsPer: DoCalculationAsPer | null;
   handlingCharge: string | null;
   doRate: string | null;
@@ -121,10 +131,28 @@ export function PurchaseOrderDetailClient({
     order.closingQuantity ?? "",
   );
 
+  const tcsBasis = useMemo(() => {
+    if (importerId !== order.importerId) {
+      const vendor = vendors.find((row) => row.id === importerId);
+      return resolveTcsBasisAsOf(
+        vendor?.tcsBasisHistory,
+        orderDate,
+        vendor?.tcsCalculationBasis ?? order.tcsCalculationBasis,
+      );
+    }
+    return order.tcsCalculationBasis;
+  }, [
+    importerId,
+    order.importerId,
+    order.tcsCalculationBasis,
+    orderDate,
+    vendors,
+  ]);
+
   const rateBreakdown = useMemo(() => {
     if (rate === "") return null;
-    return computePurchaseRateBreakdown(rate);
-  }, [rate]);
+    return computePurchaseRateBreakdown(rate, tcsBasis);
+  }, [rate, tcsBasis]);
 
   const needsHandling = doCalculationAsPer === "BASIC_MINUS_HANDLING";
   const blockRequired = isBlockAmountRequired(doCalculationAsPer || null);
@@ -138,8 +166,9 @@ export function PurchaseOrderDetailClient({
       doCalculationAsPer,
       rate,
       needsHandling ? handlingCharge : null,
+      tcsBasis,
     );
-  }, [doCalculationAsPer, rate, needsHandling, handlingCharge]);
+  }, [doCalculationAsPer, rate, needsHandling, handlingCharge, tcsBasis]);
 
   async function onSave(e: FormEvent) {
     e.preventDefault();
@@ -316,6 +345,8 @@ export function PurchaseOrderDetailClient({
             disabled={!canEdit}
           />
         </div>
+        <label>TCS Calculation Basis</label>
+        <div className="text-sm">{formatTcsCalculationBasis(tcsBasis)}</div>
         {rateBreakdown != null ? (
           <RateBreakdownFields breakdown={rateBreakdown} />
         ) : (

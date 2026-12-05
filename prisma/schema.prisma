@@ -44,6 +44,12 @@ enum DispatchTerms {
   EX_PORT
 }
 
+/// Who pays GST on transport freight. RCM: recipient (no GST on the bill). FCM: transporter charges 18%.
+enum GstMethod {
+  RCM
+  FCM
+}
+
 enum PaymentDirection {
   RECEIVED
   SENT
@@ -61,6 +67,14 @@ enum DoCalculationAsPer {
   BASIC_MINUS_HANDLING
   BASIC_PRICE
   FINAL_PRICE
+}
+
+/// How 2% TCS is applied on a purchase from this vendor.
+enum TcsCalculationBasis {
+  /// TCS = 2% of (basic price + GST)
+  BASIC_PLUS_GST
+  /// TCS = 2% of basic price
+  BASIC_PRICE
 }
 
 enum DiscountStatus {
@@ -170,6 +184,8 @@ model Transporter {
   state               String?
   /// Carry-forward balance before this system (manual). Treated as on 01/08/2026.
   openingDue          Decimal  @default(0) @db.Decimal(18, 2)
+  /// RCM shows no transport GST. FCM adds 18% of receiving weight × freight per ton.
+  gstMethod           GstMethod @default(RCM)
   createdAt           DateTime @default(now())
   updatedAt           DateTime @updatedAt
 
@@ -397,6 +413,8 @@ model Customer {
   approachForFunds         String?
   /// Suggested dealing company name (from Options list; stored as text).
   dealingCompany           String?
+  /// Purchase TCS basis. Default matches the existing all-in formula.
+  tcsCalculationBasis      TcsCalculationBasis @default(BASIC_PLUS_GST)
   /// Carry-forward balance from before this system (manual). Included in `due`.
   openingDue               Decimal          @default(0) @db.Decimal(18, 2)
   /// Net amount owed by the customer to Rajshree (openingDue + sales − purchases − received + sent − discount paid + discount received).
@@ -435,10 +453,26 @@ model Customer {
   payments  Payment[]
   discounts Discount[]
   vegs      Veg[]
+  tcsBasisHistory  CustomerTcsBasisHistory[]
 
   @@index([category])
   @@index([active])
   @@index([due])
+}
+
+/// Dated TCS basis changes for a customer. New periods apply from that day onward.
+model CustomerTcsBasisHistory {
+  id            String              @id @default(cuid())
+  customerId    String
+  basis         TcsCalculationBasis
+  /// Calendar day this basis starts (India business day stored as UTC midnight).
+  effectiveFrom DateTime            @db.Date
+  createdAt     DateTime            @default(now())
+
+  customer Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+
+  @@unique([customerId, effectiveFrom])
+  @@index([customerId, effectiveFrom])
 }
 
 /// Industry-customer veg contact and payment rate (Masters → Veg).
@@ -537,8 +571,10 @@ model PurchaseOrder {
   qualityClassId String?
   /// Base cost rate entered by user (Rs/MT), before GST/TCS.
   rate           Decimal?    @db.Decimal(18, 3)
-  /// All-in cost: rate + GST(18%) + TCS(2% of rate+GST).
+  /// All-in cost: rate + GST(18%) + TCS. TCS is 2% of (rate+GST), or 2% of rate when the snapshotted basis is basic price only.
   finalRate      Decimal?    @db.Decimal(18, 3)
+  /// Vendor TCS basis copied onto the order so later edits keep the same total.
+  tcsCalculationBasis TcsCalculationBasis @default(BASIC_PLUS_GST)
   /// How DO rate is calculated from basic / final / handling.
   doCalculationAsPer DoCalculationAsPer?
   /// Handling charge (Rs) — used when doCalculationAsPer is BASIC_MINUS_HANDLING.

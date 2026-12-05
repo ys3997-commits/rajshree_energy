@@ -63,7 +63,12 @@ export default async function PurchaseOrdersPage({
     suggestNextPurchasePoNumber(),
   ]);
 
-  const importers = customers.map((c) => ({ id: c.id, name: c.name }));
+  const importers = customers.map((c) => ({
+    id: c.id,
+    name: c.name,
+    tcsCalculationBasis: c.tcsCalculationBasis,
+    tcsBasisHistory: c.tcsBasisHistory,
+  }));
   const activeVessels = vessels;
 
   const exportColumns = [

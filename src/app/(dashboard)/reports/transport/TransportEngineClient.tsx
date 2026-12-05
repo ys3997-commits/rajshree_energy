@@ -16,6 +16,7 @@ import {
   formatDispatchTerms,
   formatLorryNumber,
   formatAmount,
+  formatBankAmount,
 } from "@/lib/domain/format";
 import { displayDispatchNumber, parseDispatchSequence } from "@/lib/domain/dispatchNumbers";
 import { isTransportChecklistComplete } from "@/lib/domain/dispatchChecklist";
@@ -36,6 +37,29 @@ type TransportPendingFilter =
 
 function formatChecklistYes(value: boolean): string {
   return value ? "Yes" : "—";
+}
+
+/** Receiving weight × freight per ton, before GST. */
+function formatFreightBaseAmount(row: TransportEngineRow): string {
+  return row.freightBaseAmount != null
+    ? formatBankAmount(row.freightBaseAmount)
+    : "—";
+}
+
+/** Freight amount plus Transport GST. */
+function formatTotalFreightAmount(row: TransportEngineRow): string {
+  return row.reportFreightAmount != null
+    ? formatBankAmount(row.reportFreightAmount)
+    : "—";
+}
+
+function formatReportTransportGst(row: TransportEngineRow): {
+  text: string;
+  center: boolean;
+} {
+  if (row.transportGstIsDash) return { text: "-", center: true };
+  if (row.transportGst == null) return { text: "—", center: true };
+  return { text: formatBankAmount(row.transportGst), center: false };
 }
 
 function distinctTrimmed(values: Array<string | null | undefined>): string[] {
@@ -97,8 +121,9 @@ function buildTransportEditRowSummary(row: TransportEngineRow) {
       : "—",
     freightPerTon:
       row.freightPerTon != null ? formatAmount(row.freightPerTon) : "—",
-    freightAmount:
-      row.freightAmount != null ? formatAmount(row.freightAmount) : "—",
+    freightAmount: formatFreightBaseAmount(row),
+    transportGst: formatReportTransportGst(row).text,
+    totalFreightAmount: formatTotalFreightAmount(row),
   };
 }
 
@@ -273,12 +298,22 @@ export function TransportEngineClient({
     { key: "transporter", header: "Transporter name" },
     {
       key: "freightPerTon",
-      header: "Freight per ton",
+      header: "Freight PMT",
       align: "right" as const,
     },
     {
       key: "freightAmount",
-      header: "Freight amount",
+      header: "Freight Amount",
+      align: "right" as const,
+    },
+    {
+      key: "transportGst",
+      header: "Transport GST",
+      align: "right" as const,
+    },
+    {
+      key: "totalFreightAmount",
+      header: "Total Freight Amt",
       align: "right" as const,
     },
     { key: "biltyHardCopy", header: "Bilty hard copy" },
@@ -304,6 +339,8 @@ export function TransportEngineClient({
             transporter: "Transporter Name",
             freightPerTon: "Freight PMT",
             freightAmount: "Freight Amount",
+            transportGst: "Transport GST",
+            totalFreightAmount: "Total Freight Amt",
             biltyHardCopy: "Bilty Hard Copy",
             invoiceHardCopy: "Invoice Hard Copy",
             transportInvoiceNo: "Transport Invoice No",
@@ -340,8 +377,9 @@ export function TransportEngineClient({
           : "—",
         freightPerTon:
           row.freightPerTon != null ? formatAmount(row.freightPerTon) : "—",
-        freightAmount:
-          row.freightAmount != null ? formatAmount(row.freightAmount) : "—",
+        freightAmount: formatFreightBaseAmount(row),
+        transportGst: formatReportTransportGst(row).text,
+        totalFreightAmount: formatTotalFreightAmount(row),
         biltyHardCopy: formatChecklistYes(row.biltyHardCopy),
         invoiceHardCopy: formatChecklistYes(row.invoiceHardCopy),
         transportInvoiceNo: row.transportInvoiceNo?.trim() || "—",
@@ -515,6 +553,8 @@ export function TransportEngineClient({
                 <col className="update-transport-col-transporter" />
                 <col className="update-transport-col-amt" />
                 <col className="update-transport-col-amt" />
+                <col className="update-transport-col-amt" />
+                <col className="update-transport-col-amt" />
                 <col className="update-transport-col-check" />
                 <col className="update-transport-col-check" />
                 <col className="update-transport-col-invoice-no" />
@@ -605,12 +645,10 @@ export function TransportEngineClient({
                   "Transporter name"
                 )}
               </th>
-              <th className="cell-num">
-                {isUpdateLayout ? "Freight PMT" : "Freight per ton"}
-              </th>
-              <th className="cell-num">
-                {isUpdateLayout ? "Freight Amount" : "Freight amount"}
-              </th>
+              <th className="cell-num">Freight PMT</th>
+              <th className="cell-num">Freight Amount</th>
+              <th className="cell-num">Transport GST</th>
+              <th className="cell-num">Total Freight Amt</th>
               <th className="cell-center">
                 {isUpdateLayout ? "Bilty Hard Copy" : "Bilty hard copy"}
               </th>
@@ -629,6 +667,7 @@ export function TransportEngineClient({
           <tbody>
             {displayed.map((row) => {
               const lorry = formatLorryNumber(row.lorryNumber);
+              const transportGst = formatReportTransportGst(row);
               const applyChecklist = (result: TransportChecklistInput) => {
                 setRows((prev) =>
                   prev.map((item) =>
@@ -742,11 +781,15 @@ export function TransportEngineClient({
                       ? formatAmount(row.freightPerTon)
                       : "—"}
                   </td>
-                  <td className="cell-num">
-                    {row.freightAmount != null
-                      ? formatAmount(row.freightAmount)
-                      : "—"}
+                  <td className="cell-num">{formatFreightBaseAmount(row)}</td>
+                  <td
+                    className={
+                      transportGst.center ? "cell-center" : "cell-num"
+                    }
+                  >
+                    {transportGst.text}
                   </td>
+                  <td className="cell-num">{formatTotalFreightAmount(row)}</td>
                   <td className="cell-center">
                     {formatChecklistYes(row.biltyHardCopy)}
                   </td>
@@ -859,7 +902,7 @@ export function TransportEngineClient({
             })}
             {displayed.length === 0 && (
               <tr>
-                <td colSpan={isUpdateLayout ? 19 : 17}>
+                <td colSpan={isUpdateLayout ? 21 : 19}>
                   {rows.length === 0
                     ? "No dispatches yet."
                     : "No dispatches match these filters."}

@@ -42,10 +42,12 @@ import {
   nextPurchaseOrderNumber,
   normalizePurchaseOrderNumber,
 } from "@/lib/domain/orderNumbers";
+import { isoDateOnly } from "@/lib/domain/collectionFollowUps";
 import {
   isBlockAmountRequired,
   isDoCalculationAsPer,
   resolveDoRate,
+  resolveTcsBasisAsOf,
   type DoCalculationAsPer as DoCalculationAsPerValue,
 } from "@/lib/domain/purchaseRate";
 
@@ -81,6 +83,31 @@ async function assertPurchaseOrderImporterAccess(
 export async function assertAuthorisedPurchaseVendor(importerId: string) {
   await requireSignedIn();
   await assertImporterPurchaseOrderAccess(importerId);
+}
+
+async function loadImporterTcsBasis(
+  importerId: string,
+  asOfDate?: string | null,
+) {
+  const customer = await prisma.customer.findUnique({
+    where: { id: importerId },
+    select: {
+      tcsCalculationBasis: true,
+      tcsBasisHistory: {
+        orderBy: { effectiveFrom: "desc" },
+        select: { basis: true, effectiveFrom: true },
+      },
+    },
+  });
+  if (!customer) throw new Error("Vendor not found");
+  return resolveTcsBasisAsOf(
+    customer.tcsBasisHistory.map((row) => ({
+      basis: row.basis,
+      effectiveFrom: isoDateOnly(row.effectiveFrom) ?? "",
+    })),
+    asOfDate,
+    customer.tcsCalculationBasis,
+  );
 }
 
 async function applyPurchaseOrderExecScope(
@@ -321,6 +348,7 @@ function resolveDoFields(input: {
   doCalculationAsPer: string;
   handlingCharge?: DecimalLike | null;
   blockAmount?: DecimalLike | null;
+  tcsCalculationBasis?: string | null;
 }) {
   if (!isDoCalculationAsPer(input.doCalculationAsPer)) {
     throw new Error("Select DO Calculation as per");
@@ -360,6 +388,7 @@ function resolveDoFields(input: {
     doCalculationAsPer,
     input.rate?.toString() ?? null,
     handlingCharge?.toString() ?? null,
+    input.tcsCalculationBasis,
   );
   let doRate: ReturnType<typeof toDecimal> | null = null;
   if (doRateRaw != null) {
@@ -407,12 +436,18 @@ async function createRegularPurchaseOrderInner(
     input.rate === undefined || input.rate === null
       ? null
       : toDecimal(input.rate);
-  const finalRate = computePurchaseFinalRate(rate);
+  const asOfDate = input.orderDate?.trim() || null;
+  const tcsCalculationBasis = await loadImporterTcsBasis(
+    input.importerId,
+    asOfDate,
+  );
+  const finalRate = computePurchaseFinalRate(rate, tcsCalculationBasis);
   const doFields = resolveDoFields({
     rate,
     doCalculationAsPer: input.doCalculationAsPer,
     handlingCharge: input.handlingCharge,
     blockAmount: input.blockAmount,
+    tcsCalculationBasis,
   });
 
   const orderStatus = computePurchaseOrderStatus({
@@ -435,6 +470,7 @@ async function createRegularPurchaseOrderInner(
         qualityClassId,
         rate,
         finalRate,
+        tcsCalculationBasis,
         doCalculationAsPer: doFields.doCalculationAsPer,
         handlingCharge: doFields.handlingCharge,
         doRate: doFields.doRate,
@@ -475,7 +511,11 @@ export async function createOpenPurchaseOrder(
     input.rate === undefined || input.rate === null
       ? null
       : toDecimal(input.rate);
-  const finalRate = computePurchaseFinalRate(rate);
+  const tcsCalculationBasis = await loadImporterTcsBasis(
+    input.importerId,
+    input.orderDate?.trim() || null,
+  );
+  const finalRate = computePurchaseFinalRate(rate, tcsCalculationBasis);
 
   const qualityClassId =
     input.qualityClassId || vessel.qualityClassId || null;
@@ -490,6 +530,7 @@ export async function createOpenPurchaseOrder(
       qualityClassId,
       rate,
       finalRate,
+      tcsCalculationBasis,
       quantity: null,
       orderStatus: PurchaseOrderStatus.RUNNING,
       dispatchedOrder: toDecimal(0),
@@ -584,8 +625,18 @@ async function updatePurchaseOrderFieldsInner(
   if (data.rate !== undefined) {
     rate = data.rate === null ? null : toDecimal(data.rate);
   }
+  const importerChanged = importerId !== existing.importerId;
+  const asOfDate =
+    data.orderDate !== undefined
+      ? data.orderDate
+      : isoDateOnly(existing.orderDate);
+  const tcsCalculationBasis = importerChanged
+    ? await loadImporterTcsBasis(importerId, asOfDate)
+    : existing.tcsCalculationBasis;
   const finalRate =
-    data.rate !== undefined ? computePurchaseFinalRate(rate) : existing.finalRate;
+    data.rate !== undefined || importerChanged
+      ? computePurchaseFinalRate(rate, tcsCalculationBasis)
+      : existing.finalRate;
 
   const doFields =
     data.doCalculationAsPer !== undefined && data.doCalculationAsPer !== null
@@ -600,6 +651,7 @@ async function updatePurchaseOrderFieldsInner(
             data.blockAmount !== undefined
               ? data.blockAmount
               : existing.blockAmount,
+          tcsCalculationBasis,
         })
       : data.rate !== undefined && existing.doCalculationAsPer
         ? resolveDoFields({
@@ -613,6 +665,7 @@ async function updatePurchaseOrderFieldsInner(
               data.blockAmount !== undefined
                 ? data.blockAmount
                 : existing.blockAmount,
+            tcsCalculationBasis,
           })
         : null;
 
@@ -635,7 +688,8 @@ async function updatePurchaseOrderFieldsInner(
         importer: { connect: { id: importerId } },
         quantity,
         rate,
-        ...(data.rate !== undefined ? { finalRate } : {}),
+        tcsCalculationBasis,
+        ...(data.rate !== undefined || importerChanged ? { finalRate } : {}),
         ...(doFields
           ? {
               doCalculationAsPer: doFields.doCalculationAsPer,
@@ -711,7 +765,7 @@ export async function completeOpenPurchaseOrder(
     const nextFinalRate =
       details.rate === undefined
         ? order.finalRate
-        : computePurchaseFinalRate(rate);
+        : computePurchaseFinalRate(rate, order.tcsCalculationBasis);
 
     const nextStatus = computePurchaseOrderStatus({
       quantity,
