@@ -99,7 +99,7 @@ function normalizeStaffExecScopes(input: {
   validateExecScopeForSave(
     input.salesEngineSalesExecs ?? [],
     hasSalesEngine,
-    "Sales Engine Report",
+    "Sales Engine",
   );
   validateExecScopeForSave(
     input.saleOrderSalesExecs ?? [],

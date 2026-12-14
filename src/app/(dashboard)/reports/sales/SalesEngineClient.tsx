@@ -447,7 +447,6 @@ export function SalesEngineClient({
           },
           nextPlannedCallDate: nextDate,
           changedOn: today,
-          orderInHand: row.orderInHand,
           lastPaymentDate: row.lastPaymentDate,
         });
         return {
@@ -717,7 +716,7 @@ export function SalesEngineClient({
           Clear Offer
         </button>
         <TableDownloadButtons
-          title="Sales Engine Report"
+          title="Sales Engine"
           filenameBase="sales"
           columns={exportColumns}
           rows={exportRows}

@@ -50,6 +50,7 @@ const SALE_TCS = new Decimal(String(SALE_TCS_RATE));
  * Purchase all-in rate per MT from base rate.
  * GST = 18% of rate.
  * Default TCS = 2% of (rate + GST). Basic-price basis uses 2% of rate.
+ * TCS Not Applicable adds no TCS.
  * Final = rate + GST + TCS.
  */
 export function computePurchaseFinalRate(
@@ -59,11 +60,60 @@ export function computePurchaseFinalRate(
   if (rate === undefined || rate === null || rate === "") return null;
   const base = toDecimal(rate);
   const gst = base.mul(GST_RATE);
+  const basis = normalizeTcsCalculationBasis(tcsBasis);
   const tcs =
-    normalizeTcsCalculationBasis(tcsBasis) === "BASIC_PRICE"
-      ? base.mul(TCS_RATE)
-      : base.plus(gst).mul(TCS_RATE);
+    basis === "NOT_APPLICABLE"
+      ? new Decimal(0)
+      : basis === "BASIC_PRICE"
+        ? base.mul(TCS_RATE)
+        : base.plus(gst).mul(TCS_RATE);
   return base.plus(gst).plus(tcs);
+}
+
+function finiteDecimal(
+  value: DecimalLike | null | undefined,
+): Decimal | null {
+  if (value == null || value === "") return null;
+  try {
+    const amount = toDecimal(value);
+    return amount.isFinite() ? amount : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Dispatch profit on the analysis pages.
+ * Calculated only when the row side is Sale.
+ * Profit / MT = basic sale price − basic purchase price − freight / MT.
+ * Profit amount uses unloaded quantity, or loaded quantity when unloaded is missing.
+ */
+export function analysisDispatchProfit(input: {
+  side: "sale" | "purchase";
+  basicSalePrice: DecimalLike | null | undefined;
+  basicPurchasePrice: DecimalLike | null | undefined;
+  freightPmt: DecimalLike | null | undefined;
+  loadedQuantity: DecimalLike | null | undefined;
+  unloadedQuantity: DecimalLike | null | undefined;
+}): { profitPmt: string | null; profitAmount: string | null } {
+  if (input.side !== "sale") {
+    return { profitPmt: null, profitAmount: null };
+  }
+  const sale = finiteDecimal(input.basicSalePrice);
+  const purchase = finiteDecimal(input.basicPurchasePrice);
+  if (sale == null || purchase == null) {
+    return { profitPmt: null, profitAmount: null };
+  }
+  const freight = finiteDecimal(input.freightPmt) ?? new Decimal(0);
+  const profitPmt = sale.minus(purchase).minus(freight);
+  const qty =
+    finiteDecimal(input.unloadedQuantity) ??
+    finiteDecimal(input.loadedQuantity);
+  return {
+    profitPmt: profitPmt.toDecimalPlaces(2).toString(),
+    profitAmount:
+      qty == null ? null : profitPmt.mul(qty).toDecimalPlaces(2).toString(),
+  };
 }
 
 /**

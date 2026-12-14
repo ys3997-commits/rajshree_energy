@@ -270,7 +270,8 @@ export type CustomerCategory = (typeof CustomerCategory)[keyof typeof CustomerCa
 
 export const TcsCalculationBasis: {
   BASIC_PLUS_GST: 'BASIC_PLUS_GST',
-  BASIC_PRICE: 'BASIC_PRICE'
+  BASIC_PRICE: 'BASIC_PRICE',
+  NOT_APPLICABLE: 'NOT_APPLICABLE'
 };
 
 export type TcsCalculationBasis = (typeof TcsCalculationBasis)[keyof typeof TcsCalculationBasis]
@@ -6322,7 +6323,7 @@ export namespace Prisma {
        */
       collectionSalesExecs: string[]
       /**
-       * Sales executives visible in Sales Engine Report. ["*"] = all; else executive names.
+       * Sales executives visible in Sales Engine. ["*"] = all; else executive names.
        */
       salesEngineSalesExecs: string[]
       /**

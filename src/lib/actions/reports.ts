@@ -4,8 +4,8 @@ import { CustomerCategory, type Prisma } from "@/generated/prisma";
 import { Decimal } from "@prisma/client/runtime/library";
 import { prisma } from "@/lib/prisma";
 import {
+  analysisDispatchProfit,
   balanceOrder,
-  computeOrderStatus,
   computePurchaseOrderStatus,
   diffInQuantity,
   effectiveSaleRate,
@@ -29,6 +29,10 @@ import {
   type FundRecoveryMovement,
 } from "@/lib/domain/fundRecovery";
 import { requirePage } from "@/lib/auth/access";
+import {
+  formatDispatchTerms,
+  formatQualityClass,
+} from "@/lib/domain/format";
 
 const qualityClassInclude = {
   origin: { select: { id: true, name: true } },
@@ -593,27 +597,61 @@ export type CustomerSideMetrics = {
   lastDispatchDate: string | null;
 };
 
-export type CustomerAnalysisOrderRow = {
+export type CustomerAnalysisSaleOrderRow = {
   id: string;
   poNumber: string;
-  status: string;
+  orderDate: string | null;
+  qualityClass: string;
+  numberOfLorries: number | null;
+  orderType: string;
   quantity: string | null;
   dispatchedOrder: string;
+  closingQuantity: string | null;
   balanceOrder: string | null;
+  trucksDispatch: number;
+  rate: string | null;
+  deliveryTerms: string;
+};
+
+export type CustomerAnalysisPurchaseOrderRow = {
+  id: string;
+  poNumber: string;
+  orderDate: string | null;
+  vendorName: string;
+  vesselName: string;
+  orderType: string;
+  qualityClass: string;
+  quantity: string | null;
+  dispatchedOrder: string;
+  closingQuantity: string | null;
+  balanceOrder: string | null;
+  rate: string | null;
+  finalRate: string | null;
 };
 
 export type CustomerAnalysisDispatchRow = {
   id: string;
   side: "sale" | "purchase";
   dispatchDate: string;
-  dispatchedQuantity: string;
   vesselName: string;
-  salePoNumber: string;
-  orderId: string | null;
-  purchasePoNumber: string;
-  purchaseOrderId: string | null;
-  lineProfit: string | null;
+  qualityClass: string;
+  loadedQuantity: string;
+  unloadedQuantity: string | null;
+  basicPurchasePrice: string | null;
+  basicSalePrice: string | null;
+  transporterName: string | null;
+  freightPmt: string | null;
+  profitPmt: string | null;
+  profitAmount: string | null;
 };
+
+const analysisQualitySelect = {
+  select: {
+    domestic: true,
+    origin: { select: { name: true } },
+    qualityOption: { select: { name: true } },
+  },
+} as const;
 
 function sumOpenBalances(
   orders: { quantity: Decimal | null; dispatchedOrder: Decimal }[],
@@ -775,13 +813,21 @@ function aggregateSide(args: {
 }
 
 const dispatchInclude = {
-  vessel: { select: { id: true, vesselName: true } },
+  vessel: {
+    select: {
+      id: true,
+      vesselName: true,
+      qualityClass: analysisQualitySelect,
+    },
+  },
+  transporter: { select: { name: true } },
   order: {
     select: {
       id: true,
       poNumber: true,
       rate: true,
       finalRate: true,
+      qualityClass: analysisQualitySelect,
     },
   },
   purchaseOrder: {
@@ -790,9 +836,20 @@ const dispatchInclude = {
       poNumber: true,
       rate: true,
       finalRate: true,
+      qualityClass: analysisQualitySelect,
     },
   },
 } as const;
+
+function analysisQualityText(
+  ...classes: Array<Parameters<typeof formatQualityClass>[0]>
+): string {
+  for (const qualityClass of classes) {
+    const label = formatQualityClass(qualityClass);
+    if (label !== "—") return label;
+  }
+  return "—";
+}
 
 export async function getCustomerAnalysis(
   customerId: string,
@@ -815,8 +872,15 @@ export async function getCustomerAnalysis(
         id: true,
         poNumber: true,
         orderType: true,
+        orderDate: true,
         quantity: true,
         dispatchedOrder: true,
+        closingQuantity: true,
+        numberOfLorries: true,
+        rate: true,
+        deliveryTerms: true,
+        qualityClass: analysisQualitySelect,
+        _count: { select: { dispatches: true } },
       },
     }),
     prisma.purchaseOrder.findMany({
@@ -825,8 +889,16 @@ export async function getCustomerAnalysis(
       select: {
         id: true,
         poNumber: true,
+        orderType: true,
+        orderDate: true,
         quantity: true,
         dispatchedOrder: true,
+        closingQuantity: true,
+        rate: true,
+        finalRate: true,
+        importer: { select: { name: true } },
+        vessel: { select: { vesselName: true } },
+        qualityClass: analysisQualitySelect,
       },
     }),
   ]);
@@ -873,24 +945,37 @@ export async function getCustomerAnalysis(
     row: (typeof saleDispatches)[number],
     side: "sale" | "purchase",
   ): CustomerAnalysisDispatchRow {
+    const basicSalePrice = row.order?.rate?.toString() ?? null;
+    const basicPurchasePrice = row.purchaseOrder?.rate?.toString() ?? null;
+    const loadedQuantity = row.dispatchedQuantity.toString();
+    const unloadedQuantity = row.receivingQuantity?.toString() ?? null;
+    const freightPmt = row.freight?.toString() ?? null;
+    const profit = analysisDispatchProfit({
+      side,
+      basicSalePrice,
+      basicPurchasePrice,
+      freightPmt,
+      loadedQuantity,
+      unloadedQuantity,
+    });
     return {
       id: row.id,
       side,
       dispatchDate: row.dispatchDate.toISOString(),
-      dispatchedQuantity: row.dispatchedQuantity.toString(),
       vesselName: row.vessel.vesselName,
-      salePoNumber: row.poNumber,
-      orderId: row.order?.id ?? null,
-      purchasePoNumber: row.purchasePoNumber,
-      purchaseOrderId: row.purchaseOrder?.id ?? null,
-      lineProfit:
-        lineProfit({
-          saleRate: row.order?.rate ?? null,
-          costRate: row.purchaseOrder?.rate ?? null,
-          quantity: row.dispatchedQuantity,
-          dispatchTerms: row.dispatchTerms,
-          freight: row.freight,
-        })?.toString() ?? null,
+      qualityClass: analysisQualityText(
+        row.vessel.qualityClass,
+        row.order?.qualityClass,
+        row.purchaseOrder?.qualityClass,
+      ),
+      loadedQuantity,
+      unloadedQuantity,
+      basicPurchasePrice,
+      basicSalePrice,
+      transporterName: row.transporter?.name ?? null,
+      freightPmt,
+      profitPmt: profit.profitPmt,
+      profitAmount: profit.profitAmount,
     };
   }
 
@@ -928,23 +1013,37 @@ export async function getCustomerAnalysis(
     saleSide,
     purchaseSide,
     saleOrders: saleOrders.map(
-      (o): CustomerAnalysisOrderRow => ({
+      (o): CustomerAnalysisSaleOrderRow => ({
         id: o.id,
         poNumber: o.poNumber,
-        status: computeOrderStatus(o),
+        orderDate: o.orderDate?.toISOString() ?? null,
+        qualityClass: formatQualityClass(o.qualityClass),
+        numberOfLorries: o.numberOfLorries,
+        orderType: o.orderType,
         quantity: o.quantity?.toString() ?? null,
         dispatchedOrder: o.dispatchedOrder.toString(),
+        closingQuantity: o.closingQuantity?.toString() ?? null,
         balanceOrder: balanceOrder(o)?.toString() ?? null,
+        trucksDispatch: o._count.dispatches,
+        rate: o.rate?.toString() ?? null,
+        deliveryTerms: formatDispatchTerms(o.deliveryTerms),
       }),
     ),
     purchaseOrders: purchaseOrders.map(
-      (o): CustomerAnalysisOrderRow => ({
+      (o): CustomerAnalysisPurchaseOrderRow => ({
         id: o.id,
         poNumber: o.poNumber,
-        status: computePurchaseOrderStatus(o),
+        orderDate: o.orderDate?.toISOString() ?? null,
+        vendorName: o.importer.name,
+        vesselName: o.vessel.vesselName,
+        orderType: o.orderType,
+        qualityClass: formatQualityClass(o.qualityClass),
         quantity: o.quantity?.toString() ?? null,
         dispatchedOrder: o.dispatchedOrder.toString(),
+        closingQuantity: o.closingQuantity?.toString() ?? null,
         balanceOrder: balanceOrder(o)?.toString() ?? null,
+        rate: o.rate?.toString() ?? null,
+        finalRate: o.finalRate?.toString() ?? null,
       }),
     ),
     dispatches,

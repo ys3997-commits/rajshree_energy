@@ -196,19 +196,17 @@ describe("planned call date", () => {
 });
 
 describe("applyPlannedSaleCallChange", () => {
-  it("uses the same follow-up shift while order in hand is not above 0 MT", () => {
+  it("uses the same follow-up shift as collection", () => {
     let schedule = applyPlannedSaleCallChange({
       schedule: empty,
       nextPlannedCallDate: "2026-01-15",
       changedOn: "2026-01-11",
-      orderInHand: null,
       lastPaymentDate: null,
     });
     schedule = applyPlannedSaleCallChange({
       schedule,
       nextPlannedCallDate: "2026-01-18",
       changedOn: "2026-01-15",
-      orderInHand: "0",
       lastPaymentDate: null,
     });
     expect(schedule).toEqual({
@@ -219,7 +217,7 @@ describe("applyPlannedSaleCallChange", () => {
     });
   });
 
-  it("clears the planned call and follow-ups when order in hand is above 0 MT", () => {
+  it("keeps a planned call when order quantity is still open", () => {
     const schedule = applyPlannedSaleCallChange({
       schedule: {
         plannedCallDate: "2026-01-29",
@@ -229,10 +227,14 @@ describe("applyPlannedSaleCallChange", () => {
       },
       nextPlannedCallDate: "2026-02-02",
       changedOn: "2026-01-29",
-      orderInHand: "6.5",
       lastPaymentDate: null,
     });
-    expect(schedule).toEqual(empty);
+    expect(schedule).toEqual({
+      plannedCallDate: "2026-02-02",
+      followUp1: "2026-01-20",
+      followUp2: "2026-01-24",
+      followUp3: "2026-01-29",
+    });
   });
 });
 

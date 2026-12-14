@@ -292,6 +292,7 @@ export function CorrectionClient({
         <div className="table-wrap">
           <table className="data correction-table">
             <colgroup>
+              <col className="correction-col-creator" />
               <col className="correction-col-type" />
               <col className="correction-col-serial" />
               <col className="correction-col-message" />
@@ -300,6 +301,7 @@ export function CorrectionClient({
             </colgroup>
             <thead>
               <tr>
+                <th>Created by</th>
                 <th>Transaction Type</th>
                 <th>Serial No</th>
                 <th>Correction message</th>
@@ -310,7 +312,7 @@ export function CorrectionClient({
             <tbody>
               {rows.length === 0 ? (
                 <tr>
-                  <td colSpan={5} className="cell-center">
+                  <td colSpan={6} className="cell-center">
                     No corrections yet. Add one above.
                   </td>
                 </tr>
@@ -320,6 +322,9 @@ export function CorrectionClient({
                   const busy = saving && statusPendingId === row.id;
                   return (
                     <tr key={row.id}>
+                      <td className="correction-creator-cell">
+                        {row.createdByName}
+                      </td>
                       <td className="correction-type-cell">
                         {row.transactionTypeLabel}
                       </td>

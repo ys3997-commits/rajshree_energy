@@ -26,7 +26,7 @@ export default async function DispatchesPage({
         showCreateButton
         exportTitle="Complete Dispatch"
         exportFilenameBase="complete-dispatch"
-        data={data}
+        data={data as never}
         canResizeColumns={access.kind === "owner"}
       />
     </div>

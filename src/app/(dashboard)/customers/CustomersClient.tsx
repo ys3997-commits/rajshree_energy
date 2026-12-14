@@ -34,6 +34,7 @@ import { Modal } from "@/components/Modal";
 import { OptionSelect } from "@/components/OptionSelect";
 import {
   formatTcsCalculationBasis,
+  normalizeTcsCalculationBasis,
   TCS_CALCULATION_BASIS_OPTIONS,
   type TcsCalculationBasis,
 } from "@/lib/domain/purchaseRate";
@@ -173,10 +174,7 @@ function formFromRow(row: Row): FormState {
     approachForFunds: row.approachForFunds ?? "",
     openingDue: row.openingDue,
     dealingCompany: row.dealingCompany ?? "",
-    tcsCalculationBasis:
-      row.tcsCalculationBasis === "BASIC_PRICE"
-        ? "BASIC_PRICE"
-        : "BASIC_PLUS_GST",
+    tcsCalculationBasis: normalizeTcsCalculationBasis(row.tcsCalculationBasis),
   };
 }
 
@@ -199,11 +197,7 @@ function TcsBasisSelect({
       aria-label={ariaLabel}
       value={value}
       disabled={disabled}
-      onChange={(e) =>
-        onChange(
-          e.target.value === "BASIC_PRICE" ? "BASIC_PRICE" : "BASIC_PLUS_GST",
-        )
-      }
+      onChange={(e) => onChange(normalizeTcsCalculationBasis(e.target.value))}
     >
       {TCS_CALCULATION_BASIS_OPTIONS.map((opt) => (
         <option key={opt.value} value={opt.value}>

@@ -41,4 +41,14 @@ describe("computePurchaseRateBreakdown with TCS basis", () => {
       final: "1200.00",
     });
   });
+
+  it("adds no TCS when TCS is not applicable", () => {
+    // 1000 + 180 + 0 = 1180
+    expect(computePurchaseRateBreakdown(1000, "NOT_APPLICABLE")).toEqual({
+      base: "1000.00",
+      gst: "180.00",
+      tcs: "0.00",
+      final: "1180.00",
+    });
+  });
 });

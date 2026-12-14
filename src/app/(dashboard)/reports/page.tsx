@@ -105,7 +105,7 @@ const reportGroups: ReportGroup[] = [
       },
       {
         href: "/reports/sales",
-        title: "Sales Engine Report",
+        title: "Sales Engine",
         desc: "Purchaser contacts, order in hand, sold volume, and planned sales calls.",
       },
       {

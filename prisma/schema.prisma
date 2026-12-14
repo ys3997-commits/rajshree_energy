@@ -75,6 +75,8 @@ enum TcsCalculationBasis {
   BASIC_PLUS_GST
   /// TCS = 2% of basic price
   BASIC_PRICE
+  /// No TCS is charged on purchases from this vendor
+  NOT_APPLICABLE
 }
 
 enum DiscountStatus {
@@ -133,7 +135,7 @@ model Staff {
   pageKeys     String[] @default([])
   /// Sales executives visible in Collection Engine. ["*"] = all; else executive names.
   collectionSalesExecs String[] @default([])
-  /// Sales executives visible in Sales Engine Report. ["*"] = all; else executive names.
+  /// Sales executives visible in Sales Engine. ["*"] = all; else executive names.
   salesEngineSalesExecs String[] @default([])
   /// Sales executives visible on Sale orders. ["*"] = all; else executive names.
   saleOrderSalesExecs String[] @default([])

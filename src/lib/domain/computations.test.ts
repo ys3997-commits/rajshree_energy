@@ -8,6 +8,7 @@ import {
 } from "@/generated/prisma";
 import { Decimal } from "@prisma/client/runtime/library";
 import {
+  analysisDispatchProfit,
   balanceOrder,
   computeGst,
   computeOrderStatus,
@@ -194,6 +195,51 @@ describe("computed balances", () => {
     expect(computePurchaseFinalRate(1000, "BASIC_PRICE")?.toString()).toBe(
       "1200",
     );
+  });
+
+  it("purchase finalRate with TCS not applicable = rate + GST", () => {
+    expect(computePurchaseFinalRate(1000, "NOT_APPLICABLE")?.toString()).toBe(
+      "1180",
+    );
+  });
+
+  it("calculates sale dispatch profit from sale, purchase, and freight", () => {
+    expect(
+      analysisDispatchProfit({
+        side: "sale",
+        basicSalePrice: 10000,
+        basicPurchasePrice: 8000,
+        freightPmt: 500,
+        loadedQuantity: 40,
+        unloadedQuantity: 38,
+      }),
+    ).toEqual({ profitPmt: "1500", profitAmount: "57000" });
+  });
+
+  it("uses loaded quantity when unloaded quantity is missing", () => {
+    expect(
+      analysisDispatchProfit({
+        side: "sale",
+        basicSalePrice: "10000",
+        basicPurchasePrice: "8000",
+        freightPmt: null,
+        loadedQuantity: "10",
+        unloadedQuantity: null,
+      }),
+    ).toEqual({ profitPmt: "2000", profitAmount: "20000" });
+  });
+
+  it("does not calculate profit on a purchase-side dispatch", () => {
+    expect(
+      analysisDispatchProfit({
+        side: "purchase",
+        basicSalePrice: 10000,
+        basicPurchasePrice: 8000,
+        freightPmt: 500,
+        loadedQuantity: 40,
+        unloadedQuantity: 38,
+      }),
+    ).toEqual({ profitPmt: null, profitAmount: null });
   });
 
   it("sale finalRate for industry = rate + GST 18% (no TCS)", () => {

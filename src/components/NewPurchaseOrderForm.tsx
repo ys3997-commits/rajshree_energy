@@ -109,6 +109,11 @@ export function NewPurchaseOrderForm({
     setError(null);
     const fd = new FormData(e.currentTarget);
 
+    if (rate.trim() === "") {
+      setError("Basic rate is required");
+      setSaving(false);
+      return;
+    }
     if (!doCalculationAsPer) {
       setError("Select DO Calculation as per");
       setSaving(false);
@@ -229,11 +234,14 @@ export function NewPurchaseOrderForm({
           <span className="field-unit">MT</span>
         </div>
 
-        <label>Basic Rate</label>
+        <label>
+          Basic Rate <span className="field-required">*</span>
+        </label>
         <div className="field-with-unit field-with-prefix">
           <span className="field-unit">Rs</span>
           <input
             name="rate"
+            required
             type="number"
             step="0.01"
             min="0"

@@ -7,10 +7,8 @@ import { balanceOrder } from "@/lib/domain/computations";
 import {
   applyPlannedSaleCallChange,
   clearCollectionCallsBeforePayment,
-  clearSaleCallsForOrderInHand,
   collectionChangeDate,
   isoDateOnly,
-  orderInHandClearsSaleCalls,
 } from "@/lib/domain/collectionFollowUps";
 import {
   computeOverdue,
@@ -235,7 +233,6 @@ export async function listSalesEngineRows(): Promise<SalesEngineRow[]> {
     ordersByCustomer.set(order.customerId, list);
   }
 
-  const clearIds: string[] = [];
   const rows = customers.map((customer) => {
     const customerOrders = ordersByCustomer.get(customer.id) ?? [];
     const recentSales = sumSalesSuppliedInCreditWindow(
@@ -260,15 +257,12 @@ export async function listSalesEngineRows(): Promise<SalesEngineRow[]> {
     const lastDispatch = lastDispatchByCustomer.get(customer.id) ?? null;
     const lastPayment = lastPaymentByCustomer.get(customer.id) ?? null;
     const calls = clearCollectionCallsBeforePayment(
-      clearSaleCallsForOrderInHand(
-        {
-          plannedCallDate: isoDateOnly(customer.plannedSaleCallDate),
-          followUp1: isoDateOnly(customer.saleFollowUp1),
-          followUp2: isoDateOnly(customer.saleFollowUp2),
-          followUp3: isoDateOnly(customer.saleFollowUp3),
-        },
-        orderInHandMt,
-      ),
+      {
+        plannedCallDate: isoDateOnly(customer.plannedSaleCallDate),
+        followUp1: isoDateOnly(customer.saleFollowUp1),
+        followUp2: isoDateOnly(customer.saleFollowUp2),
+        followUp3: isoDateOnly(customer.saleFollowUp3),
+      },
       isoDateOnly(lastPayment),
     );
 
@@ -303,29 +297,6 @@ export async function listSalesEngineRows(): Promise<SalesEngineRow[]> {
       smsType: customer.smsType,
     };
   });
-
-  for (const customer of customers) {
-    const orderInHand = sumOrderInHand(ordersByCustomer.get(customer.id) ?? []);
-    const hasStoredCall =
-      customer.plannedSaleCallDate != null ||
-      customer.saleFollowUp1 != null ||
-      customer.saleFollowUp2 != null ||
-      customer.saleFollowUp3 != null;
-    if (orderInHandClearsSaleCalls(orderInHand?.toString() ?? null) && hasStoredCall) {
-      clearIds.push(customer.id);
-    }
-  }
-  if (clearIds.length > 0) {
-    await prisma.customer.updateMany({
-      where: { id: { in: clearIds } },
-      data: {
-        plannedSaleCallDate: null,
-        saleFollowUp1: null,
-        saleFollowUp2: null,
-        saleFollowUp3: null,
-      },
-    });
-  }
 
   return rows;
 }
@@ -364,7 +335,7 @@ export async function updatePlannedSaleCall(
   await assertSalesEngineCustomerAccess(customerId);
 
   const nextPlanned = parseOptionalDate(date);
-  const [existing, orders, lastPayment] = await Promise.all([
+  const [existing, lastPayment] = await Promise.all([
     prisma.customer.findUnique({
       where: { id: customerId },
       select: {
@@ -372,14 +343,6 @@ export async function updatePlannedSaleCall(
         saleFollowUp1: true,
         saleFollowUp2: true,
         saleFollowUp3: true,
-      },
-    }),
-    prisma.order.findMany({
-      where: { customerId },
-      select: {
-        quantity: true,
-        dispatchedOrder: true,
-        closingQuantity: true,
       },
     }),
     prisma.payment.findFirst({
@@ -390,7 +353,6 @@ export async function updatePlannedSaleCall(
   ]);
   if (!existing) throw new Error("Customer not found");
 
-  const orderInHand = sumOrderInHand(orders);
   const schedule = applyPlannedSaleCallChange({
     schedule: {
       plannedCallDate: isoDateOnly(existing.plannedSaleCallDate),
@@ -400,7 +362,6 @@ export async function updatePlannedSaleCall(
     },
     nextPlannedCallDate: isoDateOnly(nextPlanned),
     changedOn: collectionChangeDate(),
-    orderInHand: orderInHand?.toString() ?? null,
     lastPaymentDate: isoDateOnly(lastPayment?.date),
   });
 

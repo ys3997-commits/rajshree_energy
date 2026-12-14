@@ -98,13 +98,6 @@ export function clearCollectionCallsBeforePayment(
   return scheduleFromFollowUps(keep(schedule.plannedCallDate), followUps);
 }
 
-const EMPTY_SCHEDULE: CollectionCallSchedule = {
-  plannedCallDate: null,
-  followUp1: null,
-  followUp2: null,
-  followUp3: null,
-};
-
 function normalizeSchedule(
   schedule: CollectionCallSchedule,
 ): CollectionCallSchedule {
@@ -166,48 +159,27 @@ export function applyPlannedCollectionCallChange(input: {
   );
 }
 
-/** Order in hand above 0 MT ends the sales call schedule. */
-export function orderInHandClearsSaleCalls(
-  orderInHand: string | number | null | undefined,
-): boolean {
-  if (orderInHand == null || orderInHand === "") return false;
-  const n = typeof orderInHand === "number" ? orderInHand : Number(orderInHand);
-  return Number.isFinite(n) && n > 0;
-}
-
-export function clearSaleCallsForOrderInHand(
-  schedule: CollectionCallSchedule,
-  orderInHand: string | number | null | undefined,
-): CollectionCallSchedule {
-  if (orderInHandClearsSaleCalls(orderInHand)) return EMPTY_SCHEDULE;
-  return normalizeSchedule(schedule);
-}
-
 /**
  * Replace the planned sales call with the same follow-up shift as collection.
- * Dates on or before the last payment are cleared. The whole schedule clears
- * when order in hand is above 0 MT.
+ * Dates on or before the last payment are cleared. Order in hand does not
+ * clear the schedule, so a planned call can be set while quantity is open.
  */
 export function applyPlannedSaleCallChange(input: {
   schedule: CollectionCallSchedule;
   nextPlannedCallDate: string | null;
   changedOn: string;
-  orderInHand: string | number | null;
   lastPaymentDate: string | null;
 }): CollectionCallSchedule {
   const current = clearCollectionCallsBeforePayment(
-    clearSaleCallsForOrderInHand(input.schedule, input.orderInHand),
+    input.schedule,
     input.lastPaymentDate,
   );
   return clearCollectionCallsBeforePayment(
-    clearSaleCallsForOrderInHand(
-      advancePlannedCall({
-        schedule: current,
-        nextPlannedCallDate: input.nextPlannedCallDate,
-        changedOn: input.changedOn,
-      }),
-      input.orderInHand,
-    ),
+    advancePlannedCall({
+      schedule: current,
+      nextPlannedCallDate: input.nextPlannedCallDate,
+      changedOn: input.changedOn,
+    }),
     input.lastPaymentDate,
   );
 }

@@ -99,8 +99,16 @@ export function remarkIsExpandable(text: string): boolean {
   return trimmed.length > 48;
 }
 
-export function validateOwnerReviewRemark(value: string, label: string): string {
-  const remark = validateBillRemark(value, label);
+export function validateOwnerReviewRemark(
+  value: string,
+  label: string,
+  options?: { optional?: boolean },
+): string {
+  const remark = value.trim();
+  if (!remark) {
+    if (options?.optional) return "";
+    throw new Error(`${label} is required`);
+  }
   if (countRemarkWords(remark) > MAX_BILL_REMARK_WORDS) {
     throw new Error(
       `${label} must be at most ${MAX_BILL_REMARK_WORDS} words`,

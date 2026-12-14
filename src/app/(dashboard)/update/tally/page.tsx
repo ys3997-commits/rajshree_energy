@@ -22,7 +22,7 @@ export default async function TallyEntryPage({
       <div className="page-header">
         <h1 className="page-title">Tally Entry</h1>
       </div>
-      <TallyEntryListView data={data} />
+      <TallyEntryListView data={data as never} />
     </div>
   );
 }

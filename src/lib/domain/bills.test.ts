@@ -84,6 +84,12 @@ describe("bill remarks and files", () => {
     expect(
       validateOwnerReviewRemark("need payment approval", "Doer remark"),
     ).toBe("need payment approval");
+    expect(
+      validateOwnerReviewRemark("  ", "Approval remark", { optional: true }),
+    ).toBe("");
+    expect(() =>
+      validateOwnerReviewRemark("  ", "Rejection remark"),
+    ).toThrow("Rejection remark is required");
     expect(MAX_BILL_REMARK_WORDS).toBe(25);
   });
 

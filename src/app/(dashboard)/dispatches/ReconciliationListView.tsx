@@ -21,8 +21,8 @@ import {
   formatSaleGstAmount,
   formatSaleTcsAmount,
   formatSaleTotalAmount,
-  type DispatchListData,
-} from "./dispatchListShared";
+  type DispatchListViewData,
+} from "./dispatchListFormat";
 
 const COLUMN_COUNT = 20;
 
@@ -30,7 +30,7 @@ export function ReconciliationListView({
   data,
   canResizeColumns = false,
 }: {
-  data: DispatchListData;
+  data: DispatchListViewData;
   canResizeColumns?: boolean;
 }) {
   const { filters, dispatches, customers, vessels } = data;

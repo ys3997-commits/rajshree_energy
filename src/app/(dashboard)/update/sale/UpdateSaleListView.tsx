@@ -17,13 +17,13 @@ import {
   formatSaleGstAmount,
   formatSaleTcsAmount,
   formatSaleTotalAmount,
-  type DispatchListData,
-} from "../../dispatches/dispatchListShared";
+  type DispatchListViewData,
+} from "../../dispatches/dispatchListFormat";
 import { UpdateTableInteraction } from "@/components/UpdateTableInteraction";
 
 const COLUMN_COUNT = 15;
 
-export function UpdateSaleListView({ data }: { data: DispatchListData }) {
+export function UpdateSaleListView({ data }: { data: DispatchListViewData }) {
   const { filters, dispatches, customers, ports } = data;
   const exportRows = buildUpdateSaleExportRows(dispatches);
 
@@ -86,7 +86,7 @@ export function UpdateSaleListView({ data }: { data: DispatchListData }) {
           Port
           <select name="portId" defaultValue={filters.portId}>
             <option value="">All</option>
-            {ports.map((p) => (
+            {(ports ?? []).map((p) => (
               <option key={p.id} value={p.id}>
                 {p.name}
               </option>

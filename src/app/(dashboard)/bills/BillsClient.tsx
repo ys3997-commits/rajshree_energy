@@ -619,12 +619,12 @@ export function BillsClient({
             </p>
             <label htmlFor="bill-review-remark">
               {reviewing.action === "APPROVED"
-                ? "Approval remark"
+                ? "Approval remark (optional)"
                 : "Rejection remark"}
             </label>
             <textarea
               id="bill-review-remark"
-              required
+              required={reviewing.action !== "APPROVED"}
               rows={4}
               value={reviewRemark}
               onChange={(e) => setReviewRemark(e.target.value)}

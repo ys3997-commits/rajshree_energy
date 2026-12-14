@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { DispatchTerms } from "@/generated/prisma";
 import { CreateDispatchButton } from "@/components/CreateDispatchButton";
 import { EditDispatchButton } from "@/components/EditDispatchButton";
 import { EditDispatchPurchaseButton } from "@/components/EditDispatchPurchaseButton";
@@ -25,8 +24,8 @@ import {
   formatSaleGstAmount,
   formatSaleTcsAmount,
   formatSaleTotalAmount,
-  type DispatchListData,
-} from "./dispatchListShared";
+  type DispatchListViewData,
+} from "./dispatchListFormat";
 
 const COLUMN_COUNT = 29;
 
@@ -46,7 +45,7 @@ export function DispatchListView({
   exportTitle: string;
   exportFilenameBase: string;
   exportColumns?: typeof dispatchExportColumns;
-  data: DispatchListData;
+  data: DispatchListViewData;
   canResizeColumns?: boolean;
 }) {
   const {
@@ -307,7 +306,7 @@ export function DispatchListView({
             </thead>
             <tbody>
               {dispatches.map((row) => {
-                const isExPort = row.dispatchTerms === DispatchTerms.EX_PORT;
+                const isExPort = row.dispatchTerms === "EX_PORT";
                 const receivedQty = isExPort
                   ? row.dispatchedQuantity
                   : row.receivingQuantity;
@@ -445,7 +444,7 @@ export function DispatchListView({
                         row.customerCategory,
                       )}
                     </td>
-                    <td>{formatDispatchTerms(row.dispatchTerms)}</td>
+                    <td>{formatDispatchTerms(row.dispatchTerms as never)}</td>
                     <td
                       className={
                         row.transporterName

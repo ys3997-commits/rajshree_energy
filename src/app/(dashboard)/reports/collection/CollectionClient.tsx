@@ -303,16 +303,26 @@ export function CollectionClient({
 
   const callCounts = useMemo(() => {
     let todayCount = 0;
+    let tomorrowCount = 0;
+    let futureCount = 0;
     let overdueCalls = 0;
     let unplanned = 0;
     for (const row of scopedRows) {
       const planned = normalizePlannedDate(row.plannedCollectionCallDate);
       if (!planned) unplanned += 1;
       else if (planned === today) todayCount += 1;
+      else if (planned === tomorrow) tomorrowCount += 1;
+      else if (planned > tomorrow) futureCount += 1;
       else if (planned < today) overdueCalls += 1;
     }
-    return { today: todayCount, overdue: overdueCalls, unplanned };
-  }, [scopedRows, today]);
+    return {
+      today: todayCount,
+      tomorrow: tomorrowCount,
+      future: futureCount,
+      overdue: overdueCalls,
+      unplanned,
+    };
+  }, [scopedRows, today, tomorrow]);
 
   const filteredRows = useMemo(() => {
     const next = scopedRows.filter((row) =>
@@ -473,6 +483,24 @@ export function CollectionClient({
           >
             <span className="detail-stat-label">Calls today</span>
             <span className="detail-stat-value">{callCounts.today}</span>
+          </button>
+          <button
+            type="button"
+            className="detail-stat"
+            aria-pressed={plannedCallFilter === "tomorrow"}
+            onClick={() => togglePlannedFilter("tomorrow")}
+          >
+            <span className="detail-stat-label">Call tomorrow</span>
+            <span className="detail-stat-value">{callCounts.tomorrow}</span>
+          </button>
+          <button
+            type="button"
+            className="detail-stat"
+            aria-pressed={plannedCallFilter === "future"}
+            onClick={() => togglePlannedFilter("future")}
+          >
+            <span className="detail-stat-label">Call future</span>
+            <span className="detail-stat-value">{callCounts.future}</span>
           </button>
           <button
             type="button"

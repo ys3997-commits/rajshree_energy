@@ -383,6 +383,7 @@ export async function reviewBill(
   const reviewRemark = validateOwnerReviewRemark(
     remark,
     status === "APPROVED" ? "Approval remark" : "Rejection remark",
+    { optional: status === "APPROVED" },
   );
 
   const existing = await prisma.bill.findUnique({

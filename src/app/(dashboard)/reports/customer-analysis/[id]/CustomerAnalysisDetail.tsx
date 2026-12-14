@@ -6,19 +6,24 @@ import { TableDownloadButtons } from "@/components/TableDownloadButtons";
 import type { CustomerCategory } from "@/generated/prisma";
 import type {
   CustomerAnalysisDispatchRow,
-  CustomerAnalysisOrderRow,
+  CustomerAnalysisPurchaseOrderRow,
+  CustomerAnalysisSaleOrderRow,
   CustomerSideMetrics,
 } from "@/lib/actions/reports";
 import {
   capitalizeName,
+  displayOrderBalance,
+  displayOrderQuantity,
+  formatAmount,
   formatCreditPeriod,
   formatCustomerCategory,
+  formatDateDdMmYyyy,
   formatDispatchMt,
+  formatIndianNumber,
   formatMt,
-  formatPurchaseOrderStatus,
-  formatAmount,
+  formatOrderType,
+  formatRs,
   formatSaleOrderMt,
-  formatSaleOrderStatus,
 } from "@/lib/domain/format";
 
 type CustomerProfile = {
@@ -43,8 +48,8 @@ type Props = {
   customer: CustomerProfile;
   saleSide: CustomerSideMetrics;
   purchaseSide: CustomerSideMetrics;
-  saleOrders: CustomerAnalysisOrderRow[];
-  purchaseOrders: CustomerAnalysisOrderRow[];
+  saleOrders: CustomerAnalysisSaleOrderRow[];
+  purchaseOrders: CustomerAnalysisPurchaseOrderRow[];
   dispatches: CustomerAnalysisDispatchRow[];
   filters: { dateFrom: string; dateTo: string };
   variant?: AnalysisVariant;
@@ -161,77 +166,148 @@ function SideBlock({
   );
 }
 
-function OrdersTable({
+function EmptyOrders({
   kind,
-  rows,
   partyNoun,
 }: {
   kind: "sale" | "purchase";
-  rows: CustomerAnalysisOrderRow[];
+  partyNoun: string;
+}) {
+  return (
+    <div className="table-wrap">
+      <div className="table-h-scroll">
+        <p className="empty-state">
+          No {kind === "sale" ? "sale" : "purchase"} orders for this {partyNoun}.
+        </p>
+      </div>
+    </div>
+  );
+}
+
+function SaleOrdersTable({
+  rows,
+  partyNoun,
+}: {
+  rows: CustomerAnalysisSaleOrderRow[];
   partyNoun: string;
 }) {
   if (rows.length === 0) {
-    return (
-      <div className="table-wrap">
-        <div className="table-h-scroll"><p className="empty-state">
-          No {kind === "sale" ? "sale" : "purchase"} orders for this {partyNoun}.
-        </p></div>
-      </div>
-    );
+    return <EmptyOrders kind="sale" partyNoun={partyNoun} />;
   }
 
   return (
-    <div className="table-wrap">
-      <div className="table-h-scroll"><table className="data">
-        <thead>
-          <tr>
-            <th>
-              {kind === "sale" ? "Sale order" : "Purchase order"}
-            </th>
-            <th>Status</th>
-            <th className="cell-num">Quantity</th>
-            <th className="cell-num">Dispatched</th>
-            <th className="cell-num">Balance</th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((o) => (
-            <tr key={o.id}>
-              <td>
-                <Link
-                  href={
-                    kind === "sale"
-                      ? `/orders/${o.id}`
-                      : `/purchase-orders/${o.id}`
-                  }
-                >
-                  {o.poNumber}
-                </Link>
-              </td>
-              <td>
-                {kind === "sale"
-                  ? formatSaleOrderStatus(o.status)
-                  : formatPurchaseOrderStatus(o.status)}
-              </td>
-              <td className="cell-num">
-                {kind === "sale"
-                  ? formatSaleOrderMt(o.quantity)
-                  : formatMt(o.quantity)}
-              </td>
-              <td className="cell-num">
-                {kind === "sale"
-                  ? formatSaleOrderMt(o.dispatchedOrder)
-                  : formatMt(o.dispatchedOrder)}
-              </td>
-              <td className="cell-num">
-                {kind === "sale"
-                  ? formatSaleOrderMt(o.balanceOrder)
-                  : formatMt(o.balanceOrder)}
-              </td>
+    <div className="table-wrap table-wrap-scroll">
+      <div className="table-h-scroll">
+        <table className="data">
+          <thead>
+            <tr>
+              <th>Sale Orders</th>
+              <th>Date</th>
+              <th>Quality Class</th>
+              <th className="cell-num">Number of Lorries</th>
+              <th className="cell-num">Order Qty</th>
+              <th className="cell-num">Dispatched Qty</th>
+              <th className="cell-num">Closing Qty</th>
+              <th className="cell-num">Balance</th>
+              <th className="cell-num">Trucks Dispatch</th>
+              <th className="cell-num">Basic Rate</th>
+              <th>Delivery Term</th>
             </tr>
-          ))}
-        </tbody>
-      </table></div>
+          </thead>
+          <tbody>
+            {rows.map((o) => (
+              <tr key={o.id}>
+                <td>
+                  <Link href={`/orders/${o.id}`}>{o.poNumber}</Link>
+                </td>
+                <td className="cell-date">{formatDateDdMmYyyy(o.orderDate)}</td>
+                <td>{o.qualityClass}</td>
+                <td className="cell-num">
+                  {formatIndianNumber(o.numberOfLorries)}
+                </td>
+                <td className="cell-num">
+                  {formatSaleOrderMt(displayOrderQuantity(o))}
+                </td>
+                <td className="cell-num">
+                  {formatSaleOrderMt(o.dispatchedOrder)}
+                </td>
+                <td className="cell-num">
+                  {formatSaleOrderMt(o.closingQuantity)}
+                </td>
+                <td className="cell-num">
+                  {formatSaleOrderMt(displayOrderBalance(o))}
+                </td>
+                <td className="cell-num">
+                  {formatIndianNumber(o.trucksDispatch)}
+                </td>
+                <td className="cell-num">{formatRs(o.rate)}</td>
+                <td>{o.deliveryTerms}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
+
+function PurchaseOrdersTable({
+  rows,
+  partyNoun,
+}: {
+  rows: CustomerAnalysisPurchaseOrderRow[];
+  partyNoun: string;
+}) {
+  if (rows.length === 0) {
+    return <EmptyOrders kind="purchase" partyNoun={partyNoun} />;
+  }
+
+  return (
+    <div className="table-wrap table-wrap-scroll">
+      <div className="table-h-scroll">
+        <table className="data">
+          <thead>
+            <tr>
+              <th>Purchase PO</th>
+              <th>Date</th>
+              <th>Vendor</th>
+              <th>Vessel</th>
+              <th>Type</th>
+              <th>Quality class</th>
+              <th className="cell-num">Quantity</th>
+              <th className="cell-num">Dispatched</th>
+              <th className="cell-num">Closing</th>
+              <th className="cell-num">Balance</th>
+              <th className="cell-num">Basic rate</th>
+              <th className="cell-num">Final rate</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((o) => (
+              <tr key={o.id}>
+                <td>
+                  <Link href={`/purchase-orders/${o.id}`}>{o.poNumber}</Link>
+                </td>
+                <td className="cell-date">{formatDateDdMmYyyy(o.orderDate)}</td>
+                <td>{capitalizeName(o.vendorName) ?? o.vendorName}</td>
+                <td>{o.vesselName}</td>
+                <td>{formatOrderType(o.orderType)}</td>
+                <td>{o.qualityClass}</td>
+                <td className="cell-num">
+                  {formatMt(displayOrderQuantity(o))}
+                </td>
+                <td className="cell-num">{formatMt(o.dispatchedOrder)}</td>
+                <td className="cell-num">{formatMt(o.closingQuantity)}</td>
+                <td className="cell-num">
+                  {formatMt(displayOrderBalance(o))}
+                </td>
+                <td className="cell-num">{formatRs(o.rate)}</td>
+                <td className="cell-num">{formatRs(o.finalRate)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }
@@ -300,18 +376,30 @@ export function CustomerAnalysisDetail({
   const saleOrdersExport = useMemo(
     () => ({
       columns: [
-        { key: "poNumber", header: "Sale order" },
-        { key: "status", header: "Status" },
-        { key: "quantity", header: "Quantity", align: "right" as const },
-        { key: "dispatched", header: "Dispatched", align: "right" as const },
+        { key: "poNumber", header: "Sale Orders" },
+        { key: "date", header: "Date" },
+        { key: "quality", header: "Quality Class" },
+        { key: "lorries", header: "Number of Lorries", align: "right" as const },
+        { key: "orderQty", header: "Order Qty", align: "right" as const },
+        { key: "dispatched", header: "Dispatched Qty", align: "right" as const },
+        { key: "closing", header: "Closing Qty", align: "right" as const },
         { key: "balance", header: "Balance", align: "right" as const },
+        { key: "trucks", header: "Trucks Dispatch", align: "right" as const },
+        { key: "rate", header: "Basic Rate", align: "right" as const },
+        { key: "delivery", header: "Delivery Term" },
       ],
       rows: saleOrders.map((o) => ({
         poNumber: o.poNumber,
-        status: formatSaleOrderStatus(o.status),
-        quantity: formatSaleOrderMt(o.quantity),
+        date: formatDateDdMmYyyy(o.orderDate),
+        quality: o.qualityClass,
+        lorries: formatIndianNumber(o.numberOfLorries),
+        orderQty: formatSaleOrderMt(displayOrderQuantity(o)),
         dispatched: formatSaleOrderMt(o.dispatchedOrder),
-        balance: formatSaleOrderMt(o.balanceOrder),
+        closing: formatSaleOrderMt(o.closingQuantity),
+        balance: formatSaleOrderMt(displayOrderBalance(o)),
+        trucks: formatIndianNumber(o.trucksDispatch),
+        rate: formatRs(o.rate),
+        delivery: o.deliveryTerms,
       })),
       title: `${displayName} — sale orders`,
     }),
@@ -321,18 +409,32 @@ export function CustomerAnalysisDetail({
   const purchaseOrdersExport = useMemo(
     () => ({
       columns: [
-        { key: "poNumber", header: "Purchase order" },
-        { key: "status", header: "Status" },
+        { key: "poNumber", header: "Purchase PO" },
+        { key: "date", header: "Date" },
+        { key: "vendor", header: "Vendor" },
+        { key: "vessel", header: "Vessel" },
+        { key: "type", header: "Type" },
+        { key: "quality", header: "Quality class" },
         { key: "quantity", header: "Quantity", align: "right" as const },
         { key: "dispatched", header: "Dispatched", align: "right" as const },
+        { key: "closing", header: "Closing", align: "right" as const },
         { key: "balance", header: "Balance", align: "right" as const },
+        { key: "rate", header: "Basic rate", align: "right" as const },
+        { key: "finalRate", header: "Final rate", align: "right" as const },
       ],
       rows: purchaseOrders.map((o) => ({
         poNumber: o.poNumber,
-        status: formatPurchaseOrderStatus(o.status),
-        quantity: formatMt(o.quantity),
+        date: formatDateDdMmYyyy(o.orderDate),
+        vendor: capitalizeName(o.vendorName) ?? o.vendorName,
+        vessel: o.vesselName,
+        type: formatOrderType(o.orderType),
+        quality: o.qualityClass,
+        quantity: formatMt(displayOrderQuantity(o)),
         dispatched: formatMt(o.dispatchedOrder),
-        balance: formatMt(o.balanceOrder),
+        closing: formatMt(o.closingQuantity),
+        balance: formatMt(displayOrderBalance(o)),
+        rate: formatRs(o.rate),
+        finalRate: formatRs(o.finalRate),
       })),
       title: `${displayName} — purchase orders`,
     }),
@@ -345,19 +447,35 @@ export function CustomerAnalysisDetail({
         { key: "date", header: "Date" },
         { key: "side", header: "Side" },
         { key: "vessel", header: "Vessel" },
-        { key: "salePo", header: "Sale order" },
-        { key: "purchasePo", header: "Purchase order" },
-        { key: "qty", header: "Qty", align: "right" as const },
-        { key: "profit", header: "Profit", align: "right" as const },
+        { key: "quality", header: "Quality class" },
+        { key: "loaded", header: "Loaded Quantity", align: "right" as const },
+        { key: "unloaded", header: "Unloaded Quantity", align: "right" as const },
+        {
+          key: "purchasePrice",
+          header: "Basic Purchase Price",
+          align: "right" as const,
+        },
+        { key: "salePrice", header: "Basic Sale Price", align: "right" as const },
+        { key: "transporter", header: "Transporter Name" },
+        { key: "freight", header: "Freight PMT", align: "right" as const },
+        { key: "profitPmt", header: "Profit PMT", align: "right" as const },
+        { key: "profitAmount", header: "Profit Amount", align: "right" as const },
       ],
       rows: dispatches.map((d) => ({
-        date: formatDate(d.dispatchDate),
+        date: formatDateDdMmYyyy(d.dispatchDate),
         side: d.side === "sale" ? "Sale" : "Purchase",
         vessel: d.vesselName,
-        salePo: d.salePoNumber,
-        purchasePo: d.purchasePoNumber,
-        qty: formatDispatchMt(d.dispatchedQuantity),
-        profit: formatAmount(d.lineProfit),
+        quality: d.qualityClass,
+        loaded: formatDispatchMt(d.loadedQuantity),
+        unloaded: formatDispatchMt(d.unloadedQuantity),
+        purchasePrice: formatRs(d.basicPurchasePrice),
+        salePrice: formatRs(d.basicSalePrice),
+        transporter: d.transporterName
+          ? (capitalizeName(d.transporterName) ?? d.transporterName)
+          : "—",
+        freight: formatRs(d.freightPmt),
+        profitPmt: formatRs(d.profitPmt),
+        profitAmount: formatAmount(d.profitAmount),
       })),
       title: `${displayName} — dispatches`,
     }),
@@ -547,15 +665,14 @@ export function CustomerAnalysisDetail({
       {tab === "sale-orders" && (
         <section className="analysis-section">
           <h2 className="analysis-section-title">Sale orders</h2>
-          <OrdersTable kind="sale" rows={saleOrders} partyNoun={copy.partyNoun} />
+          <SaleOrdersTable rows={saleOrders} partyNoun={copy.partyNoun} />
         </section>
       )}
 
       {tab === "purchase-orders" && (
         <section className="analysis-section">
           <h2 className="analysis-section-title">Purchase orders</h2>
-          <OrdersTable
-            kind="purchase"
+          <PurchaseOrdersTable
             rows={purchaseOrders}
             partyNoun={copy.partyNoun}
           />
@@ -577,44 +694,43 @@ export function CustomerAnalysisDetail({
                     <th>Date</th>
                     <th>Side</th>
                     <th>Vessel</th>
-                    <th>Sale order</th>
-                    <th>Purchase order</th>
-                    <th className="cell-num">Qty</th>
-                    <th className="cell-num">Profit</th>
+                    <th>Quality class</th>
+                    <th className="cell-num">Loaded Quantity</th>
+                    <th className="cell-num">Unloaded Quantity</th>
+                    <th className="cell-num">Basic Purchase Price</th>
+                    <th className="cell-num">Basic Sale Price</th>
+                    <th>Transporter Name</th>
+                    <th className="cell-num">Freight PMT</th>
+                    <th className="cell-num">Profit PMT</th>
+                    <th className="cell-num">Profit Amount</th>
                   </tr>
                 </thead>
                 <tbody>
                   {dispatches.map((d) => (
                     <tr key={`${d.side}-${d.id}`}>
                       <td className="cell-date">
-                        {formatDate(d.dispatchDate)}
+                        {formatDateDdMmYyyy(d.dispatchDate)}
                       </td>
-                      <td>
-                        {d.side === "sale" ? "Sale" : "Purchase"}
-                      </td>
+                      <td>{d.side === "sale" ? "Sale" : "Purchase"}</td>
                       <td>{d.vesselName}</td>
-                      <td>
-                        {d.orderId ? (
-                          <Link href={`/orders/${d.orderId}`}>
-                            {d.salePoNumber}
-                          </Link>
-                        ) : (
-                          d.salePoNumber
-                        )}
-                      </td>
-                      <td>
-                        {d.purchaseOrderId ? (
-                          <Link href={`/purchase-orders/${d.purchaseOrderId}`}>
-                            {d.purchasePoNumber}
-                          </Link>
-                        ) : (
-                          d.purchasePoNumber
-                        )}
+                      <td>{d.qualityClass}</td>
+                      <td className="cell-num">
+                        {formatDispatchMt(d.loadedQuantity)}
                       </td>
                       <td className="cell-num">
-                        {formatDispatchMt(d.dispatchedQuantity)}
+                        {formatDispatchMt(d.unloadedQuantity)}
                       </td>
-                      <td className="cell-num">{formatAmount(d.lineProfit)}</td>
+                      <td className="cell-num">{formatRs(d.basicPurchasePrice)}</td>
+                      <td className="cell-num">{formatRs(d.basicSalePrice)}</td>
+                      <td>
+                        {d.transporterName
+                          ? (capitalizeName(d.transporterName) ??
+                            d.transporterName)
+                          : "—"}
+                      </td>
+                      <td className="cell-num">{formatRs(d.freightPmt)}</td>
+                      <td className="cell-num">{formatRs(d.profitPmt)}</td>
+                      <td className="cell-num">{formatAmount(d.profitAmount)}</td>
                     </tr>
                   ))}
                 </tbody>

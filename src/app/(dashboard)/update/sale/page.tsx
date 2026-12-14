@@ -19,7 +19,7 @@ export default async function UpdateSalePage({
       <div className="page-header">
         <h1 className="page-title">Update - Sales</h1>
       </div>
-      <UpdateSaleListView data={data} />
+      <UpdateSaleListView data={data as never} />
     </div>
   );
 }

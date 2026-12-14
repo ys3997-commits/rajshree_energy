@@ -3,7 +3,10 @@ export const PURCHASE_GST_RATE = 0.18;
 export const PURCHASE_TCS_RATE = 0.02;
 
 /** How 2% TCS is applied on a vendor purchase. */
-export type TcsCalculationBasis = "BASIC_PLUS_GST" | "BASIC_PRICE";
+export type TcsCalculationBasis =
+  | "BASIC_PLUS_GST"
+  | "BASIC_PRICE"
+  | "NOT_APPLICABLE";
 
 export const DEFAULT_TCS_CALCULATION_BASIS: TcsCalculationBasis =
   "BASIC_PLUS_GST";
@@ -20,6 +23,10 @@ export const TCS_CALCULATION_BASIS_OPTIONS: ReadonlyArray<{
     value: "BASIC_PRICE",
     title: "TCS on Basic Price",
   },
+  {
+    value: "NOT_APPLICABLE",
+    title: "TCS Not Applicable",
+  },
 ];
 
 export type TcsBasisPeriod = {
@@ -31,9 +38,8 @@ export type TcsBasisPeriod = {
 export function normalizeTcsCalculationBasis(
   value: string | null | undefined,
 ): TcsCalculationBasis {
-  return value === "BASIC_PRICE"
-    ? "BASIC_PRICE"
-    : DEFAULT_TCS_CALCULATION_BASIS;
+  if (value === "BASIC_PRICE" || value === "NOT_APPLICABLE") return value;
+  return DEFAULT_TCS_CALCULATION_BASIS;
 }
 
 export function formatTcsCalculationBasis(
@@ -89,6 +95,7 @@ function roundAmount(n: number): string {
  * GST = 18% of rate.
  * TCS on Basic Price + GST: 2% of (rate + GST).
  * TCS on Basic Price: 2% of rate.
+ * TCS Not Applicable: no TCS.
  * Final = rate + GST + TCS.
  * Safe to import from Client Components.
  */
@@ -102,9 +109,11 @@ export function computePurchaseRateBreakdown(
   const gst = base * PURCHASE_GST_RATE;
   const basis = normalizeTcsCalculationBasis(tcsBasis);
   const tcs =
-    basis === "BASIC_PRICE"
-      ? base * PURCHASE_TCS_RATE
-      : (base + gst) * PURCHASE_TCS_RATE;
+    basis === "NOT_APPLICABLE"
+      ? 0
+      : basis === "BASIC_PRICE"
+        ? base * PURCHASE_TCS_RATE
+        : (base + gst) * PURCHASE_TCS_RATE;
   const final = base + gst + tcs;
   return {
     base: roundAmount(base),

@@ -717,7 +717,8 @@ exports.CustomerCategory = exports.$Enums.CustomerCategory = {
 
 exports.TcsCalculationBasis = exports.$Enums.TcsCalculationBasis = {
   BASIC_PLUS_GST: 'BASIC_PLUS_GST',
-  BASIC_PRICE: 'BASIC_PRICE'
+  BASIC_PRICE: 'BASIC_PRICE',
+  NOT_APPLICABLE: 'NOT_APPLICABLE'
 };
 
 exports.CollectionThrough = exports.$Enums.CollectionThrough = {

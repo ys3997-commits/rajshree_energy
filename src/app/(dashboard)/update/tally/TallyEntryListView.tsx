@@ -1,7 +1,5 @@
 import { TableDownloadButtons } from "@/components/TableDownloadButtons";
 import { TableRefreshButton } from "@/components/TableRefreshButton";
-import { Decimal } from "@prisma/client/runtime/library";
-import { computeGst, toDecimal, type DecimalLike } from "@/lib/domain/computations";
 import {
   formatAmount,
   formatCreditPeriod,
@@ -12,10 +10,9 @@ import {
   formatLorryNumber,
 } from "@/lib/domain/format";
 import {
-  normalizeTcsCalculationBasis,
-  PURCHASE_TCS_RATE,
-} from "@/lib/domain/purchaseRate";
-import type { DispatchListData } from "../../dispatches/dispatchListShared";
+  formatPurchaseTotalAmount,
+  type DispatchListViewData,
+} from "../../dispatches/dispatchListFormat";
 
 const COLUMNS = [
   { key: "date", header: "Date" },
@@ -60,45 +57,30 @@ const TOTAL_KEYS = new Set([
   "freightAmount",
 ]);
 
-function purchaseAmountValue(
-  quantity: DecimalLike,
-  basicRate: DecimalLike | null | undefined,
-  tcsBasis?: string | null,
-): Decimal | null {
-  if (basicRate == null) return null;
-  const weight = toDecimal(quantity);
-  const rate = toDecimal(basicRate);
-  const basicAmount = weight.mul(rate);
-  const gst = computeGst({ rate, quantity: weight });
-  if (gst == null) return null;
-  const tcsBase =
-    normalizeTcsCalculationBasis(tcsBasis) === "BASIC_PRICE"
-      ? basicAmount
-      : basicAmount.plus(gst);
-  return basicAmount.plus(gst).plus(tcsBase.mul(PURCHASE_TCS_RATE));
+function toNum(value: unknown): number | null {
+  if (value == null || value === "") return null;
+  const n = typeof value === "number" ? value : Number(String(value));
+  return Number.isFinite(n) ? n : null;
 }
 
-function roundedAmount(value: Decimal | null): number {
+function roundedAmount(value: number | null): number {
   if (value == null) return 0;
-  const amount = Number(value.toString());
-  return Number.isFinite(amount) ? Math.round(amount) : 0;
+  return Math.round(value);
 }
 
-function qualitySummaries(dispatches: DispatchListData["dispatches"]) {
-  const groups = new Map<string, { count: number; quantity: Decimal }>();
+function qualitySummaries(dispatches: DispatchListViewData["dispatches"]) {
+  const groups = new Map<string, { count: number; quantity: number }>();
   let lorryTotal = 0;
-  let quantityTotal = toDecimal(0);
+  let quantityTotal = 0;
   for (const row of dispatches) {
-    const quality = row.qualityClass?.qualityOption.name ?? "—";
-    const current = groups.get(quality) ?? {
-      count: 0,
-      quantity: toDecimal(0),
-    };
+    const quality = row.qualityClass?.qualityOption?.name ?? "—";
+    const qty = toNum(row.dispatchedQuantity) ?? 0;
+    const current = groups.get(quality) ?? { count: 0, quantity: 0 };
     current.count += 1;
-    current.quantity = current.quantity.plus(toDecimal(row.dispatchedQuantity));
+    current.quantity += qty;
     groups.set(quality, current);
     lorryTotal += 1;
-    quantityTotal = quantityTotal.plus(toDecimal(row.dispatchedQuantity));
+    quantityTotal += qty;
   }
 
   const rows = [...groups.entries()].map(([quality, group]) => ({
@@ -117,10 +99,10 @@ function qualitySummaries(dispatches: DispatchListData["dispatches"]) {
   };
 }
 
-export function TallyEntryListView({ data }: { data: DispatchListData }) {
+export function TallyEntryListView({ data }: { data: DispatchListViewData }) {
   const { filters, dispatches } = data;
   const { rows: qualityRows, total: qualityTotal } = qualitySummaries(dispatches);
-  let quantityTotal = toDecimal(0);
+  let quantityTotal = 0;
   let purchaseTotal = 0;
   let saleTotal = 0;
   let freightTotal = 0;
@@ -128,19 +110,22 @@ export function TallyEntryListView({ data }: { data: DispatchListData }) {
   const exportRows = dispatches.map((row) => {
     const quantity = row.dispatchedQuantity;
     const salePrice = row.saleTotalRate;
+    const qtyNum = toNum(quantity);
+    const salePriceNum = toNum(salePrice);
     const saleAmount =
-      salePrice == null
-        ? null
-        : toDecimal(quantity).mul(toDecimal(salePrice));
-    const purchaseAmount = purchaseAmountValue(
+      qtyNum == null || salePriceNum == null ? null : qtyNum * salePriceNum;
+    const purchaseAmountLabel = formatPurchaseTotalAmount(
       quantity,
       row.purchaseBasicRate,
       row.purchaseTcsBasis,
     );
-    const freightAmount =
-      row.freightAmount == null ? null : toDecimal(row.freightAmount);
+    const purchaseAmount =
+      purchaseAmountLabel === "—"
+        ? null
+        : toNum(purchaseAmountLabel.replace(/,/g, ""));
+    const freightAmount = toNum(row.freightAmount);
 
-    quantityTotal = quantityTotal.plus(toDecimal(quantity));
+    quantityTotal += qtyNum ?? 0;
     purchaseTotal += roundedAmount(purchaseAmount);
     saleTotal += roundedAmount(saleAmount);
     freightTotal += roundedAmount(freightAmount);
@@ -155,7 +140,7 @@ export function TallyEntryListView({ data }: { data: DispatchListData }) {
       vesselName: row.vesselName,
       vendor: row.vendorName ?? "—",
       purchasePrice: formatIndianNumber(row.purchaseTotalRate, 2),
-      purchaseAmount: formatAmount(purchaseAmount),
+      purchaseAmount: purchaseAmountLabel,
       customer: row.customerName ?? "—",
       creditDays: formatCreditPeriod(row.creditDays),
       salePrice: formatIndianNumber(salePrice, 2),

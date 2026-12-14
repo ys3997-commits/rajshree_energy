@@ -167,7 +167,7 @@ const staticReportLinks: ReportItem[] = [
   {
     label: "Sales",
     children: [
-      { href: "/reports/sales", label: "Sales Engine Report" },
+      { href: "/reports/sales", label: "Sales Engine" },
       { href: "/reports/sales/commission", label: "Commission on Sales" },
     ],
   },

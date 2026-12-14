@@ -16,12 +16,12 @@ import {
   formatPurchaseGstAmount,
   formatPurchaseTcsAmount,
   formatPurchaseTotalAmount,
-  type DispatchListData,
-} from "../../dispatches/dispatchListShared";
+  type DispatchListViewData,
+} from "../../dispatches/dispatchListFormat";
 
 const COLUMN_COUNT = 14;
 
-export function UpdatePurchaseListView({ data }: { data: DispatchListData }) {
+export function UpdatePurchaseListView({ data }: { data: DispatchListViewData }) {
   const { filters, dispatches, customers, vessels } = data;
   const exportRows = buildUpdatePurchaseExportRows(dispatches);
 

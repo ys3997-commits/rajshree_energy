@@ -9902,6 +9902,10 @@ table.data tfoot td {
   gap: 0.75rem;
 }
 
+.correction-table .correction-col-creator {
+  width: 9rem;
+}
+
 .correction-table .correction-col-type {
   width: 9.5rem;
 }
@@ -9918,6 +9922,7 @@ table.data tfoot td {
   width: 9.5rem;
 }
 
+.correction-creator-cell,
 .correction-type-cell,
 .correction-serial-cell {
   white-space: nowrap;

@@ -21,7 +21,7 @@ export default async function DispatchReconciliationPage({
   return (
     <div>
       <ReconciliationListView
-        data={data}
+        data={data as never}
         canResizeColumns={access.kind === "owner"}
       />
     </div>

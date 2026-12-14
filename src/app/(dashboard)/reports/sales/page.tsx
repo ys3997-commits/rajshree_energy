@@ -23,9 +23,9 @@ export default async function SalesEnginePage() {
             <span aria-hidden="true"> · </span>
             Sales
             <span aria-hidden="true"> · </span>
-            Sales Engine Report
+            Sales Engine
           </p>
-          <h1 className="page-title">Sales Engine Report</h1>
+          <h1 className="page-title">Sales Engine</h1>
           <p className="page-subtitle">
             Purchaser contacts with balance orders and planned sales calls.
           </p>

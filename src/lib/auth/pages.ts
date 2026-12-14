@@ -383,7 +383,7 @@ export const REPORT_SUB_PAGES = [
   {
     key: "reports-sales-engine",
     href: "/reports/sales",
-    label: "Sales Engine Report",
+    label: "Sales Engine",
     group: "Reports" as const,
     reportSubPage: true,
   },
@@ -531,7 +531,7 @@ export const REPORT_ACCESS_GROUPS: ReportAccessGroup[] = [
     id: "sales",
     label: "Sales",
     pages: [
-      { key: "reports-sales-engine", label: "Sales Engine Report" },
+      { key: "reports-sales-engine", label: "Sales Engine" },
       { key: "reports-sales-commission", label: "Commission on Sales" },
     ],
   },

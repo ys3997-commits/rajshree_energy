@@ -433,9 +433,13 @@ async function createRegularPurchaseOrderInner(
   if (!vessel) throw new Error("Vessel not found");
 
   const rate =
-    input.rate === undefined || input.rate === null
+    input.rate === undefined || input.rate === null || input.rate === ""
       ? null
       : toDecimal(input.rate);
+  if (rate == null || !rate.isFinite()) {
+    throw new Error("Basic rate is required");
+  }
+  if (rate.lt(0)) throw new Error("Basic rate cannot be negative");
   const asOfDate = input.orderDate?.trim() || null;
   const tcsCalculationBasis = await loadImporterTcsBasis(
     input.importerId,

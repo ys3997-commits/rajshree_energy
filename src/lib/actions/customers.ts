@@ -239,7 +239,7 @@ export type CustomerListRow = {
   saleExecutive: string | null;
   approachForFunds: string | null;
   dealingCompany: string | null;
-  tcsCalculationBasis: "BASIC_PLUS_GST" | "BASIC_PRICE";
+  tcsCalculationBasis: TcsCalculationBasis;
   tcsBasisHistory: CustomerTcsBasisHistoryRow[];
   openingDue: string;
 };
@@ -629,7 +629,7 @@ export type CustomerInput = {
   saleExecutive?: string | null;
   approachForFunds?: string | null;
   dealingCompany?: string | null;
-  tcsCalculationBasis?: "BASIC_PLUS_GST" | "BASIC_PRICE" | null;
+  tcsCalculationBasis?: TcsCalculationBasis | null;
   /** Carry-forward balance before this system; included in total due. */
   openingDue?: string | number | null;
 };
@@ -774,7 +774,7 @@ export async function updateCustomer(id: string, input: CustomerInput) {
 export async function updateCustomerTcsBasisHistory(
   historyId: string,
   input: {
-    basis: "BASIC_PLUS_GST" | "BASIC_PRICE";
+    basis: TcsCalculationBasis;
     effectiveFrom: string;
   },
 ) {
