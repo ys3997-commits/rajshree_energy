@@ -6,11 +6,11 @@ import { listCustomersForSelect } from "@/lib/actions/customers";
 import { listPortOptions } from "@/lib/actions/ports";
 import { listQualityClasses } from "@/lib/actions/qualities";
 import { listVessels } from "@/lib/actions/vessels";
-import { formatRs } from "@/lib/domain/computations";
 import {
   daysSinceOrder,
   displayOrderBalance,
   displayOrderQuantity,
+  formatBankAmount,
   formatCreditPeriod,
   formatDateDdMmYyyy,
   formatOrderStatusForDisplay,
@@ -102,8 +102,8 @@ export default async function PurchaseOrdersPage({
     dispatched: formatSaleOrderMt(row.dispatchedOrder),
     closing: formatSaleOrderMt(row.closingQuantity),
     balance: formatSaleOrderMt(displayOrderBalance(row)),
-    rate: formatRs(row.rate),
-    finalRate: formatRs(row.finalRate),
+    rate: formatBankAmount(row.rate),
+    finalRate: formatBankAmount(row.finalRate),
     status: formatOrderStatusForDisplay(row),
   }));
 
@@ -262,8 +262,8 @@ export default async function PurchaseOrdersPage({
                   <td className="num">{formatSaleOrderMt(row.dispatchedOrder)}</td>
                   <td className="num">{formatSaleOrderMt(row.closingQuantity)}</td>
                   <td className="num">{formatSaleOrderMt(displayOrderBalance(row))}</td>
-                  <td className="num">{formatRs(row.rate)}</td>
-                  <td className="num">{formatRs(row.finalRate)}</td>
+                  <td className="num">{formatBankAmount(row.rate)}</td>
+                  <td className="num">{formatBankAmount(row.finalRate)}</td>
                   <td>{formatOrderStatusForDisplay(row)}</td>
                   <td className="col-actions">
                     {canClose ? (

@@ -265,18 +265,22 @@ export function formatCoalOrigin(
   return "—";
 }
 
-/** e.g. "1000.00 + 180.00 + 23.60 = 1203.60" (TCS omitted when null). */
-export function formatRateBreakdownLine(breakdown: {
-  base: string;
-  gst: string;
-  tcs: string | null;
-  final: string;
-}): string {
-  const parts = [formatRs(breakdown.base), formatRs(breakdown.gst)];
+/** e.g. "1,000.00 + 180.00 + 23.60 = 1,203.60" (TCS omitted when null). */
+export function formatRateBreakdownLine(
+  breakdown: {
+    base: string;
+    gst: string;
+    tcs: string | null;
+    final: string;
+  },
+  options?: { decimals?: boolean },
+): string {
+  const format = options?.decimals ? formatBankAmount : formatRs;
+  const parts = [format(breakdown.base), format(breakdown.gst)];
   if (breakdown.tcs != null) {
-    parts.push(formatRs(breakdown.tcs));
+    parts.push(format(breakdown.tcs));
   }
-  return `${parts.join(" + ")} = ${formatRs(breakdown.final)}`;
+  return `${parts.join(" + ")} = ${format(breakdown.final)}`;
 }
 
 /** Order type display: Open | Committed */

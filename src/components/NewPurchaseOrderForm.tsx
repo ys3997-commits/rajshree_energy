@@ -258,7 +258,7 @@ export function NewPurchaseOrderForm({
         )}
 
         {rateBreakdown != null && (
-          <RateBreakdownFields breakdown={rateBreakdown} />
+          <RateBreakdownFields breakdown={rateBreakdown} decimals />
         )}
 
         <label>DO Calculation as per</label>

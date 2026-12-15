@@ -375,7 +375,7 @@ export function PurchaseOrderDetailClient({
         <label>TCS Calculation Basis</label>
         <div className="text-sm">{formatTcsCalculationBasis(tcsBasis)}</div>
         {rateBreakdown != null ? (
-          <RateBreakdownFields breakdown={rateBreakdown} />
+          <RateBreakdownFields breakdown={rateBreakdown} decimals />
         ) : (
           <>
             <label>Final Rate</label>

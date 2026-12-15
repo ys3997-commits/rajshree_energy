@@ -12,6 +12,7 @@ import {
   formatOrderStatusForDisplay,
   orderBalanceRowClass,
   formatSaleOrderMt,
+  formatRateBreakdownLine,
   formatRs,
   normalizeLorryNumber,
   toTitleCase,
@@ -73,6 +74,20 @@ describe("formatAmount / formatRs", () => {
   it("formatRs uses Indian grouping without a currency prefix", () => {
     expect(formatRs(100000)).toBe("1,00,000");
     expect(formatRs(99.4)).toBe("99");
+  });
+
+  it("purchase rate breakdown keeps two decimal places", () => {
+    expect(
+      formatRateBreakdownLine(
+        {
+          base: "1000.00",
+          gst: "180.00",
+          tcs: "23.60",
+          final: "1203.60",
+        },
+        { decimals: true },
+      ),
+    ).toBe("1,000.00 + 180.00 + 23.60 = 1,203.60");
   });
 
   it("toTitleCase capitalizes each word", () => {
