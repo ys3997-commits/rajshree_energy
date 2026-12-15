@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { getPurchaseOrder } from "@/lib/actions/purchaseOrders";
 import { listQualityClasses } from "@/lib/actions/qualities";
 import { listCustomers } from "@/lib/actions/customers";
+import { listVessels } from "@/lib/actions/vessels";
 import { getCurrentAccess } from "@/lib/auth/access";
 import { hasFullPower } from "@/lib/auth/fullPower";
 import {
@@ -56,10 +57,33 @@ export default async function PurchaseOrderDetailPage({
     });
   }
 
+  const vessels = canEdit
+    ? (await listVessels({ activeOnly: true })).map((vessel) => {
+        const quality = formatQualityClass(vessel.qualityClass);
+        return {
+          id: vessel.id,
+          label: [
+            vessel.vesselName,
+            quality !== "—" ? quality : "",
+            vessel.port?.name ?? "",
+          ]
+            .filter(Boolean)
+            .join(" — "),
+        };
+      })
+    : [];
+  if (canEdit && !vessels.some((vessel) => vessel.id === order.vesselId)) {
+    vessels.unshift({
+      id: order.vessel.id,
+      label: order.vessel.vesselName,
+    });
+  }
+
   return (
     <PurchaseOrderDetailClient
       canEdit={canEdit}
       vendors={vendors}
+      vessels={vessels}
       qualityClasses={qualityClasses.map((qc) => ({
         id: qc.id,
         domestic: qc.domestic,
@@ -86,7 +110,7 @@ export default async function PurchaseOrderDetailPage({
         qualityClassId: order.qualityClassId,
         importerId: order.importerId,
         importer: { name: order.importer.name },
-        vessel: { vesselName: order.vessel.vesselName },
+        vessel: { id: order.vessel.id, vesselName: order.vessel.vesselName },
         dispatches: order.dispatches.map((d) => {
           const quality =
             order.qualityClass ??

@@ -67,6 +67,11 @@ type VendorOpt = {
   tcsBasisHistory?: TcsBasisPeriod[] | null;
 };
 
+type VesselOpt = {
+  id: string;
+  label: string;
+};
+
 type PurchaseOrderData = {
   id: string;
   poNumber: string;
@@ -87,7 +92,7 @@ type PurchaseOrderData = {
   qualityClassId: string | null;
   importerId: string;
   importer: { name: string };
-  vessel: { vesselName: string };
+  vessel: { id: string; vesselName: string };
   dispatches: DispatchRow[];
 };
 
@@ -95,11 +100,13 @@ export function PurchaseOrderDetailClient({
   order,
   qualityClasses,
   vendors,
+  vessels,
   canEdit,
 }: {
   order: PurchaseOrderData;
   qualityClasses: QualityClassOpt[];
   vendors: VendorOpt[];
+  vessels: VesselOpt[];
   canEdit: boolean;
 }) {
   const [error, setError] = useState<string | null>(null);
@@ -111,6 +118,7 @@ export function PurchaseOrderDetailClient({
       : "",
   );
   const [importerId, setImporterId] = useState(order.importerId);
+  const [vesselId, setVesselId] = useState(order.vessel.id);
   const [quantity, setQuantity] = useState(order.quantity ?? "");
   const [rate, setRate] = useState(order.rate ?? "");
   const [doCalculationAsPer, setDoCalculationAsPer] = useState<
@@ -206,6 +214,7 @@ export function PurchaseOrderDetailClient({
           poNumber,
           orderDate: orderDate || null,
           importerId,
+          vesselId,
           closingQuantity: closingQuantity === "" ? null : closingQuantity,
           ...doPayload,
         }));
@@ -214,6 +223,7 @@ export function PurchaseOrderDetailClient({
           poNumber,
           orderDate: orderDate || null,
           importerId,
+          vesselId,
           quantity: quantity || undefined,
           rate: rate === "" ? null : rate,
           qualityClassId: qualityClassId || null,
@@ -319,6 +329,23 @@ export function PurchaseOrderDetailClient({
           </select>
         ) : (
           <input value={order.importer.name} disabled readOnly />
+        )}
+        <label>Vessel</label>
+        {canEdit ? (
+          <select
+            required
+            value={vesselId}
+            onChange={(e) => setVesselId(e.target.value)}
+          >
+            <option value="">Select</option>
+            {vessels.map((vessel) => (
+              <option key={vessel.id} value={vessel.id}>
+                {vessel.label}
+              </option>
+            ))}
+          </select>
+        ) : (
+          <input value={order.vessel.vesselName} disabled readOnly />
         )}
         <label>Quantity</label>
         <div className="field-with-unit">

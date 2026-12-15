@@ -567,6 +567,7 @@ async function updatePurchaseOrderFieldsInner(
     poNumber?: string;
     orderDate?: string | null;
     importerId?: string;
+    vesselId?: string;
     quantity?: DecimalLike;
     rate?: DecimalLike | null;
     qualityClassId?: string | null;
@@ -590,6 +591,17 @@ async function updatePurchaseOrderFieldsInner(
     if (!data.importerId) throw new Error("Vendor is required");
     await assertImporterPurchaseOrderAccess(data.importerId);
     importerId = data.importerId;
+  }
+
+  let vesselId = existing.vesselId;
+  if (data.vesselId !== undefined && data.vesselId !== existing.vesselId) {
+    if (!data.vesselId) throw new Error("Vessel is required");
+    const vessel = await prisma.vessel.findUnique({
+      where: { id: data.vesselId },
+      select: { id: true },
+    });
+    if (!vessel) throw new Error("Vessel not found");
+    vesselId = data.vesselId;
   }
 
   let poNumber = existing.poNumber;
@@ -691,6 +703,7 @@ async function updatePurchaseOrderFieldsInner(
       data: {
         poNumber,
         importer: { connect: { id: importerId } },
+        vessel: { connect: { id: vesselId } },
         quantity,
         rate,
         tcsCalculationBasis,
@@ -726,12 +739,24 @@ async function updatePurchaseOrderFieldsInner(
     } else {
       await adjustCustomerDue(tx, existing.importerId, oldAmount.minus(newAmount));
     }
+    if (vesselId !== existing.vesselId) {
+      await tx.dispatch.updateMany({
+        where: { purchasePoNumber: poNumber },
+        data: { vesselId },
+      });
+      await tx.payment.updateMany({
+        where: { doPurchaseOrderId: id },
+        data: { doVesselId: vesselId },
+      });
+    }
     return updated;
   });
 
   revalidatePath("/purchase-orders");
   revalidatePath(`/purchase-orders/${id}`);
   revalidatePath("/customers");
+  revalidatePath("/dispatches");
+  revalidatePath("/reports/do-in-hand");
   return { id: order.id };
 }
 
