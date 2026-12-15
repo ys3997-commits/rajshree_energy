@@ -1561,6 +1561,18 @@ button.th-sort:hover {
   text-align: left;
 }
 
+.extra-information .quality-balance-stat {
+  min-width: 11rem;
+  max-width: 18rem;
+}
+
+.extra-information .quality-balance-label {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.75rem;
+  line-height: 1.35;
+}
+
 table.data.bank-balances-table tbody td {
   padding-top: 0.85rem;
   padding-bottom: 0.85rem;

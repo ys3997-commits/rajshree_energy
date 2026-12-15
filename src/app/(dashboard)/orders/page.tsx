@@ -23,6 +23,8 @@ import {
   resolveOrderListStatusFilter,
   resolveOrderListTypeFilter,
 } from "@/lib/domain/orderListFilters";
+import { QualityBalanceExtra } from "@/components/QualityBalanceExtra";
+import { qualityBalances } from "@/lib/domain/qualityBalance";
 import { CreateOrderButton } from "@/components/CreateOrderButton";
 import { CloseQuantityButton } from "@/components/CloseQuantityButton";
 import { TableDownloadButtons } from "@/components/TableDownloadButtons";
@@ -220,6 +222,8 @@ export default async function OrdersPage({
           rows={exportRows}
         />
       </form>
+
+      <QualityBalanceExtra rows={qualityBalances(orders)} />
 
       <div className="table-wrap table-wrap-scroll orders-table-wrap">
         <div className="table-h-scroll"><table className="data orders-table">
