@@ -133,8 +133,8 @@ export function getStaffReportExecScope(
   access: Access,
   pageKey: ExecScopedReportPage,
 ): ExecScopeFilter {
+  if (access.kind !== "staff") return access.kind === "owner" ? "all" : [];
   if (hasFullPower(access)) return "all";
-  if (access.kind === "none") return [];
   if (!access.pageKeys.includes(pageKey)) return [];
 
   const stored =
