@@ -3,6 +3,7 @@ import {
   computeTransporterDue,
   computeTransporterPayableDue,
   freightBilledAmount,
+  signedTransporterBalance,
 } from "./transporterDue";
 
 describe("transporter freight billed", () => {
@@ -27,5 +28,15 @@ describe("computeTransporterPayableDue", () => {
     expect(
       computeTransporterPayableDue(1000, 10000, 3000, 200).toString(),
     ).toBe("6100");
+  });
+});
+
+describe("signedTransporterBalance", () => {
+  it("shows payable as negative and advance paid as positive", () => {
+    const payable = computeTransporterDue(1000, 10000, 3000, 200);
+    expect(signedTransporterBalance(payable).toString()).toBe("-6200");
+
+    const advance = computeTransporterDue(-453145, 692172.5, 1203145, 0);
+    expect(signedTransporterBalance(advance).toString()).toBe("57827.5");
   });
 });

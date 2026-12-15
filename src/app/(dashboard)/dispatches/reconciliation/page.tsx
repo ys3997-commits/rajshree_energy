@@ -1,4 +1,5 @@
 import { getCurrentAccess } from "@/lib/auth/access";
+import { hasFullPower } from "@/lib/auth/fullPower";
 import { ReconciliationListView } from "../ReconciliationListView";
 import {
   loadDispatchListData,
@@ -22,7 +23,7 @@ export default async function DispatchReconciliationPage({
     <div>
       <ReconciliationListView
         data={data as never}
-        canResizeColumns={access.kind === "owner"}
+        canResizeColumns={hasFullPower(access)}
       />
     </div>
   );

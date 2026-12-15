@@ -14,6 +14,7 @@ import {
   computeTransporterDue,
   computeTransporterPayableDue,
   freightBilledAmount,
+  signedTransporterBalance,
   TRANSPORTER_FREIGHT_DUE_FACTOR,
 } from "@/lib/domain/transporterDue";
 import { prisma } from "@/lib/prisma";
@@ -346,7 +347,7 @@ export async function getTransportLedger(
 
   // With a start date, opening is the due balance at that date:
   // −baseOpening + activity before the range.
-  // Otherwise opening is the stored opening due.
+  // Otherwise opening is the stored opening due (positive = credit).
   const openingDue = dateFrom
     ? computeTransporterDue(
         baseOpening,
@@ -377,14 +378,21 @@ export async function getTransportLedger(
         received,
       );
 
+  // Payable to the transporter is negative; advance paid is positive.
+  const openingForDisplay = dateFrom
+    ? signedTransporterBalance(openingDue)
+    : openingDue;
+
   return {
     transporter: {
       id: transporter.id,
       name: transporter.name,
     },
-    openingDue: openingDue.toDecimalPlaces(2).toString(),
-    due: due.toDecimalPlaces(2).toString(),
-    dueAfterTds: dueAfterTds.toDecimalPlaces(2).toString(),
+    openingDue: openingForDisplay.toDecimalPlaces(2).toString(),
+    due: signedTransporterBalance(due).toDecimalPlaces(2).toString(),
+    dueAfterTds: signedTransporterBalance(dueAfterTds)
+      .toDecimalPlaces(2)
+      .toString(),
     rows: filtered,
   };
 }

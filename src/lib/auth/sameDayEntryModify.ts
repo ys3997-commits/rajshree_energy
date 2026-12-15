@@ -53,7 +53,7 @@ export function sameDayEntryPermissions(
   const canEdit = canModifySameDayEntry(access, row, options);
   return {
     canEdit,
-    // Staff may edit within the window; only owner may delete.
+    // Staff may edit within the window; owner and admin may delete.
     canDelete: hasFullPower(access),
   };
 }

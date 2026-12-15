@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { requirePage } from "@/lib/auth/access";
+import { hasFullPower } from "@/lib/auth/fullPower";
 import {
   filterRowsByExecScope,
   getStaffReportExecScope,
@@ -35,7 +36,7 @@ export default async function SalesEnginePage() {
       <SalesEngineClient
         initialRows={filteredRows}
         allowedSaleExecutives={execScope}
-        canMessageOwner={access.kind === "owner"}
+        canMessageOwner={hasFullPower(access)}
       />
     </div>
   );

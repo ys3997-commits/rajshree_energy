@@ -43,6 +43,7 @@ import {
   normalizeSaleOrderNumber,
 } from "@/lib/domain/orderNumbers";
 import { requireOwner, requireSignedIn } from "@/lib/auth/access";
+import { hasFullPower } from "@/lib/auth/fullPower";
 import { AccessDeniedError } from "@/lib/auth/errors";
 import type { Access } from "@/lib/auth/types";
 import {
@@ -1109,8 +1110,8 @@ export async function updateDispatch(
 
 export async function deleteDispatch(id: string): Promise<void> {
   const access = await requireSignedIn();
-  if (access.kind !== "owner") {
-    throw new AccessDeniedError("Only the owner can delete dispatches.");
+  if (!hasFullPower(access)) {
+    throw new AccessDeniedError("Only an admin can delete dispatches.");
   }
   const existingForAuth = await prisma.dispatch.findUnique({
     where: { id },

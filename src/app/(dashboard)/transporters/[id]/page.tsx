@@ -13,6 +13,7 @@ import {
 import {
   computeTransporterPayableDue,
   freightBilledAmount,
+  signedTransporterBalance,
 } from "@/lib/domain/transporterDue";
 
 function monthKey(date: Date | string): string {
@@ -92,11 +93,13 @@ export default async function TransporterDetailPage({
     }
   }
 
-  const transportDueAfterTds = computeTransporterPayableDue(
-    transporter.openingDue,
-    freightBilled,
-    paid,
-    received,
+  const transportDueAfterTds = signedTransporterBalance(
+    computeTransporterPayableDue(
+      transporter.openingDue,
+      freightBilled,
+      paid,
+      received,
+    ),
   );
 
   return (

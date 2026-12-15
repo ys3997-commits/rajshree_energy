@@ -6,6 +6,7 @@ import {
   computeTransporterDue,
   computeTransporterPayableDue,
   freightBilledAmount,
+  signedTransporterBalance,
 } from "@/lib/domain/transporterDue";
 import { prisma } from "@/lib/prisma";
 import { requirePage } from "@/lib/auth/access";
@@ -46,7 +47,7 @@ function inDateRange(
   return true;
 }
 
-/** Transporters with a non-zero net due, highest due first. */
+/** Transporters with a non-zero net due, largest payable (most negative) first. */
 export async function listTransportDueRows(
   range: TransportDueDateRange = {},
 ): Promise<TransportDueRow[]> {
@@ -130,18 +131,22 @@ export async function listTransportDueRows(
       }
     }
 
-    const due = computeTransporterDue(
-      transporter.openingDue,
-      freightBilled,
-      paid,
-      received,
+    const due = signedTransporterBalance(
+      computeTransporterDue(
+        transporter.openingDue,
+        freightBilled,
+        paid,
+        received,
+      ),
     );
 
-    const transporterDue = computeTransporterPayableDue(
-      transporter.openingDue,
-      freightBilled,
-      paid,
-      received,
+    const transporterDue = signedTransporterBalance(
+      computeTransporterPayableDue(
+        transporter.openingDue,
+        freightBilled,
+        paid,
+        received,
+      ),
     );
 
     if (due.isZero() && transporterDue.isZero()) continue;
@@ -166,6 +171,6 @@ export async function listTransportDueRows(
     });
   }
 
-  rows.sort((a, b) => Number(b.due) - Number(a.due));
+  rows.sort((a, b) => Number(a.due) - Number(b.due));
   return rows;
 }

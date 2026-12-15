@@ -1,4 +1,5 @@
 import type { Prisma } from "@/generated/prisma";
+import { hasFullPower } from "@/lib/auth/fullPower";
 import type { Access } from "@/lib/auth/types";
 
 export const REPORT_EXEC_ALL = "*";
@@ -132,7 +133,7 @@ export function getStaffReportExecScope(
   access: Access,
   pageKey: ExecScopedReportPage,
 ): ExecScopeFilter {
-  if (access.kind === "owner") return "all";
+  if (hasFullPower(access)) return "all";
   if (access.kind === "none") return [];
   if (!access.pageKeys.includes(pageKey)) return [];
 

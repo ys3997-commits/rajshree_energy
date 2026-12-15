@@ -1,6 +1,7 @@
 "use server";
 
 import { AccessDeniedError, requireOwner, requireSignedIn, requirePage } from "@/lib/auth/access";
+import { hasFullPower } from "@/lib/auth/fullPower";
 import { canAccessPath, hasDocumentKindAccess } from "@/lib/auth/pages";
 import { isDocumentKind } from "@/app/(dashboard)/documents/documentEntities";
 import { MAX_MEMBER_DOCUMENT_BYTES, validateBillFile } from "@/lib/domain/bills";
@@ -21,6 +22,7 @@ export type MemberDocumentRow = {
 
 async function requireDocumentMember(kind: string, slug: string) {
   const access = await requireSignedIn();
+  if (hasFullPower(access)) return;
   if (!canAccessPath(access.pageKeys, `/documents/${kind}/${slug}`)) {
     throw new AccessDeniedError();
   }
@@ -28,7 +30,10 @@ async function requireDocumentMember(kind: string, slug: string) {
 
 export async function listMemberDocumentChoices(kind: string) {
   const access = await requireSignedIn();
-  if (!hasDocumentKindAccess(access.pageKeys, kind)) {
+  if (
+    !hasFullPower(access) &&
+    !hasDocumentKindAccess(access.pageKeys, kind)
+  ) {
     throw new AccessDeniedError();
   }
   if (!isDocumentKind(kind)) return [];
@@ -48,7 +53,10 @@ export async function listMemberDocuments(
     select: { kind: true, slug: true },
   });
   if (!member) return [];
-  if (!canAccessPath(access.pageKeys, `/documents/${member.kind}/${member.slug}`)) {
+  if (
+    !hasFullPower(access) &&
+    !canAccessPath(access.pageKeys, `/documents/${member.kind}/${member.slug}`)
+  ) {
     throw new AccessDeniedError();
   }
   const rows = await prisma.memberDocument.findMany({

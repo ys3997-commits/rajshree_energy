@@ -1,4 +1,5 @@
 import { getCurrentAccess } from "@/lib/auth/access";
+import { hasFullPower } from "@/lib/auth/fullPower";
 import { DispatchListView } from "./DispatchListView";
 import {
   loadDispatchListData,
@@ -27,7 +28,7 @@ export default async function DispatchesPage({
         exportTitle="Complete Dispatch"
         exportFilenameBase="complete-dispatch"
         data={data as never}
-        canResizeColumns={access.kind === "owner"}
+        canResizeColumns={hasFullPower(access)}
       />
     </div>
   );

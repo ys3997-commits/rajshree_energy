@@ -54,3 +54,11 @@ export function computeTransporterPayableDue(
     TRANSPORTER_FREIGHT_DUE_FACTOR,
   );
 }
+
+/**
+ * Sign used on the transport ledger and transport due report.
+ * Payable to the transporter is negative. Advance paid to the transporter is positive.
+ */
+export function signedTransporterBalance(amountPayable: Decimal): Decimal {
+  return amountPayable.neg();
+}

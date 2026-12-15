@@ -12,6 +12,7 @@ import {
   getCurrentAccess,
   requireOwner, requireSignedIn, requirePage,
 } from "@/lib/auth/access";
+import { hasFullPower } from "@/lib/auth/fullPower";
 import {
   customerAccessFailure,
   UNAUTHORISED_CUSTOMER_MESSAGE,
@@ -62,7 +63,7 @@ export type PurchaseOrderFilters = {
 
 async function purchaseOrderExecScopeForList(): Promise<ExecScopeFilter> {
   const access = await getCurrentAccess();
-  if (access.kind === "owner") return "all";
+  if (hasFullPower(access)) return "all";
   if (access.kind === "none") return [];
   return getStaffReportExecScope(access, PURCHASE_ORDERS_PAGE_KEY);
 }
@@ -71,7 +72,7 @@ async function assertPurchaseOrderImporterAccess(
   saleExecutive: string | null | undefined,
 ) {
   const access = await getCurrentAccess();
-  if (access.kind === "owner") return;
+  if (hasFullPower(access)) return;
   if (access.kind === "none") throw new AccessDeniedError();
   const scope = getStaffReportExecScope(access, PURCHASE_ORDERS_PAGE_KEY);
   if (scope === "all") return;

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { requirePage } from "@/lib/auth/access";
+import { hasFullPower } from "@/lib/auth/fullPower";
 import {
   COLLECTION_ENGINE_PAGE_KEY,
   filterRowsByExecScope,
@@ -32,7 +33,7 @@ export default async function CollectionReportPage() {
       <CollectionClient
         initialRows={filteredRows}
         allowedSaleExecutives={execScope}
-        canMessageOwner={access.kind === "owner"}
+        canMessageOwner={hasFullPower(access)}
       />
     </div>
   );

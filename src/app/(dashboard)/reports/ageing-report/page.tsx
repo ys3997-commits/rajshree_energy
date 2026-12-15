@@ -1,5 +1,6 @@
 import { listCustomerAgeingReport } from "@/lib/actions/ageingReport";
 import { requirePage } from "@/lib/auth/access";
+import { hasFullPower } from "@/lib/auth/fullPower";
 import {
   AGEING_REPORT_PAGE_KEY,
   filterRowsByExecScope,
@@ -17,7 +18,7 @@ export default async function AgeingReportPage() {
     <AgeingReportClient
       rows={filteredRows}
       allowedSaleExecutives={execScope}
-      canMessageOwner={access.kind === "owner"}
+      canMessageOwner={hasFullPower(access)}
     />
   );
 }
