@@ -11,11 +11,8 @@ import {
   transportFreightFigures,
 } from "@/lib/domain/transportGst";
 import {
-  computeTransporterDue,
-  computeTransporterPayableDue,
   freightBilledAmount,
-  signedTransporterBalance,
-  TRANSPORTER_FREIGHT_DUE_FACTOR,
+  transportLedgerHeaderBalances,
 } from "@/lib/domain/transporterDue";
 import { prisma } from "@/lib/prisma";
 import { Decimal } from "@prisma/client/runtime/library";
@@ -43,7 +40,7 @@ export type TransportLedgerRow = {
   totalFreightAmount: string | null;
   /** 1% of freight amount. */
   tdsOnFreight: string | null;
-  /** Total freight amount minus TDS on freight. */
+  /** Freight amount + GST on freight − TDS on freight. */
   freightAmountAfterTds: string | null;
   customerName: string | null;
   portName: string | null;
@@ -68,10 +65,16 @@ export type TransportLedgerResult = {
   transporter: TransportLedgerTransporterOption;
   /** Balance at the start of the selected range (original opening if no start date). */
   openingDue: string;
-  /** Due for the selected range (or full ledger if no dates). */
+  /** Due for the selected range (or full ledger if no dates). Payable is negative. */
   due: string;
-  /** Payable due after 1% TDS hold-back. */
+  /** Current due after subtracting TDS on freight. Payable is negative. */
   dueAfterTds: string;
+  /** GST on freight for trips in the selected range. */
+  gstOnFreight: string;
+  /** TDS on freight for trips in the selected range. */
+  tdsOnFreight: string;
+  /** Freight + GST on freight − TDS on freight, for trips in the selected range. */
+  netFreight: string;
   rows: TransportLedgerRow[];
 };
 
@@ -99,6 +102,18 @@ function sumFreight(rows: TransportLedgerRow[]): Decimal {
   return rows
     .filter((r) => r.date != null)
     .reduce((sum, r) => sum.plus(amountOrZero(r.freightAmount)), toDecimal(0));
+}
+
+function sumGst(rows: TransportLedgerRow[]): Decimal {
+  return rows
+    .filter((r) => r.date != null)
+    .reduce((sum, r) => sum.plus(amountOrZero(r.transportGst)), toDecimal(0));
+}
+
+function sumTds(rows: TransportLedgerRow[]): Decimal {
+  return rows
+    .filter((r) => r.date != null)
+    .reduce((sum, r) => sum.plus(amountOrZero(r.tdsOnFreight)), toDecimal(0));
 }
 
 function sumPaid(rows: TransportLedgerRow[]): Decimal {
@@ -211,7 +226,10 @@ export async function getTransportLedger(
   const rows: TransportLedgerRow[] = [];
 
   for (const d of dispatches) {
-    const freightAmount = freightBilledAmount(d.freight, d.dispatchedQuantity);
+    const freightAmount = freightBilledAmount(
+      d.freight,
+      d.dispatchedQuantity,
+    ).toDecimalPlaces(2);
     const tdsOnFreight = freightAmount.mul("0.01").toDecimalPlaces(2);
     const date = isoDate(d.dispatchDate);
     const gstMethod = resolveGstMethodAsOf(
@@ -228,10 +246,11 @@ export async function getTransportLedger(
       freightPerTon: d.freight,
     });
     const totalFreightAmount = gstFigures.freightAmount;
-    const freightAmountAfterTds =
-      totalFreightAmount != null
-        ? totalFreightAmount.minus(tdsOnFreight).toDecimalPlaces(2)
-        : null;
+    const gstOnFreight = gstFigures.transportGst ?? new Decimal(0);
+    const freightAmountAfterTds = freightAmount
+      .plus(gstOnFreight)
+      .minus(tdsOnFreight)
+      .toDecimalPlaces(2);
     rows.push({
       id: `dispatch-${d.id}`,
       sortDate: date,
@@ -240,12 +259,12 @@ export async function getTransportLedger(
       lorryNumber: d.lorryNumber,
       weight: d.dispatchedQuantity.toString(),
       freightPerMt: d.freight?.toString() ?? null,
-      freightAmount: freightAmount.toDecimalPlaces(2).toString(),
+      freightAmount: freightAmount.toString(),
       transportGst: gstFigures.transportGst?.toFixed(2) ?? null,
       transportGstIsDash: gstFigures.rcmDash,
       totalFreightAmount: totalFreightAmount?.toFixed(2) ?? null,
       tdsOnFreight: tdsOnFreight.toString(),
-      freightAmountAfterTds: freightAmountAfterTds?.toString() ?? null,
+      freightAmountAfterTds: freightAmountAfterTds.toString(),
       customerName: d.order?.customer?.name ?? null,
       portName: d.order?.port?.name ?? d.vessel?.port?.name ?? null,
       customerCity: d.order?.customer?.city ?? null,
@@ -313,6 +332,8 @@ export async function getTransportLedger(
   const baseOpening = toDecimal(transporter.openingDue);
 
   let freightBefore = toDecimal(0);
+  let gstBefore = toDecimal(0);
+  let tdsBefore = toDecimal(0);
   let paidBefore = toDecimal(0);
   let receivedBefore = toDecimal(0);
   for (const row of rows) {
@@ -320,6 +341,8 @@ export async function getTransportLedger(
     if (!dateFrom || !date || date >= dateFrom) continue;
     if (row.date != null) {
       freightBefore = freightBefore.plus(amountOrZero(row.freightAmount));
+      gstBefore = gstBefore.plus(amountOrZero(row.transportGst));
+      tdsBefore = tdsBefore.plus(amountOrZero(row.tdsOnFreight));
     } else if (
       row.fundType === "Fund paid" ||
       row.fundType === "Discount paid"
@@ -342,57 +365,42 @@ export async function getTransportLedger(
   });
 
   const freightBilled = sumFreight(filtered);
+  const gstOnFreight = sumGst(filtered);
+  const tdsOnFreight = sumTds(filtered);
   const paid = sumPaid(filtered);
   const received = sumReceived(filtered);
+  const netFreight = freightBilled
+    .plus(gstOnFreight)
+    .minus(tdsOnFreight)
+    .toDecimalPlaces(2);
 
-  // With a start date, opening is the due balance at that date:
-  // −baseOpening + activity before the range.
-  // Otherwise opening is the stored opening due (positive = credit).
-  const openingDue = dateFrom
-    ? computeTransporterDue(
-        baseOpening,
-        freightBefore,
-        paidBefore,
-        receivedBefore,
-      )
-    : baseOpening;
-
-  const due = dateFrom
-    ? openingDue
-        .plus(freightBilled)
-        .minus(paid)
-        .plus(received)
-        .toDecimalPlaces(2)
-    : computeTransporterDue(baseOpening, freightBilled, paid, received);
-
-  const dueAfterTds = dateFrom
-    ? openingDue
-        .plus(freightBilled.mul(TRANSPORTER_FREIGHT_DUE_FACTOR))
-        .minus(paid)
-        .plus(received)
-        .toDecimalPlaces(2)
-    : computeTransporterPayableDue(
-        baseOpening,
-        freightBilled,
-        paid,
-        received,
-      );
-
-  // Payable to the transporter is negative; advance paid is positive.
-  const openingForDisplay = dateFrom
-    ? signedTransporterBalance(openingDue)
-    : openingDue;
+  // Same header math as Report → Transport → Transport Due.
+  const balances = transportLedgerHeaderBalances({
+    openingDue: baseOpening,
+    hasStartDate: Boolean(dateFrom),
+    freightBefore,
+    gstBefore,
+    tdsBefore,
+    paidBefore,
+    receivedBefore,
+    freight: freightBilled,
+    gst: gstOnFreight,
+    tds: tdsOnFreight,
+    paid,
+    received,
+  });
 
   return {
     transporter: {
       id: transporter.id,
       name: transporter.name,
     },
-    openingDue: openingForDisplay.toDecimalPlaces(2).toString(),
-    due: signedTransporterBalance(due).toDecimalPlaces(2).toString(),
-    dueAfterTds: signedTransporterBalance(dueAfterTds)
-      .toDecimalPlaces(2)
-      .toString(),
+    openingDue: balances.openingDue.toString(),
+    due: balances.currentDue.toString(),
+    dueAfterTds: balances.dueAfterTds.toString(),
+    gstOnFreight: gstOnFreight.toDecimalPlaces(2).toString(),
+    tdsOnFreight: tdsOnFreight.toDecimalPlaces(2).toString(),
+    netFreight: netFreight.toString(),
     rows: filtered,
   };
 }

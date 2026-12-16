@@ -105,6 +105,9 @@ export function TransportLedgerClient({
   openingDue,
   due,
   dueAfterTds,
+  gstOnFreight,
+  tdsOnFreight,
+  netFreight,
 }: {
   transporters: TransportLedgerTransporterOption[];
   transporterId: string;
@@ -114,6 +117,9 @@ export function TransportLedgerClient({
   openingDue: string | null;
   due: string | null;
   dueAfterTds: string | null;
+  gstOnFreight: string | null;
+  tdsOnFreight: string | null;
+  netFreight: string | null;
 }) {
   const router = useRouter();
 
@@ -183,18 +189,18 @@ export function TransportLedgerClient({
         align: "right" as const,
       },
       {
-        key: "totalFreightAmount",
-        header: "Total Freight Amt",
-        align: "right" as const,
-      },
-      {
         key: "tdsOnFreight",
         header: "TDS on Freight",
         align: "right" as const,
       },
       {
         key: "freightAmountAfterTds",
-        header: "Freight Amount after TDS",
+        header: "Net Freight Amount",
+        align: "right" as const,
+      },
+      {
+        key: "totalFreightAmount",
+        header: "Total Freight Amt",
         align: "right" as const,
       },
       { key: "port", header: "Loaded Place" },
@@ -228,12 +234,12 @@ export function TransportLedgerClient({
         freightPerMt: dispatch ? exportRate(dispatch.freightPerMt) : "",
         freightAmount: dispatch ? exportRsAmount(dispatch.freightAmount) : "",
         transportGst: dispatch ? exportTransportGst(dispatch) : "",
-        totalFreightAmount: dispatch
-          ? exportRsAmount(dispatch.totalFreightAmount)
-          : "",
         tdsOnFreight: dispatch ? exportRsAmount(dispatch.tdsOnFreight) : "",
         freightAmountAfterTds: dispatch
           ? exportRsAmount(dispatch.freightAmountAfterTds)
+          : "",
+        totalFreightAmount: dispatch
+          ? exportRsAmount(dispatch.totalFreightAmount)
           : "",
         customer: dispatch?.customerName
           ? (capitalizeName(dispatch.customerName) ?? dispatch.customerName)
@@ -333,6 +339,24 @@ export function TransportLedgerClient({
               </span>
             </div>
             <div className="detail-stat">
+              <span className="detail-stat-label">GST on freight</span>
+              <span className="detail-stat-value">
+                {formatAmount(gstOnFreight)}
+              </span>
+            </div>
+            <div className="detail-stat">
+              <span className="detail-stat-label">TDS on freight</span>
+              <span className="detail-stat-value">
+                {formatAmount(tdsOnFreight)}
+              </span>
+            </div>
+            <div className="detail-stat">
+              <span className="detail-stat-label">Net freight amount</span>
+              <span className="detail-stat-value">
+                {formatAmount(netFreight)}
+              </span>
+            </div>
+            <div className="detail-stat">
               <span className="detail-stat-label">Fund</span>
               <span className="detail-stat-value">{formatAmount(fundTotal)}</span>
             </div>
@@ -341,7 +365,7 @@ export function TransportLedgerClient({
               <span className="detail-stat-value">{formatAmount(due)}</span>
             </div>
             <div className="detail-stat">
-              <span className="detail-stat-label">Due after TDS</span>
+              <span className="detail-stat-label">Current due after TDS</span>
               <span className="detail-stat-value">
                 {formatAmount(dueAfterTds)}
               </span>
@@ -388,7 +412,7 @@ export function TransportLedgerClient({
         </label>
         {transporterId ? (
           <TableDownloadButtons
-            title={`Ledger — ${transporterLabel}${dateRangeLabel ? ` · ${dateRangeLabel}` : ""} · Total quantity ${formatDispatchMt(quantityTotal)} · Opening balance ${formatAmount(openingDue)} · Freight ${formatAmount(freightTotal)} · Fund ${formatAmount(fundTotal)} · Current due ${formatAmount(due)} · Due after TDS ${formatAmount(dueAfterTds)}`}
+            title={`Ledger — ${transporterLabel}${dateRangeLabel ? ` · ${dateRangeLabel}` : ""} · Total quantity ${formatDispatchMt(quantityTotal)} · Opening balance ${formatAmount(openingDue)} · Freight ${formatAmount(freightTotal)} · GST on freight ${formatAmount(gstOnFreight)} · TDS on freight ${formatAmount(tdsOnFreight)} · Net freight amount ${formatAmount(netFreight)} · Fund ${formatAmount(fundTotal)} · Current due ${formatAmount(due)} · Current due after TDS ${formatAmount(dueAfterTds)}`}
             filenameBase={filenameBase}
             columns={exportColumns}
             rows={exportRows}
@@ -454,15 +478,6 @@ export function TransportLedgerClient({
                       <th className="cell-num">
                         <span className="ledger-th-inner">
                           <span>
-                            Total Freight
-                            <br />
-                            Amt
-                          </span>
-                        </span>
-                      </th>
-                      <th className="cell-num">
-                        <span className="ledger-th-inner">
-                          <span>
                             TDS on
                             <br />
                             Freight
@@ -472,9 +487,18 @@ export function TransportLedgerClient({
                       <th className="cell-num">
                         <span className="ledger-th-inner">
                           <span>
-                            Freight Amt
+                            Net Freight
                             <br />
-                            after TDS
+                            Amount
+                          </span>
+                        </span>
+                      </th>
+                      <th className="cell-num">
+                        <span className="ledger-th-inner">
+                          <span>
+                            Total Freight
+                            <br />
+                            Amt
                           </span>
                         </span>
                       </th>
@@ -525,11 +549,6 @@ export function TransportLedgerClient({
                             {transportGst.text}
                           </td>
                           <td className="cell-num">
-                            {row.totalFreightAmount != null
-                              ? formatAmount(row.totalFreightAmount)
-                              : "—"}
-                          </td>
-                          <td className="cell-num">
                             {row.tdsOnFreight != null
                               ? formatAmount(row.tdsOnFreight)
                               : "—"}
@@ -537,6 +556,11 @@ export function TransportLedgerClient({
                           <td className="cell-num">
                             {row.freightAmountAfterTds != null
                               ? formatAmount(row.freightAmountAfterTds)
+                              : "—"}
+                          </td>
+                          <td className="cell-num">
+                            {row.totalFreightAmount != null
+                              ? formatAmount(row.totalFreightAmount)
                               : "—"}
                           </td>
                           <td>{row.portName ?? "—"}</td>

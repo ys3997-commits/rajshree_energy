@@ -62,3 +62,104 @@ export function computeTransporterPayableDue(
 export function signedTransporterBalance(amountPayable: Decimal): Decimal {
   return amountPayable.neg();
 }
+
+export type TransportLedgerHeaderBalances = {
+  /** Display sign. With a start date, the balance at that date. */
+  openingDue: Decimal;
+  /** Display sign. Payable to the transporter is negative. */
+  currentDue: Decimal;
+  /** Display sign. Payable to the transporter is negative. */
+  dueAfterTds: Decimal;
+};
+
+/**
+ * Display balance. Payable to the transporter is negative.
+ * Current due subtracts freight + GST. Due after TDS subtracts freight + GST − TDS.
+ * Opening is a credit when positive. Fund paid increases this figure; fund received decreases it.
+ */
+function displayTransportBalance(
+  opening: Decimal,
+  freight: Decimal,
+  gst: Decimal,
+  tds: Decimal,
+  paid: Decimal,
+  received: Decimal,
+  applyTds: boolean,
+): Decimal {
+  return opening
+    .minus(freight)
+    .minus(gst)
+    .plus(applyTds ? tds : 0)
+    .plus(paid)
+    .minus(received)
+    .toDecimalPlaces(2);
+}
+
+/**
+ * Header balances shared by Report → Transport → Ledger and Transport Due.
+ * Fund paid and discount paid belong in `paid`. Fund received and discount
+ * received belong in `received`.
+ *
+ * Current due = opening − freight − GST on freight + fund paid − fund received.
+ * Due after TDS = opening − freight − GST on freight + TDS on freight + fund paid − fund received.
+ * With a start date, activity before that date is included in the opening and in both dues.
+ */
+export function transportLedgerHeaderBalances(input: {
+  openingDue: DecimalLike | null | undefined;
+  hasStartDate: boolean;
+  freightBefore?: DecimalLike;
+  gstBefore?: DecimalLike;
+  tdsBefore?: DecimalLike;
+  paidBefore?: DecimalLike;
+  receivedBefore?: DecimalLike;
+  freight: DecimalLike;
+  gst?: DecimalLike;
+  tds?: DecimalLike;
+  paid: DecimalLike;
+  received: DecimalLike;
+}): TransportLedgerHeaderBalances {
+  const baseOpening =
+    input.openingDue == null ? new Decimal(0) : toDecimal(input.openingDue);
+  const freightBefore = toDecimal(input.freightBefore ?? 0);
+  const gstBefore = toDecimal(input.gstBefore ?? 0);
+  const tdsBefore = toDecimal(input.tdsBefore ?? 0);
+  const paidBefore = toDecimal(input.paidBefore ?? 0);
+  const receivedBefore = toDecimal(input.receivedBefore ?? 0);
+  const freight = freightBefore.plus(toDecimal(input.freight));
+  const gst = gstBefore.plus(toDecimal(input.gst ?? 0));
+  const tds = tdsBefore.plus(toDecimal(input.tds ?? 0));
+  const paid = paidBefore.plus(toDecimal(input.paid));
+  const received = receivedBefore.plus(toDecimal(input.received));
+
+  return {
+    openingDue: input.hasStartDate
+      ? displayTransportBalance(
+          baseOpening,
+          freightBefore,
+          gstBefore,
+          tdsBefore,
+          paidBefore,
+          receivedBefore,
+          false,
+        )
+      : baseOpening.toDecimalPlaces(2),
+    currentDue: displayTransportBalance(
+      baseOpening,
+      freight,
+      gst,
+      tds,
+      paid,
+      received,
+      false,
+    ),
+    dueAfterTds: displayTransportBalance(
+      baseOpening,
+      freight,
+      gst,
+      tds,
+      paid,
+      received,
+      true,
+    ),
+  };
+}

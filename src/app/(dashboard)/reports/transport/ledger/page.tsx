@@ -40,6 +40,9 @@ export default async function TransportLedgerPage({
       openingDue={ledger?.openingDue ?? null}
       due={ledger?.due ?? null}
       dueAfterTds={ledger?.dueAfterTds ?? null}
+      gstOnFreight={ledger?.gstOnFreight ?? null}
+      tdsOnFreight={ledger?.tdsOnFreight ?? null}
+      netFreight={ledger?.netFreight ?? null}
     />
   );
 }
