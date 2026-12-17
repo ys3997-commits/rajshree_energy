@@ -14,6 +14,7 @@ import { staffHasPageKey } from "@/lib/auth/pages";
 import {
   CORRECTION_TRANSACTION_TYPE_LABEL,
   correctionStatusDisplayLabel,
+  canMarkCorrectionCorrected,
   parseCorrectionStatus,
   parseCorrectionTransactionType,
   validateCorrectionMessage,
@@ -60,6 +61,11 @@ export type CorrectionSerialOption = {
   label: string;
 };
 
+export type CorrectionTeamMemberOption = {
+  id: string;
+  name: string;
+};
+
 export type CorrectionSerialOptionsByType = Record<
   CorrectionTransactionTypeName,
   CorrectionSerialOption[]
@@ -96,6 +102,8 @@ export type CorrectionRow = {
   status: CorrectionStatusName;
   statusLabel: string;
   createdByName: string;
+  taggedStaffId: string | null;
+  taggedToName: string;
   createdAt: string;
   resolvedAt: string | null;
 };
@@ -116,6 +124,24 @@ function dateOrCreatedAt(
   createdAt: Date,
 ): Date {
   return orderDate ?? createdAt;
+}
+
+export async function listCorrectionTeamMembers(): Promise<
+  CorrectionTeamMemberOption[]
+> {
+  const access = await requireSignedIn();
+  assertCorrectionsAccess(access);
+
+  const rows = await prisma.staff.findMany({
+    select: { id: true, name: true },
+    orderBy: { name: "asc" },
+  });
+
+  return rows.flatMap((row) => {
+    const name = capitalizeName(row.name) ?? row.name.trim();
+    if (!name) return [];
+    return [{ id: row.id, name }];
+  });
 }
 
 export async function listCorrectionSerialOptions(): Promise<CorrectionSerialOptionsByType> {
@@ -212,7 +238,9 @@ type CorrectionRecord = {
     orderDate: Date | null;
     createdAt: Date;
   } | null;
+  taggedStaffId: string | null;
   createdByStaff: { name: string } | null;
+  taggedStaff: { name: string } | null;
 };
 
 function mapCorrectionRow(row: CorrectionRecord): CorrectionRow {
@@ -263,6 +291,10 @@ function mapCorrectionRow(row: CorrectionRecord): CorrectionRow {
     createdByName: row.createdByStaff?.name?.trim()
       ? (capitalizeName(row.createdByStaff.name) ?? row.createdByStaff.name)
       : "Owner",
+    taggedStaffId: row.taggedStaffId,
+    taggedToName: row.taggedStaff?.name?.trim()
+      ? (capitalizeName(row.taggedStaff.name) ?? row.taggedStaff.name)
+      : "—",
     createdAt: row.createdAt.toISOString(),
     resolvedAt: row.resolvedAt?.toISOString() ?? null,
   };
@@ -275,6 +307,7 @@ const correctionInclude = {
     select: { poNumber: true, orderDate: true, createdAt: true },
   },
   createdByStaff: { select: { name: true } },
+  taggedStaff: { select: { name: true } },
 } as const;
 
 export async function listCorrections(filters: {
@@ -339,6 +372,19 @@ async function assertCorrectionTargetExists(input: {
   return serialId;
 }
 
+async function resolveTaggedStaffId(
+  raw: string | null | undefined,
+): Promise<string> {
+  const id = raw?.trim() ?? "";
+  if (!id) throw new Error("Select a team member");
+  const staff = await prisma.staff.findUnique({
+    where: { id },
+    select: { id: true },
+  });
+  if (!staff) throw new Error("Team member not found");
+  return staff.id;
+}
+
 function targetLinkFields(input: {
   transactionType: CorrectionTransactionTypeName;
   serialId: string;
@@ -376,6 +422,7 @@ export async function createCorrection(input: {
   transactionType: string;
   serialId: string;
   message: string;
+  taggedStaffId: string;
 }): Promise<CorrectionRow> {
   const access = await requireSignedIn();
   assertCorrectionsAccess(access);
@@ -387,6 +434,7 @@ export async function createCorrection(input: {
     transactionType,
     serialId: input.serialId,
   });
+  const taggedStaffId = await resolveTaggedStaffId(input.taggedStaffId);
 
   const staffId = access.kind === "staff" ? access.id : null;
 
@@ -396,6 +444,7 @@ export async function createCorrection(input: {
       message,
       status: CorrectionStatus.PENDING,
       createdByStaffId: staffId,
+      taggedStaffId,
     },
     include: correctionInclude,
   });
@@ -409,6 +458,7 @@ export async function updateCorrection(input: {
   transactionType: string;
   serialId: string;
   message: string;
+  taggedStaffId: string;
 }): Promise<CorrectionRow> {
   const access = await requireSignedIn();
   assertCorrectionsAccess(access);
@@ -429,12 +479,14 @@ export async function updateCorrection(input: {
     transactionType,
     serialId: input.serialId,
   });
+  const taggedStaffId = await resolveTaggedStaffId(input.taggedStaffId);
 
   const updated = await prisma.dispatchCorrection.update({
     where: { id },
     data: {
       ...targetLinkFields({ transactionType, serialId }),
       message,
+      taggedStaffId,
     },
     include: correctionInclude,
   });
@@ -476,9 +528,20 @@ export async function updateCorrectionStatus(input: {
 
   const existing = await prisma.dispatchCorrection.findUnique({
     where: { id },
-    select: { id: true },
+    select: { id: true, taggedStaffId: true },
   });
   if (!existing) throw new Error("Correction not found");
+  if (
+    !canMarkCorrectionCorrected({
+      isAdminOrOwner: hasFullPower(access),
+      staffId: access.kind === "staff" ? access.id : null,
+      taggedStaffId: existing.taggedStaffId,
+    })
+  ) {
+    throw new Error(
+      "Only an admin, the owner, or the tagged team member can correct this",
+    );
+  }
 
   const updated = await prisma.dispatchCorrection.update({
     where: { id },

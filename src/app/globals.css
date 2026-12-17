@@ -9838,6 +9838,8 @@ table.data tfoot td {
   display: flex;
   flex-direction: column;
   gap: 1.35rem;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .correction-page .page-header {
@@ -9870,15 +9872,18 @@ table.data tfoot td {
 
 .correction-compose-grid {
   display: grid;
+  width: 100%;
   grid-template-columns:
-    minmax(11rem, 13.5rem) minmax(11rem, 14rem) minmax(0, 1fr) auto;
-  gap: 0.85rem 1rem;
+    minmax(0, 1fr) minmax(0, 1.05fr) minmax(0, 1.35fr) minmax(0, 1.15fr) auto;
+  gap: 0.85rem 0.75rem;
   align-items: stretch;
 }
 
 .correction-type-label,
 .correction-serial-label,
-.correction-message-label {
+.correction-tag-label,
+.correction-message-label,
+.correction-status-label {
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
@@ -9896,7 +9901,8 @@ table.data tfoot td {
 }
 
 .correction-compose .correction-type-input,
-.correction-compose .correction-serial-input {
+.correction-compose .correction-serial-input,
+.correction-compose .correction-tag-input {
   flex: 1;
   min-height: 4.75rem;
   height: 100%;
@@ -9925,32 +9931,69 @@ table.data tfoot td {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.correction-list .table-wrap {
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.app-main .table-wrap > table.data.correction-table {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  table-layout: fixed;
 }
 
 .correction-table .correction-col-creator {
-  width: 9rem;
+  width: 9%;
 }
 
 .correction-table .correction-col-type {
-  width: 9.5rem;
+  width: 10%;
 }
 
 .correction-table .correction-col-serial {
-  width: 11.5rem;
+  width: 12%;
+}
+
+.correction-table .correction-col-message {
+  width: 29%;
+}
+
+.correction-table .correction-col-tag {
+  width: 10%;
 }
 
 .correction-table .correction-col-status {
-  width: 11.5rem;
+  width: 16%;
 }
 
 .correction-table .correction-col-actions {
-  width: 9.5rem;
+  width: 14%;
+}
+
+.correction-table th,
+.correction-table td {
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.correction-table th {
+  letter-spacing: 0.02em;
+  line-height: 1.2;
 }
 
 .correction-creator-cell,
 .correction-type-cell,
-.correction-serial-cell {
-  white-space: nowrap;
+.correction-serial-cell,
+.correction-tag-cell {
+  white-space: normal;
+  overflow-wrap: break-word;
   vertical-align: middle;
 }
 
@@ -9958,14 +10001,26 @@ table.data tfoot td {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.45rem;
-  flex-wrap: wrap;
+  gap: 0.3rem;
+  flex-wrap: nowrap;
+  max-width: 100%;
+}
+
+.correction-table .btn-sm {
+  padding: 0.3rem 0.45rem;
+  white-space: normal;
+  line-height: 1.2;
 }
 
 .correction-edit-form {
   display: flex;
   flex-direction: column;
   gap: 0.9rem;
+}
+
+.correction-edit-form .correction-status-label .correction-set-pending {
+  align-self: flex-start;
+  width: fit-content;
 }
 
 .correction-edit-actions {
@@ -9981,9 +10036,10 @@ table.data tfoot td {
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   overflow: hidden;
+  overflow-wrap: anywhere;
   white-space: normal;
-  line-height: 1.4;
-  max-width: 42rem;
+  line-height: 1.35;
+  max-width: 100%;
 }
 
 .correction-table td {
@@ -10007,7 +10063,7 @@ table.data tfoot td {
   }
 
   .correction-message-cell {
-    max-width: none;
+    max-width: 100%;
   }
 }
 

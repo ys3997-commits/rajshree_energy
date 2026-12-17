@@ -60,6 +60,20 @@ export function parseCorrectionStatus(
   return null;
 }
 
+/** Admin and owner can correct any row. A team member can correct only a row tagged to them. */
+export function canMarkCorrectionCorrected(input: {
+  isAdminOrOwner: boolean;
+  staffId: string | null;
+  taggedStaffId: string | null;
+}): boolean {
+  if (input.isAdminOrOwner) return true;
+  return (
+    input.staffId != null &&
+    input.taggedStaffId != null &&
+    input.staffId === input.taggedStaffId
+  );
+}
+
 export function parseCorrectionTransactionType(
   value: string | null | undefined,
 ): CorrectionTransactionType | null {

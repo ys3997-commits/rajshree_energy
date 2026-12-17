@@ -10,11 +10,13 @@ import {
   updateCorrectionStatus,
   type CorrectionRow,
   type CorrectionSerialOptionsByType,
+  type CorrectionTeamMemberOption,
 } from "@/lib/actions/corrections";
 import {
   CORRECTION_TRANSACTION_TYPE_LABEL,
   CORRECTION_TRANSACTION_TYPES,
   MAX_CORRECTION_MESSAGE_CHARS,
+  canMarkCorrectionCorrected,
   correctionStatusDisplayLabel,
   type CorrectionStatus,
   type CorrectionTransactionType,
@@ -31,15 +33,20 @@ function sortCorrectionRows(rows: CorrectionRow[]): CorrectionRow[] {
 
 export function CorrectionClient({
   serialOptionsByType,
+  teamMembers,
   initialRows,
+  viewer,
 }: {
   serialOptionsByType: CorrectionSerialOptionsByType;
+  teamMembers: CorrectionTeamMemberOption[];
   initialRows: CorrectionRow[];
+  viewer: { isAdminOrOwner: boolean; staffId: string | null };
 }) {
   const [transactionType, setTransactionType] = useState<
     CorrectionTransactionType | ""
   >("");
   const [serialId, setSerialId] = useState("");
+  const [taggedStaffId, setTaggedStaffId] = useState("");
   const [message, setMessage] = useState("");
   const [rows, setRows] = useState(() => sortCorrectionRows(initialRows));
   const [error, setError] = useState("");
@@ -49,6 +56,7 @@ export function CorrectionClient({
   const [editTransactionType, setEditTransactionType] =
     useState<CorrectionTransactionType>("DISPATCH");
   const [editSerialId, setEditSerialId] = useState("");
+  const [editTaggedStaffId, setEditTaggedStaffId] = useState("");
   const [editMessage, setEditMessage] = useState("");
   const [editError, setEditError] = useState("");
 
@@ -72,6 +80,15 @@ export function CorrectionClient({
     [serialOptionsByType, editTransactionType],
   );
 
+  const teamMemberOptions = useMemo(
+    () =>
+      teamMembers.map((member) => ({
+        value: member.id,
+        label: member.name,
+      })),
+    [teamMembers],
+  );
+
   const pendingCount = rows.filter((row) => row.status === "PENDING").length;
 
   function setSortedRows(
@@ -88,6 +105,7 @@ export function CorrectionClient({
     setEditing(row);
     setEditTransactionType(row.transactionType);
     setEditSerialId(row.serialId);
+    setEditTaggedStaffId(row.taggedStaffId ?? "");
     setEditMessage(row.message);
     setEditError("");
   }
@@ -108,6 +126,10 @@ export function CorrectionClient({
       setError("Select a serial number");
       return;
     }
+    if (!taggedStaffId) {
+      setError("Select a team member");
+      return;
+    }
     if (!message.trim()) {
       setError("Write what needs to be corrected");
       return;
@@ -118,10 +140,12 @@ export function CorrectionClient({
           transactionType,
           serialId,
           message,
+          taggedStaffId,
         });
         setSortedRows((prev) => [created, ...prev]);
         setMessage("");
         setSerialId("");
+        setTaggedStaffId("");
         setTransactionType("");
       } catch (err) {
         setError(
@@ -138,6 +162,10 @@ export function CorrectionClient({
       setEditError("Select a serial number");
       return;
     }
+    if (!editTaggedStaffId) {
+      setEditError("Select a team member");
+      return;
+    }
     if (!editMessage.trim()) {
       setEditError("Write what needs to be corrected");
       return;
@@ -150,6 +178,7 @@ export function CorrectionClient({
           transactionType: editTransactionType,
           serialId: editSerialId,
           message: editMessage,
+          taggedStaffId: editTaggedStaffId,
         });
         setSortedRows((prev) =>
           prev.map((item) => (item.id === id ? updated : item)),
@@ -159,6 +188,42 @@ export function CorrectionClient({
         setEditError(
           err instanceof Error ? err.message : "Could not save changes",
         );
+      }
+    });
+  }
+
+  function onSetPending() {
+    if (!editing || editing.status === "PENDING") return;
+    const allowed = canMarkCorrectionCorrected({
+      isAdminOrOwner: viewer.isAdminOrOwner,
+      staffId: viewer.staffId,
+      taggedStaffId: editing.taggedStaffId,
+    });
+    if (!allowed) {
+      setEditError(
+        "Only an admin, the owner, or the tagged team member can correct this",
+      );
+      return;
+    }
+    setEditError("");
+    const id = editing.id;
+    setStatusPendingId(id);
+    startSave(async () => {
+      try {
+        const updated = await updateCorrectionStatus({
+          id,
+          status: "PENDING",
+        });
+        setSortedRows((prev) =>
+          prev.map((item) => (item.id === id ? updated : item)),
+        );
+        setEditing(updated);
+      } catch (err) {
+        setEditError(
+          err instanceof Error ? err.message : "Could not update status",
+        );
+      } finally {
+        setStatusPendingId(null);
       }
     });
   }
@@ -271,13 +336,32 @@ export function CorrectionClient({
             />
           </label>
 
+          <label className="correction-tag-label">
+            Tag to Team Member
+            <SearchableSelect
+              value={taggedStaffId}
+              onChange={(value) => {
+                setTaggedStaffId(value);
+                setError("");
+              }}
+              options={teamMemberOptions}
+              placeholder="Select team member"
+              ariaLabel="Tag to team member"
+              className="field-input correction-tag-input"
+            />
+          </label>
+
           <div className="correction-compose-actions">
             <button
               type="button"
               className="btn"
               onClick={onAdd}
               disabled={
-                saving || !transactionType || !serialId || !message.trim()
+                saving ||
+                !transactionType ||
+                !serialId ||
+                !taggedStaffId ||
+                !message.trim()
               }
             >
               {saving && !statusPendingId && !editing ? "Adding…" : "Add"}
@@ -296,6 +380,7 @@ export function CorrectionClient({
               <col className="correction-col-type" />
               <col className="correction-col-serial" />
               <col className="correction-col-message" />
+              <col className="correction-col-tag" />
               <col className="correction-col-status" />
               <col className="correction-col-actions" />
             </colgroup>
@@ -305,6 +390,7 @@ export function CorrectionClient({
                 <th>Transaction Type</th>
                 <th>Serial No</th>
                 <th>Correction message</th>
+                <th>Tag to Team Member</th>
                 <th className="cell-center">Status</th>
                 <th></th>
               </tr>
@@ -312,7 +398,7 @@ export function CorrectionClient({
             <tbody>
               {rows.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="cell-center">
+                  <td colSpan={7} className="cell-center">
                     No corrections yet. Add one above.
                   </td>
                 </tr>
@@ -320,6 +406,11 @@ export function CorrectionClient({
                 rows.map((row) => {
                   const pending = row.status === "PENDING";
                   const busy = saving && statusPendingId === row.id;
+                  const canCorrect = canMarkCorrectionCorrected({
+                    isAdminOrOwner: viewer.isAdminOrOwner,
+                    staffId: viewer.staffId,
+                    taggedStaffId: row.taggedStaffId,
+                  });
                   return (
                     <tr key={row.id}>
                       <td className="correction-creator-cell">
@@ -339,6 +430,9 @@ export function CorrectionClient({
                           {row.message}
                         </p>
                       </td>
+                      <td className="correction-tag-cell">
+                        {row.taggedToName}
+                      </td>
                       <td className="cell-center">
                         <button
                           type="button"
@@ -348,11 +442,13 @@ export function CorrectionClient({
                               : "btn btn-sm btn-checklist-complete"
                           }
                           onClick={() => onToggleStatus(row)}
-                          disabled={busy}
+                          disabled={busy || !canCorrect}
                           title={
-                            pending
-                              ? "Click to mark corrected"
-                              : "Click to reopen"
+                            canCorrect
+                              ? pending
+                                ? "Click to mark corrected"
+                                : "Click to reopen"
+                              : "Only an admin, the owner, or the tagged team member can correct this"
                           }
                         >
                           {busy
@@ -449,6 +545,42 @@ export function CorrectionClient({
               />
             </label>
 
+            <label className="correction-tag-label">
+              Tag to Team Member
+              <SearchableSelect
+                value={editTaggedStaffId}
+                onChange={(value) => {
+                  setEditTaggedStaffId(value);
+                  setEditError("");
+                }}
+                options={teamMemberOptions}
+                placeholder="Select team member"
+                ariaLabel="Tag to team member"
+              />
+            </label>
+
+            {canMarkCorrectionCorrected({
+              isAdminOrOwner: viewer.isAdminOrOwner,
+              staffId: viewer.staffId,
+              taggedStaffId: editing.taggedStaffId,
+            }) ? (
+              <label className="correction-status-label">
+                Status
+                <button
+                  type="button"
+                  className="btn btn-secondary correction-set-pending"
+                  onClick={onSetPending}
+                  disabled={saving || editing.status === "PENDING"}
+                >
+                  {editing.status === "PENDING"
+                    ? "Pending"
+                    : saving && statusPendingId === editing.id
+                      ? "…"
+                      : "Set to Pending"}
+                </button>
+              </label>
+            ) : null}
+
             {editError ? <div className="error-box">{editError}</div> : null}
 
             <div className="correction-edit-actions">
@@ -465,7 +597,10 @@ export function CorrectionClient({
                 className="btn"
                 onClick={onSaveEdit}
                 disabled={
-                  saving || !editSerialId || !editMessage.trim()
+                  saving ||
+                  !editSerialId ||
+                  !editTaggedStaffId ||
+                  !editMessage.trim()
                 }
               >
                 {saving ? "Saving…" : "Save"}

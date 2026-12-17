@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  canMarkCorrectionCorrected,
   correctionStatusDisplayLabel,
   parseCorrectionStatus,
   parseCorrectionTransactionType,
@@ -31,6 +32,32 @@ describe("parseCorrectionTransactionType", () => {
     expect(parseCorrectionTransactionType("SALE_ORDER")).toBe("SALE_ORDER");
     expect(parseCorrectionTransactionType("DISPATCH")).toBe("DISPATCH");
     expect(parseCorrectionTransactionType("other")).toBeNull();
+  });
+});
+
+describe("canMarkCorrectionCorrected", () => {
+  it("allows an admin or owner, and the tagged team member", () => {
+    expect(
+      canMarkCorrectionCorrected({
+        isAdminOrOwner: true,
+        staffId: null,
+        taggedStaffId: "other",
+      }),
+    ).toBe(true);
+    expect(
+      canMarkCorrectionCorrected({
+        isAdminOrOwner: false,
+        staffId: "member-1",
+        taggedStaffId: "member-1",
+      }),
+    ).toBe(true);
+    expect(
+      canMarkCorrectionCorrected({
+        isAdminOrOwner: false,
+        staffId: "member-1",
+        taggedStaffId: "member-2",
+      }),
+    ).toBe(false);
   });
 });
 

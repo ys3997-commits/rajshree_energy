@@ -4970,6 +4970,7 @@ export namespace Prisma {
     createdSavingAccountTxns: number
     createdUnallocatedReceiptTxns: number
     createdCorrections: number
+    taggedCorrections: number
     loginSessions: number
   }
 
@@ -4989,6 +4990,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: boolean | StaffCountOutputTypeCountCreatedSavingAccountTxnsArgs
     createdUnallocatedReceiptTxns?: boolean | StaffCountOutputTypeCountCreatedUnallocatedReceiptTxnsArgs
     createdCorrections?: boolean | StaffCountOutputTypeCountCreatedCorrectionsArgs
+    taggedCorrections?: boolean | StaffCountOutputTypeCountTaggedCorrectionsArgs
     loginSessions?: boolean | StaffCountOutputTypeCountLoginSessionsArgs
   }
 
@@ -5105,6 +5107,13 @@ export namespace Prisma {
    * StaffCountOutputType without action
    */
   export type StaffCountOutputTypeCountCreatedCorrectionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: DispatchCorrectionWhereInput
+  }
+
+  /**
+   * StaffCountOutputType without action
+   */
+  export type StaffCountOutputTypeCountTaggedCorrectionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: DispatchCorrectionWhereInput
   }
 
@@ -6229,6 +6238,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: boolean | Staff$createdSavingAccountTxnsArgs<ExtArgs>
     createdUnallocatedReceiptTxns?: boolean | Staff$createdUnallocatedReceiptTxnsArgs<ExtArgs>
     createdCorrections?: boolean | Staff$createdCorrectionsArgs<ExtArgs>
+    taggedCorrections?: boolean | Staff$taggedCorrectionsArgs<ExtArgs>
     loginSessions?: boolean | Staff$loginSessionsArgs<ExtArgs>
     _count?: boolean | StaffCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["staff"]>
@@ -6281,6 +6291,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: boolean | Staff$createdSavingAccountTxnsArgs<ExtArgs>
     createdUnallocatedReceiptTxns?: boolean | Staff$createdUnallocatedReceiptTxnsArgs<ExtArgs>
     createdCorrections?: boolean | Staff$createdCorrectionsArgs<ExtArgs>
+    taggedCorrections?: boolean | Staff$taggedCorrectionsArgs<ExtArgs>
     loginSessions?: boolean | Staff$loginSessionsArgs<ExtArgs>
     _count?: boolean | StaffCountOutputTypeDefaultArgs<ExtArgs>
   }
@@ -6304,6 +6315,7 @@ export namespace Prisma {
       createdSavingAccountTxns: Prisma.$SavingAccountTxnPayload<ExtArgs>[]
       createdUnallocatedReceiptTxns: Prisma.$UnallocatedReceiptTxnPayload<ExtArgs>[]
       createdCorrections: Prisma.$DispatchCorrectionPayload<ExtArgs>[]
+      taggedCorrections: Prisma.$DispatchCorrectionPayload<ExtArgs>[]
       loginSessions: Prisma.$LoginSessionPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
@@ -6723,6 +6735,7 @@ export namespace Prisma {
     createdSavingAccountTxns<T extends Staff$createdSavingAccountTxnsArgs<ExtArgs> = {}>(args?: Subset<T, Staff$createdSavingAccountTxnsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SavingAccountTxnPayload<ExtArgs>, T, "findMany"> | Null>
     createdUnallocatedReceiptTxns<T extends Staff$createdUnallocatedReceiptTxnsArgs<ExtArgs> = {}>(args?: Subset<T, Staff$createdUnallocatedReceiptTxnsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UnallocatedReceiptTxnPayload<ExtArgs>, T, "findMany"> | Null>
     createdCorrections<T extends Staff$createdCorrectionsArgs<ExtArgs> = {}>(args?: Subset<T, Staff$createdCorrectionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DispatchCorrectionPayload<ExtArgs>, T, "findMany"> | Null>
+    taggedCorrections<T extends Staff$taggedCorrectionsArgs<ExtArgs> = {}>(args?: Subset<T, Staff$taggedCorrectionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DispatchCorrectionPayload<ExtArgs>, T, "findMany"> | Null>
     loginSessions<T extends Staff$loginSessionsArgs<ExtArgs> = {}>(args?: Subset<T, Staff$loginSessionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LoginSessionPayload<ExtArgs>, T, "findMany"> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -7363,6 +7376,26 @@ export namespace Prisma {
    * Staff.createdCorrections
    */
   export type Staff$createdCorrectionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DispatchCorrection
+     */
+    select?: DispatchCorrectionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DispatchCorrectionInclude<ExtArgs> | null
+    where?: DispatchCorrectionWhereInput
+    orderBy?: DispatchCorrectionOrderByWithRelationInput | DispatchCorrectionOrderByWithRelationInput[]
+    cursor?: DispatchCorrectionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: DispatchCorrectionScalarFieldEnum | DispatchCorrectionScalarFieldEnum[]
+  }
+
+  /**
+   * Staff.taggedCorrections
+   */
+  export type Staff$taggedCorrectionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
      * Select specific fields to fetch from the DispatchCorrection
      */
@@ -34212,6 +34245,7 @@ export namespace Prisma {
     message: string | null
     status: $Enums.CorrectionStatus | null
     createdByStaffId: string | null
+    taggedStaffId: string | null
     resolvedAt: Date | null
     createdAt: Date | null
     updatedAt: Date | null
@@ -34226,6 +34260,7 @@ export namespace Prisma {
     message: string | null
     status: $Enums.CorrectionStatus | null
     createdByStaffId: string | null
+    taggedStaffId: string | null
     resolvedAt: Date | null
     createdAt: Date | null
     updatedAt: Date | null
@@ -34241,6 +34276,7 @@ export namespace Prisma {
     status: number
     snapshot: number
     createdByStaffId: number
+    taggedStaffId: number
     resolvedAt: number
     createdAt: number
     updatedAt: number
@@ -34257,6 +34293,7 @@ export namespace Prisma {
     message?: true
     status?: true
     createdByStaffId?: true
+    taggedStaffId?: true
     resolvedAt?: true
     createdAt?: true
     updatedAt?: true
@@ -34271,6 +34308,7 @@ export namespace Prisma {
     message?: true
     status?: true
     createdByStaffId?: true
+    taggedStaffId?: true
     resolvedAt?: true
     createdAt?: true
     updatedAt?: true
@@ -34286,6 +34324,7 @@ export namespace Prisma {
     status?: true
     snapshot?: true
     createdByStaffId?: true
+    taggedStaffId?: true
     resolvedAt?: true
     createdAt?: true
     updatedAt?: true
@@ -34374,6 +34413,7 @@ export namespace Prisma {
     status: $Enums.CorrectionStatus
     snapshot: JsonValue | null
     createdByStaffId: string | null
+    taggedStaffId: string | null
     resolvedAt: Date | null
     createdAt: Date
     updatedAt: Date
@@ -34406,6 +34446,7 @@ export namespace Prisma {
     status?: boolean
     snapshot?: boolean
     createdByStaffId?: boolean
+    taggedStaffId?: boolean
     resolvedAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
@@ -34413,6 +34454,7 @@ export namespace Prisma {
     order?: boolean | DispatchCorrection$orderArgs<ExtArgs>
     purchaseOrder?: boolean | DispatchCorrection$purchaseOrderArgs<ExtArgs>
     createdByStaff?: boolean | DispatchCorrection$createdByStaffArgs<ExtArgs>
+    taggedStaff?: boolean | DispatchCorrection$taggedStaffArgs<ExtArgs>
   }, ExtArgs["result"]["dispatchCorrection"]>
 
   export type DispatchCorrectionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -34425,6 +34467,7 @@ export namespace Prisma {
     status?: boolean
     snapshot?: boolean
     createdByStaffId?: boolean
+    taggedStaffId?: boolean
     resolvedAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
@@ -34432,6 +34475,7 @@ export namespace Prisma {
     order?: boolean | DispatchCorrection$orderArgs<ExtArgs>
     purchaseOrder?: boolean | DispatchCorrection$purchaseOrderArgs<ExtArgs>
     createdByStaff?: boolean | DispatchCorrection$createdByStaffArgs<ExtArgs>
+    taggedStaff?: boolean | DispatchCorrection$taggedStaffArgs<ExtArgs>
   }, ExtArgs["result"]["dispatchCorrection"]>
 
   export type DispatchCorrectionSelectScalar = {
@@ -34444,6 +34488,7 @@ export namespace Prisma {
     status?: boolean
     snapshot?: boolean
     createdByStaffId?: boolean
+    taggedStaffId?: boolean
     resolvedAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
@@ -34454,12 +34499,14 @@ export namespace Prisma {
     order?: boolean | DispatchCorrection$orderArgs<ExtArgs>
     purchaseOrder?: boolean | DispatchCorrection$purchaseOrderArgs<ExtArgs>
     createdByStaff?: boolean | DispatchCorrection$createdByStaffArgs<ExtArgs>
+    taggedStaff?: boolean | DispatchCorrection$taggedStaffArgs<ExtArgs>
   }
   export type DispatchCorrectionIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     dispatch?: boolean | DispatchCorrection$dispatchArgs<ExtArgs>
     order?: boolean | DispatchCorrection$orderArgs<ExtArgs>
     purchaseOrder?: boolean | DispatchCorrection$purchaseOrderArgs<ExtArgs>
     createdByStaff?: boolean | DispatchCorrection$createdByStaffArgs<ExtArgs>
+    taggedStaff?: boolean | DispatchCorrection$taggedStaffArgs<ExtArgs>
   }
 
   export type $DispatchCorrectionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -34469,6 +34516,7 @@ export namespace Prisma {
       order: Prisma.$OrderPayload<ExtArgs> | null
       purchaseOrder: Prisma.$PurchaseOrderPayload<ExtArgs> | null
       createdByStaff: Prisma.$StaffPayload<ExtArgs> | null
+      taggedStaff: Prisma.$StaffPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -34492,6 +34540,10 @@ export namespace Prisma {
        */
       snapshot: Prisma.JsonValue | null
       createdByStaffId: string | null
+      /**
+       * Team member this correction is assigned to.
+       */
+      taggedStaffId: string | null
       resolvedAt: Date | null
       createdAt: Date
       updatedAt: Date
@@ -34863,6 +34915,7 @@ export namespace Prisma {
     order<T extends DispatchCorrection$orderArgs<ExtArgs> = {}>(args?: Subset<T, DispatchCorrection$orderArgs<ExtArgs>>): Prisma__OrderClient<$Result.GetResult<Prisma.$OrderPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
     purchaseOrder<T extends DispatchCorrection$purchaseOrderArgs<ExtArgs> = {}>(args?: Subset<T, DispatchCorrection$purchaseOrderArgs<ExtArgs>>): Prisma__PurchaseOrderClient<$Result.GetResult<Prisma.$PurchaseOrderPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
     createdByStaff<T extends DispatchCorrection$createdByStaffArgs<ExtArgs> = {}>(args?: Subset<T, DispatchCorrection$createdByStaffArgs<ExtArgs>>): Prisma__StaffClient<$Result.GetResult<Prisma.$StaffPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
+    taggedStaff<T extends DispatchCorrection$taggedStaffArgs<ExtArgs> = {}>(args?: Subset<T, DispatchCorrection$taggedStaffArgs<ExtArgs>>): Prisma__StaffClient<$Result.GetResult<Prisma.$StaffPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -34901,6 +34954,7 @@ export namespace Prisma {
     readonly status: FieldRef<"DispatchCorrection", 'CorrectionStatus'>
     readonly snapshot: FieldRef<"DispatchCorrection", 'Json'>
     readonly createdByStaffId: FieldRef<"DispatchCorrection", 'String'>
+    readonly taggedStaffId: FieldRef<"DispatchCorrection", 'String'>
     readonly resolvedAt: FieldRef<"DispatchCorrection", 'DateTime'>
     readonly createdAt: FieldRef<"DispatchCorrection", 'DateTime'>
     readonly updatedAt: FieldRef<"DispatchCorrection", 'DateTime'>
@@ -35270,6 +35324,21 @@ export namespace Prisma {
    * DispatchCorrection.createdByStaff
    */
   export type DispatchCorrection$createdByStaffArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Staff
+     */
+    select?: StaffSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StaffInclude<ExtArgs> | null
+    where?: StaffWhereInput
+  }
+
+  /**
+   * DispatchCorrection.taggedStaff
+   */
+  export type DispatchCorrection$taggedStaffArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
      * Select specific fields to fetch from the Staff
      */
@@ -54695,6 +54764,7 @@ export namespace Prisma {
     status: 'status',
     snapshot: 'snapshot',
     createdByStaffId: 'createdByStaffId',
+    taggedStaffId: 'taggedStaffId',
     resolvedAt: 'resolvedAt',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
@@ -55411,6 +55481,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnListRelationFilter
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnListRelationFilter
     createdCorrections?: DispatchCorrectionListRelationFilter
+    taggedCorrections?: DispatchCorrectionListRelationFilter
     loginSessions?: LoginSessionListRelationFilter
   }
 
@@ -55443,6 +55514,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnOrderByRelationAggregateInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnOrderByRelationAggregateInput
     createdCorrections?: DispatchCorrectionOrderByRelationAggregateInput
+    taggedCorrections?: DispatchCorrectionOrderByRelationAggregateInput
     loginSessions?: LoginSessionOrderByRelationAggregateInput
   }
 
@@ -55478,6 +55550,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnListRelationFilter
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnListRelationFilter
     createdCorrections?: DispatchCorrectionListRelationFilter
+    taggedCorrections?: DispatchCorrectionListRelationFilter
     loginSessions?: LoginSessionListRelationFilter
   }, "id">
 
@@ -57628,6 +57701,7 @@ export namespace Prisma {
     status?: EnumCorrectionStatusFilter<"DispatchCorrection"> | $Enums.CorrectionStatus
     snapshot?: JsonNullableFilter<"DispatchCorrection">
     createdByStaffId?: StringNullableFilter<"DispatchCorrection"> | string | null
+    taggedStaffId?: StringNullableFilter<"DispatchCorrection"> | string | null
     resolvedAt?: DateTimeNullableFilter<"DispatchCorrection"> | Date | string | null
     createdAt?: DateTimeFilter<"DispatchCorrection"> | Date | string
     updatedAt?: DateTimeFilter<"DispatchCorrection"> | Date | string
@@ -57635,6 +57709,7 @@ export namespace Prisma {
     order?: XOR<OrderNullableRelationFilter, OrderWhereInput> | null
     purchaseOrder?: XOR<PurchaseOrderNullableRelationFilter, PurchaseOrderWhereInput> | null
     createdByStaff?: XOR<StaffNullableRelationFilter, StaffWhereInput> | null
+    taggedStaff?: XOR<StaffNullableRelationFilter, StaffWhereInput> | null
   }
 
   export type DispatchCorrectionOrderByWithRelationInput = {
@@ -57647,6 +57722,7 @@ export namespace Prisma {
     status?: SortOrder
     snapshot?: SortOrderInput | SortOrder
     createdByStaffId?: SortOrderInput | SortOrder
+    taggedStaffId?: SortOrderInput | SortOrder
     resolvedAt?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -57654,6 +57730,7 @@ export namespace Prisma {
     order?: OrderOrderByWithRelationInput
     purchaseOrder?: PurchaseOrderOrderByWithRelationInput
     createdByStaff?: StaffOrderByWithRelationInput
+    taggedStaff?: StaffOrderByWithRelationInput
   }
 
   export type DispatchCorrectionWhereUniqueInput = Prisma.AtLeast<{
@@ -57669,6 +57746,7 @@ export namespace Prisma {
     status?: EnumCorrectionStatusFilter<"DispatchCorrection"> | $Enums.CorrectionStatus
     snapshot?: JsonNullableFilter<"DispatchCorrection">
     createdByStaffId?: StringNullableFilter<"DispatchCorrection"> | string | null
+    taggedStaffId?: StringNullableFilter<"DispatchCorrection"> | string | null
     resolvedAt?: DateTimeNullableFilter<"DispatchCorrection"> | Date | string | null
     createdAt?: DateTimeFilter<"DispatchCorrection"> | Date | string
     updatedAt?: DateTimeFilter<"DispatchCorrection"> | Date | string
@@ -57676,6 +57754,7 @@ export namespace Prisma {
     order?: XOR<OrderNullableRelationFilter, OrderWhereInput> | null
     purchaseOrder?: XOR<PurchaseOrderNullableRelationFilter, PurchaseOrderWhereInput> | null
     createdByStaff?: XOR<StaffNullableRelationFilter, StaffWhereInput> | null
+    taggedStaff?: XOR<StaffNullableRelationFilter, StaffWhereInput> | null
   }, "id">
 
   export type DispatchCorrectionOrderByWithAggregationInput = {
@@ -57688,6 +57767,7 @@ export namespace Prisma {
     status?: SortOrder
     snapshot?: SortOrderInput | SortOrder
     createdByStaffId?: SortOrderInput | SortOrder
+    taggedStaffId?: SortOrderInput | SortOrder
     resolvedAt?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -57709,6 +57789,7 @@ export namespace Prisma {
     status?: EnumCorrectionStatusWithAggregatesFilter<"DispatchCorrection"> | $Enums.CorrectionStatus
     snapshot?: JsonNullableWithAggregatesFilter<"DispatchCorrection">
     createdByStaffId?: StringNullableWithAggregatesFilter<"DispatchCorrection"> | string | null
+    taggedStaffId?: StringNullableWithAggregatesFilter<"DispatchCorrection"> | string | null
     resolvedAt?: DateTimeNullableWithAggregatesFilter<"DispatchCorrection"> | Date | string | null
     createdAt?: DateTimeWithAggregatesFilter<"DispatchCorrection"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"DispatchCorrection"> | Date | string
@@ -59187,6 +59268,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnCreateNestedManyWithoutCreatedByStaffInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnCreateNestedManyWithoutCreatedByStaffInput
     createdCorrections?: DispatchCorrectionCreateNestedManyWithoutCreatedByStaffInput
+    taggedCorrections?: DispatchCorrectionCreateNestedManyWithoutTaggedStaffInput
     loginSessions?: LoginSessionCreateNestedManyWithoutStaffInput
   }
 
@@ -59219,6 +59301,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    taggedCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutTaggedStaffInput
     loginSessions?: LoginSessionUncheckedCreateNestedManyWithoutStaffInput
   }
 
@@ -59251,6 +59334,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnUpdateManyWithoutCreatedByStaffNestedInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUpdateManyWithoutCreatedByStaffNestedInput
     createdCorrections?: DispatchCorrectionUpdateManyWithoutCreatedByStaffNestedInput
+    taggedCorrections?: DispatchCorrectionUpdateManyWithoutTaggedStaffNestedInput
     loginSessions?: LoginSessionUpdateManyWithoutStaffNestedInput
   }
 
@@ -59283,6 +59367,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    taggedCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutTaggedStaffNestedInput
     loginSessions?: LoginSessionUncheckedUpdateManyWithoutStaffNestedInput
   }
 
@@ -61677,6 +61762,7 @@ export namespace Prisma {
     order?: OrderCreateNestedOneWithoutCorrectionsInput
     purchaseOrder?: PurchaseOrderCreateNestedOneWithoutCorrectionsInput
     createdByStaff?: StaffCreateNestedOneWithoutCreatedCorrectionsInput
+    taggedStaff?: StaffCreateNestedOneWithoutTaggedCorrectionsInput
   }
 
   export type DispatchCorrectionUncheckedCreateInput = {
@@ -61689,6 +61775,7 @@ export namespace Prisma {
     status?: $Enums.CorrectionStatus
     snapshot?: NullableJsonNullValueInput | InputJsonValue
     createdByStaffId?: string | null
+    taggedStaffId?: string | null
     resolvedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -61707,6 +61794,7 @@ export namespace Prisma {
     order?: OrderUpdateOneWithoutCorrectionsNestedInput
     purchaseOrder?: PurchaseOrderUpdateOneWithoutCorrectionsNestedInput
     createdByStaff?: StaffUpdateOneWithoutCreatedCorrectionsNestedInput
+    taggedStaff?: StaffUpdateOneWithoutTaggedCorrectionsNestedInput
   }
 
   export type DispatchCorrectionUncheckedUpdateInput = {
@@ -61719,6 +61807,7 @@ export namespace Prisma {
     status?: EnumCorrectionStatusFieldUpdateOperationsInput | $Enums.CorrectionStatus
     snapshot?: NullableJsonNullValueInput | InputJsonValue
     createdByStaffId?: NullableStringFieldUpdateOperationsInput | string | null
+    taggedStaffId?: NullableStringFieldUpdateOperationsInput | string | null
     resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -61734,6 +61823,7 @@ export namespace Prisma {
     status?: $Enums.CorrectionStatus
     snapshot?: NullableJsonNullValueInput | InputJsonValue
     createdByStaffId?: string | null
+    taggedStaffId?: string | null
     resolvedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -61760,6 +61850,7 @@ export namespace Prisma {
     status?: EnumCorrectionStatusFieldUpdateOperationsInput | $Enums.CorrectionStatus
     snapshot?: NullableJsonNullValueInput | InputJsonValue
     createdByStaffId?: NullableStringFieldUpdateOperationsInput | string | null
+    taggedStaffId?: NullableStringFieldUpdateOperationsInput | string | null
     resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -65209,6 +65300,7 @@ export namespace Prisma {
     status?: SortOrder
     snapshot?: SortOrder
     createdByStaffId?: SortOrder
+    taggedStaffId?: SortOrder
     resolvedAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -65223,6 +65315,7 @@ export namespace Prisma {
     message?: SortOrder
     status?: SortOrder
     createdByStaffId?: SortOrder
+    taggedStaffId?: SortOrder
     resolvedAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -65237,6 +65330,7 @@ export namespace Prisma {
     message?: SortOrder
     status?: SortOrder
     createdByStaffId?: SortOrder
+    taggedStaffId?: SortOrder
     resolvedAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -66402,6 +66496,13 @@ export namespace Prisma {
     connect?: DispatchCorrectionWhereUniqueInput | DispatchCorrectionWhereUniqueInput[]
   }
 
+  export type DispatchCorrectionCreateNestedManyWithoutTaggedStaffInput = {
+    create?: XOR<DispatchCorrectionCreateWithoutTaggedStaffInput, DispatchCorrectionUncheckedCreateWithoutTaggedStaffInput> | DispatchCorrectionCreateWithoutTaggedStaffInput[] | DispatchCorrectionUncheckedCreateWithoutTaggedStaffInput[]
+    connectOrCreate?: DispatchCorrectionCreateOrConnectWithoutTaggedStaffInput | DispatchCorrectionCreateOrConnectWithoutTaggedStaffInput[]
+    createMany?: DispatchCorrectionCreateManyTaggedStaffInputEnvelope
+    connect?: DispatchCorrectionWhereUniqueInput | DispatchCorrectionWhereUniqueInput[]
+  }
+
   export type LoginSessionCreateNestedManyWithoutStaffInput = {
     create?: XOR<LoginSessionCreateWithoutStaffInput, LoginSessionUncheckedCreateWithoutStaffInput> | LoginSessionCreateWithoutStaffInput[] | LoginSessionUncheckedCreateWithoutStaffInput[]
     connectOrCreate?: LoginSessionCreateOrConnectWithoutStaffInput | LoginSessionCreateOrConnectWithoutStaffInput[]
@@ -66511,6 +66612,13 @@ export namespace Prisma {
     create?: XOR<DispatchCorrectionCreateWithoutCreatedByStaffInput, DispatchCorrectionUncheckedCreateWithoutCreatedByStaffInput> | DispatchCorrectionCreateWithoutCreatedByStaffInput[] | DispatchCorrectionUncheckedCreateWithoutCreatedByStaffInput[]
     connectOrCreate?: DispatchCorrectionCreateOrConnectWithoutCreatedByStaffInput | DispatchCorrectionCreateOrConnectWithoutCreatedByStaffInput[]
     createMany?: DispatchCorrectionCreateManyCreatedByStaffInputEnvelope
+    connect?: DispatchCorrectionWhereUniqueInput | DispatchCorrectionWhereUniqueInput[]
+  }
+
+  export type DispatchCorrectionUncheckedCreateNestedManyWithoutTaggedStaffInput = {
+    create?: XOR<DispatchCorrectionCreateWithoutTaggedStaffInput, DispatchCorrectionUncheckedCreateWithoutTaggedStaffInput> | DispatchCorrectionCreateWithoutTaggedStaffInput[] | DispatchCorrectionUncheckedCreateWithoutTaggedStaffInput[]
+    connectOrCreate?: DispatchCorrectionCreateOrConnectWithoutTaggedStaffInput | DispatchCorrectionCreateOrConnectWithoutTaggedStaffInput[]
+    createMany?: DispatchCorrectionCreateManyTaggedStaffInputEnvelope
     connect?: DispatchCorrectionWhereUniqueInput | DispatchCorrectionWhereUniqueInput[]
   }
 
@@ -66778,6 +66886,20 @@ export namespace Prisma {
     deleteMany?: DispatchCorrectionScalarWhereInput | DispatchCorrectionScalarWhereInput[]
   }
 
+  export type DispatchCorrectionUpdateManyWithoutTaggedStaffNestedInput = {
+    create?: XOR<DispatchCorrectionCreateWithoutTaggedStaffInput, DispatchCorrectionUncheckedCreateWithoutTaggedStaffInput> | DispatchCorrectionCreateWithoutTaggedStaffInput[] | DispatchCorrectionUncheckedCreateWithoutTaggedStaffInput[]
+    connectOrCreate?: DispatchCorrectionCreateOrConnectWithoutTaggedStaffInput | DispatchCorrectionCreateOrConnectWithoutTaggedStaffInput[]
+    upsert?: DispatchCorrectionUpsertWithWhereUniqueWithoutTaggedStaffInput | DispatchCorrectionUpsertWithWhereUniqueWithoutTaggedStaffInput[]
+    createMany?: DispatchCorrectionCreateManyTaggedStaffInputEnvelope
+    set?: DispatchCorrectionWhereUniqueInput | DispatchCorrectionWhereUniqueInput[]
+    disconnect?: DispatchCorrectionWhereUniqueInput | DispatchCorrectionWhereUniqueInput[]
+    delete?: DispatchCorrectionWhereUniqueInput | DispatchCorrectionWhereUniqueInput[]
+    connect?: DispatchCorrectionWhereUniqueInput | DispatchCorrectionWhereUniqueInput[]
+    update?: DispatchCorrectionUpdateWithWhereUniqueWithoutTaggedStaffInput | DispatchCorrectionUpdateWithWhereUniqueWithoutTaggedStaffInput[]
+    updateMany?: DispatchCorrectionUpdateManyWithWhereWithoutTaggedStaffInput | DispatchCorrectionUpdateManyWithWhereWithoutTaggedStaffInput[]
+    deleteMany?: DispatchCorrectionScalarWhereInput | DispatchCorrectionScalarWhereInput[]
+  }
+
   export type LoginSessionUpdateManyWithoutStaffNestedInput = {
     create?: XOR<LoginSessionCreateWithoutStaffInput, LoginSessionUncheckedCreateWithoutStaffInput> | LoginSessionCreateWithoutStaffInput[] | LoginSessionUncheckedCreateWithoutStaffInput[]
     connectOrCreate?: LoginSessionCreateOrConnectWithoutStaffInput | LoginSessionCreateOrConnectWithoutStaffInput[]
@@ -66999,6 +67121,20 @@ export namespace Prisma {
     connect?: DispatchCorrectionWhereUniqueInput | DispatchCorrectionWhereUniqueInput[]
     update?: DispatchCorrectionUpdateWithWhereUniqueWithoutCreatedByStaffInput | DispatchCorrectionUpdateWithWhereUniqueWithoutCreatedByStaffInput[]
     updateMany?: DispatchCorrectionUpdateManyWithWhereWithoutCreatedByStaffInput | DispatchCorrectionUpdateManyWithWhereWithoutCreatedByStaffInput[]
+    deleteMany?: DispatchCorrectionScalarWhereInput | DispatchCorrectionScalarWhereInput[]
+  }
+
+  export type DispatchCorrectionUncheckedUpdateManyWithoutTaggedStaffNestedInput = {
+    create?: XOR<DispatchCorrectionCreateWithoutTaggedStaffInput, DispatchCorrectionUncheckedCreateWithoutTaggedStaffInput> | DispatchCorrectionCreateWithoutTaggedStaffInput[] | DispatchCorrectionUncheckedCreateWithoutTaggedStaffInput[]
+    connectOrCreate?: DispatchCorrectionCreateOrConnectWithoutTaggedStaffInput | DispatchCorrectionCreateOrConnectWithoutTaggedStaffInput[]
+    upsert?: DispatchCorrectionUpsertWithWhereUniqueWithoutTaggedStaffInput | DispatchCorrectionUpsertWithWhereUniqueWithoutTaggedStaffInput[]
+    createMany?: DispatchCorrectionCreateManyTaggedStaffInputEnvelope
+    set?: DispatchCorrectionWhereUniqueInput | DispatchCorrectionWhereUniqueInput[]
+    disconnect?: DispatchCorrectionWhereUniqueInput | DispatchCorrectionWhereUniqueInput[]
+    delete?: DispatchCorrectionWhereUniqueInput | DispatchCorrectionWhereUniqueInput[]
+    connect?: DispatchCorrectionWhereUniqueInput | DispatchCorrectionWhereUniqueInput[]
+    update?: DispatchCorrectionUpdateWithWhereUniqueWithoutTaggedStaffInput | DispatchCorrectionUpdateWithWhereUniqueWithoutTaggedStaffInput[]
+    updateMany?: DispatchCorrectionUpdateManyWithWhereWithoutTaggedStaffInput | DispatchCorrectionUpdateManyWithWhereWithoutTaggedStaffInput[]
     deleteMany?: DispatchCorrectionScalarWhereInput | DispatchCorrectionScalarWhereInput[]
   }
 
@@ -68926,6 +69062,12 @@ export namespace Prisma {
     connect?: StaffWhereUniqueInput
   }
 
+  export type StaffCreateNestedOneWithoutTaggedCorrectionsInput = {
+    create?: XOR<StaffCreateWithoutTaggedCorrectionsInput, StaffUncheckedCreateWithoutTaggedCorrectionsInput>
+    connectOrCreate?: StaffCreateOrConnectWithoutTaggedCorrectionsInput
+    connect?: StaffWhereUniqueInput
+  }
+
   export type EnumCorrectionTransactionTypeFieldUpdateOperationsInput = {
     set?: $Enums.CorrectionTransactionType
   }
@@ -68972,6 +69114,16 @@ export namespace Prisma {
     delete?: StaffWhereInput | boolean
     connect?: StaffWhereUniqueInput
     update?: XOR<XOR<StaffUpdateToOneWithWhereWithoutCreatedCorrectionsInput, StaffUpdateWithoutCreatedCorrectionsInput>, StaffUncheckedUpdateWithoutCreatedCorrectionsInput>
+  }
+
+  export type StaffUpdateOneWithoutTaggedCorrectionsNestedInput = {
+    create?: XOR<StaffCreateWithoutTaggedCorrectionsInput, StaffUncheckedCreateWithoutTaggedCorrectionsInput>
+    connectOrCreate?: StaffCreateOrConnectWithoutTaggedCorrectionsInput
+    upsert?: StaffUpsertWithoutTaggedCorrectionsInput
+    disconnect?: StaffWhereInput | boolean
+    delete?: StaffWhereInput | boolean
+    connect?: StaffWhereUniqueInput
+    update?: XOR<XOR<StaffUpdateToOneWithWhereWithoutTaggedCorrectionsInput, StaffUpdateWithoutTaggedCorrectionsInput>, StaffUncheckedUpdateWithoutTaggedCorrectionsInput>
   }
 
   export type CustomerCreateNestedOneWithoutPaymentsInput = {
@@ -71394,6 +71546,7 @@ export namespace Prisma {
     dispatch?: DispatchCreateNestedOneWithoutCorrectionsInput
     order?: OrderCreateNestedOneWithoutCorrectionsInput
     purchaseOrder?: PurchaseOrderCreateNestedOneWithoutCorrectionsInput
+    taggedStaff?: StaffCreateNestedOneWithoutTaggedCorrectionsInput
   }
 
   export type DispatchCorrectionUncheckedCreateWithoutCreatedByStaffInput = {
@@ -71405,6 +71558,7 @@ export namespace Prisma {
     message: string
     status?: $Enums.CorrectionStatus
     snapshot?: NullableJsonNullValueInput | InputJsonValue
+    taggedStaffId?: string | null
     resolvedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -71417,6 +71571,46 @@ export namespace Prisma {
 
   export type DispatchCorrectionCreateManyCreatedByStaffInputEnvelope = {
     data: DispatchCorrectionCreateManyCreatedByStaffInput | DispatchCorrectionCreateManyCreatedByStaffInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type DispatchCorrectionCreateWithoutTaggedStaffInput = {
+    id?: string
+    transactionType?: $Enums.CorrectionTransactionType
+    message: string
+    status?: $Enums.CorrectionStatus
+    snapshot?: NullableJsonNullValueInput | InputJsonValue
+    resolvedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    dispatch?: DispatchCreateNestedOneWithoutCorrectionsInput
+    order?: OrderCreateNestedOneWithoutCorrectionsInput
+    purchaseOrder?: PurchaseOrderCreateNestedOneWithoutCorrectionsInput
+    createdByStaff?: StaffCreateNestedOneWithoutCreatedCorrectionsInput
+  }
+
+  export type DispatchCorrectionUncheckedCreateWithoutTaggedStaffInput = {
+    id?: string
+    transactionType?: $Enums.CorrectionTransactionType
+    dispatchId?: string | null
+    orderId?: string | null
+    purchaseOrderId?: string | null
+    message: string
+    status?: $Enums.CorrectionStatus
+    snapshot?: NullableJsonNullValueInput | InputJsonValue
+    createdByStaffId?: string | null
+    resolvedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type DispatchCorrectionCreateOrConnectWithoutTaggedStaffInput = {
+    where: DispatchCorrectionWhereUniqueInput
+    create: XOR<DispatchCorrectionCreateWithoutTaggedStaffInput, DispatchCorrectionUncheckedCreateWithoutTaggedStaffInput>
+  }
+
+  export type DispatchCorrectionCreateManyTaggedStaffInputEnvelope = {
+    data: DispatchCorrectionCreateManyTaggedStaffInput | DispatchCorrectionCreateManyTaggedStaffInput[]
     skipDuplicates?: boolean
   }
 
@@ -71984,9 +72178,26 @@ export namespace Prisma {
     status?: EnumCorrectionStatusFilter<"DispatchCorrection"> | $Enums.CorrectionStatus
     snapshot?: JsonNullableFilter<"DispatchCorrection">
     createdByStaffId?: StringNullableFilter<"DispatchCorrection"> | string | null
+    taggedStaffId?: StringNullableFilter<"DispatchCorrection"> | string | null
     resolvedAt?: DateTimeNullableFilter<"DispatchCorrection"> | Date | string | null
     createdAt?: DateTimeFilter<"DispatchCorrection"> | Date | string
     updatedAt?: DateTimeFilter<"DispatchCorrection"> | Date | string
+  }
+
+  export type DispatchCorrectionUpsertWithWhereUniqueWithoutTaggedStaffInput = {
+    where: DispatchCorrectionWhereUniqueInput
+    update: XOR<DispatchCorrectionUpdateWithoutTaggedStaffInput, DispatchCorrectionUncheckedUpdateWithoutTaggedStaffInput>
+    create: XOR<DispatchCorrectionCreateWithoutTaggedStaffInput, DispatchCorrectionUncheckedCreateWithoutTaggedStaffInput>
+  }
+
+  export type DispatchCorrectionUpdateWithWhereUniqueWithoutTaggedStaffInput = {
+    where: DispatchCorrectionWhereUniqueInput
+    data: XOR<DispatchCorrectionUpdateWithoutTaggedStaffInput, DispatchCorrectionUncheckedUpdateWithoutTaggedStaffInput>
+  }
+
+  export type DispatchCorrectionUpdateManyWithWhereWithoutTaggedStaffInput = {
+    where: DispatchCorrectionScalarWhereInput
+    data: XOR<DispatchCorrectionUpdateManyMutationInput, DispatchCorrectionUncheckedUpdateManyWithoutTaggedStaffInput>
   }
 
   export type LoginSessionUpsertWithWhereUniqueWithoutStaffInput = {
@@ -72045,6 +72256,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnCreateNestedManyWithoutCreatedByStaffInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnCreateNestedManyWithoutCreatedByStaffInput
     createdCorrections?: DispatchCorrectionCreateNestedManyWithoutCreatedByStaffInput
+    taggedCorrections?: DispatchCorrectionCreateNestedManyWithoutTaggedStaffInput
   }
 
   export type StaffUncheckedCreateWithoutLoginSessionsInput = {
@@ -72076,6 +72288,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    taggedCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutTaggedStaffInput
   }
 
   export type StaffCreateOrConnectWithoutLoginSessionsInput = {
@@ -72123,6 +72336,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnUpdateManyWithoutCreatedByStaffNestedInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUpdateManyWithoutCreatedByStaffNestedInput
     createdCorrections?: DispatchCorrectionUpdateManyWithoutCreatedByStaffNestedInput
+    taggedCorrections?: DispatchCorrectionUpdateManyWithoutTaggedStaffNestedInput
   }
 
   export type StaffUncheckedUpdateWithoutLoginSessionsInput = {
@@ -72154,6 +72368,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    taggedCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutTaggedStaffNestedInput
   }
 
   export type DispatchCreateWithoutTransporterInput = {
@@ -73502,6 +73717,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnCreateNestedManyWithoutCreatedByStaffInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnCreateNestedManyWithoutCreatedByStaffInput
     createdCorrections?: DispatchCorrectionCreateNestedManyWithoutCreatedByStaffInput
+    taggedCorrections?: DispatchCorrectionCreateNestedManyWithoutTaggedStaffInput
     loginSessions?: LoginSessionCreateNestedManyWithoutStaffInput
   }
 
@@ -73533,6 +73749,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    taggedCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutTaggedStaffInput
     loginSessions?: LoginSessionUncheckedCreateNestedManyWithoutStaffInput
   }
 
@@ -73920,6 +74137,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnUpdateManyWithoutCreatedByStaffNestedInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUpdateManyWithoutCreatedByStaffNestedInput
     createdCorrections?: DispatchCorrectionUpdateManyWithoutCreatedByStaffNestedInput
+    taggedCorrections?: DispatchCorrectionUpdateManyWithoutTaggedStaffNestedInput
     loginSessions?: LoginSessionUpdateManyWithoutStaffNestedInput
   }
 
@@ -73951,6 +74169,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    taggedCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutTaggedStaffNestedInput
     loginSessions?: LoginSessionUncheckedUpdateManyWithoutStaffNestedInput
   }
 
@@ -75112,6 +75331,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnCreateNestedManyWithoutCreatedByStaffInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnCreateNestedManyWithoutCreatedByStaffInput
     createdCorrections?: DispatchCorrectionCreateNestedManyWithoutCreatedByStaffInput
+    taggedCorrections?: DispatchCorrectionCreateNestedManyWithoutTaggedStaffInput
     loginSessions?: LoginSessionCreateNestedManyWithoutStaffInput
   }
 
@@ -75143,6 +75363,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    taggedCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutTaggedStaffInput
     loginSessions?: LoginSessionUncheckedCreateNestedManyWithoutStaffInput
   }
 
@@ -75291,6 +75512,7 @@ export namespace Prisma {
     dispatch?: DispatchCreateNestedOneWithoutCorrectionsInput
     purchaseOrder?: PurchaseOrderCreateNestedOneWithoutCorrectionsInput
     createdByStaff?: StaffCreateNestedOneWithoutCreatedCorrectionsInput
+    taggedStaff?: StaffCreateNestedOneWithoutTaggedCorrectionsInput
   }
 
   export type DispatchCorrectionUncheckedCreateWithoutOrderInput = {
@@ -75302,6 +75524,7 @@ export namespace Prisma {
     status?: $Enums.CorrectionStatus
     snapshot?: NullableJsonNullValueInput | InputJsonValue
     createdByStaffId?: string | null
+    taggedStaffId?: string | null
     resolvedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -75471,6 +75694,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnUpdateManyWithoutCreatedByStaffNestedInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUpdateManyWithoutCreatedByStaffNestedInput
     createdCorrections?: DispatchCorrectionUpdateManyWithoutCreatedByStaffNestedInput
+    taggedCorrections?: DispatchCorrectionUpdateManyWithoutTaggedStaffNestedInput
     loginSessions?: LoginSessionUpdateManyWithoutStaffNestedInput
   }
 
@@ -75502,6 +75726,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    taggedCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutTaggedStaffNestedInput
     loginSessions?: LoginSessionUncheckedUpdateManyWithoutStaffNestedInput
   }
 
@@ -75896,6 +76121,7 @@ export namespace Prisma {
     dispatch?: DispatchCreateNestedOneWithoutCorrectionsInput
     order?: OrderCreateNestedOneWithoutCorrectionsInput
     createdByStaff?: StaffCreateNestedOneWithoutCreatedCorrectionsInput
+    taggedStaff?: StaffCreateNestedOneWithoutTaggedCorrectionsInput
   }
 
   export type DispatchCorrectionUncheckedCreateWithoutPurchaseOrderInput = {
@@ -75907,6 +76133,7 @@ export namespace Prisma {
     status?: $Enums.CorrectionStatus
     snapshot?: NullableJsonNullValueInput | InputJsonValue
     createdByStaffId?: string | null
+    taggedStaffId?: string | null
     resolvedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -76466,6 +76693,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnCreateNestedManyWithoutCreatedByStaffInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnCreateNestedManyWithoutCreatedByStaffInput
     createdCorrections?: DispatchCorrectionCreateNestedManyWithoutCreatedByStaffInput
+    taggedCorrections?: DispatchCorrectionCreateNestedManyWithoutTaggedStaffInput
     loginSessions?: LoginSessionCreateNestedManyWithoutStaffInput
   }
 
@@ -76497,6 +76725,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    taggedCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutTaggedStaffInput
     loginSessions?: LoginSessionUncheckedCreateNestedManyWithoutStaffInput
   }
 
@@ -76517,6 +76746,7 @@ export namespace Prisma {
     order?: OrderCreateNestedOneWithoutCorrectionsInput
     purchaseOrder?: PurchaseOrderCreateNestedOneWithoutCorrectionsInput
     createdByStaff?: StaffCreateNestedOneWithoutCreatedCorrectionsInput
+    taggedStaff?: StaffCreateNestedOneWithoutTaggedCorrectionsInput
   }
 
   export type DispatchCorrectionUncheckedCreateWithoutDispatchInput = {
@@ -76528,6 +76758,7 @@ export namespace Prisma {
     status?: $Enums.CorrectionStatus
     snapshot?: NullableJsonNullValueInput | InputJsonValue
     createdByStaffId?: string | null
+    taggedStaffId?: string | null
     resolvedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -76897,6 +77128,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnUpdateManyWithoutCreatedByStaffNestedInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUpdateManyWithoutCreatedByStaffNestedInput
     createdCorrections?: DispatchCorrectionUpdateManyWithoutCreatedByStaffNestedInput
+    taggedCorrections?: DispatchCorrectionUpdateManyWithoutTaggedStaffNestedInput
     loginSessions?: LoginSessionUpdateManyWithoutStaffNestedInput
   }
 
@@ -76928,6 +77160,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    taggedCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutTaggedStaffNestedInput
     loginSessions?: LoginSessionUncheckedUpdateManyWithoutStaffNestedInput
   }
 
@@ -77154,6 +77387,7 @@ export namespace Prisma {
     createdTaxExpenses?: TaxExpenseCreateNestedManyWithoutCreatedByStaffInput
     createdSavingAccountTxns?: SavingAccountTxnCreateNestedManyWithoutCreatedByStaffInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnCreateNestedManyWithoutCreatedByStaffInput
+    taggedCorrections?: DispatchCorrectionCreateNestedManyWithoutTaggedStaffInput
     loginSessions?: LoginSessionCreateNestedManyWithoutStaffInput
   }
 
@@ -77185,12 +77419,82 @@ export namespace Prisma {
     createdTaxExpenses?: TaxExpenseUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdSavingAccountTxns?: SavingAccountTxnUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    taggedCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutTaggedStaffInput
     loginSessions?: LoginSessionUncheckedCreateNestedManyWithoutStaffInput
   }
 
   export type StaffCreateOrConnectWithoutCreatedCorrectionsInput = {
     where: StaffWhereUniqueInput
     create: XOR<StaffCreateWithoutCreatedCorrectionsInput, StaffUncheckedCreateWithoutCreatedCorrectionsInput>
+  }
+
+  export type StaffCreateWithoutTaggedCorrectionsInput = {
+    id?: string
+    name: string
+    role?: string | null
+    passwordHash?: string | null
+    pageKeys?: StaffCreatepageKeysInput | string[]
+    collectionSalesExecs?: StaffCreatecollectionSalesExecsInput | string[]
+    salesEngineSalesExecs?: StaffCreatesalesEngineSalesExecsInput | string[]
+    saleOrderSalesExecs?: StaffCreatesaleOrderSalesExecsInput | string[]
+    purchaseOrderSalesExecs?: StaffCreatepurchaseOrderSalesExecsInput | string[]
+    ageingReportSalesExecs?: StaffCreateageingReportSalesExecsInput | string[]
+    customerLedgerSalesExecs?: StaffCreatecustomerLedgerSalesExecsInput | string[]
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    dealByCustomers?: CustomerCreateNestedManyWithoutDealByInput
+    orders?: OrderCreateNestedManyWithoutOrderByInput
+    bills?: BillCreateNestedManyWithoutStaffInput
+    createdPayments?: PaymentCreateNestedManyWithoutCreatedByStaffInput
+    createdDiscounts?: DiscountCreateNestedManyWithoutCreatedByStaffInput
+    createdDispatches?: DispatchCreateNestedManyWithoutCreatedByStaffInput
+    createdVegPayments?: VegPaymentCreateNestedManyWithoutCreatedByStaffInput
+    createdVegDiscounts?: VegDiscountCreateNestedManyWithoutCreatedByStaffInput
+    createdSalesCommissionPayments?: SalesCommissionPaymentCreateNestedManyWithoutCreatedByStaffInput
+    createdBankTransfers?: BankTransferCreateNestedManyWithoutCreatedByStaffInput
+    createdBookExpenses?: BookExpenseCreateNestedManyWithoutCreatedByStaffInput
+    createdTaxExpenses?: TaxExpenseCreateNestedManyWithoutCreatedByStaffInput
+    createdSavingAccountTxns?: SavingAccountTxnCreateNestedManyWithoutCreatedByStaffInput
+    createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnCreateNestedManyWithoutCreatedByStaffInput
+    createdCorrections?: DispatchCorrectionCreateNestedManyWithoutCreatedByStaffInput
+    loginSessions?: LoginSessionCreateNestedManyWithoutStaffInput
+  }
+
+  export type StaffUncheckedCreateWithoutTaggedCorrectionsInput = {
+    id?: string
+    name: string
+    role?: string | null
+    passwordHash?: string | null
+    pageKeys?: StaffCreatepageKeysInput | string[]
+    collectionSalesExecs?: StaffCreatecollectionSalesExecsInput | string[]
+    salesEngineSalesExecs?: StaffCreatesalesEngineSalesExecsInput | string[]
+    saleOrderSalesExecs?: StaffCreatesaleOrderSalesExecsInput | string[]
+    purchaseOrderSalesExecs?: StaffCreatepurchaseOrderSalesExecsInput | string[]
+    ageingReportSalesExecs?: StaffCreateageingReportSalesExecsInput | string[]
+    customerLedgerSalesExecs?: StaffCreatecustomerLedgerSalesExecsInput | string[]
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    dealByCustomers?: CustomerUncheckedCreateNestedManyWithoutDealByInput
+    orders?: OrderUncheckedCreateNestedManyWithoutOrderByInput
+    bills?: BillUncheckedCreateNestedManyWithoutStaffInput
+    createdPayments?: PaymentUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    createdDiscounts?: DiscountUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    createdDispatches?: DispatchUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    createdVegPayments?: VegPaymentUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    createdVegDiscounts?: VegDiscountUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    createdSalesCommissionPayments?: SalesCommissionPaymentUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    createdBankTransfers?: BankTransferUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    createdBookExpenses?: BookExpenseUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    createdTaxExpenses?: TaxExpenseUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    createdSavingAccountTxns?: SavingAccountTxnUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    createdCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    loginSessions?: LoginSessionUncheckedCreateNestedManyWithoutStaffInput
+  }
+
+  export type StaffCreateOrConnectWithoutTaggedCorrectionsInput = {
+    where: StaffWhereUniqueInput
+    create: XOR<StaffCreateWithoutTaggedCorrectionsInput, StaffUncheckedCreateWithoutTaggedCorrectionsInput>
   }
 
   export type DispatchUpsertWithoutCorrectionsInput = {
@@ -77429,6 +77733,7 @@ export namespace Prisma {
     createdTaxExpenses?: TaxExpenseUpdateManyWithoutCreatedByStaffNestedInput
     createdSavingAccountTxns?: SavingAccountTxnUpdateManyWithoutCreatedByStaffNestedInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUpdateManyWithoutCreatedByStaffNestedInput
+    taggedCorrections?: DispatchCorrectionUpdateManyWithoutTaggedStaffNestedInput
     loginSessions?: LoginSessionUpdateManyWithoutStaffNestedInput
   }
 
@@ -77460,6 +77765,82 @@ export namespace Prisma {
     createdTaxExpenses?: TaxExpenseUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdSavingAccountTxns?: SavingAccountTxnUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    taggedCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutTaggedStaffNestedInput
+    loginSessions?: LoginSessionUncheckedUpdateManyWithoutStaffNestedInput
+  }
+
+  export type StaffUpsertWithoutTaggedCorrectionsInput = {
+    update: XOR<StaffUpdateWithoutTaggedCorrectionsInput, StaffUncheckedUpdateWithoutTaggedCorrectionsInput>
+    create: XOR<StaffCreateWithoutTaggedCorrectionsInput, StaffUncheckedCreateWithoutTaggedCorrectionsInput>
+    where?: StaffWhereInput
+  }
+
+  export type StaffUpdateToOneWithWhereWithoutTaggedCorrectionsInput = {
+    where?: StaffWhereInput
+    data: XOR<StaffUpdateWithoutTaggedCorrectionsInput, StaffUncheckedUpdateWithoutTaggedCorrectionsInput>
+  }
+
+  export type StaffUpdateWithoutTaggedCorrectionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    role?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    pageKeys?: StaffUpdatepageKeysInput | string[]
+    collectionSalesExecs?: StaffUpdatecollectionSalesExecsInput | string[]
+    salesEngineSalesExecs?: StaffUpdatesalesEngineSalesExecsInput | string[]
+    saleOrderSalesExecs?: StaffUpdatesaleOrderSalesExecsInput | string[]
+    purchaseOrderSalesExecs?: StaffUpdatepurchaseOrderSalesExecsInput | string[]
+    ageingReportSalesExecs?: StaffUpdateageingReportSalesExecsInput | string[]
+    customerLedgerSalesExecs?: StaffUpdatecustomerLedgerSalesExecsInput | string[]
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    dealByCustomers?: CustomerUpdateManyWithoutDealByNestedInput
+    orders?: OrderUpdateManyWithoutOrderByNestedInput
+    bills?: BillUpdateManyWithoutStaffNestedInput
+    createdPayments?: PaymentUpdateManyWithoutCreatedByStaffNestedInput
+    createdDiscounts?: DiscountUpdateManyWithoutCreatedByStaffNestedInput
+    createdDispatches?: DispatchUpdateManyWithoutCreatedByStaffNestedInput
+    createdVegPayments?: VegPaymentUpdateManyWithoutCreatedByStaffNestedInput
+    createdVegDiscounts?: VegDiscountUpdateManyWithoutCreatedByStaffNestedInput
+    createdSalesCommissionPayments?: SalesCommissionPaymentUpdateManyWithoutCreatedByStaffNestedInput
+    createdBankTransfers?: BankTransferUpdateManyWithoutCreatedByStaffNestedInput
+    createdBookExpenses?: BookExpenseUpdateManyWithoutCreatedByStaffNestedInput
+    createdTaxExpenses?: TaxExpenseUpdateManyWithoutCreatedByStaffNestedInput
+    createdSavingAccountTxns?: SavingAccountTxnUpdateManyWithoutCreatedByStaffNestedInput
+    createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUpdateManyWithoutCreatedByStaffNestedInput
+    createdCorrections?: DispatchCorrectionUpdateManyWithoutCreatedByStaffNestedInput
+    loginSessions?: LoginSessionUpdateManyWithoutStaffNestedInput
+  }
+
+  export type StaffUncheckedUpdateWithoutTaggedCorrectionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    role?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    pageKeys?: StaffUpdatepageKeysInput | string[]
+    collectionSalesExecs?: StaffUpdatecollectionSalesExecsInput | string[]
+    salesEngineSalesExecs?: StaffUpdatesalesEngineSalesExecsInput | string[]
+    saleOrderSalesExecs?: StaffUpdatesaleOrderSalesExecsInput | string[]
+    purchaseOrderSalesExecs?: StaffUpdatepurchaseOrderSalesExecsInput | string[]
+    ageingReportSalesExecs?: StaffUpdateageingReportSalesExecsInput | string[]
+    customerLedgerSalesExecs?: StaffUpdatecustomerLedgerSalesExecsInput | string[]
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    dealByCustomers?: CustomerUncheckedUpdateManyWithoutDealByNestedInput
+    orders?: OrderUncheckedUpdateManyWithoutOrderByNestedInput
+    bills?: BillUncheckedUpdateManyWithoutStaffNestedInput
+    createdPayments?: PaymentUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    createdDiscounts?: DiscountUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    createdDispatches?: DispatchUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    createdVegPayments?: VegPaymentUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    createdVegDiscounts?: VegDiscountUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    createdSalesCommissionPayments?: SalesCommissionPaymentUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    createdBankTransfers?: BankTransferUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    createdBookExpenses?: BookExpenseUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    createdTaxExpenses?: TaxExpenseUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    createdSavingAccountTxns?: SavingAccountTxnUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    createdCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     loginSessions?: LoginSessionUncheckedUpdateManyWithoutStaffNestedInput
   }
 
@@ -77707,6 +78088,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnCreateNestedManyWithoutCreatedByStaffInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnCreateNestedManyWithoutCreatedByStaffInput
     createdCorrections?: DispatchCorrectionCreateNestedManyWithoutCreatedByStaffInput
+    taggedCorrections?: DispatchCorrectionCreateNestedManyWithoutTaggedStaffInput
     loginSessions?: LoginSessionCreateNestedManyWithoutStaffInput
   }
 
@@ -77738,6 +78120,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    taggedCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutTaggedStaffInput
     loginSessions?: LoginSessionUncheckedCreateNestedManyWithoutStaffInput
   }
 
@@ -78109,6 +78492,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnUpdateManyWithoutCreatedByStaffNestedInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUpdateManyWithoutCreatedByStaffNestedInput
     createdCorrections?: DispatchCorrectionUpdateManyWithoutCreatedByStaffNestedInput
+    taggedCorrections?: DispatchCorrectionUpdateManyWithoutTaggedStaffNestedInput
     loginSessions?: LoginSessionUpdateManyWithoutStaffNestedInput
   }
 
@@ -78140,6 +78524,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    taggedCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutTaggedStaffNestedInput
     loginSessions?: LoginSessionUncheckedUpdateManyWithoutStaffNestedInput
   }
 
@@ -78446,6 +78831,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnCreateNestedManyWithoutCreatedByStaffInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnCreateNestedManyWithoutCreatedByStaffInput
     createdCorrections?: DispatchCorrectionCreateNestedManyWithoutCreatedByStaffInput
+    taggedCorrections?: DispatchCorrectionCreateNestedManyWithoutTaggedStaffInput
     loginSessions?: LoginSessionCreateNestedManyWithoutStaffInput
   }
 
@@ -78477,6 +78863,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    taggedCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutTaggedStaffInput
     loginSessions?: LoginSessionUncheckedCreateNestedManyWithoutStaffInput
   }
 
@@ -78721,6 +79108,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnUpdateManyWithoutCreatedByStaffNestedInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUpdateManyWithoutCreatedByStaffNestedInput
     createdCorrections?: DispatchCorrectionUpdateManyWithoutCreatedByStaffNestedInput
+    taggedCorrections?: DispatchCorrectionUpdateManyWithoutTaggedStaffNestedInput
     loginSessions?: LoginSessionUpdateManyWithoutStaffNestedInput
   }
 
@@ -78752,6 +79140,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    taggedCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutTaggedStaffNestedInput
     loginSessions?: LoginSessionUncheckedUpdateManyWithoutStaffNestedInput
   }
 
@@ -78783,6 +79172,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnCreateNestedManyWithoutCreatedByStaffInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnCreateNestedManyWithoutCreatedByStaffInput
     createdCorrections?: DispatchCorrectionCreateNestedManyWithoutCreatedByStaffInput
+    taggedCorrections?: DispatchCorrectionCreateNestedManyWithoutTaggedStaffInput
     loginSessions?: LoginSessionCreateNestedManyWithoutStaffInput
   }
 
@@ -78814,6 +79204,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    taggedCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutTaggedStaffInput
     loginSessions?: LoginSessionUncheckedCreateNestedManyWithoutStaffInput
   }
 
@@ -78861,6 +79252,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnUpdateManyWithoutCreatedByStaffNestedInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUpdateManyWithoutCreatedByStaffNestedInput
     createdCorrections?: DispatchCorrectionUpdateManyWithoutCreatedByStaffNestedInput
+    taggedCorrections?: DispatchCorrectionUpdateManyWithoutTaggedStaffNestedInput
     loginSessions?: LoginSessionUpdateManyWithoutStaffNestedInput
   }
 
@@ -78892,6 +79284,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    taggedCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutTaggedStaffNestedInput
     loginSessions?: LoginSessionUncheckedUpdateManyWithoutStaffNestedInput
   }
 
@@ -78960,6 +79353,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnCreateNestedManyWithoutCreatedByStaffInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnCreateNestedManyWithoutCreatedByStaffInput
     createdCorrections?: DispatchCorrectionCreateNestedManyWithoutCreatedByStaffInput
+    taggedCorrections?: DispatchCorrectionCreateNestedManyWithoutTaggedStaffInput
     loginSessions?: LoginSessionCreateNestedManyWithoutStaffInput
   }
 
@@ -78991,6 +79385,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    taggedCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutTaggedStaffInput
     loginSessions?: LoginSessionUncheckedCreateNestedManyWithoutStaffInput
   }
 
@@ -79081,6 +79476,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnUpdateManyWithoutCreatedByStaffNestedInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUpdateManyWithoutCreatedByStaffNestedInput
     createdCorrections?: DispatchCorrectionUpdateManyWithoutCreatedByStaffNestedInput
+    taggedCorrections?: DispatchCorrectionUpdateManyWithoutTaggedStaffNestedInput
     loginSessions?: LoginSessionUpdateManyWithoutStaffNestedInput
   }
 
@@ -79112,6 +79508,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    taggedCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutTaggedStaffNestedInput
     loginSessions?: LoginSessionUncheckedUpdateManyWithoutStaffNestedInput
   }
 
@@ -79180,6 +79577,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnCreateNestedManyWithoutCreatedByStaffInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnCreateNestedManyWithoutCreatedByStaffInput
     createdCorrections?: DispatchCorrectionCreateNestedManyWithoutCreatedByStaffInput
+    taggedCorrections?: DispatchCorrectionCreateNestedManyWithoutTaggedStaffInput
     loginSessions?: LoginSessionCreateNestedManyWithoutStaffInput
   }
 
@@ -79211,6 +79609,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    taggedCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutTaggedStaffInput
     loginSessions?: LoginSessionUncheckedCreateNestedManyWithoutStaffInput
   }
 
@@ -79301,6 +79700,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnUpdateManyWithoutCreatedByStaffNestedInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUpdateManyWithoutCreatedByStaffNestedInput
     createdCorrections?: DispatchCorrectionUpdateManyWithoutCreatedByStaffNestedInput
+    taggedCorrections?: DispatchCorrectionUpdateManyWithoutTaggedStaffNestedInput
     loginSessions?: LoginSessionUpdateManyWithoutStaffNestedInput
   }
 
@@ -79332,6 +79732,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    taggedCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutTaggedStaffNestedInput
     loginSessions?: LoginSessionUncheckedUpdateManyWithoutStaffNestedInput
   }
 
@@ -79363,6 +79764,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnCreateNestedManyWithoutCreatedByStaffInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnCreateNestedManyWithoutCreatedByStaffInput
     createdCorrections?: DispatchCorrectionCreateNestedManyWithoutCreatedByStaffInput
+    taggedCorrections?: DispatchCorrectionCreateNestedManyWithoutTaggedStaffInput
     loginSessions?: LoginSessionCreateNestedManyWithoutStaffInput
   }
 
@@ -79394,6 +79796,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    taggedCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutTaggedStaffInput
     loginSessions?: LoginSessionUncheckedCreateNestedManyWithoutStaffInput
   }
 
@@ -79469,6 +79872,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnUpdateManyWithoutCreatedByStaffNestedInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUpdateManyWithoutCreatedByStaffNestedInput
     createdCorrections?: DispatchCorrectionUpdateManyWithoutCreatedByStaffNestedInput
+    taggedCorrections?: DispatchCorrectionUpdateManyWithoutTaggedStaffNestedInput
     loginSessions?: LoginSessionUpdateManyWithoutStaffNestedInput
   }
 
@@ -79500,6 +79904,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    taggedCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutTaggedStaffNestedInput
     loginSessions?: LoginSessionUncheckedUpdateManyWithoutStaffNestedInput
   }
 
@@ -80633,6 +81038,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnCreateNestedManyWithoutCreatedByStaffInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnCreateNestedManyWithoutCreatedByStaffInput
     createdCorrections?: DispatchCorrectionCreateNestedManyWithoutCreatedByStaffInput
+    taggedCorrections?: DispatchCorrectionCreateNestedManyWithoutTaggedStaffInput
     loginSessions?: LoginSessionCreateNestedManyWithoutStaffInput
   }
 
@@ -80664,6 +81070,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    taggedCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutTaggedStaffInput
     loginSessions?: LoginSessionUncheckedCreateNestedManyWithoutStaffInput
   }
 
@@ -80797,6 +81204,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnUpdateManyWithoutCreatedByStaffNestedInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUpdateManyWithoutCreatedByStaffNestedInput
     createdCorrections?: DispatchCorrectionUpdateManyWithoutCreatedByStaffNestedInput
+    taggedCorrections?: DispatchCorrectionUpdateManyWithoutTaggedStaffNestedInput
     loginSessions?: LoginSessionUpdateManyWithoutStaffNestedInput
   }
 
@@ -80828,6 +81236,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    taggedCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutTaggedStaffNestedInput
     loginSessions?: LoginSessionUncheckedUpdateManyWithoutStaffNestedInput
   }
 
@@ -80915,6 +81324,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnCreateNestedManyWithoutCreatedByStaffInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnCreateNestedManyWithoutCreatedByStaffInput
     createdCorrections?: DispatchCorrectionCreateNestedManyWithoutCreatedByStaffInput
+    taggedCorrections?: DispatchCorrectionCreateNestedManyWithoutTaggedStaffInput
     loginSessions?: LoginSessionCreateNestedManyWithoutStaffInput
   }
 
@@ -80946,6 +81356,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    taggedCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutTaggedStaffInput
     loginSessions?: LoginSessionUncheckedCreateNestedManyWithoutStaffInput
   }
 
@@ -81061,6 +81472,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnUpdateManyWithoutCreatedByStaffNestedInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUpdateManyWithoutCreatedByStaffNestedInput
     createdCorrections?: DispatchCorrectionUpdateManyWithoutCreatedByStaffNestedInput
+    taggedCorrections?: DispatchCorrectionUpdateManyWithoutTaggedStaffNestedInput
     loginSessions?: LoginSessionUpdateManyWithoutStaffNestedInput
   }
 
@@ -81092,6 +81504,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    taggedCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutTaggedStaffNestedInput
     loginSessions?: LoginSessionUncheckedUpdateManyWithoutStaffNestedInput
   }
 
@@ -81179,6 +81592,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnCreateNestedManyWithoutCreatedByStaffInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnCreateNestedManyWithoutCreatedByStaffInput
     createdCorrections?: DispatchCorrectionCreateNestedManyWithoutCreatedByStaffInput
+    taggedCorrections?: DispatchCorrectionCreateNestedManyWithoutTaggedStaffInput
     loginSessions?: LoginSessionCreateNestedManyWithoutStaffInput
   }
 
@@ -81210,6 +81624,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    taggedCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutTaggedStaffInput
     loginSessions?: LoginSessionUncheckedCreateNestedManyWithoutStaffInput
   }
 
@@ -81325,6 +81740,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnUpdateManyWithoutCreatedByStaffNestedInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUpdateManyWithoutCreatedByStaffNestedInput
     createdCorrections?: DispatchCorrectionUpdateManyWithoutCreatedByStaffNestedInput
+    taggedCorrections?: DispatchCorrectionUpdateManyWithoutTaggedStaffNestedInput
     loginSessions?: LoginSessionUpdateManyWithoutStaffNestedInput
   }
 
@@ -81356,6 +81772,7 @@ export namespace Prisma {
     createdSavingAccountTxns?: SavingAccountTxnUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    taggedCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutTaggedStaffNestedInput
     loginSessions?: LoginSessionUncheckedUpdateManyWithoutStaffNestedInput
   }
 
@@ -81424,6 +81841,7 @@ export namespace Prisma {
     createdTaxExpenses?: TaxExpenseCreateNestedManyWithoutCreatedByStaffInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnCreateNestedManyWithoutCreatedByStaffInput
     createdCorrections?: DispatchCorrectionCreateNestedManyWithoutCreatedByStaffInput
+    taggedCorrections?: DispatchCorrectionCreateNestedManyWithoutTaggedStaffInput
     loginSessions?: LoginSessionCreateNestedManyWithoutStaffInput
   }
 
@@ -81455,6 +81873,7 @@ export namespace Prisma {
     createdTaxExpenses?: TaxExpenseUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    taggedCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutTaggedStaffInput
     loginSessions?: LoginSessionUncheckedCreateNestedManyWithoutStaffInput
   }
 
@@ -81545,6 +81964,7 @@ export namespace Prisma {
     createdTaxExpenses?: TaxExpenseUpdateManyWithoutCreatedByStaffNestedInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUpdateManyWithoutCreatedByStaffNestedInput
     createdCorrections?: DispatchCorrectionUpdateManyWithoutCreatedByStaffNestedInput
+    taggedCorrections?: DispatchCorrectionUpdateManyWithoutTaggedStaffNestedInput
     loginSessions?: LoginSessionUpdateManyWithoutStaffNestedInput
   }
 
@@ -81576,6 +81996,7 @@ export namespace Prisma {
     createdTaxExpenses?: TaxExpenseUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    taggedCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutTaggedStaffNestedInput
     loginSessions?: LoginSessionUncheckedUpdateManyWithoutStaffNestedInput
   }
 
@@ -81644,6 +82065,7 @@ export namespace Prisma {
     createdTaxExpenses?: TaxExpenseCreateNestedManyWithoutCreatedByStaffInput
     createdSavingAccountTxns?: SavingAccountTxnCreateNestedManyWithoutCreatedByStaffInput
     createdCorrections?: DispatchCorrectionCreateNestedManyWithoutCreatedByStaffInput
+    taggedCorrections?: DispatchCorrectionCreateNestedManyWithoutTaggedStaffInput
     loginSessions?: LoginSessionCreateNestedManyWithoutStaffInput
   }
 
@@ -81675,6 +82097,7 @@ export namespace Prisma {
     createdTaxExpenses?: TaxExpenseUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdSavingAccountTxns?: SavingAccountTxnUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    taggedCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutTaggedStaffInput
     loginSessions?: LoginSessionUncheckedCreateNestedManyWithoutStaffInput
   }
 
@@ -81765,6 +82188,7 @@ export namespace Prisma {
     createdTaxExpenses?: TaxExpenseUpdateManyWithoutCreatedByStaffNestedInput
     createdSavingAccountTxns?: SavingAccountTxnUpdateManyWithoutCreatedByStaffNestedInput
     createdCorrections?: DispatchCorrectionUpdateManyWithoutCreatedByStaffNestedInput
+    taggedCorrections?: DispatchCorrectionUpdateManyWithoutTaggedStaffNestedInput
     loginSessions?: LoginSessionUpdateManyWithoutStaffNestedInput
   }
 
@@ -81796,6 +82220,7 @@ export namespace Prisma {
     createdTaxExpenses?: TaxExpenseUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdSavingAccountTxns?: SavingAccountTxnUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    taggedCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutTaggedStaffNestedInput
     loginSessions?: LoginSessionUncheckedUpdateManyWithoutStaffNestedInput
   }
 
@@ -82039,6 +82464,22 @@ export namespace Prisma {
     message: string
     status?: $Enums.CorrectionStatus
     snapshot?: NullableJsonNullValueInput | InputJsonValue
+    taggedStaffId?: string | null
+    resolvedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type DispatchCorrectionCreateManyTaggedStaffInput = {
+    id?: string
+    transactionType?: $Enums.CorrectionTransactionType
+    dispatchId?: string | null
+    orderId?: string | null
+    purchaseOrderId?: string | null
+    message: string
+    status?: $Enums.CorrectionStatus
+    snapshot?: NullableJsonNullValueInput | InputJsonValue
+    createdByStaffId?: string | null
     resolvedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -82778,6 +83219,7 @@ export namespace Prisma {
     dispatch?: DispatchUpdateOneWithoutCorrectionsNestedInput
     order?: OrderUpdateOneWithoutCorrectionsNestedInput
     purchaseOrder?: PurchaseOrderUpdateOneWithoutCorrectionsNestedInput
+    taggedStaff?: StaffUpdateOneWithoutTaggedCorrectionsNestedInput
   }
 
   export type DispatchCorrectionUncheckedUpdateWithoutCreatedByStaffInput = {
@@ -82789,6 +83231,7 @@ export namespace Prisma {
     message?: StringFieldUpdateOperationsInput | string
     status?: EnumCorrectionStatusFieldUpdateOperationsInput | $Enums.CorrectionStatus
     snapshot?: NullableJsonNullValueInput | InputJsonValue
+    taggedStaffId?: NullableStringFieldUpdateOperationsInput | string | null
     resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -82803,6 +83246,52 @@ export namespace Prisma {
     message?: StringFieldUpdateOperationsInput | string
     status?: EnumCorrectionStatusFieldUpdateOperationsInput | $Enums.CorrectionStatus
     snapshot?: NullableJsonNullValueInput | InputJsonValue
+    taggedStaffId?: NullableStringFieldUpdateOperationsInput | string | null
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DispatchCorrectionUpdateWithoutTaggedStaffInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    transactionType?: EnumCorrectionTransactionTypeFieldUpdateOperationsInput | $Enums.CorrectionTransactionType
+    message?: StringFieldUpdateOperationsInput | string
+    status?: EnumCorrectionStatusFieldUpdateOperationsInput | $Enums.CorrectionStatus
+    snapshot?: NullableJsonNullValueInput | InputJsonValue
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    dispatch?: DispatchUpdateOneWithoutCorrectionsNestedInput
+    order?: OrderUpdateOneWithoutCorrectionsNestedInput
+    purchaseOrder?: PurchaseOrderUpdateOneWithoutCorrectionsNestedInput
+    createdByStaff?: StaffUpdateOneWithoutCreatedCorrectionsNestedInput
+  }
+
+  export type DispatchCorrectionUncheckedUpdateWithoutTaggedStaffInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    transactionType?: EnumCorrectionTransactionTypeFieldUpdateOperationsInput | $Enums.CorrectionTransactionType
+    dispatchId?: NullableStringFieldUpdateOperationsInput | string | null
+    orderId?: NullableStringFieldUpdateOperationsInput | string | null
+    purchaseOrderId?: NullableStringFieldUpdateOperationsInput | string | null
+    message?: StringFieldUpdateOperationsInput | string
+    status?: EnumCorrectionStatusFieldUpdateOperationsInput | $Enums.CorrectionStatus
+    snapshot?: NullableJsonNullValueInput | InputJsonValue
+    createdByStaffId?: NullableStringFieldUpdateOperationsInput | string | null
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DispatchCorrectionUncheckedUpdateManyWithoutTaggedStaffInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    transactionType?: EnumCorrectionTransactionTypeFieldUpdateOperationsInput | $Enums.CorrectionTransactionType
+    dispatchId?: NullableStringFieldUpdateOperationsInput | string | null
+    orderId?: NullableStringFieldUpdateOperationsInput | string | null
+    purchaseOrderId?: NullableStringFieldUpdateOperationsInput | string | null
+    message?: StringFieldUpdateOperationsInput | string
+    status?: EnumCorrectionStatusFieldUpdateOperationsInput | $Enums.CorrectionStatus
+    snapshot?: NullableJsonNullValueInput | InputJsonValue
+    createdByStaffId?: NullableStringFieldUpdateOperationsInput | string | null
     resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -84703,6 +85192,7 @@ export namespace Prisma {
     status?: $Enums.CorrectionStatus
     snapshot?: NullableJsonNullValueInput | InputJsonValue
     createdByStaffId?: string | null
+    taggedStaffId?: string | null
     resolvedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -84821,6 +85311,7 @@ export namespace Prisma {
     dispatch?: DispatchUpdateOneWithoutCorrectionsNestedInput
     purchaseOrder?: PurchaseOrderUpdateOneWithoutCorrectionsNestedInput
     createdByStaff?: StaffUpdateOneWithoutCreatedCorrectionsNestedInput
+    taggedStaff?: StaffUpdateOneWithoutTaggedCorrectionsNestedInput
   }
 
   export type DispatchCorrectionUncheckedUpdateWithoutOrderInput = {
@@ -84832,6 +85323,7 @@ export namespace Prisma {
     status?: EnumCorrectionStatusFieldUpdateOperationsInput | $Enums.CorrectionStatus
     snapshot?: NullableJsonNullValueInput | InputJsonValue
     createdByStaffId?: NullableStringFieldUpdateOperationsInput | string | null
+    taggedStaffId?: NullableStringFieldUpdateOperationsInput | string | null
     resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -84846,6 +85338,7 @@ export namespace Prisma {
     status?: EnumCorrectionStatusFieldUpdateOperationsInput | $Enums.CorrectionStatus
     snapshot?: NullableJsonNullValueInput | InputJsonValue
     createdByStaffId?: NullableStringFieldUpdateOperationsInput | string | null
+    taggedStaffId?: NullableStringFieldUpdateOperationsInput | string | null
     resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -84909,6 +85402,7 @@ export namespace Prisma {
     status?: $Enums.CorrectionStatus
     snapshot?: NullableJsonNullValueInput | InputJsonValue
     createdByStaffId?: string | null
+    taggedStaffId?: string | null
     resolvedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -85075,6 +85569,7 @@ export namespace Prisma {
     dispatch?: DispatchUpdateOneWithoutCorrectionsNestedInput
     order?: OrderUpdateOneWithoutCorrectionsNestedInput
     createdByStaff?: StaffUpdateOneWithoutCreatedCorrectionsNestedInput
+    taggedStaff?: StaffUpdateOneWithoutTaggedCorrectionsNestedInput
   }
 
   export type DispatchCorrectionUncheckedUpdateWithoutPurchaseOrderInput = {
@@ -85086,6 +85581,7 @@ export namespace Prisma {
     status?: EnumCorrectionStatusFieldUpdateOperationsInput | $Enums.CorrectionStatus
     snapshot?: NullableJsonNullValueInput | InputJsonValue
     createdByStaffId?: NullableStringFieldUpdateOperationsInput | string | null
+    taggedStaffId?: NullableStringFieldUpdateOperationsInput | string | null
     resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -85100,6 +85596,7 @@ export namespace Prisma {
     status?: EnumCorrectionStatusFieldUpdateOperationsInput | $Enums.CorrectionStatus
     snapshot?: NullableJsonNullValueInput | InputJsonValue
     createdByStaffId?: NullableStringFieldUpdateOperationsInput | string | null
+    taggedStaffId?: NullableStringFieldUpdateOperationsInput | string | null
     resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -85114,6 +85611,7 @@ export namespace Prisma {
     status?: $Enums.CorrectionStatus
     snapshot?: NullableJsonNullValueInput | InputJsonValue
     createdByStaffId?: string | null
+    taggedStaffId?: string | null
     resolvedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -85131,6 +85629,7 @@ export namespace Prisma {
     order?: OrderUpdateOneWithoutCorrectionsNestedInput
     purchaseOrder?: PurchaseOrderUpdateOneWithoutCorrectionsNestedInput
     createdByStaff?: StaffUpdateOneWithoutCreatedCorrectionsNestedInput
+    taggedStaff?: StaffUpdateOneWithoutTaggedCorrectionsNestedInput
   }
 
   export type DispatchCorrectionUncheckedUpdateWithoutDispatchInput = {
@@ -85142,6 +85641,7 @@ export namespace Prisma {
     status?: EnumCorrectionStatusFieldUpdateOperationsInput | $Enums.CorrectionStatus
     snapshot?: NullableJsonNullValueInput | InputJsonValue
     createdByStaffId?: NullableStringFieldUpdateOperationsInput | string | null
+    taggedStaffId?: NullableStringFieldUpdateOperationsInput | string | null
     resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -85156,6 +85656,7 @@ export namespace Prisma {
     status?: EnumCorrectionStatusFieldUpdateOperationsInput | $Enums.CorrectionStatus
     snapshot?: NullableJsonNullValueInput | InputJsonValue
     createdByStaffId?: NullableStringFieldUpdateOperationsInput | string | null
+    taggedStaffId?: NullableStringFieldUpdateOperationsInput | string | null
     resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string

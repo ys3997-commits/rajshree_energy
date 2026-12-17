@@ -465,6 +465,7 @@ exports.Prisma.DispatchCorrectionScalarFieldEnum = {
   status: 'status',
   snapshot: 'snapshot',
   createdByStaffId: 'createdByStaffId',
+  taggedStaffId: 'taggedStaffId',
   resolvedAt: 'resolvedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'

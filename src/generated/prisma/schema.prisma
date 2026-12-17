@@ -163,6 +163,7 @@ model Staff {
   createdSavingAccountTxns       SavingAccountTxn[]       @relation("SavingAccountTxnCreatedBy")
   createdUnallocatedReceiptTxns  UnallocatedReceiptTxn[]  @relation("UnallocatedReceiptTxnCreatedBy")
   createdCorrections             DispatchCorrection[]     @relation("CorrectionCreatedBy")
+  taggedCorrections              DispatchCorrection[]     @relation("CorrectionTaggedTo")
   loginSessions                  LoginSession[]
 }
 
@@ -708,6 +709,8 @@ model DispatchCorrection {
   /// Snapshot of the four section fields at the time the request was filed.
   snapshot         Json?
   createdByStaffId String?
+  /// Team member this correction is assigned to.
+  taggedStaffId    String?
   resolvedAt       DateTime?
   createdAt        DateTime                  @default(now())
   updatedAt        DateTime                  @updatedAt
@@ -716,6 +719,7 @@ model DispatchCorrection {
   order          Order?         @relation(fields: [orderId], references: [id], onDelete: Cascade)
   purchaseOrder  PurchaseOrder? @relation(fields: [purchaseOrderId], references: [id], onDelete: Cascade)
   createdByStaff Staff?         @relation("CorrectionCreatedBy", fields: [createdByStaffId], references: [id], onDelete: SetNull)
+  taggedStaff    Staff?         @relation("CorrectionTaggedTo", fields: [taggedStaffId], references: [id], onDelete: SetNull)
 
   @@index([transactionType])
   @@index([dispatchId])
@@ -724,6 +728,7 @@ model DispatchCorrection {
   @@index([status])
   @@index([createdAt])
   @@index([createdByStaffId])
+  @@index([taggedStaffId])
 }
 
 /// Money received from or sent to a customer, transporter, or investment company.
