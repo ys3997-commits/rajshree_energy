@@ -6739,7 +6739,12 @@ a.home-quality-row:hover {
   white-space: nowrap;
 }
 
-/* Dispatch columns: Date, Lorry, Weight, PMT, Freight Amt, GST, Total, TDS, After TDS, Place, Customer */
+.app-main .ledger-panels-transport table.data tbody tr.ledger-row-unloaded-missing td,
+.app-main .ledger-panels-transport table.data tbody tr.ledger-row-unloaded-missing:hover td {
+  background: #f8d4d4;
+}
+
+/* Dispatch columns: Date, Lorry, Loaded, Unloaded, PMT, Freight Amt, GST, TDS, Net, Total, Place, Customer */
 .ledger-panels-transport .ledger-panel-dispatch table.data th:nth-child(1),
 .ledger-panels-transport .ledger-panel-dispatch table.data td:nth-child(1),
 .ledger-panels-transport .ledger-panel-funds table.data th:nth-child(1),
@@ -6796,6 +6801,11 @@ a.home-quality-row:hover {
 
 .ledger-panels-transport .ledger-panel-dispatch table.data th:nth-child(11),
 .ledger-panels-transport .ledger-panel-dispatch table.data td:nth-child(11) {
+  width: 7rem;
+}
+
+.ledger-panels-transport .ledger-panel-dispatch table.data th:nth-child(12),
+.ledger-panels-transport .ledger-panel-dispatch table.data td:nth-child(12) {
   width: auto;
   min-width: 7rem;
 }

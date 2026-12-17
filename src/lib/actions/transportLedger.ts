@@ -4,6 +4,7 @@ import { DispatchTerms } from "@/generated/prisma";
 import { isoDateOnly } from "@/lib/domain/collectionFollowUps";
 import {
   effectiveReceivingQuantity,
+  freightBillQuantity,
   toDecimal,
 } from "@/lib/domain/computations";
 import {
@@ -30,7 +31,11 @@ export type TransportLedgerRow = {
   /** Dispatch date (freight side). */
   date: string | null;
   lorryNumber: string | null;
-  weight: string | null;
+  /** Dispatched quantity. */
+  loadedWeight: string | null;
+  /** Receiving quantity. Null when not entered yet. */
+  unloadedWeight: string | null;
+  unloadedWeightMissing: boolean;
   freightPerMt: string | null;
   freightAmount: string | null;
   /** FCM: 18% of receiving weight × freight PMT. RCM: null with dash. */
@@ -226,9 +231,13 @@ export async function getTransportLedger(
   const rows: TransportLedgerRow[] = [];
 
   for (const d of dispatches) {
+    const freightWeight = freightBillQuantity(
+      d.dispatchedQuantity,
+      d.receivingQuantity,
+    );
     const freightAmount = freightBilledAmount(
       d.freight,
-      d.dispatchedQuantity,
+      freightWeight,
     ).toDecimalPlaces(2);
     const tdsOnFreight = freightAmount.mul("0.01").toDecimalPlaces(2);
     const date = isoDate(d.dispatchDate);
@@ -257,7 +266,9 @@ export async function getTransportLedger(
       sortKey: `${date}T${d.createdAt.toISOString()}|d|${d.id}`,
       date,
       lorryNumber: d.lorryNumber,
-      weight: d.dispatchedQuantity.toString(),
+      loadedWeight: d.dispatchedQuantity.toString(),
+      unloadedWeight: d.receivingQuantity?.toString() ?? null,
+      unloadedWeightMissing: d.receivingQuantity == null,
       freightPerMt: d.freight?.toString() ?? null,
       freightAmount: freightAmount.toString(),
       transportGst: gstFigures.transportGst?.toFixed(2) ?? null,
@@ -282,7 +293,9 @@ export async function getTransportLedger(
       sortKey: `${date}T${p.createdAt.toISOString()}|p|${p.id}`,
       date: null,
       lorryNumber: null,
-      weight: null,
+      loadedWeight: null,
+      unloadedWeight: null,
+      unloadedWeightMissing: false,
       freightPerMt: null,
       freightAmount: null,
       transportGst: null,
@@ -307,7 +320,9 @@ export async function getTransportLedger(
       sortKey: `${date}T${d.createdAt.toISOString()}|c|${d.id}`,
       date: null,
       lorryNumber: null,
-      weight: null,
+      loadedWeight: null,
+      unloadedWeight: null,
+      unloadedWeightMissing: false,
       freightPerMt: null,
       freightAmount: null,
       transportGst: null,

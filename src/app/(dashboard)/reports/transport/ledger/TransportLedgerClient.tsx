@@ -144,7 +144,8 @@ export function TransportLedgerClient({
   );
 
   const quantityTotal = useMemo(
-    () => dispatchRows.reduce((sum, row) => sum + toAmount(row.weight), 0),
+    () =>
+      dispatchRows.reduce((sum, row) => sum + toAmount(row.loadedWeight), 0),
     [dispatchRows],
   );
 
@@ -176,7 +177,12 @@ export function TransportLedgerClient({
     () => [
       { key: "date", header: "Date" },
       { key: "lorryNumber", header: "Lorry No" },
-      { key: "weight", header: "Weight", align: "right" as const },
+      { key: "loadedWeight", header: "Loaded Weight", align: "right" as const },
+      {
+        key: "unloadedWeight",
+        header: "Unloaded Weight",
+        align: "right" as const,
+      },
       { key: "freightPerMt", header: "Freight PMT", align: "right" as const },
       {
         key: "freightAmount",
@@ -189,6 +195,11 @@ export function TransportLedgerClient({
         align: "right" as const,
       },
       {
+        key: "totalFreightAmount",
+        header: "Total Freight Amt",
+        align: "right" as const,
+      },
+      {
         key: "tdsOnFreight",
         header: "TDS on Freight",
         align: "right" as const,
@@ -196,11 +207,6 @@ export function TransportLedgerClient({
       {
         key: "freightAmountAfterTds",
         header: "Net Freight Amount",
-        align: "right" as const,
-      },
-      {
-        key: "totalFreightAmount",
-        header: "Total Freight Amt",
         align: "right" as const,
       },
       { key: "port", header: "Loaded Place" },
@@ -230,16 +236,17 @@ export function TransportLedgerClient({
         lorryNumber: dispatch?.lorryNumber?.trim()
           ? (formatLorryNumber(dispatch.lorryNumber) ?? dispatch.lorryNumber)
           : "",
-        weight: dispatch ? exportWeight(dispatch.weight) : "",
+        loadedWeight: dispatch ? exportWeight(dispatch.loadedWeight) : "",
+        unloadedWeight: dispatch ? exportWeight(dispatch.unloadedWeight) : "",
         freightPerMt: dispatch ? exportRate(dispatch.freightPerMt) : "",
         freightAmount: dispatch ? exportRsAmount(dispatch.freightAmount) : "",
         transportGst: dispatch ? exportTransportGst(dispatch) : "",
+        totalFreightAmount: dispatch
+          ? exportRsAmount(dispatch.totalFreightAmount)
+          : "",
         tdsOnFreight: dispatch ? exportRsAmount(dispatch.tdsOnFreight) : "",
         freightAmountAfterTds: dispatch
           ? exportRsAmount(dispatch.freightAmountAfterTds)
-          : "",
-        totalFreightAmount: dispatch
-          ? exportRsAmount(dispatch.totalFreightAmount)
           : "",
         customer: dispatch?.customerName
           ? (capitalizeName(dispatch.customerName) ?? dispatch.customerName)
@@ -446,7 +453,22 @@ export function TransportLedgerClient({
                         </span>
                       </th>
                       <th className="cell-num">
-                        <span className="ledger-th-inner">Weight</span>
+                        <span className="ledger-th-inner">
+                          <span>
+                            Loaded
+                            <br />
+                            Weight
+                          </span>
+                        </span>
+                      </th>
+                      <th className="cell-num">
+                        <span className="ledger-th-inner">
+                          <span>
+                            Unloaded
+                            <br />
+                            Weight
+                          </span>
+                        </span>
                       </th>
                       <th className="cell-num">
                         <span className="ledger-th-inner">
@@ -478,6 +500,15 @@ export function TransportLedgerClient({
                       <th className="cell-num">
                         <span className="ledger-th-inner">
                           <span>
+                            Total Freight
+                            <br />
+                            Amt
+                          </span>
+                        </span>
+                      </th>
+                      <th className="cell-num">
+                        <span className="ledger-th-inner">
+                          <span>
                             TDS on
                             <br />
                             Freight
@@ -490,15 +521,6 @@ export function TransportLedgerClient({
                             Net Freight
                             <br />
                             Amount
-                          </span>
-                        </span>
-                      </th>
-                      <th className="cell-num">
-                        <span className="ledger-th-inner">
-                          <span>
-                            Total Freight
-                            <br />
-                            Amt
                           </span>
                         </span>
                       </th>
@@ -520,7 +542,14 @@ export function TransportLedgerClient({
                     {dispatchRows.map((row) => {
                       const transportGst = formatTransportGst(row);
                       return (
-                        <tr key={row.id}>
+                        <tr
+                          key={row.id}
+                          className={
+                            row.unloadedWeightMissing
+                              ? "ledger-row-unloaded-missing"
+                              : undefined
+                          }
+                        >
                           <td>{formatDateDdMmYyyy(row.date)}</td>
                           <td>
                             {row.lorryNumber?.trim()
@@ -529,8 +558,13 @@ export function TransportLedgerClient({
                               : "—"}
                           </td>
                           <td className="cell-num">
-                            {row.weight != null
-                              ? formatDispatchMt(row.weight)
+                            {row.loadedWeight != null
+                              ? formatDispatchMt(row.loadedWeight)
+                              : "—"}
+                          </td>
+                          <td className="cell-num">
+                            {row.unloadedWeight != null
+                              ? formatDispatchMt(row.unloadedWeight)
                               : "—"}
                           </td>
                           <td className="cell-num">
@@ -549,6 +583,11 @@ export function TransportLedgerClient({
                             {transportGst.text}
                           </td>
                           <td className="cell-num">
+                            {row.totalFreightAmount != null
+                              ? formatAmount(row.totalFreightAmount)
+                              : "—"}
+                          </td>
+                          <td className="cell-num">
                             {row.tdsOnFreight != null
                               ? formatAmount(row.tdsOnFreight)
                               : "—"}
@@ -556,11 +595,6 @@ export function TransportLedgerClient({
                           <td className="cell-num">
                             {row.freightAmountAfterTds != null
                               ? formatAmount(row.freightAmountAfterTds)
-                              : "—"}
-                          </td>
-                          <td className="cell-num">
-                            {row.totalFreightAmount != null
-                              ? formatAmount(row.totalFreightAmount)
                               : "—"}
                           </td>
                           <td>{row.portName ?? "—"}</td>

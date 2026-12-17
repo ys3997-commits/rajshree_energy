@@ -4,6 +4,7 @@ import { DispatchTerms } from "@/generated/prisma";
 import { isoDateOnly } from "@/lib/domain/collectionFollowUps";
 import {
   effectiveReceivingQuantity,
+  freightBillQuantity,
   toDecimal,
 } from "@/lib/domain/computations";
 import { resolveGstMethodAsOf, transportFreightFigures } from "@/lib/domain/transportGst";
@@ -169,7 +170,7 @@ export async function listTransportDueRows(
     if (slot === "after") continue;
     const billed = freightBilledAmount(
       row.freight,
-      row.dispatchedQuantity,
+      freightBillQuantity(row.dispatchedQuantity, row.receivingQuantity),
     ).toDecimalPlaces(2);
     const tds = billed.mul("0.01").toDecimalPlaces(2);
     const day = isoDay(row.dispatchDate);
