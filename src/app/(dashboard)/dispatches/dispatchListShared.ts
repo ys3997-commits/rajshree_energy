@@ -28,6 +28,7 @@ export type DispatchSearchParams = {
   vesselId?: string;
   vendorId?: string;
   customerId?: string;
+  transporterId?: string;
   dispatchTerms?: string;
   dispatchDate?: string;
   dispatchDateStart?: string;
@@ -78,6 +79,7 @@ export async function loadDispatchListData(sp: DispatchSearchParams) {
     vesselId: sp.vesselId || "",
     vendorId: sp.vendorId || "",
     customerId: sp.customerId || "",
+    transporterId: sp.transporterId || "",
     dispatchTerms,
     dispatchDate: sp.dispatchDate || "",
     dispatchDateStart: sp.dispatchDateStart || "",

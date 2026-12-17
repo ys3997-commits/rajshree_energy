@@ -173,6 +173,17 @@ export function DispatchListView({
             ))}
           </select>
         </label>
+        <label>
+          Transporter
+          <select name="transporterId" defaultValue={filters.transporterId}>
+            <option value="">All</option>
+            {transporters.map((t) => (
+              <option key={t.id} value={t.id}>
+                {t.name}
+              </option>
+            ))}
+          </select>
+        </label>
         <button type="submit" className="btn btn-secondary">
           Filter
         </button>

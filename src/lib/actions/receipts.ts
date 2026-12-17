@@ -36,6 +36,7 @@ export type DispatchFilters = {
   vesselId?: string;
   vendorId?: string;
   customerId?: string;
+  transporterId?: string;
   dispatchTerms?: DispatchTerms | "";
   dispatchDate?: string;
   dispatchDateStart?: string;
@@ -122,6 +123,7 @@ export async function listDispatches(filters: DispatchFilters = {}) {
   if (filters.customerId) {
     where.order = { customerId: filters.customerId };
   }
+  if (filters.transporterId) where.transporterId = filters.transporterId;
   if (filters.portId) {
     appendWhereAnd(where, {
       OR: [
