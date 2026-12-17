@@ -5,8 +5,12 @@ import {
   canRejectBill,
   canUploadBill,
   canViewBill,
+  billFileContentDisposition,
+  defaultBillSortDir,
+  parseBillSort,
   parseBillStatusFilter,
   parseBillTextFilter,
+  parseIssuedByKeywords,
   parseIsoDay,
   validateBillFile,
   validateBillFiles,
@@ -20,6 +24,7 @@ import {
   validateAccountVoucherNo,
   validateInvoiceAmount,
   validateInvoiceIssuedBy,
+  validateBillUpload,
   isBillAccountVoucherComplete,
 } from "./bills";
 
@@ -51,6 +56,43 @@ describe("bill list filters", () => {
   it("trims optional text filters", () => {
     expect(parseBillTextFilter(" Raj ")).toBe("Raj");
     expect(parseBillTextFilter("  ")).toBeNull();
+  });
+
+  it("accepts approval list sort columns", () => {
+    expect(parseBillSort("date", "asc")).toEqual({ sort: "date", dir: "asc" });
+    expect(parseBillSort("amount", "desc")).toEqual({
+      sort: "amount",
+      dir: "desc",
+    });
+    expect(parseBillSort("sentBy", undefined)).toEqual({
+      sort: "sentBy",
+      dir: "asc",
+    });
+    expect(parseBillSort("issuedBy", "nope")).toEqual({
+      sort: "issuedBy",
+      dir: "asc",
+    });
+    expect(parseBillSort("status", "asc")).toBeNull();
+    expect(parseBillSort("", "asc")).toBeNull();
+    expect(defaultBillSortDir("date")).toBe("desc");
+    expect(defaultBillSortDir("approver")).toBe("asc");
+  });
+
+  it("builds a download header for any file name", () => {
+    expect(billFileContentDisposition("invoice.pdf", true)).toBe(
+      "attachment; filename=\"invoice.pdf\"; filename*=UTF-8''invoice.pdf",
+    );
+    expect(billFileContentDisposition("note.docx", false)).toContain("inline;");
+    expect(billFileContentDisposition('bad"\nname.xlsx', true)).not.toMatch(
+      /[\r\n]/,
+    );
+  });
+
+  it("splits invoice issued-by keywords and drops duplicates", () => {
+    expect(parseIssuedByKeywords("  Tata   Steel ")).toEqual(["Tata", "Steel"]);
+    expect(parseIssuedByKeywords("tata Tata")).toEqual(["tata"]);
+    expect(parseIssuedByKeywords("   ")).toEqual([]);
+    expect(parseIssuedByKeywords(undefined)).toEqual([]);
   });
 
   it("builds an inclusive date range", () => {
@@ -118,6 +160,18 @@ describe("bill remarks and files", () => {
         type: "image/jpeg",
         size: 5 * 1024 * 1024,
       }),
+    ).toThrow(/4 MB/);
+  });
+
+  it("accepts any approval upload within the size limit", () => {
+    expect(validateBillUpload({ name: "invoice.docx", size: 20 })).toEqual({
+      fileName: "invoice.docx",
+    });
+    expect(() => validateBillUpload({ name: " ", size: 0 })).toThrow(
+      /required/i,
+    );
+    expect(() =>
+      validateBillUpload({ name: "big.pdf", size: 5 * 1024 * 1024 }),
     ).toThrow(/4 MB/);
   });
 

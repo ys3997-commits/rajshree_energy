@@ -7982,6 +7982,46 @@ table.data.sales-engine-table td.sales-engine-customer-col .btn-link {
   border-color: rgba(31, 92, 85, 0.18);
 }
 
+.bill-files-chip-static,
+.bill-files-chip-static:hover {
+  cursor: default;
+  background: #f8fafb;
+  color: var(--ink-soft);
+  border-color: var(--line);
+}
+
+.bill-files-list {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+}
+
+.bill-files-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.bill-file-download {
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.12em;
+  white-space: nowrap;
+}
+
+.bill-file-download:hover {
+  color: var(--accent);
+}
+
+.bill-file-preview-fallback {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
 .bill-files-chip-icons {
   display: inline-flex;
   align-items: center;
@@ -8073,6 +8113,10 @@ table.data.sales-engine-table td.sales-engine-customer-col .btn-link {
 
 .bill-file-trigger.has-file {
   color: var(--ink);
+}
+
+.bill-file-hint {
+  margin: 0.35rem 0 0;
 }
 
 .bill-review-meta {

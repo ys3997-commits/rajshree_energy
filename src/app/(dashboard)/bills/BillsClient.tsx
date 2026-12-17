@@ -10,7 +10,7 @@ import {
   type BillListResult,
   type BillRow,
 } from "@/lib/actions/bills";
-import { BILL_STATUS_LABEL, canApproveBill, countRemarkWords, MAX_BILL_REMARK_WORDS, type BillStatus } from "@/lib/domain/bills";
+import { BILL_STATUS_LABEL, canApproveBill, countRemarkWords, defaultBillSortDir, MAX_BILL_REMARK_WORDS, type BillSortKey, type BillStatus } from "@/lib/domain/bills";
 import {
   capitalizeName,
   formatIndianAmountTyping,
@@ -31,6 +31,9 @@ type BillQuery = {
   dateTo: string;
   approver: string;
   sentBy: string;
+  issuedBy: string;
+  sort: string;
+  dir: string;
 };
 
 function pageHref(page: number, query: BillQuery): string {
@@ -40,6 +43,11 @@ function pageHref(page: number, query: BillQuery): string {
   if (query.dateTo) params.set("dateTo", query.dateTo);
   if (query.approver) params.set("approver", query.approver);
   if (query.sentBy) params.set("sentBy", query.sentBy);
+  if (query.issuedBy) params.set("issuedBy", query.issuedBy);
+  if (query.sort) {
+    params.set("sort", query.sort);
+    if (query.dir) params.set("dir", query.dir);
+  }
   if (page > 1) params.set("page", String(page));
   const qs = params.toString();
   return qs ? `/bills?${qs}` : "/bills";
@@ -62,6 +70,46 @@ function formatDateDdMmYyyy(value: string | null | undefined): string {
   return `${day}/${month}/${year}`;
 }
 
+function sortMark(active: boolean, dir: string): string {
+  if (!active) return "";
+  return dir === "asc" ? " ↑" : " ↓";
+}
+
+function SortableTh({
+  label,
+  sortKey,
+  numeric,
+  activeSort,
+  activeDir,
+  onSort,
+}: {
+  label: string;
+  sortKey: BillSortKey;
+  numeric?: boolean;
+  activeSort: string;
+  activeDir: string;
+  onSort: (key: BillSortKey) => void;
+}) {
+  const active = activeSort === sortKey;
+  return (
+    <th
+      className={numeric ? "cell-num" : undefined}
+      aria-sort={
+        active ? (activeDir === "asc" ? "ascending" : "descending") : "none"
+      }
+    >
+      <button
+        type="button"
+        className="th-sort"
+        onClick={() => onSort(sortKey)}
+      >
+        {label}
+        {sortMark(active, activeDir)}
+      </button>
+    </th>
+  );
+}
+
 function emptyForm() {
   return {
     date: todayLocal(),
@@ -79,6 +127,9 @@ export function BillsClient({
   dateTo,
   approver,
   sentBy,
+  issuedBy,
+  sort,
+  dir,
   owners,
   suggestedApprovalNo,
 }: {
@@ -88,6 +139,9 @@ export function BillsClient({
   dateTo: string;
   approver: string;
   sentBy: string;
+  issuedBy: string;
+  sort: string;
+  dir: string;
   owners: string[];
   suggestedApprovalNo: string;
 }) {
@@ -101,8 +155,25 @@ export function BillsClient({
     dateTo,
     approver,
     sentBy,
+    issuedBy,
+    sort,
+    dir,
   };
-  const hasExtraFilters = Boolean(dateFrom || dateTo || approver || sentBy);
+  const queryRef = useRef(query);
+  const propsQueryKey = `${query.status}|${query.dateFrom}|${query.dateTo}|${query.approver}|${query.sentBy}|${query.issuedBy}|${query.sort}|${query.dir}`;
+  const seenPropsKey = useRef(propsQueryKey);
+  if (seenPropsKey.current !== propsQueryKey) {
+    seenPropsKey.current = propsQueryKey;
+    queryRef.current = query;
+  }
+  const [issuedByInput, setIssuedByInput] = useState(issuedBy);
+  const issuedByInputRef = useRef(issuedBy);
+  issuedByInputRef.current = issuedByInput;
+  const issuedByPropRef = useRef(issuedBy);
+  const issuedByTimer = useRef<number | null>(null);
+  const hasExtraFilters = Boolean(
+    dateFrom || dateTo || approver || sentBy || issuedBy || issuedByInput.trim(),
+  );
 
   const [form, setForm] = useState(emptyForm);
   const [file, setFile] = useState<File | null>(null);
@@ -140,14 +211,65 @@ export function BillsClient({
     };
   }, [canUpload, form.date]);
 
-  function goTo(targetPage: number, next: BillQuery = query) {
+  function goTo(targetPage: number, next: BillQuery = queryRef.current) {
+    queryRef.current = next;
     router.push(pageHref(targetPage, next));
     router.refresh();
   }
 
   function applyFilters(patch: Partial<BillQuery>) {
-    goTo(1, { ...query, ...patch });
+    goTo(1, { ...queryRef.current, ...patch });
   }
+
+  function onSort(key: BillSortKey) {
+    const nextDir =
+      sort === key
+        ? dir === "asc"
+          ? "desc"
+          : "asc"
+        : defaultBillSortDir(key);
+    applyFilters({ sort: key, dir: nextDir });
+  }
+
+  function commitIssuedBy(value: string, delay = 0) {
+    if (issuedByTimer.current !== null) {
+      window.clearTimeout(issuedByTimer.current);
+      issuedByTimer.current = null;
+    }
+    const next = value.trim();
+    if (next === queryRef.current.issuedBy) return;
+    issuedByTimer.current = window.setTimeout(() => {
+      issuedByTimer.current = null;
+      if (next === queryRef.current.issuedBy) return;
+      goTo(1, { ...queryRef.current, issuedBy: next });
+    }, delay);
+  }
+
+  useEffect(() => {
+    const previous = issuedByPropRef.current;
+    issuedByPropRef.current = issuedBy;
+    setIssuedByInput((current) => {
+      const next =
+        current.trim() === previous.trim() || current.trim() === issuedBy.trim()
+          ? issuedBy
+          : current;
+      issuedByInputRef.current = next;
+      return next;
+    });
+  }, [issuedBy]);
+
+  useEffect(() => {
+    return () => {
+      if (issuedByTimer.current !== null) {
+        window.clearTimeout(issuedByTimer.current);
+      }
+    };
+  }, []);
+
+  const liveQuery: BillQuery = {
+    ...query,
+    issuedBy: issuedByInput.trim(),
+  };
 
   function onSubmit(e: FormEvent) {
     e.preventDefault();
@@ -195,7 +317,7 @@ export function BillsClient({
         setFileKey((key) => key + 1);
         const nextApprovalNo = await suggestNextApprovalNumber(todayLocal());
         setApprovalNoPreview(nextApprovalNo);
-        goTo(1, { ...query, status: "pending" });
+        goTo(1, { ...queryRef.current, status: "pending" });
       } catch (err) {
         setError(err instanceof Error ? err.message : "Upload failed");
       }
@@ -333,7 +455,6 @@ export function BillsClient({
               className="bill-file-input-hidden"
               type="file"
               aria-required="true"
-              accept="application/pdf,image/jpeg,image/png,image/webp,image/gif,.pdf,.jpg,.jpeg,.png,.webp,.gif"
               onChange={(e) => {
                 setFile(e.target.files?.[0] ?? null);
               }}
@@ -348,6 +469,7 @@ export function BillsClient({
             >
               {file?.name ?? "Choose File"}
             </button>
+            <p className="field-hint bill-file-hint">Any file. Saved as PDF.</p>
           </div>
           <label htmlFor="bill-remark">Doer Remark</label>
           <textarea
@@ -387,6 +509,29 @@ export function BillsClient({
             onChange={(e) => applyFilters({ dateTo: e.target.value })}
           />
         </label>
+        <label htmlFor="bill-filter-issued-by">
+          Invoice Issued By
+          <input
+            id="bill-filter-issued-by"
+            type="search"
+            value={issuedByInput}
+            placeholder="Keywords"
+            autoComplete="off"
+            onChange={(e) => {
+              const value = e.target.value;
+              issuedByInputRef.current = value;
+              setIssuedByInput(value);
+              commitIssuedBy(value, 400);
+            }}
+            onBlur={() => commitIssuedBy(issuedByInputRef.current)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") {
+                e.preventDefault();
+                commitIssuedBy(issuedByInputRef.current);
+              }
+            }}
+          />
+        </label>
         <label htmlFor="bill-filter-approver">
           Approver Name
           <OptionSelect
@@ -422,9 +567,20 @@ export function BillsClient({
               dateTo: "",
               approver: "",
               sentBy: "",
+              issuedBy: "",
+              sort,
+              dir,
             })}
             className="btn btn-secondary btn-sm"
             prefetch={false}
+            onClick={() => {
+              issuedByInputRef.current = "";
+              setIssuedByInput("");
+              if (issuedByTimer.current !== null) {
+                window.clearTimeout(issuedByTimer.current);
+                issuedByTimer.current = null;
+              }
+            }}
           >
             Clear
           </Link>
@@ -435,7 +591,7 @@ export function BillsClient({
         {tabs.map((tab) => (
           <Link
             key={tab.key}
-            href={pageHref(1, { ...query, status: tab.key })}
+            href={pageHref(1, { ...liveQuery, status: tab.key })}
             role="tab"
             aria-selected={activeStatus === tab.key}
             className={
@@ -453,12 +609,49 @@ export function BillsClient({
         <div className="table-h-scroll"><table className="data">
           <thead>
             <tr>
-              <th>Approval No</th>
-              <th>Date</th>
-              <th>Invoice Issued By</th>
-              <th className="cell-num">Invoice Amount</th>
-              <th>Approver Name</th>
-              <th>Sent By</th>
+              <SortableTh
+                label="Approval No"
+                sortKey="approvalNo"
+                activeSort={sort}
+                activeDir={dir}
+                onSort={onSort}
+              />
+              <SortableTh
+                label="Date"
+                sortKey="date"
+                activeSort={sort}
+                activeDir={dir}
+                onSort={onSort}
+              />
+              <SortableTh
+                label="Invoice Issued By"
+                sortKey="issuedBy"
+                activeSort={sort}
+                activeDir={dir}
+                onSort={onSort}
+              />
+              <SortableTh
+                label="Invoice Amount"
+                sortKey="amount"
+                numeric
+                activeSort={sort}
+                activeDir={dir}
+                onSort={onSort}
+              />
+              <SortableTh
+                label="Approver Name"
+                sortKey="approver"
+                activeSort={sort}
+                activeDir={dir}
+                onSort={onSort}
+              />
+              <SortableTh
+                label="Sent By"
+                sortKey="sentBy"
+                activeSort={sort}
+                activeDir={dir}
+                onSort={onSort}
+              />
               <th>Document</th>
               <th>Doer Remark</th>
               <th>Status</th>
@@ -575,7 +768,7 @@ export function BillsClient({
           <div className="payments-pagination-actions">
             {page > 1 && (
               <Link
-                href={pageHref(page - 1, query)}
+                href={pageHref(page - 1, liveQuery)}
                 className="btn btn-secondary btn-sm"
                 prefetch={false}
               >
@@ -587,7 +780,7 @@ export function BillsClient({
             </span>
             {page < totalPages && (
               <Link
-                href={pageHref(page + 1, query)}
+                href={pageHref(page + 1, liveQuery)}
                 className="btn btn-secondary btn-sm"
                 prefetch={false}
               >

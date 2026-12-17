@@ -1,6 +1,6 @@
 "use server";
 
-import { BillStatus } from "@/generated/prisma";
+import { BillStatus, type Prisma } from "@/generated/prisma";
 import {
   assertCanEditBillAccountVoucher,
   canEditBillAccountVoucher,
@@ -19,17 +19,22 @@ import {
   canRejectBill,
   canUploadBill,
   canViewBill,
+  parseBillSort,
   parseBillStatusFilter,
   parseBillTextFilter,
+  parseIssuedByKeywords,
   parseIsoDay,
+  type BillSortDir,
+  type BillSortKey,
   validateApproverName,
-  validateBillFiles,
   validateOwnerReviewRemark,
   validateAccountVoucherNo,
   validateInvoiceAmount,
+  validateBillUpload,
   validateInvoiceIssuedBy,
   type BillStatus as BillStatusName,
 } from "@/lib/domain/bills";
+import { convertBillUploadToPdf } from "@/lib/domain/billToPdf";
 import {
   approvalYearFromIsoDay,
   nextApprovalNumber,
@@ -242,6 +247,37 @@ export async function suggestNextApprovalNumber(dateIso: string): Promise<string
   );
 }
 
+function billListOrderBy(
+  sort: { sort: BillSortKey; dir: BillSortDir } | null,
+): Prisma.BillOrderByWithRelationInput[] {
+  const tieBreaker: Prisma.BillOrderByWithRelationInput = { createdAt: "desc" };
+  if (!sort) return [{ date: "desc" }, tieBreaker];
+  const dir = sort.dir;
+  switch (sort.sort) {
+    case "approvalNo":
+      return [{ approvalNo: { sort: dir, nulls: "last" } }, tieBreaker];
+    case "date":
+      return [{ date: dir }, tieBreaker];
+    case "issuedBy":
+      return [{ invoiceIssuedBy: dir }, tieBreaker];
+    case "amount":
+      return [{ invoiceAmount: { sort: dir, nulls: "last" } }, tieBreaker];
+    case "approver":
+      return [{ approverName: dir }, tieBreaker];
+    case "sentBy":
+      return [{ staff: { name: dir } }, tieBreaker];
+  }
+}
+
+function invoiceIssuedByKeywordWhere(keywords: string[]) {
+  if (keywords.length === 0) return {};
+  return {
+    AND: keywords.map((keyword) => ({
+      invoiceIssuedBy: { contains: keyword, mode: "insensitive" as const },
+    })),
+  };
+}
+
 export async function listBills(options?: {
   page?: number;
   status?: string | null;
@@ -249,6 +285,9 @@ export async function listBills(options?: {
   dateTo?: string | null;
   approver?: string | null;
   sentBy?: string | null;
+  issuedBy?: string | null;
+  sort?: string | null;
+  dir?: string | null;
 }): Promise<BillListResult> {
   await requirePage("bills");
   const access = await requireBillsAccess();
@@ -261,10 +300,13 @@ export async function listBills(options?: {
   const approver = parseBillTextFilter(options?.approver);
   const sentBy =
     hasFullPower(access) ? parseBillTextFilter(options?.sentBy) : null;
+  const issuedByKeywords = parseIssuedByKeywords(options?.issuedBy);
+  const sort = parseBillSort(options?.sort, options?.dir);
   const filterWhere = {
     ...(approver ? { approverName: approver } : {}),
     ...(sentBy ? { staffId: sentBy } : {}),
     ...billDateRange(dateFrom, dateTo),
+    ...invoiceIssuedByKeywordWhere(issuedByKeywords),
   };
   const listWhere = { ...filterWhere, ...(status ? { status } : {}) };
 
@@ -290,7 +332,7 @@ export async function listBills(options?: {
   const rows = await prisma.bill.findMany({
     where: listWhere,
     select: billSelect,
-    orderBy: [{ date: "desc" }, { createdAt: "desc" }],
+    orderBy: billListOrderBy(sort),
     skip,
     take: pageSize,
   });
@@ -337,11 +379,12 @@ export async function createBill(formData: FormData): Promise<BillRow> {
     "Doer remark",
   );
   const uploaded = formFile(formData);
-  const meta = validateBillFiles(
-    uploaded
-      ? [{ name: uploaded.name, type: uploaded.type, size: uploaded.size }]
-      : [],
-  );
+  if (!uploaded) throw new Error("Document is required");
+  const meta = validateBillUpload({ name: uploaded.name, size: uploaded.size });
+  const pdf = await convertBillUploadToPdf({
+    fileName: meta.fileName,
+    bytes: new Uint8Array(await uploaded.arrayBuffer()),
+  });
 
   await ensureBillApprovalNumbers();
 
@@ -359,9 +402,9 @@ export async function createBill(formData: FormData): Promise<BillRow> {
         staffId: access.id,
         files: {
           create: {
-            fileName: meta[0].fileName,
-            fileMime: meta[0].mime,
-            fileData: Buffer.from(await uploaded!.arrayBuffer()),
+            fileName: pdf.fileName,
+            fileMime: pdf.mime,
+            fileData: pdf.bytes,
             sortOrder: 0,
           },
         },

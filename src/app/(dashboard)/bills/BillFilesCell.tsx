@@ -4,8 +4,8 @@ import { useState } from "react";
 import { Modal } from "@/components/Modal";
 import type { BillFileRow } from "@/lib/actions/bills";
 
-function fileHref(id: string): string {
-  return `/api/bills/${id}/file`;
+function fileHref(id: string, download = false): string {
+  return `/api/bills/${id}/file${download ? "?download=1" : ""}`;
 }
 
 function isPdf(file: BillFileRow): boolean {
@@ -19,6 +19,10 @@ function isImage(file: BillFileRow): boolean {
   return file.fileMime.startsWith("image/");
 }
 
+function canPreview(file: BillFileRow): boolean {
+  return isPdf(file) || isImage(file);
+}
+
 function fileTypeLabel(file: BillFileRow): string {
   if (isPdf(file)) return "PDF";
   const fromMime: Record<string, string> = {
@@ -29,9 +33,9 @@ function fileTypeLabel(file: BillFileRow): string {
   };
   if (fromMime[file.fileMime]) return fromMime[file.fileMime];
   const ext = file.fileName.split(".").pop()?.toUpperCase();
+  if (!ext || ext === file.fileName.toUpperCase()) return "FILE";
   if (ext === "JPEG") return "JPG";
-  if (ext) return ext;
-  return "Image";
+  return ext;
 }
 
 function PdfIcon() {
@@ -56,8 +60,33 @@ function ImageIcon() {
   );
 }
 
+function FileIcon() {
+  return (
+    <svg viewBox="0 0 16 16" aria-hidden="true">
+      <path
+        fill="currentColor"
+        d="M4.2 1.5h4.8L12.8 5v8.5c0 .8-.6 1.5-1.4 1.5H4.2c-.8 0-1.4-.7-1.4-1.5V3c0-.8.6-1.5 1.4-1.5Zm4.3.7v3.1h3.2L8.5 2.2ZM4.6 8h6.8v1.1H4.6V8Zm0 2.2h6.8v1.1H4.6v-1.1Zm0 2.2h4.4V13.5H4.6v-1.1Z"
+      />
+    </svg>
+  );
+}
+
 function FileKindIcon({ file }: { file: BillFileRow }) {
-  return isPdf(file) ? <PdfIcon /> : <ImageIcon />;
+  if (isPdf(file)) return <PdfIcon />;
+  if (isImage(file)) return <ImageIcon />;
+  return <FileIcon />;
+}
+
+function DownloadLink({ file }: { file: BillFileRow }) {
+  return (
+    <a
+      href={fileHref(file.id, true)}
+      className="bill-file-download"
+      aria-label={`Download ${file.fileName}`}
+    >
+      Download
+    </a>
+  );
 }
 
 function FilePreview({ file }: { file: BillFileRow }) {
@@ -81,58 +110,69 @@ function FilePreview({ file }: { file: BillFileRow }) {
     );
   }
   return (
-    <a href={href} target="_blank" rel="noreferrer" className="btn-link">
-      Open {file.fileName}
-    </a>
+    <p className="bill-file-preview-fallback">
+      This file opens by download.
+    </p>
   );
 }
 
 export function BillFilesCell({ files }: { files: BillFileRow[] }) {
-  const [open, setOpen] = useState(false);
-  const file = files[0];
+  const [openId, setOpenId] = useState<string | null>(null);
+  const openFile = files.find((file) => file.id === openId) ?? null;
 
-  if (!file) return "—";
-
-  const label = fileTypeLabel(file);
+  if (files.length === 0) return "—";
 
   return (
     <>
-      <button
-        type="button"
-        className="bill-files-chip"
-        aria-haspopup="dialog"
-        aria-label={`View ${label}`}
-        onClick={() => setOpen(true)}
-      >
-        <span className="bill-files-chip-icons">
-          <FileKindIcon file={file} />
-        </span>
-        {label}
-      </button>
+      <div className="bill-files-list">
+        {files.map((file) => {
+          const label = fileTypeLabel(file);
+          const preview = canPreview(file);
+          const chip = (
+            <>
+              <span className="bill-files-chip-icons">
+                <FileKindIcon file={file} />
+              </span>
+              {label}
+            </>
+          );
+          return preview ? (
+            <button
+              key={file.id}
+              type="button"
+              className="bill-files-chip"
+              aria-haspopup="dialog"
+              aria-label={`View ${label}`}
+              onClick={() => setOpenId(file.id)}
+            >
+              {chip}
+            </button>
+          ) : (
+            <span key={file.id} className="bill-files-chip bill-files-chip-static">
+              {chip}
+            </span>
+          );
+        })}
+      </div>
       <Modal
-        open={open}
+        open={Boolean(openFile)}
         title="Document"
         className="modal-panel-preview"
-        onClose={() => setOpen(false)}
+        onClose={() => setOpenId(null)}
       >
-        <div className="bill-file-preview">
-          <div className="bill-file-preview-toolbar">
-            <span className="bill-file-preview-name" title={file.fileName}>
-              {file.fileName}
-            </span>
-            <a
-              href={fileHref(file.id)}
-              target="_blank"
-              rel="noreferrer"
-              className="btn-link"
-            >
-              Open
-            </a>
+        {openFile ? (
+          <div className="bill-file-preview">
+            <div className="bill-file-preview-toolbar">
+              <span className="bill-file-preview-name" title={openFile.fileName}>
+                {openFile.fileName}
+              </span>
+              <DownloadLink file={openFile} />
+            </div>
+            <div className="bill-file-preview-stage">
+              <FilePreview file={openFile} />
+            </div>
           </div>
-          <div className="bill-file-preview-stage">
-            <FilePreview file={file} />
-          </div>
-        </div>
+        ) : null}
       </Modal>
     </>
   );

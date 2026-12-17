@@ -47,6 +47,47 @@ export function parseBillStatusFilter(
   return isBillStatus(status) ? status : null;
 }
 
+export const BILL_SORT_KEYS = [
+  "approvalNo",
+  "date",
+  "issuedBy",
+  "amount",
+  "approver",
+  "sentBy",
+] as const;
+export type BillSortKey = (typeof BILL_SORT_KEYS)[number];
+export type BillSortDir = "asc" | "desc";
+
+export function defaultBillSortDir(key: BillSortKey): BillSortDir {
+  return key === "date" || key === "amount" ? "desc" : "asc";
+}
+
+export function parseBillSort(
+  sort: string | null | undefined,
+  dir: string | null | undefined,
+): { sort: BillSortKey; dir: BillSortDir } | null {
+  const key = sort?.trim() ?? "";
+  if (!(BILL_SORT_KEYS as readonly string[]).includes(key)) return null;
+  const raw = dir?.trim().toLowerCase() ?? "";
+  const direction: BillSortDir =
+    raw === "asc" || raw === "desc"
+      ? raw
+      : defaultBillSortDir(key as BillSortKey);
+  return { sort: key as BillSortKey, dir: direction };
+}
+
+/** Content-Disposition for any stored bill attachment. */
+export function billFileContentDisposition(
+  fileName: string,
+  download: boolean,
+): string {
+  const cleaned = fileName.replace(/[\r\n"]/g, "").trim() || "document";
+  const ascii = cleaned.replace(/[^\x20-\x7E]/g, "_");
+  const encoded = encodeURIComponent(cleaned);
+  const kind = download ? "attachment" : "inline";
+  return `${kind}; filename="${ascii}"; filename*=UTF-8''${encoded}`;
+}
+
 export function parseIsoDay(value: string | null | undefined): string | null {
   const trimmed = value?.trim() ?? "";
   if (!/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) return null;
@@ -59,6 +100,28 @@ export function parseBillTextFilter(
 ): string | null {
   const trimmed = value?.trim() ?? "";
   return trimmed || null;
+}
+
+const MAX_ISSUED_BY_KEYWORDS = 8;
+const MAX_ISSUED_BY_KEYWORD_LENGTH = 60;
+
+/** Words that must each appear in Invoice Issued By. Empty means no filter. */
+export function parseIssuedByKeywords(
+  value: string | null | undefined,
+): string[] {
+  const trimmed = value?.trim() ?? "";
+  if (!trimmed) return [];
+  const seen = new Set<string>();
+  const keywords: string[] = [];
+  for (const word of trimmed.split(/\s+/)) {
+    const keyword = word.slice(0, MAX_ISSUED_BY_KEYWORD_LENGTH);
+    const key = keyword.toLocaleLowerCase();
+    if (!key || seen.has(key)) continue;
+    seen.add(key);
+    keywords.push(keyword);
+    if (keywords.length >= MAX_ISSUED_BY_KEYWORDS) break;
+  }
+  return keywords;
 }
 
 export function billDateRange(
@@ -166,6 +229,19 @@ export function validateBillFile(
     throw new Error("Upload a PDF or image (JPG, PNG, WebP, GIF)");
   }
   return { fileName, mime };
+}
+
+/** Any uploaded approval document. Type is checked later, when it is converted to PDF. */
+export function validateBillUpload(file: {
+  name: string;
+  size: number;
+}): { fileName: string } {
+  const fileName = file.name.replace(/[/\\]/g, " ").replace(/[\r\n\0"]/g, "").trim();
+  if (!fileName || !file.size) throw new Error("Document is required");
+  if (file.size > MAX_BILL_FILE_BYTES) {
+    throw new Error("File must be 4 MB or smaller");
+  }
+  return { fileName };
 }
 
 export function validateBillFiles(
