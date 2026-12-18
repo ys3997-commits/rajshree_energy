@@ -17,6 +17,7 @@ import {
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { AccessDeniedError, requirePage, type Access } from "@/lib/auth/access";
+import { withEditPass } from "@/lib/auth/editPass";
 import { hasFullPower } from "@/lib/auth/fullPower";
 
 const DISCOUNTS_PAGE_SIZE = 35;
@@ -131,7 +132,7 @@ function toDiscountRow(
   },
   access: Exclude<Access, { kind: "none" }>,
 ): DiscountRow {
-  const canModify = canModifyEntry(access, row);
+  const canDelete = canModifyEntry(access, row);
   return {
     id: row.id,
     date: row.date.toISOString().slice(0, 10),
@@ -147,8 +148,8 @@ function toDiscountRow(
     amount: row.amount.toString(),
     coalOrigin: row.coalOrigin,
     remarks: row.remarks,
-    canEdit: canModify,
-    canDelete: canModify,
+    canEdit: withEditPass(access, ["payments-discount"], canDelete),
+    canDelete,
   };
 }
 
@@ -432,7 +433,13 @@ export async function updateDiscount(
     },
   });
   if (!existing) throw new Error("Discount not found");
-  if (!canModifyEntry(access, existing)) {
+  if (
+    !withEditPass(
+      access,
+      ["payments-discount"],
+      canModifyEntry(access, existing),
+    )
+  ) {
     throw new AccessDeniedError(
       "You can edit only your own discount entry on the same day.",
     );

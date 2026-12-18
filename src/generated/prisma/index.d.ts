@@ -19,6 +19,11 @@ export type PrismaPromise<T> = $Public.PrismaPromise<T>
  */
 export type Staff = $Result.DefaultSelection<Prisma.$StaffPayload>
 /**
+ * Model EditPass
+ * Time-boxed edit permission for one page a team member can already open.
+ */
+export type EditPass = $Result.DefaultSelection<Prisma.$EditPassPayload>
+/**
  * Model LoginSession
  * One sign-in by a staff member. Feeds the Time Tracking page.
  */
@@ -618,6 +623,16 @@ export class PrismaClient<
     * ```
     */
   get staff(): Prisma.StaffDelegate<ExtArgs>;
+
+  /**
+   * `prisma.editPass`: Exposes CRUD operations for the **EditPass** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more EditPasses
+    * const editPasses = await prisma.editPass.findMany()
+    * ```
+    */
+  get editPass(): Prisma.EditPassDelegate<ExtArgs>;
 
   /**
    * `prisma.loginSession`: Exposes CRUD operations for the **LoginSession** model.
@@ -1510,6 +1525,7 @@ export namespace Prisma {
 
   export const ModelName: {
     Staff: 'Staff',
+    EditPass: 'EditPass',
     LoginSession: 'LoginSession',
     Transporter: 'Transporter',
     TransporterGstMethodHistory: 'TransporterGstMethodHistory',
@@ -1570,7 +1586,7 @@ export namespace Prisma {
 
   export type TypeMap<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, ClientOptions = {}> = {
     meta: {
-      modelProps: "staff" | "loginSession" | "transporter" | "transporterGstMethodHistory" | "originOption" | "qualityOption" | "portOption" | "saleExecutiveOption" | "saleExecutiveCommissionRate" | "cityOption" | "stateOption" | "sectorOption" | "dealingCompanyOption" | "indirectExpenseOption" | "governmentTaxOption" | "documentOption" | "documentEntry" | "memberDocument" | "ownerOption" | "qualityClass" | "customer" | "customerTcsBasisHistory" | "veg" | "vessel" | "order" | "purchaseOrder" | "dispatch" | "dispatchCorrection" | "payment" | "discount" | "salesCommissionPayment" | "vegPayment" | "vegDiscount" | "bill" | "billFile" | "investmentCompany" | "investmentOpenDue" | "investmentPeriod" | "investmentPeriodValue" | "bankAccountTypeOption" | "bankAccount" | "bankTransfer" | "bookExpense" | "taxExpense" | "savingAccountTxn" | "unallocatedReceiptTxn"
+      modelProps: "staff" | "editPass" | "loginSession" | "transporter" | "transporterGstMethodHistory" | "originOption" | "qualityOption" | "portOption" | "saleExecutiveOption" | "saleExecutiveCommissionRate" | "cityOption" | "stateOption" | "sectorOption" | "dealingCompanyOption" | "indirectExpenseOption" | "governmentTaxOption" | "documentOption" | "documentEntry" | "memberDocument" | "ownerOption" | "qualityClass" | "customer" | "customerTcsBasisHistory" | "veg" | "vessel" | "order" | "purchaseOrder" | "dispatch" | "dispatchCorrection" | "payment" | "discount" | "salesCommissionPayment" | "vegPayment" | "vegDiscount" | "bill" | "billFile" | "investmentCompany" | "investmentOpenDue" | "investmentPeriod" | "investmentPeriodValue" | "bankAccountTypeOption" | "bankAccount" | "bankTransfer" | "bookExpense" | "taxExpense" | "savingAccountTxn" | "unallocatedReceiptTxn"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1641,6 +1657,76 @@ export namespace Prisma {
           count: {
             args: Prisma.StaffCountArgs<ExtArgs>
             result: $Utils.Optional<StaffCountAggregateOutputType> | number
+          }
+        }
+      }
+      EditPass: {
+        payload: Prisma.$EditPassPayload<ExtArgs>
+        fields: Prisma.EditPassFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.EditPassFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EditPassPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.EditPassFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EditPassPayload>
+          }
+          findFirst: {
+            args: Prisma.EditPassFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EditPassPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.EditPassFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EditPassPayload>
+          }
+          findMany: {
+            args: Prisma.EditPassFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EditPassPayload>[]
+          }
+          create: {
+            args: Prisma.EditPassCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EditPassPayload>
+          }
+          createMany: {
+            args: Prisma.EditPassCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.EditPassCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EditPassPayload>[]
+          }
+          delete: {
+            args: Prisma.EditPassDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EditPassPayload>
+          }
+          update: {
+            args: Prisma.EditPassUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EditPassPayload>
+          }
+          deleteMany: {
+            args: Prisma.EditPassDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.EditPassUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.EditPassUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EditPassPayload>
+          }
+          aggregate: {
+            args: Prisma.EditPassAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateEditPass>
+          }
+          groupBy: {
+            args: Prisma.EditPassGroupByArgs<ExtArgs>
+            result: $Utils.Optional<EditPassGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.EditPassCountArgs<ExtArgs>
+            result: $Utils.Optional<EditPassCountAggregateOutputType> | number
           }
         }
       }
@@ -4972,6 +5058,7 @@ export namespace Prisma {
     createdCorrections: number
     taggedCorrections: number
     loginSessions: number
+    editPasses: number
   }
 
   export type StaffCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -4992,6 +5079,7 @@ export namespace Prisma {
     createdCorrections?: boolean | StaffCountOutputTypeCountCreatedCorrectionsArgs
     taggedCorrections?: boolean | StaffCountOutputTypeCountTaggedCorrectionsArgs
     loginSessions?: boolean | StaffCountOutputTypeCountLoginSessionsArgs
+    editPasses?: boolean | StaffCountOutputTypeCountEditPassesArgs
   }
 
   // Custom InputTypes
@@ -5122,6 +5210,13 @@ export namespace Prisma {
    */
   export type StaffCountOutputTypeCountLoginSessionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: LoginSessionWhereInput
+  }
+
+  /**
+   * StaffCountOutputType without action
+   */
+  export type StaffCountOutputTypeCountEditPassesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: EditPassWhereInput
   }
 
 
@@ -6240,6 +6335,7 @@ export namespace Prisma {
     createdCorrections?: boolean | Staff$createdCorrectionsArgs<ExtArgs>
     taggedCorrections?: boolean | Staff$taggedCorrectionsArgs<ExtArgs>
     loginSessions?: boolean | Staff$loginSessionsArgs<ExtArgs>
+    editPasses?: boolean | Staff$editPassesArgs<ExtArgs>
     _count?: boolean | StaffCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["staff"]>
 
@@ -6293,6 +6389,7 @@ export namespace Prisma {
     createdCorrections?: boolean | Staff$createdCorrectionsArgs<ExtArgs>
     taggedCorrections?: boolean | Staff$taggedCorrectionsArgs<ExtArgs>
     loginSessions?: boolean | Staff$loginSessionsArgs<ExtArgs>
+    editPasses?: boolean | Staff$editPassesArgs<ExtArgs>
     _count?: boolean | StaffCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type StaffIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -6317,6 +6414,7 @@ export namespace Prisma {
       createdCorrections: Prisma.$DispatchCorrectionPayload<ExtArgs>[]
       taggedCorrections: Prisma.$DispatchCorrectionPayload<ExtArgs>[]
       loginSessions: Prisma.$LoginSessionPayload<ExtArgs>[]
+      editPasses: Prisma.$EditPassPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -6737,6 +6835,7 @@ export namespace Prisma {
     createdCorrections<T extends Staff$createdCorrectionsArgs<ExtArgs> = {}>(args?: Subset<T, Staff$createdCorrectionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DispatchCorrectionPayload<ExtArgs>, T, "findMany"> | Null>
     taggedCorrections<T extends Staff$taggedCorrectionsArgs<ExtArgs> = {}>(args?: Subset<T, Staff$taggedCorrectionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DispatchCorrectionPayload<ExtArgs>, T, "findMany"> | Null>
     loginSessions<T extends Staff$loginSessionsArgs<ExtArgs> = {}>(args?: Subset<T, Staff$loginSessionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LoginSessionPayload<ExtArgs>, T, "findMany"> | Null>
+    editPasses<T extends Staff$editPassesArgs<ExtArgs> = {}>(args?: Subset<T, Staff$editPassesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EditPassPayload<ExtArgs>, T, "findMany"> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -7433,6 +7532,26 @@ export namespace Prisma {
   }
 
   /**
+   * Staff.editPasses
+   */
+  export type Staff$editPassesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EditPass
+     */
+    select?: EditPassSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EditPassInclude<ExtArgs> | null
+    where?: EditPassWhereInput
+    orderBy?: EditPassOrderByWithRelationInput | EditPassOrderByWithRelationInput[]
+    cursor?: EditPassWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: EditPassScalarFieldEnum | EditPassScalarFieldEnum[]
+  }
+
+  /**
    * Staff without action
    */
   export type StaffDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -7444,6 +7563,975 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: StaffInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model EditPass
+   */
+
+  export type AggregateEditPass = {
+    _count: EditPassCountAggregateOutputType | null
+    _min: EditPassMinAggregateOutputType | null
+    _max: EditPassMaxAggregateOutputType | null
+  }
+
+  export type EditPassMinAggregateOutputType = {
+    id: string | null
+    staffId: string | null
+    pageKey: string | null
+    startsAt: Date | null
+    endsAt: Date | null
+    note: string | null
+    revokedAt: Date | null
+    createdAt: Date | null
+  }
+
+  export type EditPassMaxAggregateOutputType = {
+    id: string | null
+    staffId: string | null
+    pageKey: string | null
+    startsAt: Date | null
+    endsAt: Date | null
+    note: string | null
+    revokedAt: Date | null
+    createdAt: Date | null
+  }
+
+  export type EditPassCountAggregateOutputType = {
+    id: number
+    staffId: number
+    pageKey: number
+    startsAt: number
+    endsAt: number
+    note: number
+    revokedAt: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type EditPassMinAggregateInputType = {
+    id?: true
+    staffId?: true
+    pageKey?: true
+    startsAt?: true
+    endsAt?: true
+    note?: true
+    revokedAt?: true
+    createdAt?: true
+  }
+
+  export type EditPassMaxAggregateInputType = {
+    id?: true
+    staffId?: true
+    pageKey?: true
+    startsAt?: true
+    endsAt?: true
+    note?: true
+    revokedAt?: true
+    createdAt?: true
+  }
+
+  export type EditPassCountAggregateInputType = {
+    id?: true
+    staffId?: true
+    pageKey?: true
+    startsAt?: true
+    endsAt?: true
+    note?: true
+    revokedAt?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type EditPassAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which EditPass to aggregate.
+     */
+    where?: EditPassWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EditPasses to fetch.
+     */
+    orderBy?: EditPassOrderByWithRelationInput | EditPassOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: EditPassWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EditPasses from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EditPasses.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned EditPasses
+    **/
+    _count?: true | EditPassCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: EditPassMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: EditPassMaxAggregateInputType
+  }
+
+  export type GetEditPassAggregateType<T extends EditPassAggregateArgs> = {
+        [P in keyof T & keyof AggregateEditPass]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateEditPass[P]>
+      : GetScalarType<T[P], AggregateEditPass[P]>
+  }
+
+
+
+
+  export type EditPassGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: EditPassWhereInput
+    orderBy?: EditPassOrderByWithAggregationInput | EditPassOrderByWithAggregationInput[]
+    by: EditPassScalarFieldEnum[] | EditPassScalarFieldEnum
+    having?: EditPassScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: EditPassCountAggregateInputType | true
+    _min?: EditPassMinAggregateInputType
+    _max?: EditPassMaxAggregateInputType
+  }
+
+  export type EditPassGroupByOutputType = {
+    id: string
+    staffId: string
+    pageKey: string
+    startsAt: Date
+    endsAt: Date
+    note: string
+    revokedAt: Date | null
+    createdAt: Date
+    _count: EditPassCountAggregateOutputType | null
+    _min: EditPassMinAggregateOutputType | null
+    _max: EditPassMaxAggregateOutputType | null
+  }
+
+  type GetEditPassGroupByPayload<T extends EditPassGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<EditPassGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof EditPassGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], EditPassGroupByOutputType[P]>
+            : GetScalarType<T[P], EditPassGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type EditPassSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    staffId?: boolean
+    pageKey?: boolean
+    startsAt?: boolean
+    endsAt?: boolean
+    note?: boolean
+    revokedAt?: boolean
+    createdAt?: boolean
+    staff?: boolean | StaffDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["editPass"]>
+
+  export type EditPassSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    staffId?: boolean
+    pageKey?: boolean
+    startsAt?: boolean
+    endsAt?: boolean
+    note?: boolean
+    revokedAt?: boolean
+    createdAt?: boolean
+    staff?: boolean | StaffDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["editPass"]>
+
+  export type EditPassSelectScalar = {
+    id?: boolean
+    staffId?: boolean
+    pageKey?: boolean
+    startsAt?: boolean
+    endsAt?: boolean
+    note?: boolean
+    revokedAt?: boolean
+    createdAt?: boolean
+  }
+
+  export type EditPassInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    staff?: boolean | StaffDefaultArgs<ExtArgs>
+  }
+  export type EditPassIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    staff?: boolean | StaffDefaultArgs<ExtArgs>
+  }
+
+  export type $EditPassPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "EditPass"
+    objects: {
+      staff: Prisma.$StaffPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      staffId: string
+      pageKey: string
+      startsAt: Date
+      endsAt: Date
+      note: string
+      revokedAt: Date | null
+      createdAt: Date
+    }, ExtArgs["result"]["editPass"]>
+    composites: {}
+  }
+
+  type EditPassGetPayload<S extends boolean | null | undefined | EditPassDefaultArgs> = $Result.GetResult<Prisma.$EditPassPayload, S>
+
+  type EditPassCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<EditPassFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: EditPassCountAggregateInputType | true
+    }
+
+  export interface EditPassDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['EditPass'], meta: { name: 'EditPass' } }
+    /**
+     * Find zero or one EditPass that matches the filter.
+     * @param {EditPassFindUniqueArgs} args - Arguments to find a EditPass
+     * @example
+     * // Get one EditPass
+     * const editPass = await prisma.editPass.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends EditPassFindUniqueArgs>(args: SelectSubset<T, EditPassFindUniqueArgs<ExtArgs>>): Prisma__EditPassClient<$Result.GetResult<Prisma.$EditPassPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one EditPass that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {EditPassFindUniqueOrThrowArgs} args - Arguments to find a EditPass
+     * @example
+     * // Get one EditPass
+     * const editPass = await prisma.editPass.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends EditPassFindUniqueOrThrowArgs>(args: SelectSubset<T, EditPassFindUniqueOrThrowArgs<ExtArgs>>): Prisma__EditPassClient<$Result.GetResult<Prisma.$EditPassPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first EditPass that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EditPassFindFirstArgs} args - Arguments to find a EditPass
+     * @example
+     * // Get one EditPass
+     * const editPass = await prisma.editPass.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends EditPassFindFirstArgs>(args?: SelectSubset<T, EditPassFindFirstArgs<ExtArgs>>): Prisma__EditPassClient<$Result.GetResult<Prisma.$EditPassPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first EditPass that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EditPassFindFirstOrThrowArgs} args - Arguments to find a EditPass
+     * @example
+     * // Get one EditPass
+     * const editPass = await prisma.editPass.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends EditPassFindFirstOrThrowArgs>(args?: SelectSubset<T, EditPassFindFirstOrThrowArgs<ExtArgs>>): Prisma__EditPassClient<$Result.GetResult<Prisma.$EditPassPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more EditPasses that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EditPassFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all EditPasses
+     * const editPasses = await prisma.editPass.findMany()
+     * 
+     * // Get first 10 EditPasses
+     * const editPasses = await prisma.editPass.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const editPassWithIdOnly = await prisma.editPass.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends EditPassFindManyArgs>(args?: SelectSubset<T, EditPassFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EditPassPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a EditPass.
+     * @param {EditPassCreateArgs} args - Arguments to create a EditPass.
+     * @example
+     * // Create one EditPass
+     * const EditPass = await prisma.editPass.create({
+     *   data: {
+     *     // ... data to create a EditPass
+     *   }
+     * })
+     * 
+     */
+    create<T extends EditPassCreateArgs>(args: SelectSubset<T, EditPassCreateArgs<ExtArgs>>): Prisma__EditPassClient<$Result.GetResult<Prisma.$EditPassPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many EditPasses.
+     * @param {EditPassCreateManyArgs} args - Arguments to create many EditPasses.
+     * @example
+     * // Create many EditPasses
+     * const editPass = await prisma.editPass.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends EditPassCreateManyArgs>(args?: SelectSubset<T, EditPassCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many EditPasses and returns the data saved in the database.
+     * @param {EditPassCreateManyAndReturnArgs} args - Arguments to create many EditPasses.
+     * @example
+     * // Create many EditPasses
+     * const editPass = await prisma.editPass.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many EditPasses and only return the `id`
+     * const editPassWithIdOnly = await prisma.editPass.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends EditPassCreateManyAndReturnArgs>(args?: SelectSubset<T, EditPassCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EditPassPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a EditPass.
+     * @param {EditPassDeleteArgs} args - Arguments to delete one EditPass.
+     * @example
+     * // Delete one EditPass
+     * const EditPass = await prisma.editPass.delete({
+     *   where: {
+     *     // ... filter to delete one EditPass
+     *   }
+     * })
+     * 
+     */
+    delete<T extends EditPassDeleteArgs>(args: SelectSubset<T, EditPassDeleteArgs<ExtArgs>>): Prisma__EditPassClient<$Result.GetResult<Prisma.$EditPassPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one EditPass.
+     * @param {EditPassUpdateArgs} args - Arguments to update one EditPass.
+     * @example
+     * // Update one EditPass
+     * const editPass = await prisma.editPass.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends EditPassUpdateArgs>(args: SelectSubset<T, EditPassUpdateArgs<ExtArgs>>): Prisma__EditPassClient<$Result.GetResult<Prisma.$EditPassPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more EditPasses.
+     * @param {EditPassDeleteManyArgs} args - Arguments to filter EditPasses to delete.
+     * @example
+     * // Delete a few EditPasses
+     * const { count } = await prisma.editPass.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends EditPassDeleteManyArgs>(args?: SelectSubset<T, EditPassDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more EditPasses.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EditPassUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many EditPasses
+     * const editPass = await prisma.editPass.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends EditPassUpdateManyArgs>(args: SelectSubset<T, EditPassUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one EditPass.
+     * @param {EditPassUpsertArgs} args - Arguments to update or create a EditPass.
+     * @example
+     * // Update or create a EditPass
+     * const editPass = await prisma.editPass.upsert({
+     *   create: {
+     *     // ... data to create a EditPass
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the EditPass we want to update
+     *   }
+     * })
+     */
+    upsert<T extends EditPassUpsertArgs>(args: SelectSubset<T, EditPassUpsertArgs<ExtArgs>>): Prisma__EditPassClient<$Result.GetResult<Prisma.$EditPassPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of EditPasses.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EditPassCountArgs} args - Arguments to filter EditPasses to count.
+     * @example
+     * // Count the number of EditPasses
+     * const count = await prisma.editPass.count({
+     *   where: {
+     *     // ... the filter for the EditPasses we want to count
+     *   }
+     * })
+    **/
+    count<T extends EditPassCountArgs>(
+      args?: Subset<T, EditPassCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], EditPassCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a EditPass.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EditPassAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends EditPassAggregateArgs>(args: Subset<T, EditPassAggregateArgs>): Prisma.PrismaPromise<GetEditPassAggregateType<T>>
+
+    /**
+     * Group by EditPass.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EditPassGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends EditPassGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: EditPassGroupByArgs['orderBy'] }
+        : { orderBy?: EditPassGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, EditPassGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetEditPassGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the EditPass model
+   */
+  readonly fields: EditPassFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for EditPass.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__EditPassClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    staff<T extends StaffDefaultArgs<ExtArgs> = {}>(args?: Subset<T, StaffDefaultArgs<ExtArgs>>): Prisma__StaffClient<$Result.GetResult<Prisma.$StaffPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the EditPass model
+   */ 
+  interface EditPassFieldRefs {
+    readonly id: FieldRef<"EditPass", 'String'>
+    readonly staffId: FieldRef<"EditPass", 'String'>
+    readonly pageKey: FieldRef<"EditPass", 'String'>
+    readonly startsAt: FieldRef<"EditPass", 'DateTime'>
+    readonly endsAt: FieldRef<"EditPass", 'DateTime'>
+    readonly note: FieldRef<"EditPass", 'String'>
+    readonly revokedAt: FieldRef<"EditPass", 'DateTime'>
+    readonly createdAt: FieldRef<"EditPass", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * EditPass findUnique
+   */
+  export type EditPassFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EditPass
+     */
+    select?: EditPassSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EditPassInclude<ExtArgs> | null
+    /**
+     * Filter, which EditPass to fetch.
+     */
+    where: EditPassWhereUniqueInput
+  }
+
+  /**
+   * EditPass findUniqueOrThrow
+   */
+  export type EditPassFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EditPass
+     */
+    select?: EditPassSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EditPassInclude<ExtArgs> | null
+    /**
+     * Filter, which EditPass to fetch.
+     */
+    where: EditPassWhereUniqueInput
+  }
+
+  /**
+   * EditPass findFirst
+   */
+  export type EditPassFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EditPass
+     */
+    select?: EditPassSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EditPassInclude<ExtArgs> | null
+    /**
+     * Filter, which EditPass to fetch.
+     */
+    where?: EditPassWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EditPasses to fetch.
+     */
+    orderBy?: EditPassOrderByWithRelationInput | EditPassOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for EditPasses.
+     */
+    cursor?: EditPassWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EditPasses from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EditPasses.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of EditPasses.
+     */
+    distinct?: EditPassScalarFieldEnum | EditPassScalarFieldEnum[]
+  }
+
+  /**
+   * EditPass findFirstOrThrow
+   */
+  export type EditPassFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EditPass
+     */
+    select?: EditPassSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EditPassInclude<ExtArgs> | null
+    /**
+     * Filter, which EditPass to fetch.
+     */
+    where?: EditPassWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EditPasses to fetch.
+     */
+    orderBy?: EditPassOrderByWithRelationInput | EditPassOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for EditPasses.
+     */
+    cursor?: EditPassWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EditPasses from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EditPasses.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of EditPasses.
+     */
+    distinct?: EditPassScalarFieldEnum | EditPassScalarFieldEnum[]
+  }
+
+  /**
+   * EditPass findMany
+   */
+  export type EditPassFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EditPass
+     */
+    select?: EditPassSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EditPassInclude<ExtArgs> | null
+    /**
+     * Filter, which EditPasses to fetch.
+     */
+    where?: EditPassWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EditPasses to fetch.
+     */
+    orderBy?: EditPassOrderByWithRelationInput | EditPassOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing EditPasses.
+     */
+    cursor?: EditPassWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EditPasses from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EditPasses.
+     */
+    skip?: number
+    distinct?: EditPassScalarFieldEnum | EditPassScalarFieldEnum[]
+  }
+
+  /**
+   * EditPass create
+   */
+  export type EditPassCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EditPass
+     */
+    select?: EditPassSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EditPassInclude<ExtArgs> | null
+    /**
+     * The data needed to create a EditPass.
+     */
+    data: XOR<EditPassCreateInput, EditPassUncheckedCreateInput>
+  }
+
+  /**
+   * EditPass createMany
+   */
+  export type EditPassCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many EditPasses.
+     */
+    data: EditPassCreateManyInput | EditPassCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * EditPass createManyAndReturn
+   */
+  export type EditPassCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EditPass
+     */
+    select?: EditPassSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many EditPasses.
+     */
+    data: EditPassCreateManyInput | EditPassCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EditPassIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * EditPass update
+   */
+  export type EditPassUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EditPass
+     */
+    select?: EditPassSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EditPassInclude<ExtArgs> | null
+    /**
+     * The data needed to update a EditPass.
+     */
+    data: XOR<EditPassUpdateInput, EditPassUncheckedUpdateInput>
+    /**
+     * Choose, which EditPass to update.
+     */
+    where: EditPassWhereUniqueInput
+  }
+
+  /**
+   * EditPass updateMany
+   */
+  export type EditPassUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update EditPasses.
+     */
+    data: XOR<EditPassUpdateManyMutationInput, EditPassUncheckedUpdateManyInput>
+    /**
+     * Filter which EditPasses to update
+     */
+    where?: EditPassWhereInput
+  }
+
+  /**
+   * EditPass upsert
+   */
+  export type EditPassUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EditPass
+     */
+    select?: EditPassSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EditPassInclude<ExtArgs> | null
+    /**
+     * The filter to search for the EditPass to update in case it exists.
+     */
+    where: EditPassWhereUniqueInput
+    /**
+     * In case the EditPass found by the `where` argument doesn't exist, create a new EditPass with this data.
+     */
+    create: XOR<EditPassCreateInput, EditPassUncheckedCreateInput>
+    /**
+     * In case the EditPass was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<EditPassUpdateInput, EditPassUncheckedUpdateInput>
+  }
+
+  /**
+   * EditPass delete
+   */
+  export type EditPassDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EditPass
+     */
+    select?: EditPassSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EditPassInclude<ExtArgs> | null
+    /**
+     * Filter which EditPass to delete.
+     */
+    where: EditPassWhereUniqueInput
+  }
+
+  /**
+   * EditPass deleteMany
+   */
+  export type EditPassDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which EditPasses to delete
+     */
+    where?: EditPassWhereInput
+  }
+
+  /**
+   * EditPass without action
+   */
+  export type EditPassDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EditPass
+     */
+    select?: EditPassSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EditPassInclude<ExtArgs> | null
   }
 
 
@@ -54359,6 +55447,20 @@ export namespace Prisma {
   export type StaffScalarFieldEnum = (typeof StaffScalarFieldEnum)[keyof typeof StaffScalarFieldEnum]
 
 
+  export const EditPassScalarFieldEnum: {
+    id: 'id',
+    staffId: 'staffId',
+    pageKey: 'pageKey',
+    startsAt: 'startsAt',
+    endsAt: 'endsAt',
+    note: 'note',
+    revokedAt: 'revokedAt',
+    createdAt: 'createdAt'
+  };
+
+  export type EditPassScalarFieldEnum = (typeof EditPassScalarFieldEnum)[keyof typeof EditPassScalarFieldEnum]
+
+
   export const LoginSessionScalarFieldEnum: {
     id: 'id',
     staffId: 'staffId',
@@ -55483,6 +56585,7 @@ export namespace Prisma {
     createdCorrections?: DispatchCorrectionListRelationFilter
     taggedCorrections?: DispatchCorrectionListRelationFilter
     loginSessions?: LoginSessionListRelationFilter
+    editPasses?: EditPassListRelationFilter
   }
 
   export type StaffOrderByWithRelationInput = {
@@ -55516,6 +56619,7 @@ export namespace Prisma {
     createdCorrections?: DispatchCorrectionOrderByRelationAggregateInput
     taggedCorrections?: DispatchCorrectionOrderByRelationAggregateInput
     loginSessions?: LoginSessionOrderByRelationAggregateInput
+    editPasses?: EditPassOrderByRelationAggregateInput
   }
 
   export type StaffWhereUniqueInput = Prisma.AtLeast<{
@@ -55552,6 +56656,7 @@ export namespace Prisma {
     createdCorrections?: DispatchCorrectionListRelationFilter
     taggedCorrections?: DispatchCorrectionListRelationFilter
     loginSessions?: LoginSessionListRelationFilter
+    editPasses?: EditPassListRelationFilter
   }, "id">
 
   export type StaffOrderByWithAggregationInput = {
@@ -55590,6 +56695,76 @@ export namespace Prisma {
     customerLedgerSalesExecs?: StringNullableListFilter<"Staff">
     createdAt?: DateTimeWithAggregatesFilter<"Staff"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Staff"> | Date | string
+  }
+
+  export type EditPassWhereInput = {
+    AND?: EditPassWhereInput | EditPassWhereInput[]
+    OR?: EditPassWhereInput[]
+    NOT?: EditPassWhereInput | EditPassWhereInput[]
+    id?: StringFilter<"EditPass"> | string
+    staffId?: StringFilter<"EditPass"> | string
+    pageKey?: StringFilter<"EditPass"> | string
+    startsAt?: DateTimeFilter<"EditPass"> | Date | string
+    endsAt?: DateTimeFilter<"EditPass"> | Date | string
+    note?: StringFilter<"EditPass"> | string
+    revokedAt?: DateTimeNullableFilter<"EditPass"> | Date | string | null
+    createdAt?: DateTimeFilter<"EditPass"> | Date | string
+    staff?: XOR<StaffRelationFilter, StaffWhereInput>
+  }
+
+  export type EditPassOrderByWithRelationInput = {
+    id?: SortOrder
+    staffId?: SortOrder
+    pageKey?: SortOrder
+    startsAt?: SortOrder
+    endsAt?: SortOrder
+    note?: SortOrder
+    revokedAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    staff?: StaffOrderByWithRelationInput
+  }
+
+  export type EditPassWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: EditPassWhereInput | EditPassWhereInput[]
+    OR?: EditPassWhereInput[]
+    NOT?: EditPassWhereInput | EditPassWhereInput[]
+    staffId?: StringFilter<"EditPass"> | string
+    pageKey?: StringFilter<"EditPass"> | string
+    startsAt?: DateTimeFilter<"EditPass"> | Date | string
+    endsAt?: DateTimeFilter<"EditPass"> | Date | string
+    note?: StringFilter<"EditPass"> | string
+    revokedAt?: DateTimeNullableFilter<"EditPass"> | Date | string | null
+    createdAt?: DateTimeFilter<"EditPass"> | Date | string
+    staff?: XOR<StaffRelationFilter, StaffWhereInput>
+  }, "id">
+
+  export type EditPassOrderByWithAggregationInput = {
+    id?: SortOrder
+    staffId?: SortOrder
+    pageKey?: SortOrder
+    startsAt?: SortOrder
+    endsAt?: SortOrder
+    note?: SortOrder
+    revokedAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _count?: EditPassCountOrderByAggregateInput
+    _max?: EditPassMaxOrderByAggregateInput
+    _min?: EditPassMinOrderByAggregateInput
+  }
+
+  export type EditPassScalarWhereWithAggregatesInput = {
+    AND?: EditPassScalarWhereWithAggregatesInput | EditPassScalarWhereWithAggregatesInput[]
+    OR?: EditPassScalarWhereWithAggregatesInput[]
+    NOT?: EditPassScalarWhereWithAggregatesInput | EditPassScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"EditPass"> | string
+    staffId?: StringWithAggregatesFilter<"EditPass"> | string
+    pageKey?: StringWithAggregatesFilter<"EditPass"> | string
+    startsAt?: DateTimeWithAggregatesFilter<"EditPass"> | Date | string
+    endsAt?: DateTimeWithAggregatesFilter<"EditPass"> | Date | string
+    note?: StringWithAggregatesFilter<"EditPass"> | string
+    revokedAt?: DateTimeNullableWithAggregatesFilter<"EditPass"> | Date | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"EditPass"> | Date | string
   }
 
   export type LoginSessionWhereInput = {
@@ -59270,6 +60445,7 @@ export namespace Prisma {
     createdCorrections?: DispatchCorrectionCreateNestedManyWithoutCreatedByStaffInput
     taggedCorrections?: DispatchCorrectionCreateNestedManyWithoutTaggedStaffInput
     loginSessions?: LoginSessionCreateNestedManyWithoutStaffInput
+    editPasses?: EditPassCreateNestedManyWithoutStaffInput
   }
 
   export type StaffUncheckedCreateInput = {
@@ -59303,6 +60479,7 @@ export namespace Prisma {
     createdCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutCreatedByStaffInput
     taggedCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutTaggedStaffInput
     loginSessions?: LoginSessionUncheckedCreateNestedManyWithoutStaffInput
+    editPasses?: EditPassUncheckedCreateNestedManyWithoutStaffInput
   }
 
   export type StaffUpdateInput = {
@@ -59336,6 +60513,7 @@ export namespace Prisma {
     createdCorrections?: DispatchCorrectionUpdateManyWithoutCreatedByStaffNestedInput
     taggedCorrections?: DispatchCorrectionUpdateManyWithoutTaggedStaffNestedInput
     loginSessions?: LoginSessionUpdateManyWithoutStaffNestedInput
+    editPasses?: EditPassUpdateManyWithoutStaffNestedInput
   }
 
   export type StaffUncheckedUpdateInput = {
@@ -59369,6 +60547,7 @@ export namespace Prisma {
     createdCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     taggedCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutTaggedStaffNestedInput
     loginSessions?: LoginSessionUncheckedUpdateManyWithoutStaffNestedInput
+    editPasses?: EditPassUncheckedUpdateManyWithoutStaffNestedInput
   }
 
   export type StaffCreateManyInput = {
@@ -59417,6 +60596,82 @@ export namespace Prisma {
     customerLedgerSalesExecs?: StaffUpdatecustomerLedgerSalesExecsInput | string[]
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type EditPassCreateInput = {
+    id?: string
+    pageKey: string
+    startsAt: Date | string
+    endsAt: Date | string
+    note?: string
+    revokedAt?: Date | string | null
+    createdAt?: Date | string
+    staff: StaffCreateNestedOneWithoutEditPassesInput
+  }
+
+  export type EditPassUncheckedCreateInput = {
+    id?: string
+    staffId: string
+    pageKey: string
+    startsAt: Date | string
+    endsAt: Date | string
+    note?: string
+    revokedAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type EditPassUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    pageKey?: StringFieldUpdateOperationsInput | string
+    startsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    note?: StringFieldUpdateOperationsInput | string
+    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    staff?: StaffUpdateOneRequiredWithoutEditPassesNestedInput
+  }
+
+  export type EditPassUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    staffId?: StringFieldUpdateOperationsInput | string
+    pageKey?: StringFieldUpdateOperationsInput | string
+    startsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    note?: StringFieldUpdateOperationsInput | string
+    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type EditPassCreateManyInput = {
+    id?: string
+    staffId: string
+    pageKey: string
+    startsAt: Date | string
+    endsAt: Date | string
+    note?: string
+    revokedAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type EditPassUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    pageKey?: StringFieldUpdateOperationsInput | string
+    startsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    note?: StringFieldUpdateOperationsInput | string
+    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type EditPassUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    staffId?: StringFieldUpdateOperationsInput | string
+    pageKey?: StringFieldUpdateOperationsInput | string
+    startsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    note?: StringFieldUpdateOperationsInput | string
+    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type LoginSessionCreateInput = {
@@ -63485,6 +64740,12 @@ export namespace Prisma {
     none?: LoginSessionWhereInput
   }
 
+  export type EditPassListRelationFilter = {
+    every?: EditPassWhereInput
+    some?: EditPassWhereInput
+    none?: EditPassWhereInput
+  }
+
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
@@ -63551,6 +64812,10 @@ export namespace Prisma {
   }
 
   export type LoginSessionOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type EditPassOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -63654,6 +64919,53 @@ export namespace Prisma {
     isNot?: StaffWhereInput
   }
 
+  export type EditPassCountOrderByAggregateInput = {
+    id?: SortOrder
+    staffId?: SortOrder
+    pageKey?: SortOrder
+    startsAt?: SortOrder
+    endsAt?: SortOrder
+    note?: SortOrder
+    revokedAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type EditPassMaxOrderByAggregateInput = {
+    id?: SortOrder
+    staffId?: SortOrder
+    pageKey?: SortOrder
+    startsAt?: SortOrder
+    endsAt?: SortOrder
+    note?: SortOrder
+    revokedAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type EditPassMinOrderByAggregateInput = {
+    id?: SortOrder
+    staffId?: SortOrder
+    pageKey?: SortOrder
+    startsAt?: SortOrder
+    endsAt?: SortOrder
+    note?: SortOrder
+    revokedAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedDateTimeNullableFilter<$PrismaModel>
+    _max?: NestedDateTimeNullableFilter<$PrismaModel>
+  }
+
   export type LoginSessionCountOrderByAggregateInput = {
     id?: SortOrder
     staffId?: SortOrder
@@ -63676,20 +64988,6 @@ export namespace Prisma {
     loggedInAt?: SortOrder
     loggedOutAt?: SortOrder
     lastSeenAt?: SortOrder
-  }
-
-  export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedDateTimeNullableFilter<$PrismaModel>
-    _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
 
   export type DecimalFilter<$PrismaModel = never> = {
@@ -66510,6 +67808,13 @@ export namespace Prisma {
     connect?: LoginSessionWhereUniqueInput | LoginSessionWhereUniqueInput[]
   }
 
+  export type EditPassCreateNestedManyWithoutStaffInput = {
+    create?: XOR<EditPassCreateWithoutStaffInput, EditPassUncheckedCreateWithoutStaffInput> | EditPassCreateWithoutStaffInput[] | EditPassUncheckedCreateWithoutStaffInput[]
+    connectOrCreate?: EditPassCreateOrConnectWithoutStaffInput | EditPassCreateOrConnectWithoutStaffInput[]
+    createMany?: EditPassCreateManyStaffInputEnvelope
+    connect?: EditPassWhereUniqueInput | EditPassWhereUniqueInput[]
+  }
+
   export type CustomerUncheckedCreateNestedManyWithoutDealByInput = {
     create?: XOR<CustomerCreateWithoutDealByInput, CustomerUncheckedCreateWithoutDealByInput> | CustomerCreateWithoutDealByInput[] | CustomerUncheckedCreateWithoutDealByInput[]
     connectOrCreate?: CustomerCreateOrConnectWithoutDealByInput | CustomerCreateOrConnectWithoutDealByInput[]
@@ -66627,6 +67932,13 @@ export namespace Prisma {
     connectOrCreate?: LoginSessionCreateOrConnectWithoutStaffInput | LoginSessionCreateOrConnectWithoutStaffInput[]
     createMany?: LoginSessionCreateManyStaffInputEnvelope
     connect?: LoginSessionWhereUniqueInput | LoginSessionWhereUniqueInput[]
+  }
+
+  export type EditPassUncheckedCreateNestedManyWithoutStaffInput = {
+    create?: XOR<EditPassCreateWithoutStaffInput, EditPassUncheckedCreateWithoutStaffInput> | EditPassCreateWithoutStaffInput[] | EditPassUncheckedCreateWithoutStaffInput[]
+    connectOrCreate?: EditPassCreateOrConnectWithoutStaffInput | EditPassCreateOrConnectWithoutStaffInput[]
+    createMany?: EditPassCreateManyStaffInputEnvelope
+    connect?: EditPassWhereUniqueInput | EditPassWhereUniqueInput[]
   }
 
   export type StringFieldUpdateOperationsInput = {
@@ -66914,6 +68226,20 @@ export namespace Prisma {
     deleteMany?: LoginSessionScalarWhereInput | LoginSessionScalarWhereInput[]
   }
 
+  export type EditPassUpdateManyWithoutStaffNestedInput = {
+    create?: XOR<EditPassCreateWithoutStaffInput, EditPassUncheckedCreateWithoutStaffInput> | EditPassCreateWithoutStaffInput[] | EditPassUncheckedCreateWithoutStaffInput[]
+    connectOrCreate?: EditPassCreateOrConnectWithoutStaffInput | EditPassCreateOrConnectWithoutStaffInput[]
+    upsert?: EditPassUpsertWithWhereUniqueWithoutStaffInput | EditPassUpsertWithWhereUniqueWithoutStaffInput[]
+    createMany?: EditPassCreateManyStaffInputEnvelope
+    set?: EditPassWhereUniqueInput | EditPassWhereUniqueInput[]
+    disconnect?: EditPassWhereUniqueInput | EditPassWhereUniqueInput[]
+    delete?: EditPassWhereUniqueInput | EditPassWhereUniqueInput[]
+    connect?: EditPassWhereUniqueInput | EditPassWhereUniqueInput[]
+    update?: EditPassUpdateWithWhereUniqueWithoutStaffInput | EditPassUpdateWithWhereUniqueWithoutStaffInput[]
+    updateMany?: EditPassUpdateManyWithWhereWithoutStaffInput | EditPassUpdateManyWithWhereWithoutStaffInput[]
+    deleteMany?: EditPassScalarWhereInput | EditPassScalarWhereInput[]
+  }
+
   export type CustomerUncheckedUpdateManyWithoutDealByNestedInput = {
     create?: XOR<CustomerCreateWithoutDealByInput, CustomerUncheckedCreateWithoutDealByInput> | CustomerCreateWithoutDealByInput[] | CustomerUncheckedCreateWithoutDealByInput[]
     connectOrCreate?: CustomerCreateOrConnectWithoutDealByInput | CustomerCreateOrConnectWithoutDealByInput[]
@@ -67152,14 +68478,42 @@ export namespace Prisma {
     deleteMany?: LoginSessionScalarWhereInput | LoginSessionScalarWhereInput[]
   }
 
-  export type StaffCreateNestedOneWithoutLoginSessionsInput = {
-    create?: XOR<StaffCreateWithoutLoginSessionsInput, StaffUncheckedCreateWithoutLoginSessionsInput>
-    connectOrCreate?: StaffCreateOrConnectWithoutLoginSessionsInput
+  export type EditPassUncheckedUpdateManyWithoutStaffNestedInput = {
+    create?: XOR<EditPassCreateWithoutStaffInput, EditPassUncheckedCreateWithoutStaffInput> | EditPassCreateWithoutStaffInput[] | EditPassUncheckedCreateWithoutStaffInput[]
+    connectOrCreate?: EditPassCreateOrConnectWithoutStaffInput | EditPassCreateOrConnectWithoutStaffInput[]
+    upsert?: EditPassUpsertWithWhereUniqueWithoutStaffInput | EditPassUpsertWithWhereUniqueWithoutStaffInput[]
+    createMany?: EditPassCreateManyStaffInputEnvelope
+    set?: EditPassWhereUniqueInput | EditPassWhereUniqueInput[]
+    disconnect?: EditPassWhereUniqueInput | EditPassWhereUniqueInput[]
+    delete?: EditPassWhereUniqueInput | EditPassWhereUniqueInput[]
+    connect?: EditPassWhereUniqueInput | EditPassWhereUniqueInput[]
+    update?: EditPassUpdateWithWhereUniqueWithoutStaffInput | EditPassUpdateWithWhereUniqueWithoutStaffInput[]
+    updateMany?: EditPassUpdateManyWithWhereWithoutStaffInput | EditPassUpdateManyWithWhereWithoutStaffInput[]
+    deleteMany?: EditPassScalarWhereInput | EditPassScalarWhereInput[]
+  }
+
+  export type StaffCreateNestedOneWithoutEditPassesInput = {
+    create?: XOR<StaffCreateWithoutEditPassesInput, StaffUncheckedCreateWithoutEditPassesInput>
+    connectOrCreate?: StaffCreateOrConnectWithoutEditPassesInput
     connect?: StaffWhereUniqueInput
   }
 
   export type NullableDateTimeFieldUpdateOperationsInput = {
     set?: Date | string | null
+  }
+
+  export type StaffUpdateOneRequiredWithoutEditPassesNestedInput = {
+    create?: XOR<StaffCreateWithoutEditPassesInput, StaffUncheckedCreateWithoutEditPassesInput>
+    connectOrCreate?: StaffCreateOrConnectWithoutEditPassesInput
+    upsert?: StaffUpsertWithoutEditPassesInput
+    connect?: StaffWhereUniqueInput
+    update?: XOR<XOR<StaffUpdateToOneWithWhereWithoutEditPassesInput, StaffUpdateWithoutEditPassesInput>, StaffUncheckedUpdateWithoutEditPassesInput>
+  }
+
+  export type StaffCreateNestedOneWithoutLoginSessionsInput = {
+    create?: XOR<StaffCreateWithoutLoginSessionsInput, StaffUncheckedCreateWithoutLoginSessionsInput>
+    connectOrCreate?: StaffCreateOrConnectWithoutLoginSessionsInput
+    connect?: StaffWhereUniqueInput
   }
 
   export type StaffUpdateOneRequiredWithoutLoginSessionsNestedInput = {
@@ -71638,6 +72992,36 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type EditPassCreateWithoutStaffInput = {
+    id?: string
+    pageKey: string
+    startsAt: Date | string
+    endsAt: Date | string
+    note?: string
+    revokedAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type EditPassUncheckedCreateWithoutStaffInput = {
+    id?: string
+    pageKey: string
+    startsAt: Date | string
+    endsAt: Date | string
+    note?: string
+    revokedAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type EditPassCreateOrConnectWithoutStaffInput = {
+    where: EditPassWhereUniqueInput
+    create: XOR<EditPassCreateWithoutStaffInput, EditPassUncheckedCreateWithoutStaffInput>
+  }
+
+  export type EditPassCreateManyStaffInputEnvelope = {
+    data: EditPassCreateManyStaffInput | EditPassCreateManyStaffInput[]
+    skipDuplicates?: boolean
+  }
+
   export type CustomerUpsertWithWhereUniqueWithoutDealByInput = {
     where: CustomerWhereUniqueInput
     update: XOR<CustomerUpdateWithoutDealByInput, CustomerUncheckedUpdateWithoutDealByInput>
@@ -72227,6 +73611,184 @@ export namespace Prisma {
     lastSeenAt?: DateTimeNullableFilter<"LoginSession"> | Date | string | null
   }
 
+  export type EditPassUpsertWithWhereUniqueWithoutStaffInput = {
+    where: EditPassWhereUniqueInput
+    update: XOR<EditPassUpdateWithoutStaffInput, EditPassUncheckedUpdateWithoutStaffInput>
+    create: XOR<EditPassCreateWithoutStaffInput, EditPassUncheckedCreateWithoutStaffInput>
+  }
+
+  export type EditPassUpdateWithWhereUniqueWithoutStaffInput = {
+    where: EditPassWhereUniqueInput
+    data: XOR<EditPassUpdateWithoutStaffInput, EditPassUncheckedUpdateWithoutStaffInput>
+  }
+
+  export type EditPassUpdateManyWithWhereWithoutStaffInput = {
+    where: EditPassScalarWhereInput
+    data: XOR<EditPassUpdateManyMutationInput, EditPassUncheckedUpdateManyWithoutStaffInput>
+  }
+
+  export type EditPassScalarWhereInput = {
+    AND?: EditPassScalarWhereInput | EditPassScalarWhereInput[]
+    OR?: EditPassScalarWhereInput[]
+    NOT?: EditPassScalarWhereInput | EditPassScalarWhereInput[]
+    id?: StringFilter<"EditPass"> | string
+    staffId?: StringFilter<"EditPass"> | string
+    pageKey?: StringFilter<"EditPass"> | string
+    startsAt?: DateTimeFilter<"EditPass"> | Date | string
+    endsAt?: DateTimeFilter<"EditPass"> | Date | string
+    note?: StringFilter<"EditPass"> | string
+    revokedAt?: DateTimeNullableFilter<"EditPass"> | Date | string | null
+    createdAt?: DateTimeFilter<"EditPass"> | Date | string
+  }
+
+  export type StaffCreateWithoutEditPassesInput = {
+    id?: string
+    name: string
+    role?: string | null
+    passwordHash?: string | null
+    pageKeys?: StaffCreatepageKeysInput | string[]
+    collectionSalesExecs?: StaffCreatecollectionSalesExecsInput | string[]
+    salesEngineSalesExecs?: StaffCreatesalesEngineSalesExecsInput | string[]
+    saleOrderSalesExecs?: StaffCreatesaleOrderSalesExecsInput | string[]
+    purchaseOrderSalesExecs?: StaffCreatepurchaseOrderSalesExecsInput | string[]
+    ageingReportSalesExecs?: StaffCreateageingReportSalesExecsInput | string[]
+    customerLedgerSalesExecs?: StaffCreatecustomerLedgerSalesExecsInput | string[]
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    dealByCustomers?: CustomerCreateNestedManyWithoutDealByInput
+    orders?: OrderCreateNestedManyWithoutOrderByInput
+    bills?: BillCreateNestedManyWithoutStaffInput
+    createdPayments?: PaymentCreateNestedManyWithoutCreatedByStaffInput
+    createdDiscounts?: DiscountCreateNestedManyWithoutCreatedByStaffInput
+    createdDispatches?: DispatchCreateNestedManyWithoutCreatedByStaffInput
+    createdVegPayments?: VegPaymentCreateNestedManyWithoutCreatedByStaffInput
+    createdVegDiscounts?: VegDiscountCreateNestedManyWithoutCreatedByStaffInput
+    createdSalesCommissionPayments?: SalesCommissionPaymentCreateNestedManyWithoutCreatedByStaffInput
+    createdBankTransfers?: BankTransferCreateNestedManyWithoutCreatedByStaffInput
+    createdBookExpenses?: BookExpenseCreateNestedManyWithoutCreatedByStaffInput
+    createdTaxExpenses?: TaxExpenseCreateNestedManyWithoutCreatedByStaffInput
+    createdSavingAccountTxns?: SavingAccountTxnCreateNestedManyWithoutCreatedByStaffInput
+    createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnCreateNestedManyWithoutCreatedByStaffInput
+    createdCorrections?: DispatchCorrectionCreateNestedManyWithoutCreatedByStaffInput
+    taggedCorrections?: DispatchCorrectionCreateNestedManyWithoutTaggedStaffInput
+    loginSessions?: LoginSessionCreateNestedManyWithoutStaffInput
+  }
+
+  export type StaffUncheckedCreateWithoutEditPassesInput = {
+    id?: string
+    name: string
+    role?: string | null
+    passwordHash?: string | null
+    pageKeys?: StaffCreatepageKeysInput | string[]
+    collectionSalesExecs?: StaffCreatecollectionSalesExecsInput | string[]
+    salesEngineSalesExecs?: StaffCreatesalesEngineSalesExecsInput | string[]
+    saleOrderSalesExecs?: StaffCreatesaleOrderSalesExecsInput | string[]
+    purchaseOrderSalesExecs?: StaffCreatepurchaseOrderSalesExecsInput | string[]
+    ageingReportSalesExecs?: StaffCreateageingReportSalesExecsInput | string[]
+    customerLedgerSalesExecs?: StaffCreatecustomerLedgerSalesExecsInput | string[]
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    dealByCustomers?: CustomerUncheckedCreateNestedManyWithoutDealByInput
+    orders?: OrderUncheckedCreateNestedManyWithoutOrderByInput
+    bills?: BillUncheckedCreateNestedManyWithoutStaffInput
+    createdPayments?: PaymentUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    createdDiscounts?: DiscountUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    createdDispatches?: DispatchUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    createdVegPayments?: VegPaymentUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    createdVegDiscounts?: VegDiscountUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    createdSalesCommissionPayments?: SalesCommissionPaymentUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    createdBankTransfers?: BankTransferUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    createdBookExpenses?: BookExpenseUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    createdTaxExpenses?: TaxExpenseUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    createdSavingAccountTxns?: SavingAccountTxnUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    createdCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutCreatedByStaffInput
+    taggedCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutTaggedStaffInput
+    loginSessions?: LoginSessionUncheckedCreateNestedManyWithoutStaffInput
+  }
+
+  export type StaffCreateOrConnectWithoutEditPassesInput = {
+    where: StaffWhereUniqueInput
+    create: XOR<StaffCreateWithoutEditPassesInput, StaffUncheckedCreateWithoutEditPassesInput>
+  }
+
+  export type StaffUpsertWithoutEditPassesInput = {
+    update: XOR<StaffUpdateWithoutEditPassesInput, StaffUncheckedUpdateWithoutEditPassesInput>
+    create: XOR<StaffCreateWithoutEditPassesInput, StaffUncheckedCreateWithoutEditPassesInput>
+    where?: StaffWhereInput
+  }
+
+  export type StaffUpdateToOneWithWhereWithoutEditPassesInput = {
+    where?: StaffWhereInput
+    data: XOR<StaffUpdateWithoutEditPassesInput, StaffUncheckedUpdateWithoutEditPassesInput>
+  }
+
+  export type StaffUpdateWithoutEditPassesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    role?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    pageKeys?: StaffUpdatepageKeysInput | string[]
+    collectionSalesExecs?: StaffUpdatecollectionSalesExecsInput | string[]
+    salesEngineSalesExecs?: StaffUpdatesalesEngineSalesExecsInput | string[]
+    saleOrderSalesExecs?: StaffUpdatesaleOrderSalesExecsInput | string[]
+    purchaseOrderSalesExecs?: StaffUpdatepurchaseOrderSalesExecsInput | string[]
+    ageingReportSalesExecs?: StaffUpdateageingReportSalesExecsInput | string[]
+    customerLedgerSalesExecs?: StaffUpdatecustomerLedgerSalesExecsInput | string[]
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    dealByCustomers?: CustomerUpdateManyWithoutDealByNestedInput
+    orders?: OrderUpdateManyWithoutOrderByNestedInput
+    bills?: BillUpdateManyWithoutStaffNestedInput
+    createdPayments?: PaymentUpdateManyWithoutCreatedByStaffNestedInput
+    createdDiscounts?: DiscountUpdateManyWithoutCreatedByStaffNestedInput
+    createdDispatches?: DispatchUpdateManyWithoutCreatedByStaffNestedInput
+    createdVegPayments?: VegPaymentUpdateManyWithoutCreatedByStaffNestedInput
+    createdVegDiscounts?: VegDiscountUpdateManyWithoutCreatedByStaffNestedInput
+    createdSalesCommissionPayments?: SalesCommissionPaymentUpdateManyWithoutCreatedByStaffNestedInput
+    createdBankTransfers?: BankTransferUpdateManyWithoutCreatedByStaffNestedInput
+    createdBookExpenses?: BookExpenseUpdateManyWithoutCreatedByStaffNestedInput
+    createdTaxExpenses?: TaxExpenseUpdateManyWithoutCreatedByStaffNestedInput
+    createdSavingAccountTxns?: SavingAccountTxnUpdateManyWithoutCreatedByStaffNestedInput
+    createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUpdateManyWithoutCreatedByStaffNestedInput
+    createdCorrections?: DispatchCorrectionUpdateManyWithoutCreatedByStaffNestedInput
+    taggedCorrections?: DispatchCorrectionUpdateManyWithoutTaggedStaffNestedInput
+    loginSessions?: LoginSessionUpdateManyWithoutStaffNestedInput
+  }
+
+  export type StaffUncheckedUpdateWithoutEditPassesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    role?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    pageKeys?: StaffUpdatepageKeysInput | string[]
+    collectionSalesExecs?: StaffUpdatecollectionSalesExecsInput | string[]
+    salesEngineSalesExecs?: StaffUpdatesalesEngineSalesExecsInput | string[]
+    saleOrderSalesExecs?: StaffUpdatesaleOrderSalesExecsInput | string[]
+    purchaseOrderSalesExecs?: StaffUpdatepurchaseOrderSalesExecsInput | string[]
+    ageingReportSalesExecs?: StaffUpdateageingReportSalesExecsInput | string[]
+    customerLedgerSalesExecs?: StaffUpdatecustomerLedgerSalesExecsInput | string[]
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    dealByCustomers?: CustomerUncheckedUpdateManyWithoutDealByNestedInput
+    orders?: OrderUncheckedUpdateManyWithoutOrderByNestedInput
+    bills?: BillUncheckedUpdateManyWithoutStaffNestedInput
+    createdPayments?: PaymentUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    createdDiscounts?: DiscountUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    createdDispatches?: DispatchUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    createdVegPayments?: VegPaymentUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    createdVegDiscounts?: VegDiscountUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    createdSalesCommissionPayments?: SalesCommissionPaymentUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    createdBankTransfers?: BankTransferUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    createdBookExpenses?: BookExpenseUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    createdTaxExpenses?: TaxExpenseUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    createdSavingAccountTxns?: SavingAccountTxnUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    createdCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutCreatedByStaffNestedInput
+    taggedCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutTaggedStaffNestedInput
+    loginSessions?: LoginSessionUncheckedUpdateManyWithoutStaffNestedInput
+  }
+
   export type StaffCreateWithoutLoginSessionsInput = {
     id?: string
     name: string
@@ -72257,6 +73819,7 @@ export namespace Prisma {
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnCreateNestedManyWithoutCreatedByStaffInput
     createdCorrections?: DispatchCorrectionCreateNestedManyWithoutCreatedByStaffInput
     taggedCorrections?: DispatchCorrectionCreateNestedManyWithoutTaggedStaffInput
+    editPasses?: EditPassCreateNestedManyWithoutStaffInput
   }
 
   export type StaffUncheckedCreateWithoutLoginSessionsInput = {
@@ -72289,6 +73852,7 @@ export namespace Prisma {
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutCreatedByStaffInput
     taggedCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutTaggedStaffInput
+    editPasses?: EditPassUncheckedCreateNestedManyWithoutStaffInput
   }
 
   export type StaffCreateOrConnectWithoutLoginSessionsInput = {
@@ -72337,6 +73901,7 @@ export namespace Prisma {
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUpdateManyWithoutCreatedByStaffNestedInput
     createdCorrections?: DispatchCorrectionUpdateManyWithoutCreatedByStaffNestedInput
     taggedCorrections?: DispatchCorrectionUpdateManyWithoutTaggedStaffNestedInput
+    editPasses?: EditPassUpdateManyWithoutStaffNestedInput
   }
 
   export type StaffUncheckedUpdateWithoutLoginSessionsInput = {
@@ -72369,6 +73934,7 @@ export namespace Prisma {
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     taggedCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutTaggedStaffNestedInput
+    editPasses?: EditPassUncheckedUpdateManyWithoutStaffNestedInput
   }
 
   export type DispatchCreateWithoutTransporterInput = {
@@ -73719,6 +75285,7 @@ export namespace Prisma {
     createdCorrections?: DispatchCorrectionCreateNestedManyWithoutCreatedByStaffInput
     taggedCorrections?: DispatchCorrectionCreateNestedManyWithoutTaggedStaffInput
     loginSessions?: LoginSessionCreateNestedManyWithoutStaffInput
+    editPasses?: EditPassCreateNestedManyWithoutStaffInput
   }
 
   export type StaffUncheckedCreateWithoutDealByCustomersInput = {
@@ -73751,6 +75318,7 @@ export namespace Prisma {
     createdCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutCreatedByStaffInput
     taggedCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutTaggedStaffInput
     loginSessions?: LoginSessionUncheckedCreateNestedManyWithoutStaffInput
+    editPasses?: EditPassUncheckedCreateNestedManyWithoutStaffInput
   }
 
   export type StaffCreateOrConnectWithoutDealByCustomersInput = {
@@ -74139,6 +75707,7 @@ export namespace Prisma {
     createdCorrections?: DispatchCorrectionUpdateManyWithoutCreatedByStaffNestedInput
     taggedCorrections?: DispatchCorrectionUpdateManyWithoutTaggedStaffNestedInput
     loginSessions?: LoginSessionUpdateManyWithoutStaffNestedInput
+    editPasses?: EditPassUpdateManyWithoutStaffNestedInput
   }
 
   export type StaffUncheckedUpdateWithoutDealByCustomersInput = {
@@ -74171,6 +75740,7 @@ export namespace Prisma {
     createdCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     taggedCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutTaggedStaffNestedInput
     loginSessions?: LoginSessionUncheckedUpdateManyWithoutStaffNestedInput
+    editPasses?: EditPassUncheckedUpdateManyWithoutStaffNestedInput
   }
 
   export type OrderUpsertWithWhereUniqueWithoutCustomerInput = {
@@ -75333,6 +76903,7 @@ export namespace Prisma {
     createdCorrections?: DispatchCorrectionCreateNestedManyWithoutCreatedByStaffInput
     taggedCorrections?: DispatchCorrectionCreateNestedManyWithoutTaggedStaffInput
     loginSessions?: LoginSessionCreateNestedManyWithoutStaffInput
+    editPasses?: EditPassCreateNestedManyWithoutStaffInput
   }
 
   export type StaffUncheckedCreateWithoutOrdersInput = {
@@ -75365,6 +76936,7 @@ export namespace Prisma {
     createdCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutCreatedByStaffInput
     taggedCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutTaggedStaffInput
     loginSessions?: LoginSessionUncheckedCreateNestedManyWithoutStaffInput
+    editPasses?: EditPassUncheckedCreateNestedManyWithoutStaffInput
   }
 
   export type StaffCreateOrConnectWithoutOrdersInput = {
@@ -75696,6 +77268,7 @@ export namespace Prisma {
     createdCorrections?: DispatchCorrectionUpdateManyWithoutCreatedByStaffNestedInput
     taggedCorrections?: DispatchCorrectionUpdateManyWithoutTaggedStaffNestedInput
     loginSessions?: LoginSessionUpdateManyWithoutStaffNestedInput
+    editPasses?: EditPassUpdateManyWithoutStaffNestedInput
   }
 
   export type StaffUncheckedUpdateWithoutOrdersInput = {
@@ -75728,6 +77301,7 @@ export namespace Prisma {
     createdCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     taggedCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutTaggedStaffNestedInput
     loginSessions?: LoginSessionUncheckedUpdateManyWithoutStaffNestedInput
+    editPasses?: EditPassUncheckedUpdateManyWithoutStaffNestedInput
   }
 
   export type PortOptionUpsertWithoutOrdersInput = {
@@ -76695,6 +78269,7 @@ export namespace Prisma {
     createdCorrections?: DispatchCorrectionCreateNestedManyWithoutCreatedByStaffInput
     taggedCorrections?: DispatchCorrectionCreateNestedManyWithoutTaggedStaffInput
     loginSessions?: LoginSessionCreateNestedManyWithoutStaffInput
+    editPasses?: EditPassCreateNestedManyWithoutStaffInput
   }
 
   export type StaffUncheckedCreateWithoutCreatedDispatchesInput = {
@@ -76727,6 +78302,7 @@ export namespace Prisma {
     createdCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutCreatedByStaffInput
     taggedCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutTaggedStaffInput
     loginSessions?: LoginSessionUncheckedCreateNestedManyWithoutStaffInput
+    editPasses?: EditPassUncheckedCreateNestedManyWithoutStaffInput
   }
 
   export type StaffCreateOrConnectWithoutCreatedDispatchesInput = {
@@ -77130,6 +78706,7 @@ export namespace Prisma {
     createdCorrections?: DispatchCorrectionUpdateManyWithoutCreatedByStaffNestedInput
     taggedCorrections?: DispatchCorrectionUpdateManyWithoutTaggedStaffNestedInput
     loginSessions?: LoginSessionUpdateManyWithoutStaffNestedInput
+    editPasses?: EditPassUpdateManyWithoutStaffNestedInput
   }
 
   export type StaffUncheckedUpdateWithoutCreatedDispatchesInput = {
@@ -77162,6 +78739,7 @@ export namespace Prisma {
     createdCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     taggedCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutTaggedStaffNestedInput
     loginSessions?: LoginSessionUncheckedUpdateManyWithoutStaffNestedInput
+    editPasses?: EditPassUncheckedUpdateManyWithoutStaffNestedInput
   }
 
   export type DispatchCorrectionUpsertWithWhereUniqueWithoutDispatchInput = {
@@ -77389,6 +78967,7 @@ export namespace Prisma {
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnCreateNestedManyWithoutCreatedByStaffInput
     taggedCorrections?: DispatchCorrectionCreateNestedManyWithoutTaggedStaffInput
     loginSessions?: LoginSessionCreateNestedManyWithoutStaffInput
+    editPasses?: EditPassCreateNestedManyWithoutStaffInput
   }
 
   export type StaffUncheckedCreateWithoutCreatedCorrectionsInput = {
@@ -77421,6 +79000,7 @@ export namespace Prisma {
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUncheckedCreateNestedManyWithoutCreatedByStaffInput
     taggedCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutTaggedStaffInput
     loginSessions?: LoginSessionUncheckedCreateNestedManyWithoutStaffInput
+    editPasses?: EditPassUncheckedCreateNestedManyWithoutStaffInput
   }
 
   export type StaffCreateOrConnectWithoutCreatedCorrectionsInput = {
@@ -77458,6 +79038,7 @@ export namespace Prisma {
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnCreateNestedManyWithoutCreatedByStaffInput
     createdCorrections?: DispatchCorrectionCreateNestedManyWithoutCreatedByStaffInput
     loginSessions?: LoginSessionCreateNestedManyWithoutStaffInput
+    editPasses?: EditPassCreateNestedManyWithoutStaffInput
   }
 
   export type StaffUncheckedCreateWithoutTaggedCorrectionsInput = {
@@ -77490,6 +79071,7 @@ export namespace Prisma {
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUncheckedCreateNestedManyWithoutCreatedByStaffInput
     createdCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutCreatedByStaffInput
     loginSessions?: LoginSessionUncheckedCreateNestedManyWithoutStaffInput
+    editPasses?: EditPassUncheckedCreateNestedManyWithoutStaffInput
   }
 
   export type StaffCreateOrConnectWithoutTaggedCorrectionsInput = {
@@ -77735,6 +79317,7 @@ export namespace Prisma {
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUpdateManyWithoutCreatedByStaffNestedInput
     taggedCorrections?: DispatchCorrectionUpdateManyWithoutTaggedStaffNestedInput
     loginSessions?: LoginSessionUpdateManyWithoutStaffNestedInput
+    editPasses?: EditPassUpdateManyWithoutStaffNestedInput
   }
 
   export type StaffUncheckedUpdateWithoutCreatedCorrectionsInput = {
@@ -77767,6 +79350,7 @@ export namespace Prisma {
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     taggedCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutTaggedStaffNestedInput
     loginSessions?: LoginSessionUncheckedUpdateManyWithoutStaffNestedInput
+    editPasses?: EditPassUncheckedUpdateManyWithoutStaffNestedInput
   }
 
   export type StaffUpsertWithoutTaggedCorrectionsInput = {
@@ -77810,6 +79394,7 @@ export namespace Prisma {
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUpdateManyWithoutCreatedByStaffNestedInput
     createdCorrections?: DispatchCorrectionUpdateManyWithoutCreatedByStaffNestedInput
     loginSessions?: LoginSessionUpdateManyWithoutStaffNestedInput
+    editPasses?: EditPassUpdateManyWithoutStaffNestedInput
   }
 
   export type StaffUncheckedUpdateWithoutTaggedCorrectionsInput = {
@@ -77842,6 +79427,7 @@ export namespace Prisma {
     createdUnallocatedReceiptTxns?: UnallocatedReceiptTxnUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     createdCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     loginSessions?: LoginSessionUncheckedUpdateManyWithoutStaffNestedInput
+    editPasses?: EditPassUncheckedUpdateManyWithoutStaffNestedInput
   }
 
   export type CustomerCreateWithoutPaymentsInput = {
@@ -78090,6 +79676,7 @@ export namespace Prisma {
     createdCorrections?: DispatchCorrectionCreateNestedManyWithoutCreatedByStaffInput
     taggedCorrections?: DispatchCorrectionCreateNestedManyWithoutTaggedStaffInput
     loginSessions?: LoginSessionCreateNestedManyWithoutStaffInput
+    editPasses?: EditPassCreateNestedManyWithoutStaffInput
   }
 
   export type StaffUncheckedCreateWithoutCreatedPaymentsInput = {
@@ -78122,6 +79709,7 @@ export namespace Prisma {
     createdCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutCreatedByStaffInput
     taggedCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutTaggedStaffInput
     loginSessions?: LoginSessionUncheckedCreateNestedManyWithoutStaffInput
+    editPasses?: EditPassUncheckedCreateNestedManyWithoutStaffInput
   }
 
   export type StaffCreateOrConnectWithoutCreatedPaymentsInput = {
@@ -78494,6 +80082,7 @@ export namespace Prisma {
     createdCorrections?: DispatchCorrectionUpdateManyWithoutCreatedByStaffNestedInput
     taggedCorrections?: DispatchCorrectionUpdateManyWithoutTaggedStaffNestedInput
     loginSessions?: LoginSessionUpdateManyWithoutStaffNestedInput
+    editPasses?: EditPassUpdateManyWithoutStaffNestedInput
   }
 
   export type StaffUncheckedUpdateWithoutCreatedPaymentsInput = {
@@ -78526,6 +80115,7 @@ export namespace Prisma {
     createdCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     taggedCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutTaggedStaffNestedInput
     loginSessions?: LoginSessionUncheckedUpdateManyWithoutStaffNestedInput
+    editPasses?: EditPassUncheckedUpdateManyWithoutStaffNestedInput
   }
 
   export type VesselUpsertWithoutDoPaymentsInput = {
@@ -78833,6 +80423,7 @@ export namespace Prisma {
     createdCorrections?: DispatchCorrectionCreateNestedManyWithoutCreatedByStaffInput
     taggedCorrections?: DispatchCorrectionCreateNestedManyWithoutTaggedStaffInput
     loginSessions?: LoginSessionCreateNestedManyWithoutStaffInput
+    editPasses?: EditPassCreateNestedManyWithoutStaffInput
   }
 
   export type StaffUncheckedCreateWithoutCreatedDiscountsInput = {
@@ -78865,6 +80456,7 @@ export namespace Prisma {
     createdCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutCreatedByStaffInput
     taggedCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutTaggedStaffInput
     loginSessions?: LoginSessionUncheckedCreateNestedManyWithoutStaffInput
+    editPasses?: EditPassUncheckedCreateNestedManyWithoutStaffInput
   }
 
   export type StaffCreateOrConnectWithoutCreatedDiscountsInput = {
@@ -79110,6 +80702,7 @@ export namespace Prisma {
     createdCorrections?: DispatchCorrectionUpdateManyWithoutCreatedByStaffNestedInput
     taggedCorrections?: DispatchCorrectionUpdateManyWithoutTaggedStaffNestedInput
     loginSessions?: LoginSessionUpdateManyWithoutStaffNestedInput
+    editPasses?: EditPassUpdateManyWithoutStaffNestedInput
   }
 
   export type StaffUncheckedUpdateWithoutCreatedDiscountsInput = {
@@ -79142,6 +80735,7 @@ export namespace Prisma {
     createdCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     taggedCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutTaggedStaffNestedInput
     loginSessions?: LoginSessionUncheckedUpdateManyWithoutStaffNestedInput
+    editPasses?: EditPassUncheckedUpdateManyWithoutStaffNestedInput
   }
 
   export type StaffCreateWithoutCreatedSalesCommissionPaymentsInput = {
@@ -79174,6 +80768,7 @@ export namespace Prisma {
     createdCorrections?: DispatchCorrectionCreateNestedManyWithoutCreatedByStaffInput
     taggedCorrections?: DispatchCorrectionCreateNestedManyWithoutTaggedStaffInput
     loginSessions?: LoginSessionCreateNestedManyWithoutStaffInput
+    editPasses?: EditPassCreateNestedManyWithoutStaffInput
   }
 
   export type StaffUncheckedCreateWithoutCreatedSalesCommissionPaymentsInput = {
@@ -79206,6 +80801,7 @@ export namespace Prisma {
     createdCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutCreatedByStaffInput
     taggedCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutTaggedStaffInput
     loginSessions?: LoginSessionUncheckedCreateNestedManyWithoutStaffInput
+    editPasses?: EditPassUncheckedCreateNestedManyWithoutStaffInput
   }
 
   export type StaffCreateOrConnectWithoutCreatedSalesCommissionPaymentsInput = {
@@ -79254,6 +80850,7 @@ export namespace Prisma {
     createdCorrections?: DispatchCorrectionUpdateManyWithoutCreatedByStaffNestedInput
     taggedCorrections?: DispatchCorrectionUpdateManyWithoutTaggedStaffNestedInput
     loginSessions?: LoginSessionUpdateManyWithoutStaffNestedInput
+    editPasses?: EditPassUpdateManyWithoutStaffNestedInput
   }
 
   export type StaffUncheckedUpdateWithoutCreatedSalesCommissionPaymentsInput = {
@@ -79286,6 +80883,7 @@ export namespace Prisma {
     createdCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     taggedCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutTaggedStaffNestedInput
     loginSessions?: LoginSessionUncheckedUpdateManyWithoutStaffNestedInput
+    editPasses?: EditPassUncheckedUpdateManyWithoutStaffNestedInput
   }
 
   export type VegCreateWithoutPaymentsInput = {
@@ -79355,6 +80953,7 @@ export namespace Prisma {
     createdCorrections?: DispatchCorrectionCreateNestedManyWithoutCreatedByStaffInput
     taggedCorrections?: DispatchCorrectionCreateNestedManyWithoutTaggedStaffInput
     loginSessions?: LoginSessionCreateNestedManyWithoutStaffInput
+    editPasses?: EditPassCreateNestedManyWithoutStaffInput
   }
 
   export type StaffUncheckedCreateWithoutCreatedVegPaymentsInput = {
@@ -79387,6 +80986,7 @@ export namespace Prisma {
     createdCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutCreatedByStaffInput
     taggedCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutTaggedStaffInput
     loginSessions?: LoginSessionUncheckedCreateNestedManyWithoutStaffInput
+    editPasses?: EditPassUncheckedCreateNestedManyWithoutStaffInput
   }
 
   export type StaffCreateOrConnectWithoutCreatedVegPaymentsInput = {
@@ -79478,6 +81078,7 @@ export namespace Prisma {
     createdCorrections?: DispatchCorrectionUpdateManyWithoutCreatedByStaffNestedInput
     taggedCorrections?: DispatchCorrectionUpdateManyWithoutTaggedStaffNestedInput
     loginSessions?: LoginSessionUpdateManyWithoutStaffNestedInput
+    editPasses?: EditPassUpdateManyWithoutStaffNestedInput
   }
 
   export type StaffUncheckedUpdateWithoutCreatedVegPaymentsInput = {
@@ -79510,6 +81111,7 @@ export namespace Prisma {
     createdCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     taggedCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutTaggedStaffNestedInput
     loginSessions?: LoginSessionUncheckedUpdateManyWithoutStaffNestedInput
+    editPasses?: EditPassUncheckedUpdateManyWithoutStaffNestedInput
   }
 
   export type VegCreateWithoutDiscountsInput = {
@@ -79579,6 +81181,7 @@ export namespace Prisma {
     createdCorrections?: DispatchCorrectionCreateNestedManyWithoutCreatedByStaffInput
     taggedCorrections?: DispatchCorrectionCreateNestedManyWithoutTaggedStaffInput
     loginSessions?: LoginSessionCreateNestedManyWithoutStaffInput
+    editPasses?: EditPassCreateNestedManyWithoutStaffInput
   }
 
   export type StaffUncheckedCreateWithoutCreatedVegDiscountsInput = {
@@ -79611,6 +81214,7 @@ export namespace Prisma {
     createdCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutCreatedByStaffInput
     taggedCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutTaggedStaffInput
     loginSessions?: LoginSessionUncheckedCreateNestedManyWithoutStaffInput
+    editPasses?: EditPassUncheckedCreateNestedManyWithoutStaffInput
   }
 
   export type StaffCreateOrConnectWithoutCreatedVegDiscountsInput = {
@@ -79702,6 +81306,7 @@ export namespace Prisma {
     createdCorrections?: DispatchCorrectionUpdateManyWithoutCreatedByStaffNestedInput
     taggedCorrections?: DispatchCorrectionUpdateManyWithoutTaggedStaffNestedInput
     loginSessions?: LoginSessionUpdateManyWithoutStaffNestedInput
+    editPasses?: EditPassUpdateManyWithoutStaffNestedInput
   }
 
   export type StaffUncheckedUpdateWithoutCreatedVegDiscountsInput = {
@@ -79734,6 +81339,7 @@ export namespace Prisma {
     createdCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     taggedCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutTaggedStaffNestedInput
     loginSessions?: LoginSessionUncheckedUpdateManyWithoutStaffNestedInput
+    editPasses?: EditPassUncheckedUpdateManyWithoutStaffNestedInput
   }
 
   export type StaffCreateWithoutBillsInput = {
@@ -79766,6 +81372,7 @@ export namespace Prisma {
     createdCorrections?: DispatchCorrectionCreateNestedManyWithoutCreatedByStaffInput
     taggedCorrections?: DispatchCorrectionCreateNestedManyWithoutTaggedStaffInput
     loginSessions?: LoginSessionCreateNestedManyWithoutStaffInput
+    editPasses?: EditPassCreateNestedManyWithoutStaffInput
   }
 
   export type StaffUncheckedCreateWithoutBillsInput = {
@@ -79798,6 +81405,7 @@ export namespace Prisma {
     createdCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutCreatedByStaffInput
     taggedCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutTaggedStaffInput
     loginSessions?: LoginSessionUncheckedCreateNestedManyWithoutStaffInput
+    editPasses?: EditPassUncheckedCreateNestedManyWithoutStaffInput
   }
 
   export type StaffCreateOrConnectWithoutBillsInput = {
@@ -79874,6 +81482,7 @@ export namespace Prisma {
     createdCorrections?: DispatchCorrectionUpdateManyWithoutCreatedByStaffNestedInput
     taggedCorrections?: DispatchCorrectionUpdateManyWithoutTaggedStaffNestedInput
     loginSessions?: LoginSessionUpdateManyWithoutStaffNestedInput
+    editPasses?: EditPassUpdateManyWithoutStaffNestedInput
   }
 
   export type StaffUncheckedUpdateWithoutBillsInput = {
@@ -79906,6 +81515,7 @@ export namespace Prisma {
     createdCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     taggedCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutTaggedStaffNestedInput
     loginSessions?: LoginSessionUncheckedUpdateManyWithoutStaffNestedInput
+    editPasses?: EditPassUncheckedUpdateManyWithoutStaffNestedInput
   }
 
   export type BillFileUpsertWithWhereUniqueWithoutBillInput = {
@@ -81040,6 +82650,7 @@ export namespace Prisma {
     createdCorrections?: DispatchCorrectionCreateNestedManyWithoutCreatedByStaffInput
     taggedCorrections?: DispatchCorrectionCreateNestedManyWithoutTaggedStaffInput
     loginSessions?: LoginSessionCreateNestedManyWithoutStaffInput
+    editPasses?: EditPassCreateNestedManyWithoutStaffInput
   }
 
   export type StaffUncheckedCreateWithoutCreatedBankTransfersInput = {
@@ -81072,6 +82683,7 @@ export namespace Prisma {
     createdCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutCreatedByStaffInput
     taggedCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutTaggedStaffInput
     loginSessions?: LoginSessionUncheckedCreateNestedManyWithoutStaffInput
+    editPasses?: EditPassUncheckedCreateNestedManyWithoutStaffInput
   }
 
   export type StaffCreateOrConnectWithoutCreatedBankTransfersInput = {
@@ -81206,6 +82818,7 @@ export namespace Prisma {
     createdCorrections?: DispatchCorrectionUpdateManyWithoutCreatedByStaffNestedInput
     taggedCorrections?: DispatchCorrectionUpdateManyWithoutTaggedStaffNestedInput
     loginSessions?: LoginSessionUpdateManyWithoutStaffNestedInput
+    editPasses?: EditPassUpdateManyWithoutStaffNestedInput
   }
 
   export type StaffUncheckedUpdateWithoutCreatedBankTransfersInput = {
@@ -81238,6 +82851,7 @@ export namespace Prisma {
     createdCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     taggedCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutTaggedStaffNestedInput
     loginSessions?: LoginSessionUncheckedUpdateManyWithoutStaffNestedInput
+    editPasses?: EditPassUncheckedUpdateManyWithoutStaffNestedInput
   }
 
   export type BankAccountCreateWithoutBookExpensesInput = {
@@ -81326,6 +82940,7 @@ export namespace Prisma {
     createdCorrections?: DispatchCorrectionCreateNestedManyWithoutCreatedByStaffInput
     taggedCorrections?: DispatchCorrectionCreateNestedManyWithoutTaggedStaffInput
     loginSessions?: LoginSessionCreateNestedManyWithoutStaffInput
+    editPasses?: EditPassCreateNestedManyWithoutStaffInput
   }
 
   export type StaffUncheckedCreateWithoutCreatedBookExpensesInput = {
@@ -81358,6 +82973,7 @@ export namespace Prisma {
     createdCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutCreatedByStaffInput
     taggedCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutTaggedStaffInput
     loginSessions?: LoginSessionUncheckedCreateNestedManyWithoutStaffInput
+    editPasses?: EditPassUncheckedCreateNestedManyWithoutStaffInput
   }
 
   export type StaffCreateOrConnectWithoutCreatedBookExpensesInput = {
@@ -81474,6 +83090,7 @@ export namespace Prisma {
     createdCorrections?: DispatchCorrectionUpdateManyWithoutCreatedByStaffNestedInput
     taggedCorrections?: DispatchCorrectionUpdateManyWithoutTaggedStaffNestedInput
     loginSessions?: LoginSessionUpdateManyWithoutStaffNestedInput
+    editPasses?: EditPassUpdateManyWithoutStaffNestedInput
   }
 
   export type StaffUncheckedUpdateWithoutCreatedBookExpensesInput = {
@@ -81506,6 +83123,7 @@ export namespace Prisma {
     createdCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     taggedCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutTaggedStaffNestedInput
     loginSessions?: LoginSessionUncheckedUpdateManyWithoutStaffNestedInput
+    editPasses?: EditPassUncheckedUpdateManyWithoutStaffNestedInput
   }
 
   export type BankAccountCreateWithoutTaxExpensesInput = {
@@ -81594,6 +83212,7 @@ export namespace Prisma {
     createdCorrections?: DispatchCorrectionCreateNestedManyWithoutCreatedByStaffInput
     taggedCorrections?: DispatchCorrectionCreateNestedManyWithoutTaggedStaffInput
     loginSessions?: LoginSessionCreateNestedManyWithoutStaffInput
+    editPasses?: EditPassCreateNestedManyWithoutStaffInput
   }
 
   export type StaffUncheckedCreateWithoutCreatedTaxExpensesInput = {
@@ -81626,6 +83245,7 @@ export namespace Prisma {
     createdCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutCreatedByStaffInput
     taggedCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutTaggedStaffInput
     loginSessions?: LoginSessionUncheckedCreateNestedManyWithoutStaffInput
+    editPasses?: EditPassUncheckedCreateNestedManyWithoutStaffInput
   }
 
   export type StaffCreateOrConnectWithoutCreatedTaxExpensesInput = {
@@ -81742,6 +83362,7 @@ export namespace Prisma {
     createdCorrections?: DispatchCorrectionUpdateManyWithoutCreatedByStaffNestedInput
     taggedCorrections?: DispatchCorrectionUpdateManyWithoutTaggedStaffNestedInput
     loginSessions?: LoginSessionUpdateManyWithoutStaffNestedInput
+    editPasses?: EditPassUpdateManyWithoutStaffNestedInput
   }
 
   export type StaffUncheckedUpdateWithoutCreatedTaxExpensesInput = {
@@ -81774,6 +83395,7 @@ export namespace Prisma {
     createdCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     taggedCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutTaggedStaffNestedInput
     loginSessions?: LoginSessionUncheckedUpdateManyWithoutStaffNestedInput
+    editPasses?: EditPassUncheckedUpdateManyWithoutStaffNestedInput
   }
 
   export type BankAccountCreateWithoutSavingAccountTxnsInput = {
@@ -81843,6 +83465,7 @@ export namespace Prisma {
     createdCorrections?: DispatchCorrectionCreateNestedManyWithoutCreatedByStaffInput
     taggedCorrections?: DispatchCorrectionCreateNestedManyWithoutTaggedStaffInput
     loginSessions?: LoginSessionCreateNestedManyWithoutStaffInput
+    editPasses?: EditPassCreateNestedManyWithoutStaffInput
   }
 
   export type StaffUncheckedCreateWithoutCreatedSavingAccountTxnsInput = {
@@ -81875,6 +83498,7 @@ export namespace Prisma {
     createdCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutCreatedByStaffInput
     taggedCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutTaggedStaffInput
     loginSessions?: LoginSessionUncheckedCreateNestedManyWithoutStaffInput
+    editPasses?: EditPassUncheckedCreateNestedManyWithoutStaffInput
   }
 
   export type StaffCreateOrConnectWithoutCreatedSavingAccountTxnsInput = {
@@ -81966,6 +83590,7 @@ export namespace Prisma {
     createdCorrections?: DispatchCorrectionUpdateManyWithoutCreatedByStaffNestedInput
     taggedCorrections?: DispatchCorrectionUpdateManyWithoutTaggedStaffNestedInput
     loginSessions?: LoginSessionUpdateManyWithoutStaffNestedInput
+    editPasses?: EditPassUpdateManyWithoutStaffNestedInput
   }
 
   export type StaffUncheckedUpdateWithoutCreatedSavingAccountTxnsInput = {
@@ -81998,6 +83623,7 @@ export namespace Prisma {
     createdCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     taggedCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutTaggedStaffNestedInput
     loginSessions?: LoginSessionUncheckedUpdateManyWithoutStaffNestedInput
+    editPasses?: EditPassUncheckedUpdateManyWithoutStaffNestedInput
   }
 
   export type BankAccountCreateWithoutUnallocatedReceiptTxnsInput = {
@@ -82067,6 +83693,7 @@ export namespace Prisma {
     createdCorrections?: DispatchCorrectionCreateNestedManyWithoutCreatedByStaffInput
     taggedCorrections?: DispatchCorrectionCreateNestedManyWithoutTaggedStaffInput
     loginSessions?: LoginSessionCreateNestedManyWithoutStaffInput
+    editPasses?: EditPassCreateNestedManyWithoutStaffInput
   }
 
   export type StaffUncheckedCreateWithoutCreatedUnallocatedReceiptTxnsInput = {
@@ -82099,6 +83726,7 @@ export namespace Prisma {
     createdCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutCreatedByStaffInput
     taggedCorrections?: DispatchCorrectionUncheckedCreateNestedManyWithoutTaggedStaffInput
     loginSessions?: LoginSessionUncheckedCreateNestedManyWithoutStaffInput
+    editPasses?: EditPassUncheckedCreateNestedManyWithoutStaffInput
   }
 
   export type StaffCreateOrConnectWithoutCreatedUnallocatedReceiptTxnsInput = {
@@ -82190,6 +83818,7 @@ export namespace Prisma {
     createdCorrections?: DispatchCorrectionUpdateManyWithoutCreatedByStaffNestedInput
     taggedCorrections?: DispatchCorrectionUpdateManyWithoutTaggedStaffNestedInput
     loginSessions?: LoginSessionUpdateManyWithoutStaffNestedInput
+    editPasses?: EditPassUpdateManyWithoutStaffNestedInput
   }
 
   export type StaffUncheckedUpdateWithoutCreatedUnallocatedReceiptTxnsInput = {
@@ -82222,6 +83851,7 @@ export namespace Prisma {
     createdCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutCreatedByStaffNestedInput
     taggedCorrections?: DispatchCorrectionUncheckedUpdateManyWithoutTaggedStaffNestedInput
     loginSessions?: LoginSessionUncheckedUpdateManyWithoutStaffNestedInput
+    editPasses?: EditPassUncheckedUpdateManyWithoutStaffNestedInput
   }
 
   export type CustomerCreateManyDealByInput = {
@@ -82490,6 +84120,16 @@ export namespace Prisma {
     loggedInAt?: Date | string
     loggedOutAt?: Date | string | null
     lastSeenAt?: Date | string | null
+  }
+
+  export type EditPassCreateManyStaffInput = {
+    id?: string
+    pageKey: string
+    startsAt: Date | string
+    endsAt: Date | string
+    note?: string
+    revokedAt?: Date | string | null
+    createdAt?: Date | string
   }
 
   export type CustomerUpdateWithoutDealByInput = {
@@ -83316,6 +84956,36 @@ export namespace Prisma {
     loggedInAt?: DateTimeFieldUpdateOperationsInput | Date | string
     loggedOutAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lastSeenAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type EditPassUpdateWithoutStaffInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    pageKey?: StringFieldUpdateOperationsInput | string
+    startsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    note?: StringFieldUpdateOperationsInput | string
+    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type EditPassUncheckedUpdateWithoutStaffInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    pageKey?: StringFieldUpdateOperationsInput | string
+    startsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    note?: StringFieldUpdateOperationsInput | string
+    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type EditPassUncheckedUpdateManyWithoutStaffInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    pageKey?: StringFieldUpdateOperationsInput | string
+    startsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    note?: StringFieldUpdateOperationsInput | string
+    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type DispatchCreateManyTransporterInput = {
@@ -86401,6 +88071,10 @@ export namespace Prisma {
      * @deprecated Use StaffDefaultArgs instead
      */
     export type StaffArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = StaffDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use EditPassDefaultArgs instead
+     */
+    export type EditPassArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = EditPassDefaultArgs<ExtArgs>
     /**
      * @deprecated Use LoginSessionDefaultArgs instead
      */

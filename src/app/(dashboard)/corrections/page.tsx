@@ -1,4 +1,5 @@
 import { getCurrentAccess } from "@/lib/auth/access";
+import { hasEditPass } from "@/lib/auth/editPass";
 import { hasFullPower } from "@/lib/auth/fullPower";
 import {
   listCorrectionSerialOptions,
@@ -22,6 +23,7 @@ export default async function CorrectionsPage() {
       initialRows={initialRows}
       viewer={{
         isAdminOrOwner: hasFullPower(access),
+        allowAny: hasEditPass(access, "corrections"),
         staffId: access.kind === "staff" ? access.id : null,
       }}
     />

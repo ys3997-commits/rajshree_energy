@@ -4,7 +4,7 @@ import { capitalizeName } from "@/lib/domain/format";
 import { memoize } from "@/lib/memoryCache";
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
-import { requireSignedIn, requireOwner } from "@/lib/auth/access";
+import { requireSignedIn, requireOwner, requireEditPower } from "@/lib/auth/access";
 
 /** Map existing port names to GST state (case-insensitive). */
 const PORT_STATE_BY_NAME: Record<string, string> = {
@@ -39,7 +39,7 @@ export async function listPortOptions() {
 }
 
 export async function createPortOption(name: string, state: string) {
-  await requireOwner();
+  await requireEditPower("options-ports");
   const trimmed = capitalizeName(name);
   if (!trimmed) throw new Error("Port name is required");
   const row = await prisma.portOption.create({
@@ -59,7 +59,7 @@ export async function updatePortOption(
   name: string,
   state: string,
 ) {
-  await requireOwner();
+  await requireEditPower("options-ports");
   const trimmed = capitalizeName(name);
   if (!trimmed) throw new Error("Port name is required");
   const row = await prisma.portOption.update({

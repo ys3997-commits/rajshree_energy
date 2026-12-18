@@ -14,7 +14,7 @@ import { INDIAN_STATES_AND_UTS } from "@/lib/domain/indianStates";
 import { forgetMemo, memoize } from "@/lib/memoryCache";
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
-import { requireSignedIn, requireOwner, requirePage } from "@/lib/auth/access";
+import { requireSignedIn, requireOwner, requirePage, requireEditPower } from "@/lib/auth/access";
 
 const OPTION_PATHS = [
   "/options",
@@ -47,7 +47,7 @@ export async function listSaleExecutiveOptions() {
 }
 
 export async function createSaleExecutiveOption(name: string) {
-  await requireOwner();
+  await requireEditPower("options-sale-executives");
   const row = await prisma.saleExecutiveOption.create({
     data: { name: trimName(name, "Name") },
   });
@@ -56,7 +56,7 @@ export async function createSaleExecutiveOption(name: string) {
 }
 
 export async function updateSaleExecutiveOption(id: string, name: string) {
-  await requireOwner();
+  await requireEditPower("options-sale-executives");
   const row = await prisma.saleExecutiveOption.update({
     where: { id },
     data: { name: trimName(name, "Name") },
@@ -86,7 +86,7 @@ export async function listCityOptions() {
 }
 
 export async function createCityOption(name: string, state: string) {
-  await requireOwner();
+  await requireEditPower("options-cities");
   const row = await prisma.cityOption.create({
     data: {
       name: trimName(name, "Name"),
@@ -98,7 +98,7 @@ export async function createCityOption(name: string, state: string) {
 }
 
 export async function updateCityOption(id: string, name: string, state: string) {
-  await requireOwner();
+  await requireEditPower("options-cities");
   const row = await prisma.cityOption.update({
     where: { id },
     data: {
@@ -122,7 +122,7 @@ export async function listStateOptions() {
 }
 
 export async function createStateOption(name: string) {
-  await requireOwner();
+  await requireEditPower("options-cities");
   const row = await prisma.stateOption.create({
     data: { name: trimName(name, "Name") },
   });
@@ -131,7 +131,7 @@ export async function createStateOption(name: string) {
 }
 
 export async function updateStateOption(id: string, name: string) {
-  await requireOwner();
+  await requireEditPower("options-cities");
   const row = await prisma.stateOption.update({
     where: { id },
     data: { name: trimName(name, "Name") },
@@ -152,7 +152,7 @@ export async function listSectorOptions() {
 }
 
 export async function createSectorOption(name: string) {
-  await requireOwner();
+  await requireEditPower("options-sectors");
   const row = await prisma.sectorOption.create({
     data: { name: trimName(name, "Name") },
   });
@@ -161,7 +161,7 @@ export async function createSectorOption(name: string) {
 }
 
 export async function updateSectorOption(id: string, name: string) {
-  await requireOwner();
+  await requireEditPower("options-sectors");
   const row = await prisma.sectorOption.update({
     where: { id },
     data: { name: trimName(name, "Name") },
@@ -182,7 +182,7 @@ export async function listDealingCompanyOptions() {
 }
 
 export async function createDealingCompanyOption(name: string) {
-  await requireOwner();
+  await requireEditPower("options-dealing-companies");
   const row = await prisma.dealingCompanyOption.create({
     data: { name: trimName(name, "Name") },
   });
@@ -191,7 +191,7 @@ export async function createDealingCompanyOption(name: string) {
 }
 
 export async function updateDealingCompanyOption(id: string, name: string) {
-  await requireOwner();
+  await requireEditPower("options-dealing-companies");
   const row = await prisma.dealingCompanyOption.update({
     where: { id },
     data: { name: trimName(name, "Name") },
@@ -214,7 +214,7 @@ export async function listIndirectExpenseOptions() {
 }
 
 export async function createIndirectExpenseOption(name: string) {
-  await requireOwner();
+  await requireEditPower("options-indirect-expenses");
   const row = await prisma.indirectExpenseOption.create({
     data: { name: trimName(name, "Name") },
   });
@@ -223,7 +223,7 @@ export async function createIndirectExpenseOption(name: string) {
 }
 
 export async function updateIndirectExpenseOption(id: string, name: string) {
-  await requireOwner();
+  await requireEditPower("options-indirect-expenses");
   const row = await prisma.indirectExpenseOption.update({
     where: { id },
     data: { name: trimName(name, "Name") },
@@ -246,7 +246,7 @@ export async function listGovernmentTaxOptions() {
 }
 
 export async function createGovernmentTaxOption(name: string) {
-  await requireOwner();
+  await requireEditPower("options-government-taxes");
   const row = await prisma.governmentTaxOption.create({
     data: { name: trimName(name, "Name") },
   });
@@ -255,7 +255,7 @@ export async function createGovernmentTaxOption(name: string) {
 }
 
 export async function updateGovernmentTaxOption(id: string, name: string) {
-  await requireOwner();
+  await requireEditPower("options-government-taxes");
   const row = await prisma.governmentTaxOption.update({
     where: { id },
     data: { name: trimName(name, "Name") },

@@ -805,6 +805,27 @@ export function staffHasPageKey(pageKeys: string[], pageKey: string): boolean {
   return expandStaffPageKeys(pageKeys).includes(pageKey);
 }
 
+/** True when this person can already open that Team-access page. */
+export function staffCanOpenPageKey(
+  pageKeys: string[] | "all",
+  pageKey: string,
+): boolean {
+  if (pageKeys === "all") return true;
+  const member = pageKey.match(DOCUMENT_MEMBER_PAGE_KEY);
+  if (member) {
+    return canAccessPath(pageKeys, `/documents/${member[1]}/${member[2]}`);
+  }
+  if (DOCUMENT_GROUP_PAGE_KEY.test(pageKey)) {
+    return hasDocumentKindAccess(
+      pageKeys,
+      pageKey.slice("documents-group-".length),
+    );
+  }
+  const page = APP_PAGES.find((item) => item.key === pageKey);
+  if (!page || page.ownerOnly) return false;
+  return canAccessPath(pageKeys, page.href);
+}
+
 export function hasAnyUpdatePageAccess(pageKeys: string[]): boolean {
   const expanded = expandLegacyUpdatePageKeys(pageKeys);
   return UPDATE_SUB_PAGE_KEYS.some((key) => expanded.includes(key));

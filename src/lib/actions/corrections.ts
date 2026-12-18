@@ -9,6 +9,7 @@ import {
   AccessDeniedError,
   requireSignedIn,
 } from "@/lib/auth/access";
+import { hasEditPass } from "@/lib/auth/editPass";
 import { hasFullPower } from "@/lib/auth/fullPower";
 import { staffHasPageKey } from "@/lib/auth/pages";
 import {
@@ -534,6 +535,7 @@ export async function updateCorrectionStatus(input: {
   if (
     !canMarkCorrectionCorrected({
       isAdminOrOwner: hasFullPower(access),
+      allowAny: hasEditPass(access, "corrections"),
       staffId: access.kind === "staff" ? access.id : null,
       taggedStaffId: existing.taggedStaffId,
     })

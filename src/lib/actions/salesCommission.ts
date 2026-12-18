@@ -420,15 +420,17 @@ export async function getSalesCommissionReport(
   );
 
   const paymentRows: SalesCommissionPaymentRow[] = payments.map((row) => {
-    const canModify = canModifySameDayEntry(access, row);
+    const canDelete = canModifySameDayEntry(access, row);
     return {
       id: row.id,
       date: row.date.toISOString().slice(0, 10),
       saleExecutive: row.saleExecutive,
       amount: moneyString(row.amount),
       remarks: row.remarks,
-      canEdit: canModify,
-      canDelete: canModify,
+      canEdit: canModifySameDayEntry(access, row, {
+        editPassPageKeys: [SALES_COMMISSION_PAGE_KEY],
+      }),
+      canDelete,
     };
   });
 
@@ -625,7 +627,9 @@ export async function updateSalesCommissionPayment(
     where: { id },
   });
   if (!existing) throw new Error("Payment not found");
-  assertCanModifySameDayEntry(access, existing, "edit", "commission payment");
+  assertCanModifySameDayEntry(access, existing, "edit", "commission payment", {
+    editPassPageKeys: [SALES_COMMISSION_PAGE_KEY],
+  });
 
   const data = validatePaymentInput(input);
   await prisma.salesCommissionPayment.update({

@@ -1,7 +1,12 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getCurrentAccess } from "@/lib/auth/access";
+import { hasEditPassForAny } from "@/lib/auth/editPass";
 import { hasFullPower } from "@/lib/auth/fullPower";
+import {
+  documentGroupPageKey,
+  documentMemberPageKey,
+} from "@/lib/auth/pages";
 import { listDocumentOptions } from "@/lib/actions/option-lists";
 import {
   listMemberDocumentChoices,
@@ -47,6 +52,14 @@ export default async function DocumentEntityPage({
         memberId={member.id}
         documents={documents}
         rows={rows}
+        canEdit={
+          hasFullPower(access) ||
+          hasEditPassForAny(access, [
+            "documents",
+            documentGroupPageKey(kind),
+            documentMemberPageKey(kind, slug),
+          ])
+        }
         canDelete={hasFullPower(access)}
       />
     </div>

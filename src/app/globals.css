@@ -10910,3 +10910,44 @@ table.data.time-tracking-table td:nth-child(n + 2) {
   text-align: center;
 }
 
+.edit-pass-card {
+  margin-top: 1.5rem;
+}
+
+.edit-pass-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 0.75rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.edit-pass-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.8125rem;
+}
+
+.edit-pass-note {
+  grid-column: 1 / -1;
+}
+
+.edit-pass-submit {
+  display: flex;
+  align-items: flex-end;
+}
+
+.edit-pass-error {
+  color: var(--danger);
+  margin: 0 0 1rem;
+}
+
+.edit-pass-banner {
+  margin: 0 0 1rem;
+  padding: 0.65rem 0.9rem;
+  border-radius: var(--radius-sm);
+  background: rgba(31, 92, 85, 0.1);
+  color: #1f5c55;
+  font-size: 0.875rem;
+}
+

@@ -1,4 +1,5 @@
 import { AppNav } from "@/components/AppNav";
+import { EditPassBanner } from "@/components/EditPassBanner";
 import { SessionPresence } from "@/components/SessionPresence";
 import { listBankAccountsForNav } from "@/lib/actions/bankAccounts";
 import { countPendingCorrections } from "@/lib/actions/corrections";
@@ -47,7 +48,16 @@ export default async function DashboardLayout({
       />
       {access.kind === "staff" ? <SessionPresence /> : null}
       <main className="app-main">
-        <div className="app-main-inner">{children}</div>
+        <div className="app-main-inner">
+          {access.kind === "staff" && !hasFullPower(access) ? (
+            <EditPassBanner
+              pathname={pathname}
+              passes={access.editPasses}
+              documentGroups={documentGroups}
+            />
+          ) : null}
+          {children}
+        </div>
       </main>
     </div>
   );

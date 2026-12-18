@@ -17,6 +17,7 @@ import { forgetMemo, forgetMemoPrefix } from "@/lib/memoryCache";
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { AccessDeniedError, requirePage, type Access } from "@/lib/auth/access";
+import { withEditPass } from "@/lib/auth/editPass";
 import { hasFullPower } from "@/lib/auth/fullPower";
 
 const PAYMENTS_PAGE_SIZE = 35;
@@ -120,7 +121,7 @@ function toPaymentRow(row: {
   investmentCompany: { name: string } | null;
   bankAccount: { id: string; accountName: string; bankName: string } | null;
 }, access: Exclude<Access, { kind: "none" }>): PaymentRow {
-  const canModify = canModifyPayment(access, row);
+  const canDelete = canModifyPayment(access, row);
   return {
     id: row.id,
     date: row.date.toISOString().slice(0, 10),
@@ -137,8 +138,8 @@ function toPaymentRow(row: {
       "—",
     direction: row.direction,
     amount: row.amount.toString(),
-    canEdit: canModify,
-    canDelete: canModify,
+    canEdit: withEditPass(access, ["payments-transactions"], canDelete),
+    canDelete,
   };
 }
 
@@ -429,7 +430,13 @@ export async function updatePayment(
     },
   });
   if (!existing) throw new Error("Payment not found");
-  if (!canModifyPayment(access, existing)) {
+  if (
+    !withEditPass(
+      access,
+      ["payments-transactions"],
+      canModifyPayment(access, existing),
+    )
+  ) {
     throw new AccessDeniedError(
       "You can edit only your own payment entry on the same day.",
     );

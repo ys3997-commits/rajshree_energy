@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import {
   AccessDeniedError,
   getCurrentAccess,
-  requireOwner, requireSignedIn, requirePage,
+  requireEditPower, requireSignedIn, requirePage,
 } from "@/lib/auth/access";
 import { hasFullPower } from "@/lib/auth/fullPower";
 import {
@@ -430,7 +430,7 @@ async function updateOrderFieldsInner(
     closingQuantity?: DecimalLike | null;
   },
 ) {
-  await requireOwner();
+  await requireEditPower("orders");
 
   const existing = await prisma.order.findUnique({
     where: { id },

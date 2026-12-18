@@ -8,6 +8,7 @@ import { forgetMemo } from "@/lib/memoryCache";
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { AccessDeniedError, requirePage, type Access } from "@/lib/auth/access";
+import { withEditPass } from "@/lib/auth/editPass";
 import { hasFullPower } from "@/lib/auth/fullPower";
 
 export type BookExpenseInput = {
@@ -115,7 +116,7 @@ function toRow(
   },
   access: Exclude<Access, { kind: "none" }>,
 ): BookExpenseRow {
-  const allowed = canModify(access, row);
+  const canDelete = canModify(access, row);
   return {
     id: row.id,
     date: row.date.toISOString().slice(0, 10),
@@ -129,8 +130,8 @@ function toRow(
     direction: row.direction,
     amount: row.amount.toString(),
     particular: row.particular,
-    canEdit: allowed,
-    canDelete: allowed,
+    canEdit: withEditPass(access, ["book-expenses"], canDelete),
+    canDelete,
   };
 }
 
@@ -212,7 +213,7 @@ export async function updateBookExpense(
     select: { id: true, createdAt: true, createdByStaffId: true },
   });
   if (!existing) throw new Error("Expense not found");
-  if (!canModify(access, existing)) {
+  if (!withEditPass(access, ["book-expenses"], canModify(access, existing))) {
     throw new AccessDeniedError(
       "You can edit only your own expense on the same day.",
     );

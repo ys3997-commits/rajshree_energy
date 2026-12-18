@@ -12,5 +12,7 @@ export type Access =
       purchaseOrderSalesExecs: string[];
       ageingReportSalesExecs: string[];
       customerLedgerSalesExecs: string[];
+      /** Active edit passes: page still open, window started, not ended or cancelled. */
+      editPasses: { pageKey: string; endsAt: string }[];
     }
   | { kind: "none" };

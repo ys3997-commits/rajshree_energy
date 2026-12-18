@@ -4,12 +4,25 @@ import { revalidatePath } from "next/cache";
 import { capitalizeName, formatQualityClass } from "@/lib/domain/format";
 import { memoize } from "@/lib/memoryCache";
 import { prisma } from "@/lib/prisma";
-import { requireSignedIn, requirePage } from "@/lib/auth/access";
+import { AccessDeniedError, requireSignedIn, requirePage } from "@/lib/auth/access";
+import { hasEditPassForAny } from "@/lib/auth/editPass";
+import { hasFullPower } from "@/lib/auth/fullPower";
+import { staffHasPageKey } from "@/lib/auth/pages";
 
 const qualityClassInclude = {
   origin: { select: { id: true, name: true } },
   qualityOption: { select: { id: true, name: true } },
 } as const;
+
+async function requireQualitiesEdit(passKeys: string[]) {
+  const access = await requireSignedIn();
+  if (hasFullPower(access)) return access;
+  if (access.kind === "staff" && staffHasPageKey(access.pageKeys, "qualities")) {
+    return access;
+  }
+  if (hasEditPassForAny(access, passKeys)) return access;
+  throw new AccessDeniedError("You do not have edit permission for this page");
+}
 
 function normalizeOptionName(name: string, label: string) {
   const trimmed = capitalizeName(name);
@@ -40,7 +53,7 @@ export async function listQualityClasses() {
 }
 
 export async function createOriginOption(name: string) {
-  await requirePage("qualities");
+  await requireQualitiesEdit(["options-origins", "qualities"]);
   const trimmed = normalizeOptionName(name, "Origin name");
   const row = await prisma.originOption.create({ data: { name: trimmed } });
   revalidatePath("/qualities");
@@ -49,7 +62,7 @@ export async function createOriginOption(name: string) {
 }
 
 export async function updateOriginOption(id: string, name: string) {
-  await requirePage("qualities");
+  await requireQualitiesEdit(["options-origins", "qualities"]);
   const trimmed = normalizeOptionName(name, "Origin name");
   const row = await prisma.originOption.update({
     where: { id },
@@ -77,7 +90,7 @@ export async function deleteOriginOption(id: string) {
 }
 
 export async function createQualityOption(name: string) {
-  await requirePage("qualities");
+  await requireQualitiesEdit(["options-qualities", "qualities"]);
   const trimmed = normalizeOptionName(name, "Quality name");
   const row = await prisma.qualityOption.create({ data: { name: trimmed } });
   revalidatePath("/qualities");
@@ -86,7 +99,7 @@ export async function createQualityOption(name: string) {
 }
 
 export async function updateQualityOption(id: string, name: string) {
-  await requirePage("qualities");
+  await requireQualitiesEdit(["options-qualities", "qualities"]);
   const trimmed = normalizeOptionName(name, "Quality name");
   const row = await prisma.qualityOption.update({
     where: { id },

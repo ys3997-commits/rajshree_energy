@@ -14,6 +14,7 @@ import {
   listOriginOptions,
   listQualityOptions,
 } from "@/lib/actions/qualities";
+import { listEditPasses, type EditPassRow } from "@/lib/actions/editPasses";
 import { listStaff } from "@/lib/actions/staff";
 import type { CategoryId } from "./optionsCategories";
 
@@ -42,6 +43,7 @@ const emptyOptionsData = () => ({
   indirectExpenses: [] as { id: string; name: string }[],
   governmentTaxes: [] as { id: string; name: string }[],
   documentGroups: [] as DocumentGroup[],
+  editPasses: [] as EditPassRow[],
 });
 
 export async function loadOptionsData(categoryId: CategoryId) {
@@ -95,6 +97,7 @@ export async function loadOptionsData(categoryId: CategoryId) {
         name: row.name,
       }));
       data.documentGroups = documentGroups;
+      data.editPasses = await listEditPasses();
       break;
     }
     case "owners":

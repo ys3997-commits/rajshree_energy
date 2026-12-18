@@ -3,7 +3,8 @@ import { cookies, headers } from "next/headers";
 import { memoize } from "@/lib/memoryCache";
 import { createClient } from "@/lib/supabase/server";
 import { prisma } from "@/lib/prisma";
-import { canAccessPath, firstAllowedPath, GRANTABLE_PAGES, staffHasPageKey } from "@/lib/auth/pages";
+import { hasEditPassForAny } from "@/lib/auth/editPass";
+import { canAccessPath, firstAllowedPath, GRANTABLE_PAGES, staffCanOpenPageKey, staffHasPageKey } from "@/lib/auth/pages";
 import { hasFullPower, isAdminRole } from "@/lib/auth/fullPower";
 import { normalizeStoredExecScope } from "@/lib/auth/report-exec-access";
 import type { Access } from "@/lib/auth/types";
@@ -74,6 +75,18 @@ export const getCurrentAccess = cache(async function getCurrentAccess(): Promise
       },
     }),
   );
+  const now = new Date();
+  const passRows = staff
+    ? await prisma.editPass.findMany({
+        where: {
+          staffId: staff.id,
+          revokedAt: null,
+          startsAt: { lte: now },
+          endsAt: { gt: now },
+        },
+        select: { pageKey: true, endsAt: true },
+      })
+    : [];
   const admin = isAdminRole(staff?.role);
   if (!staff?.passwordHash || (!admin && staff.pageKeys.length === 0)) {
     return { kind: "none" };
@@ -96,6 +109,12 @@ export const getCurrentAccess = cache(async function getCurrentAccess(): Promise
     purchaseOrderSalesExecs: scope(staff.purchaseOrderSalesExecs, "purchase-orders"),
     ageingReportSalesExecs: scope(staff.ageingReportSalesExecs, "reports-ageing"),
     customerLedgerSalesExecs: scope(staff.customerLedgerSalesExecs, "reports-ledger"),
+    editPasses: passRows
+      .filter((pass) => staffCanOpenPageKey(staff.pageKeys, pass.pageKey))
+      .map((pass) => ({
+        pageKey: pass.pageKey,
+        endsAt: pass.endsAt.toISOString(),
+      })),
   };
 });
 
@@ -111,6 +130,16 @@ export async function requireOwner(): Promise<Exclude<Access, { kind: "none" }>>
     throw new AccessDeniedError("Only an admin can do this");
   }
   return access;
+}
+
+/** Owner, admin, or a team member with an active edit pass for one of these pages. */
+export async function requireEditPower(
+  pageKey: string | string[],
+): Promise<Exclude<Access, { kind: "none" }>> {
+  const access = await requireSignedIn();
+  const pageKeys = Array.isArray(pageKey) ? pageKey : [pageKey];
+  if (hasFullPower(access) || hasEditPassForAny(access, pageKeys)) return access;
+  throw new AccessDeniedError("You do not have edit permission for this page");
 }
 
 export async function requirePage(

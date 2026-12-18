@@ -42,7 +42,7 @@ import {
   normalizePurchaseOrderNumber,
   normalizeSaleOrderNumber,
 } from "@/lib/domain/orderNumbers";
-import { requireOwner, requireSignedIn } from "@/lib/auth/access";
+import { requireEditPower, requireSignedIn } from "@/lib/auth/access";
 import { hasFullPower } from "@/lib/auth/fullPower";
 import { AccessDeniedError } from "@/lib/auth/errors";
 import type { Access } from "@/lib/auth/types";
@@ -819,6 +819,7 @@ export async function updateDispatch(
   } else {
     assertCanModifySameDayEntry(access, existingForAuth, "edit", "dispatch", {
       extraCalendarDays: DISPATCH_STAFF_EDIT_EXTRA_CALENDAR_DAYS,
+      editPassPageKeys: ["dispatches-complete"],
     });
   }
 
@@ -1145,7 +1146,7 @@ export async function completeOpenOrder(
   orderId: string,
   details: CompleteOpenOrderInput,
 ): Promise<void> {
-  await requireOwner();
+  await requireEditPower("orders");
 
   const quantity = toDecimal(details.quantity);
   if (quantity.lt(0)) {
@@ -1223,6 +1224,7 @@ export async function confirmReceipt(
   if (!existingForAuth) throw new Error("Dispatch not found");
   assertCanModifySameDayEntry(access, existingForAuth, "edit", "dispatch", {
     extraCalendarDays: DISPATCH_STAFF_EDIT_EXTRA_CALENDAR_DAYS,
+    editPassPageKeys: ["dispatches-complete"],
   });
 
   const qty = toDecimal(receivingQuantity);

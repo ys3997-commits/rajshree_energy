@@ -1,3 +1,4 @@
+import { hasEditPassForAny } from "@/lib/auth/editPass";
 import { hasFullPower } from "@/lib/auth/fullPower";
 import { AccessDeniedError } from "@/lib/auth/errors";
 import type { Access } from "@/lib/auth/types";
@@ -19,6 +20,7 @@ export function canEditBillAccountVoucher(
   },
 ): boolean {
   if (hasFullPower(access)) return true;
+  if (hasEditPassForAny(access, ["bills"])) return true;
   return !isBillAccountVoucherComplete(row);
 }
 
@@ -43,6 +45,7 @@ export function canEditPurchaseChecklist(
   },
 ): boolean {
   if (hasFullPower(access)) return true;
+  if (hasEditPassForAny(access, ["update-purchase"])) return true;
   return canStaffEditChecklist({
     isComplete: isPurchaseChecklistComplete(row),
     completedAt: row.purchaseChecklistCompletedAt,
@@ -57,6 +60,7 @@ export function canEditReconciliationChecklist(
   },
 ): boolean {
   if (hasFullPower(access)) return true;
+  if (hasEditPassForAny(access, ["dispatches-reconciliation"])) return true;
   return canStaffEditChecklist({
     isComplete: isReconciliationComplete(row),
     completedAt: row.reconciliationCompletedAt,
@@ -73,6 +77,7 @@ export function canEditSaleChecklist(
   },
 ): boolean {
   if (hasFullPower(access)) return true;
+  if (hasEditPassForAny(access, ["update-sale"])) return true;
   return canStaffEditChecklist({
     isComplete: isSaleChecklistComplete(row),
     completedAt: row.saleChecklistCompletedAt,
@@ -90,6 +95,9 @@ export function canEditTransportChecklist(
   },
 ): boolean {
   if (hasFullPower(access)) return true;
+  if (hasEditPassForAny(access, ["update-transport", "reports-transport-engine"])) {
+    return true;
+  }
   return canStaffEditChecklist({
     isComplete: isTransportChecklistComplete(row),
     completedAt: row.transportChecklistCompletedAt,

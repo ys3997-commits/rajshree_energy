@@ -41,11 +41,13 @@ export function MemberDocumentPanel({
   memberId,
   documents,
   rows,
+  canEdit,
   canDelete,
 }: {
   memberId: string;
   documents: Choice[];
   rows: MemberDocumentRow[];
+  canEdit: boolean;
   canDelete: boolean;
 }) {
   const router = useRouter();
@@ -292,7 +294,7 @@ export function MemberDocumentPanel({
                   <th>Preview</th>
                   <th>Download</th>
                   <th>WhatsApp</th>
-                  {canDelete ? <th>Edit</th> : null}
+                  {canEdit ? <th>Edit</th> : null}
                   {canDelete ? <th>Delete</th> : null}
                 </tr>
               </thead>
@@ -335,7 +337,7 @@ export function MemberDocumentPanel({
                         <WhatsAppIcon />
                       </button>
                     </td>
-                    {canDelete ? (
+                    {canEdit ? (
                       <td>
                         <button
                           type="button"
@@ -363,7 +365,10 @@ export function MemberDocumentPanel({
                 ))}
                 {rows.length === 0 && (
                   <tr>
-                    <td colSpan={canDelete ? 8 : 6} className="options-empty">
+                    <td
+                      colSpan={6 + (canEdit ? 1 : 0) + (canDelete ? 1 : 0)}
+                      className="options-empty"
+                    >
                       No documents uploaded yet.
                     </td>
                   </tr>

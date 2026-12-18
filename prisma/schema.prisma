@@ -165,6 +165,22 @@ model Staff {
   createdCorrections       DispatchCorrection[] @relation("CorrectionCreatedBy")
   taggedCorrections        DispatchCorrection[] @relation("CorrectionTaggedTo")
   loginSessions            LoginSession[]
+  editPasses               EditPass[]
+}
+
+/// Time-boxed edit permission for one page a team member can already open.
+model EditPass {
+  id        String    @id @default(cuid())
+  staffId   String
+  staff     Staff     @relation(fields: [staffId], references: [id], onDelete: Cascade)
+  pageKey   String
+  startsAt  DateTime
+  endsAt    DateTime
+  note      String    @default("")
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([staffId, revokedAt, startsAt, endsAt])
 }
 
 /// One sign-in by a staff member. Feeds the Time Tracking page.

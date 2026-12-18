@@ -284,6 +284,7 @@ export async function listDispatches(filters: DispatchFilters = {}) {
       }),
       ...sameDayEntryPermissions(access, row, {
         extraCalendarDays: DISPATCH_STAFF_EDIT_EXTRA_CALENDAR_DAYS,
+        editPassPageKeys: ["dispatches-complete"],
       }),
       canEditPurchase: canEditPurchaseChecklist(access, row),
       canEditSale: canEditSaleChecklist(access, row),

@@ -55,8 +55,13 @@ function parseDate(value: string): Date {
 function canModifyVegPayment(
   access: Exclude<Access, { kind: "none" }>,
   row: { createdAt: Date; createdByStaffId: string | null },
+  forEdit = false,
 ): boolean {
-  return canModifySameDayEntry(access, row);
+  return canModifySameDayEntry(
+    access,
+    row,
+    forEdit ? { editPassPageKeys: [VEG_PAYMENT_PAGE_KEY] } : undefined,
+  );
 }
 
 const vegPaymentInclude = {
@@ -86,7 +91,7 @@ function toVegPaymentRow(
   },
   access: Exclude<Access, { kind: "none" }>,
 ): VegPaymentRow {
-  const canModify = canModifyVegPayment(access, row);
+  const canDelete = canModifyVegPayment(access, row);
   return {
     id: row.id,
     date: row.date.toISOString().slice(0, 10),
@@ -95,8 +100,8 @@ function toVegPaymentRow(
     customerId: row.veg.customerId,
     customerName: row.veg.customer.name,
     amount: row.amount.toString(),
-    canEdit: canModify,
-    canDelete: canModify,
+    canEdit: canModifyVegPayment(access, row, true),
+    canDelete,
   };
 }
 
@@ -251,7 +256,7 @@ export async function updateVegPayment(
     select: { id: true, createdAt: true, createdByStaffId: true },
   });
   if (!existing) throw new Error("Veg payment not found");
-  if (!canModifyVegPayment(access, existing)) {
+  if (!canModifyVegPayment(access, existing, true)) {
     throw new AccessDeniedError(
       "You can edit only your own veg payment on the same day.",
     );

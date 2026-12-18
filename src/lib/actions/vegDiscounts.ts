@@ -69,8 +69,13 @@ function parseDate(value: string): Date {
 function canModifyVegDiscount(
   access: Exclude<Access, { kind: "none" }>,
   row: { createdAt: Date; createdByStaffId: string | null },
+  forEdit = false,
 ): boolean {
-  return canModifySameDayEntry(access, row);
+  return canModifySameDayEntry(
+    access,
+    row,
+    forEdit ? { editPassPageKeys: [VEG_DISCOUNT_PAGE_KEY] } : undefined,
+  );
 }
 
 const vegDiscountInclude = {
@@ -102,7 +107,7 @@ function toVegDiscountRow(
   },
   access: Exclude<Access, { kind: "none" }>,
 ): VegDiscountRow {
-  const canModify = canModifyVegDiscount(access, row);
+  const canDelete = canModifyVegDiscount(access, row);
   return {
     id: row.id,
     date: row.date.toISOString().slice(0, 10),
@@ -113,8 +118,8 @@ function toVegDiscountRow(
     status: row.status,
     amount: row.amount.toString(),
     remarks: row.remarks,
-    canEdit: canModify,
-    canDelete: canModify,
+    canEdit: canModifyVegDiscount(access, row, true),
+    canDelete,
   };
 }
 
@@ -290,7 +295,7 @@ export async function updateVegDiscount(
     select: { id: true, createdAt: true, createdByStaffId: true },
   });
   if (!existing) throw new Error("Veg discount not found");
-  if (!canModifyVegDiscount(access, existing)) {
+  if (!canModifyVegDiscount(access, existing, true)) {
     throw new AccessDeniedError(
       "You can edit only your own veg discount on the same day.",
     );

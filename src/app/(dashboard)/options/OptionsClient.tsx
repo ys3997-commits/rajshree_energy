@@ -41,7 +41,9 @@ import { Modal } from "@/components/Modal";
 import { capitalizeName } from "@/lib/domain/format";
 import { joinPersonName, splitPersonName } from "@/lib/domain/personName";
 import { INDIAN_STATES_AND_UTS } from "@/lib/domain/indianStates";
+import { EditPasses } from "./EditPasses";
 import { PeopleManager, type PeopleRow } from "./PeopleManager";
+import type { EditPassRow } from "@/lib/actions/editPasses";
 import { MembersAccessReport } from "./MembersAccessReport";
 import type { DocumentGroup } from "@/app/(dashboard)/documents/documentEntities";
 import {
@@ -83,6 +85,7 @@ export function OptionsClient({
   indirectExpenses,
   governmentTaxes,
   documentGroups,
+  editPasses,
 }: {
   categoryId: CategoryId;
   origins: Opt[];
@@ -97,6 +100,7 @@ export function OptionsClient({
   indirectExpenses: Opt[];
   governmentTaxes: Opt[];
   documentGroups: DocumentGroup[];
+  editPasses: EditPassRow[];
 }) {
   const [items, setItems] = useState<ItemMap>({
     origins,
@@ -464,13 +468,20 @@ export function OptionsClient({
 
         {activeId === "people" ? (
           peopleTab === "directory" ? (
-            <PeopleManager
-              people={peopleItems}
-              saleExecutives={items.saleExecutives}
-              documentGroups={documentGroups}
-              query={query}
-              onChange={setPeopleItems}
-            />
+            <>
+              <PeopleManager
+                people={peopleItems}
+                saleExecutives={items.saleExecutives}
+                documentGroups={documentGroups}
+                query={query}
+                onChange={setPeopleItems}
+              />
+              <EditPasses
+                people={peopleItems}
+                documentGroups={documentGroups}
+                initialPasses={editPasses}
+              />
+            </>
           ) : (
             <MembersAccessReport
               people={peopleItems}

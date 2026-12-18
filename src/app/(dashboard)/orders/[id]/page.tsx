@@ -4,6 +4,7 @@ import { listPortOptions } from "@/lib/actions/ports";
 import { listQualityClasses } from "@/lib/actions/qualities";
 import { listCustomers } from "@/lib/actions/customers";
 import { getCurrentAccess } from "@/lib/auth/access";
+import { hasEditPass } from "@/lib/auth/editPass";
 import { hasFullPower } from "@/lib/auth/fullPower";
 import {
   displayOrderDigits,
@@ -36,7 +37,7 @@ export default async function OrderDetailPage({
   if (!order) notFound();
   if (access.kind === "none") notFound();
 
-  const canEdit = hasFullPower(access);
+  const canEdit = hasFullPower(access) || hasEditPass(access, "orders");
   const customers = canEdit
     ? (await listCustomers({ activeOnly: true })).map((customer) => ({
         id: customer.id,

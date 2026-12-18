@@ -8,6 +8,7 @@ import { forgetMemo } from "@/lib/memoryCache";
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { AccessDeniedError, requirePage, type Access } from "@/lib/auth/access";
+import { withEditPass } from "@/lib/auth/editPass";
 import { hasFullPower } from "@/lib/auth/fullPower";
 
 export type TaxExpenseInput = {
@@ -115,7 +116,7 @@ function toRow(
   },
   access: Exclude<Access, { kind: "none" }>,
 ): TaxExpenseRow {
-  const allowed = canModify(access, row);
+  const canDelete = canModify(access, row);
   return {
     id: row.id,
     date: row.date.toISOString().slice(0, 10),
@@ -129,8 +130,8 @@ function toRow(
     direction: row.direction,
     amount: row.amount.toString(),
     particular: row.particular,
-    canEdit: allowed,
-    canDelete: allowed,
+    canEdit: withEditPass(access, ["taxes"], canDelete),
+    canDelete,
   };
 }
 
@@ -211,7 +212,7 @@ export async function updateTaxExpense(
     select: { id: true, createdAt: true, createdByStaffId: true },
   });
   if (!existing) throw new Error("Tax entry not found");
-  if (!canModify(access, existing)) {
+  if (!withEditPass(access, ["taxes"], canModify(access, existing))) {
     throw new AccessDeniedError(
       "You can edit only your own tax entry on the same day.",
     );

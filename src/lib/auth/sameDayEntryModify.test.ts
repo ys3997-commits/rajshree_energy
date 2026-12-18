@@ -19,6 +19,7 @@ const staff: Extract<Access, { kind: "staff" }> = {
   purchaseOrderSalesExecs: [],
   ageingReportSalesExecs: [],
   customerLedgerSalesExecs: [],
+  editPasses: [],
 };
 
 const owner: Extract<Access, { kind: "owner" }> = {
@@ -98,6 +99,36 @@ describe("canModifySameDayEntry", () => {
     expect(
       canModifySameDayEntry(owner, ownRow, { now: ist("2026-03-10T12:00:00") }),
     ).toBe(true);
+  });
+
+  it("lets an edit pass change older rows without granting delete", () => {
+    const passed = {
+      ...staff,
+      editPasses: [
+        { pageKey: "dispatches-complete", endsAt: "2026-03-20T12:00:00.000Z" },
+      ],
+    };
+    const oldRow = {
+      createdAt: ist("2026-02-01T10:00:00"),
+      createdByStaffId: "someone-else",
+    };
+    expect(
+      canModifySameDayEntry(passed, oldRow, {
+        editPassPageKeys: ["dispatches-complete"],
+        now: ist("2026-03-10T12:00:00"),
+      }),
+    ).toBe(true);
+    expect(
+      canModifySameDayEntry(passed, oldRow, {
+        now: ist("2026-03-10T12:00:00"),
+      }),
+    ).toBe(false);
+    expect(
+      sameDayEntryPermissions(passed, oldRow, {
+        editPassPageKeys: ["dispatches-complete"],
+        now: ist("2026-03-10T12:00:00"),
+      }),
+    ).toEqual({ canEdit: true, canDelete: false });
   });
 
   it("allows owner delete but never staff delete", () => {

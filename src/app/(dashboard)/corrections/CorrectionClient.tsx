@@ -40,7 +40,7 @@ export function CorrectionClient({
   serialOptionsByType: CorrectionSerialOptionsByType;
   teamMembers: CorrectionTeamMemberOption[];
   initialRows: CorrectionRow[];
-  viewer: { isAdminOrOwner: boolean; staffId: string | null };
+  viewer: { isAdminOrOwner: boolean; allowAny?: boolean; staffId: string | null };
 }) {
   const [transactionType, setTransactionType] = useState<
     CorrectionTransactionType | ""
@@ -196,6 +196,7 @@ export function CorrectionClient({
     if (!editing || editing.status === "PENDING") return;
     const allowed = canMarkCorrectionCorrected({
       isAdminOrOwner: viewer.isAdminOrOwner,
+      allowAny: viewer.allowAny,
       staffId: viewer.staffId,
       taggedStaffId: editing.taggedStaffId,
     });
@@ -408,6 +409,7 @@ export function CorrectionClient({
                   const busy = saving && statusPendingId === row.id;
                   const canCorrect = canMarkCorrectionCorrected({
                     isAdminOrOwner: viewer.isAdminOrOwner,
+                    allowAny: viewer.allowAny,
                     staffId: viewer.staffId,
                     taggedStaffId: row.taggedStaffId,
                   });
@@ -561,6 +563,7 @@ export function CorrectionClient({
 
             {canMarkCorrectionCorrected({
               isAdminOrOwner: viewer.isAdminOrOwner,
+              allowAny: viewer.allowAny,
               staffId: viewer.staffId,
               taggedStaffId: editing.taggedStaffId,
             }) ? (

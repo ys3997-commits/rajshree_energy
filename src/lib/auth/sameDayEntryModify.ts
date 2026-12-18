@@ -1,3 +1,4 @@
+import { hasEditPassForAny } from "@/lib/auth/editPass";
 import { AccessDeniedError } from "@/lib/auth/errors";
 import { hasFullPower } from "@/lib/auth/fullPower";
 import type { Access } from "@/lib/auth/types";
@@ -19,6 +20,8 @@ export type SameDayEntryRow = {
 export type SameDayEntryOptions = {
   extraCalendarDays?: number;
   now?: Date;
+  /** When set, an active edit pass for one of these pages allows the edit. */
+  editPassPageKeys?: string[];
 };
 
 export function dayKeyInIst(value: Date): string {
@@ -37,6 +40,12 @@ export function canModifySameDayEntry(
   options: SameDayEntryOptions = {},
 ): boolean {
   if (hasFullPower(access)) return true;
+  if (
+    options.editPassPageKeys &&
+    hasEditPassForAny(access, options.editPassPageKeys)
+  ) {
+    return true;
+  }
   if (access.kind !== "staff") return false;
   if (!row.createdByStaffId) return false;
   if (row.createdByStaffId !== access.id) return false;

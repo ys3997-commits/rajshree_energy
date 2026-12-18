@@ -1,8 +1,14 @@
 "use server";
 
 import { AccessDeniedError, requireOwner, requireSignedIn, requirePage } from "@/lib/auth/access";
+import { hasEditPassForAny } from "@/lib/auth/editPass";
 import { hasFullPower } from "@/lib/auth/fullPower";
-import { canAccessPath, hasDocumentKindAccess } from "@/lib/auth/pages";
+import {
+  canAccessPath,
+  documentGroupPageKey,
+  documentMemberPageKey,
+  hasDocumentKindAccess,
+} from "@/lib/auth/pages";
 import { isDocumentKind } from "@/app/(dashboard)/documents/documentEntities";
 import { MAX_MEMBER_DOCUMENT_BYTES, validateBillFile } from "@/lib/domain/bills";
 import { parseMemberDocumentExpiry } from "@/lib/domain/documentExpiry";
@@ -137,7 +143,7 @@ export async function createMemberDocument(formData: FormData) {
 }
 
 export async function updateMemberDocument(formData: FormData) {
-  await requireOwner();
+  const access = await requireSignedIn();
   const id = String(formData.get("id") ?? "");
   const documentEntryId = String(formData.get("documentEntryId") ?? "");
   const remarks = String(formData.get("remarks") ?? "").trim();
@@ -152,6 +158,14 @@ export async function updateMemberDocument(formData: FormData) {
   });
   if (!existing || !isDocumentKind(existing.member.kind)) {
     throw new Error("Document not found");
+  }
+  const editKeys = [
+    "documents",
+    documentGroupPageKey(existing.member.kind),
+    documentMemberPageKey(existing.member.kind, existing.member.slug),
+  ];
+  if (!hasFullPower(access) && !hasEditPassForAny(access, editKeys)) {
+    throw new AccessDeniedError("You do not have edit permission for this page");
   }
   const entry = await prisma.documentEntry.findUnique({
     where: { id: documentEntryId },

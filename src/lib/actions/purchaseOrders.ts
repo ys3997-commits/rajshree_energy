@@ -10,7 +10,7 @@ import { revalidatePath } from "next/cache";
 import {
   AccessDeniedError,
   getCurrentAccess,
-  requireOwner, requireSignedIn, requirePage,
+  requireEditPower, requireSignedIn, requirePage,
 } from "@/lib/auth/access";
 import { hasFullPower } from "@/lib/auth/fullPower";
 import {
@@ -577,7 +577,7 @@ async function updatePurchaseOrderFieldsInner(
     blockAmount?: DecimalLike | null;
   },
 ) {
-  await requireOwner();
+  await requireEditPower("purchase-orders");
 
   const existing = await prisma.purchaseOrder.findUnique({
     where: { id },
@@ -770,7 +770,7 @@ export async function completeOpenPurchaseOrder(
   orderId: string,
   details: CompleteOpenPurchaseOrderInput,
 ): Promise<void> {
-  await requireOwner();
+  await requireEditPower("purchase-orders");
 
   const quantity = toDecimal(details.quantity);
   if (quantity.lt(0)) {
