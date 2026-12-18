@@ -23,6 +23,7 @@ import {
   type TcsCalculationBasis,
 } from "@/lib/domain/purchaseRate";
 import { syncImporterPurchaseOrdersToTcs } from "@/lib/domain/syncPurchaseTcs";
+import { purchaseFinalFromLoadedDispatch } from "@/lib/domain/purchaseTcsAtDate";
 import { Decimal } from "@prisma/client/runtime/library";
 import { memoize } from "@/lib/memoryCache";
 import { revalidatePath } from "next/cache";
@@ -475,7 +476,17 @@ export async function listCustomersWithDue(): Promise<CustomerDueRow[]> {
         purchaseOrder: {
           select: {
             importerId: true,
+            rate: true,
             finalRate: true,
+            tcsCalculationBasis: true,
+            importer: {
+              select: {
+                tcsCalculationBasis: true,
+                tcsBasisHistory: {
+                  select: { basis: true, effectiveFrom: true },
+                },
+              },
+            },
           },
         },
       },
@@ -516,7 +527,7 @@ export async function listCustomersWithDue(): Promise<CustomerDueRow[]> {
   for (const row of purchaseDispatches) {
     const customerId = row.purchaseOrder.importerId;
     const amount = dispatchedAmount(
-      row.purchaseOrder.finalRate,
+      purchaseFinalFromLoadedDispatch(row),
       row.dispatchedQuantity,
     );
     if (amount.lte(0)) continue;

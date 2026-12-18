@@ -12,6 +12,7 @@ import {
   type AgeingReportRow,
 } from "@/lib/domain/ageingBuckets";
 import { toDecimal } from "@/lib/domain/computations";
+import { purchaseFinalFromLoadedDispatch } from "@/lib/domain/purchaseTcsAtDate";
 import { amountRoundsToZero } from "@/lib/domain/format";
 import {
   computeOverdue,
@@ -83,7 +84,22 @@ export async function listCustomerAgeingReport(): Promise<AgeingReportRow[]> {
         dispatchedQuantity: true,
         createdAt: true,
         order: { select: { customerId: true, finalRate: true } },
-        purchaseOrder: { select: { importerId: true, finalRate: true } },
+        purchaseOrder: {
+          select: {
+            importerId: true,
+            rate: true,
+            finalRate: true,
+            tcsCalculationBasis: true,
+            importer: {
+              select: {
+                tcsCalculationBasis: true,
+                tcsBasisHistory: {
+                  select: { basis: true, effectiveFrom: true },
+                },
+              },
+            },
+          },
+        },
       },
     }),
     prisma.payment.findMany({
@@ -145,7 +161,7 @@ export async function listCustomerAgeingReport(): Promise<AgeingReportRow[]> {
       addMovement(movementsByCustomer, row.purchaseOrder.importerId, {
         date: row.dispatchDate,
         amount: purchaseDispatchDueDelta(
-          row.purchaseOrder.finalRate,
+          purchaseFinalFromLoadedDispatch(row),
           row.dispatchedQuantity,
         ),
         sortKey: `2|purchase|${row.createdAt.toISOString()}|${row.id}`,

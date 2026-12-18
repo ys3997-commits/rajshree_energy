@@ -79,6 +79,67 @@ export function resolveTcsBasisAsOf(
   return match?.basis ?? rows[rows.length - 1].basis;
 }
 
+export type PurchaseTcsSpan = {
+  basis: TcsCalculationBasis;
+  /** ISO day this basis starts to apply on the purchase order. */
+  from: string;
+};
+
+/**
+ * TCS bases that apply to a purchase order between its order date and
+ * `throughDate` (today while the order is still running).
+ * A later master change is included from that change date.
+ */
+export function tcsSpansForPurchaseOrder(input: {
+  history?: readonly TcsBasisPeriod[] | null;
+  fallbackBasis?: string | null;
+  orderDate?: string | null;
+  throughDate?: string | null;
+}): PurchaseTcsSpan[] {
+  const through = (input.throughDate ?? "").trim().slice(0, 10);
+  const orderDay = (input.orderDate ?? "").trim().slice(0, 10);
+  const start = /^\d{4}-\d{2}-\d{2}$/.test(orderDay)
+    ? orderDay
+    : /^\d{4}-\d{2}-\d{2}$/.test(through)
+      ? through
+      : "";
+
+  const periods = (input.history ?? [])
+    .map((row) => ({
+      basis: normalizeTcsCalculationBasis(row.basis),
+      effectiveFrom: (row.effectiveFrom ?? "").trim().slice(0, 10),
+    }))
+    .filter((row) => /^\d{4}-\d{2}-\d{2}$/.test(row.effectiveFrom))
+    .sort((a, b) => a.effectiveFrom.localeCompare(b.effectiveFrom));
+
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(start)) {
+    const latest = periods[periods.length - 1];
+    return [
+      {
+        basis: latest?.basis ?? normalizeTcsCalculationBasis(input.fallbackBasis),
+        from: latest?.effectiveFrom ?? "",
+      },
+    ];
+  }
+
+  const opening = resolveTcsBasisAsOf(
+    periods,
+    start,
+    input.fallbackBasis,
+  );
+  const spans: PurchaseTcsSpan[] = [{ basis: opening, from: start }];
+  const end = /^\d{4}-\d{2}-\d{2}$/.test(through) ? through : start;
+
+  for (const period of periods) {
+    if (period.effectiveFrom <= start || period.effectiveFrom > end) continue;
+    const previous = spans[spans.length - 1];
+    if (previous?.basis === period.basis) continue;
+    spans.push({ basis: period.basis, from: period.effectiveFrom });
+  }
+
+  return spans;
+}
+
 export type RateBreakdown = {
   base: string;
   gst: string;

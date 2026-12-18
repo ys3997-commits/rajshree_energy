@@ -25,7 +25,7 @@ import {
   rowMatchesExecScope,
   type ExecScopeFilter,
 } from "@/lib/auth/report-exec-access";
-import { prisma } from "@/lib/prisma";
+import { prisma, type PrismaTx } from "@/lib/prisma";
 import {
   balanceOrder,
   computePurchaseFinalRate,
@@ -44,6 +44,7 @@ import {
   normalizePurchaseOrderNumber,
 } from "@/lib/domain/orderNumbers";
 import { isoDateOnly } from "@/lib/domain/collectionFollowUps";
+import { purchasePricingOnDate } from "@/lib/domain/purchaseTcsAtDate";
 import {
   isBlockAmountRequired,
   isDoCalculationAsPer,
@@ -109,6 +110,42 @@ async function loadImporterTcsBasis(
     asOfDate,
     customer.tcsCalculationBasis,
   );
+}
+
+async function sumPurchaseDispatchCost(
+  tx: PrismaTx,
+  input: {
+    purchasePoNumber: string;
+    importerId: string;
+    rate: DecimalLike | null;
+  },
+) {
+  const [customer, dispatches] = await Promise.all([
+    tx.customer.findUnique({
+      where: { id: input.importerId },
+      select: {
+        tcsCalculationBasis: true,
+        tcsBasisHistory: {
+          select: { basis: true, effectiveFrom: true },
+        },
+      },
+    }),
+    tx.dispatch.findMany({
+      where: { purchasePoNumber: input.purchasePoNumber },
+      select: { dispatchDate: true, dispatchedQuantity: true },
+    }),
+  ]);
+  let total = toDecimal(0);
+  for (const row of dispatches) {
+    const finalRate = purchasePricingOnDate({
+      rate: input.rate,
+      asOf: row.dispatchDate,
+      history: customer?.tcsBasisHistory,
+      fallbackBasis: customer?.tcsCalculationBasis,
+    }).finalRate;
+    total = total.plus(dispatchedAmount(finalRate, row.dispatchedQuantity));
+  }
+  return total;
 }
 
 async function applyPurchaseOrderExecScope(
@@ -214,7 +251,14 @@ export async function getPurchaseOrder(id: string) {
   const order = await prisma.purchaseOrder.findUnique({
     where: { id },
     include: {
-      importer: true,
+      importer: {
+        include: {
+          tcsBasisHistory: {
+            orderBy: { effectiveFrom: "asc" },
+            select: { basis: true, effectiveFrom: true },
+          },
+        },
+      },
       vessel: true,
       qualityClass: {
         include: {
@@ -692,12 +736,17 @@ async function updatePurchaseOrderFieldsInner(
     closingQuantity,
   });
 
-  const oldAmount = dispatchedAmount(
-    existing.finalRate,
-    existing.dispatchedOrder,
-  );
-  const newAmount = dispatchedAmount(finalRate, existing.dispatchedOrder);
   const order = await prisma.$transaction(async (tx) => {
+    const oldAmount = await sumPurchaseDispatchCost(tx, {
+      purchasePoNumber: existing.poNumber,
+      importerId: existing.importerId,
+      rate: existing.rate,
+    });
+    const newAmount = await sumPurchaseDispatchCost(tx, {
+      purchasePoNumber: existing.poNumber,
+      importerId,
+      rate,
+    });
     const updated = await tx.purchaseOrder.update({
       where: { id },
       data: {
@@ -812,8 +861,16 @@ export async function completeOpenPurchaseOrder(
       closingQuantity: order.closingQuantity,
     });
 
-    const oldAmount = dispatchedAmount(order.finalRate, order.dispatchedOrder);
-    const newAmount = dispatchedAmount(nextFinalRate, order.dispatchedOrder);
+    const oldAmount = await sumPurchaseDispatchCost(tx, {
+      purchasePoNumber: order.poNumber,
+      importerId: order.importerId,
+      rate: order.rate,
+    });
+    const newAmount = await sumPurchaseDispatchCost(tx, {
+      purchasePoNumber: order.poNumber,
+      importerId: order.importerId,
+      rate: details.rate === undefined ? order.rate : rate,
+    });
 
     await tx.purchaseOrder.update({
       where: { id: orderId },

@@ -8,6 +8,7 @@ import {
   sumSalesSuppliedInCreditWindow,
 } from "@/lib/domain/customerDue";
 import { computePurchaseRateBreakdown } from "@/lib/domain/purchaseRate";
+import { purchasePricingOnDate } from "@/lib/domain/purchaseTcsAtDate";
 import { computeSaleRateBreakdown } from "@/lib/domain/saleRate";
 import { requirePage } from "@/lib/auth/access";
 import {
@@ -263,7 +264,19 @@ export async function getCustomerLedger(
         dispatchedQuantity: true,
         createdAt: true,
         purchaseOrder: {
-          select: { rate: true, finalRate: true, tcsCalculationBasis: true },
+          select: {
+            rate: true,
+            finalRate: true,
+            tcsCalculationBasis: true,
+            importer: {
+              select: {
+                tcsCalculationBasis: true,
+                tcsBasisHistory: {
+                  select: { basis: true, effectiveFrom: true },
+                },
+              },
+            },
+          },
         },
       },
       orderBy: [{ dispatchDate: "asc" }, { createdAt: "asc" }],
@@ -315,6 +328,14 @@ export async function getCustomerLedger(
 
   for (const d of purchaseDispatches) {
     if (seenDispatchIds.has(d.id)) continue;
+    const purchasePricing = purchasePricingOnDate({
+      rate: d.purchaseOrder.rate,
+      asOf: d.dispatchDate,
+      history: d.purchaseOrder.importer.tcsBasisHistory,
+      fallbackBasis:
+        d.purchaseOrder.importer.tcsCalculationBasis ??
+        d.purchaseOrder.tcsCalculationBasis,
+    });
     rows.push(
       purchaseDispatchRow({
         id: d.id,
@@ -322,8 +343,8 @@ export async function getCustomerLedger(
         lorryNumber: d.lorryNumber,
         weight: d.dispatchedQuantity,
         rate: d.purchaseOrder.rate,
-        finalRate: d.purchaseOrder.finalRate,
-        tcsBasis: d.purchaseOrder.tcsCalculationBasis,
+        finalRate: purchasePricing.finalRate,
+        tcsBasis: purchasePricing.basis,
         createdAt: d.createdAt,
       }),
     );

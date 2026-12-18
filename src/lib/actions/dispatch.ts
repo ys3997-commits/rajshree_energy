@@ -33,6 +33,7 @@ import {
 import { isoDateOnly } from "@/lib/domain/collectionFollowUps";
 import { normalizeLorryNumber } from "@/lib/domain/format";
 import { resolveTcsBasisAsOf } from "@/lib/domain/purchaseRate";
+import { purchasePricingOnDate } from "@/lib/domain/purchaseTcsAtDate";
 import {
   nextDispatchNumber,
   normalizeDispatchNumber,
@@ -483,6 +484,7 @@ async function applyDispatchDelta(
     poNumber: string;
     purchasePoNumber: string;
     qty: Decimal;
+    asOfDate: Date | string;
   },
 ) {
   const order = await tx.order.findUnique({ where: { poNumber: args.poNumber } });
@@ -555,12 +557,30 @@ async function applyDispatchDelta(
     },
   });
 
-  if (purchase.finalRate != null && !args.qty.isZero()) {
-    await adjustCustomerDue(
-      tx,
-      purchase.importerId,
-      purchaseDispatchDueDelta(purchase.finalRate, args.qty),
-    );
+  if (!args.qty.isZero()) {
+    const importer = await tx.customer.findUnique({
+      where: { id: purchase.importerId },
+      select: {
+        tcsCalculationBasis: true,
+        tcsBasisHistory: {
+          select: { basis: true, effectiveFrom: true },
+        },
+      },
+    });
+    const purchaseFinal = purchasePricingOnDate({
+      rate: purchase.rate,
+      asOf: args.asOfDate,
+      history: importer?.tcsBasisHistory,
+      fallbackBasis:
+        importer?.tcsCalculationBasis ?? purchase.tcsCalculationBasis,
+    }).finalRate;
+    if (purchaseFinal != null) {
+      await adjustCustomerDue(
+        tx,
+        purchase.importerId,
+        purchaseDispatchDueDelta(purchaseFinal, args.qty),
+      );
+    }
   }
 
   return { vesselId: purchase.vesselId, importerId: purchase.importerId };
@@ -621,6 +641,7 @@ export async function createDispatch(
       poNumber: input.poNumber,
       purchasePoNumber: purchase.purchasePoNumber,
       qty,
+      asOfDate: input.dispatchDate,
     });
 
     const dispatchNumber = await allocateDispatchNumber(
@@ -742,6 +763,7 @@ export async function createOpenOrderDispatch(
       poNumber,
       purchasePoNumber: purchase.purchasePoNumber,
       qty,
+      asOfDate: input.dispatchDate,
     });
 
     const dispatchNumber = await allocateDispatchNumber(
@@ -921,7 +943,8 @@ export async function updateDispatch(
     const balanceAffecting =
       !nextQty.eq(existing.dispatchedQuantity) ||
       nextPurchasePo !== existing.purchasePoNumber ||
-      nextPo !== existing.poNumber;
+      nextPo !== existing.poNumber ||
+      isoDateOnly(nextDispatchDate) !== isoDateOnly(existing.dispatchDate);
 
     const termsChanging =
       changes.dispatchTerms !== undefined ||
@@ -940,6 +963,7 @@ export async function updateDispatch(
         poNumber: existing.poNumber,
         purchasePoNumber: existing.purchasePoNumber,
         qty: existing.dispatchedQuantity.neg(),
+        asOfDate: existing.dispatchDate,
       });
 
       const targetOrder = await tx.order.findUnique({
@@ -960,6 +984,7 @@ export async function updateDispatch(
         poNumber: nextPo,
         purchasePoNumber: nextPurchasePo,
         qty: nextQty,
+        asOfDate: nextDispatchDate,
       });
 
       vesselId = targetPurchase.vesselId;
@@ -1134,6 +1159,7 @@ export async function deleteDispatch(id: string): Promise<void> {
       poNumber: existing.poNumber,
       purchasePoNumber: existing.purchasePoNumber,
       qty: existing.dispatchedQuantity.neg(),
+      asOfDate: existing.dispatchDate,
     });
 
     await tx.dispatch.delete({ where: { id } });

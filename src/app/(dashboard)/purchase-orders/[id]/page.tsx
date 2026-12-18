@@ -13,6 +13,7 @@ import {
   formatSaleTotalAmount,
 } from "@/app/(dashboard)/dispatches/dispatchListShared";
 import { displayDispatchNumber } from "@/lib/domain/dispatchNumbers";
+import { isoDateOnly } from "@/lib/domain/collectionFollowUps";
 import {
   formatAmount,
   formatDateDdMmYyyy,
@@ -104,6 +105,18 @@ export default async function PurchaseOrderDetailPage({
         rate: order.rate?.toString() ?? null,
         finalRate: order.finalRate?.toString() ?? null,
         tcsCalculationBasis: order.tcsCalculationBasis,
+        tcsBasisHistory: order.importer.tcsBasisHistory.map((row) => ({
+          basis: row.basis,
+          effectiveFrom: isoDateOnly(row.effectiveFrom) ?? "",
+        })),
+        latestDispatchDate: order.dispatches.reduce<string | null>(
+          (latest, dispatch) => {
+            const day = isoDateOnly(dispatch.dispatchDate);
+            if (!day) return latest;
+            return latest == null || day > latest ? day : latest;
+          },
+          null,
+        ),
         doCalculationAsPer: order.doCalculationAsPer ?? null,
         handlingCharge: order.handlingCharge?.toString() ?? null,
         doRate: order.doRate?.toString() ?? null,

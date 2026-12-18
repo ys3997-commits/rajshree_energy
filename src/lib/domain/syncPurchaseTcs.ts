@@ -4,10 +4,7 @@ import {
   computePurchaseFinalRate,
   type DecimalLike,
 } from "@/lib/domain/computations";
-import {
-  adjustCustomerDue,
-  dispatchedAmount,
-} from "@/lib/domain/customerDue";
+import { recalculateCustomerDue } from "@/lib/domain/customerDue";
 import {
   resolveTcsBasisAsOf,
   type TcsCalculationBasis,
@@ -102,12 +99,9 @@ export async function syncImporterPurchaseOrdersToTcs(
           : {}),
       },
     });
-
-    const oldAmount = dispatchedAmount(order.finalRate, order.dispatchedOrder);
-    const newAmount = dispatchedAmount(storedFinal, order.dispatchedOrder);
-    await adjustCustomerDue(tx, importerId, oldAmount.minus(newAmount));
     updated += 1;
   }
 
+  await recalculateCustomerDue(tx, importerId);
   return updated;
 }

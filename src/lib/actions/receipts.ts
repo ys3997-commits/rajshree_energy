@@ -7,6 +7,7 @@ import {
   lineProfit,
   toDecimal,
 } from "@/lib/domain/computations";
+import { purchasePricingOnDate } from "@/lib/domain/purchaseTcsAtDate";
 import { ensureDispatchNumbers } from "@/lib/actions/dispatch";
 import { getCurrentAccess, requireSignedIn, requirePage } from "@/lib/auth/access";
 import {
@@ -192,7 +193,16 @@ export async function listDispatches(filters: DispatchFilters = {}) {
           rate: true,
           finalRate: true,
           tcsCalculationBasis: true,
-          importer: { select: { id: true, name: true } },
+          importer: {
+            select: {
+              id: true,
+              name: true,
+              tcsCalculationBasis: true,
+              tcsBasisHistory: {
+                select: { basis: true, effectiveFrom: true },
+              },
+            },
+          },
           qualityClass: { include: qualityClassInclude },
         },
       },
@@ -236,6 +246,17 @@ export async function listDispatches(filters: DispatchFilters = {}) {
       reconciliationCompletedAt: row.reconciliationCompletedAt,
     };
 
+    const purchasePricing = row.purchaseOrder
+      ? purchasePricingOnDate({
+          rate: row.purchaseOrder.rate,
+          asOf: row.dispatchDate,
+          history: row.purchaseOrder.importer.tcsBasisHistory,
+          fallbackBasis:
+            row.purchaseOrder.importer.tcsCalculationBasis ??
+            row.purchaseOrder.tcsCalculationBasis,
+        })
+      : null;
+
     return {
       id: row.id,
       dispatchNumber: row.dispatchNumber,
@@ -255,8 +276,8 @@ export async function listDispatches(filters: DispatchFilters = {}) {
       purchaseOrderId: row.purchaseOrder?.id ?? null,
       vendorName: row.purchaseOrder?.importer?.name ?? null,
       purchaseBasicRate: row.purchaseOrder?.rate ?? null,
-      purchaseTcsBasis: row.purchaseOrder?.tcsCalculationBasis ?? null,
-      purchaseTotalRate: row.purchaseOrder?.finalRate ?? null,
+      purchaseTcsBasis: purchasePricing?.basis ?? null,
+      purchaseTotalRate: purchasePricing?.finalRate ?? null,
       purchaseInvoiceNumber: row.purchaseInvoiceNumber,
       salePoNumber: row.poNumber,
       orderId: row.order?.id ?? null,

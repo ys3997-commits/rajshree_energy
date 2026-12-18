@@ -18,15 +18,19 @@ import {
   isDoCalculationAsPer,
   resolveDoRate,
   resolveTcsBasisAsOf,
+  tcsSpansForPurchaseOrder,
   type DoCalculationAsPer,
   type TcsBasisPeriod,
   type TcsCalculationBasis,
 } from "@/lib/domain/purchaseRate";
+import { collectionChangeDate } from "@/lib/domain/collectionFollowUps";
 import {
   formatOrderStatusForDisplay,
   formatOrderType,
   formatSaleOrderMt,
   displayOrderBalance,
+  formatDateDdMmYyyy,
+  formatRateBreakdownLine,
 } from "@/lib/domain/format";
 import { RateBreakdownFields } from "@/components/RateBreakdownFields";
 import { QualityClassSelect } from "@/components/QualityClassSelect";
@@ -85,6 +89,8 @@ type PurchaseOrderData = {
   rate: string | null;
   finalRate: string | null;
   tcsCalculationBasis: TcsCalculationBasis;
+  tcsBasisHistory?: TcsBasisPeriod[] | null;
+  latestDispatchDate: string | null;
   doCalculationAsPer: DoCalculationAsPer | null;
   handlingCharge: string | null;
   doRate: string | null;
@@ -139,25 +145,49 @@ export function PurchaseOrderDetailClient({
     order.closingQuantity ?? "",
   );
 
-  const tcsBasis = useMemo(() => {
+  const tcsHistory = useMemo(() => {
     const vendor = vendors.find((row) => row.id === importerId);
-    const history = vendor?.tcsBasisHistory ?? [];
-    if (history.length > 0) {
+    if (vendor?.tcsBasisHistory && vendor.tcsBasisHistory.length > 0) {
+      return vendor.tcsBasisHistory;
+    }
+    if (importerId === order.importerId) return order.tcsBasisHistory ?? [];
+    return [];
+  }, [importerId, order.importerId, order.tcsBasisHistory, vendors]);
+
+  const tcsBasis = useMemo(() => {
+    if (tcsHistory.length > 0) {
       return resolveTcsBasisAsOf(
-        history,
+        tcsHistory,
         orderDate,
-        vendor?.tcsCalculationBasis ?? order.tcsCalculationBasis,
+        order.tcsCalculationBasis,
       );
     }
     if (importerId === order.importerId) return order.tcsCalculationBasis;
-    return vendor?.tcsCalculationBasis ?? order.tcsCalculationBasis;
+    return (
+      vendors.find((row) => row.id === importerId)?.tcsCalculationBasis ??
+      order.tcsCalculationBasis
+    );
   }, [
     importerId,
     order.importerId,
     order.tcsCalculationBasis,
     orderDate,
+    tcsHistory,
     vendors,
   ]);
+
+  const tcsSpans = useMemo(() => {
+    const throughDate =
+      order.orderStatus === "RUNNING"
+        ? collectionChangeDate()
+        : order.latestDispatchDate || orderDate || collectionChangeDate();
+    return tcsSpansForPurchaseOrder({
+      history: tcsHistory,
+      fallbackBasis: tcsBasis,
+      orderDate,
+      throughDate,
+    });
+  }, [order.latestDispatchDate, order.orderStatus, orderDate, tcsBasis, tcsHistory]);
 
   const rateBreakdown = useMemo(() => {
     if (rate === "") return null;
@@ -375,8 +405,34 @@ export function PurchaseOrderDetailClient({
           />
         </div>
         <label>TCS Calculation Basis</label>
-        <div className="text-sm">{formatTcsCalculationBasis(tcsBasis)}</div>
-        {rateBreakdown != null ? (
+        {tcsSpans.length > 1 ? (
+          <div className="text-sm">
+            {tcsSpans.map((span) => {
+              const spanBreakdown =
+                rate === ""
+                  ? null
+                  : computePurchaseRateBreakdown(rate, span.basis);
+              return (
+                <div key={`${span.from}-${span.basis}`} className="mb-2">
+                  <div>
+                    {formatDateDdMmYyyy(span.from)} —{" "}
+                    {formatTcsCalculationBasis(span.basis)}
+                  </div>
+                  {spanBreakdown ? (
+                    <div className="font-medium">
+                      {formatRateBreakdownLine(spanBreakdown, {
+                        decimals: true,
+                      })}
+                    </div>
+                  ) : null}
+                </div>
+              );
+            })}
+          </div>
+        ) : (
+          <div className="text-sm">{formatTcsCalculationBasis(tcsBasis)}</div>
+        )}
+        {tcsSpans.length > 1 ? null : rateBreakdown != null ? (
           <RateBreakdownFields breakdown={rateBreakdown} decimals />
         ) : (
           <>

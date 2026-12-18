@@ -8,6 +8,7 @@ import {
 import { Decimal } from "@prisma/client/runtime/library";
 import { prisma } from "@/lib/prisma";
 import { lineProfit, toDecimal } from "@/lib/domain/computations";
+import { purchaseFinalFromLoadedDispatch } from "@/lib/domain/purchaseTcsAtDate";
 import {
   computeOverdue,
   computeVendorOverdue,
@@ -602,7 +603,17 @@ const loadHomeLedger = cache(async () =>
           purchaseOrder: {
             select: {
               importerId: true,
+              rate: true,
               finalRate: true,
+              tcsCalculationBasis: true,
+              importer: {
+                select: {
+                  tcsCalculationBasis: true,
+                  tcsBasisHistory: {
+                    select: { basis: true, effectiveFrom: true },
+                  },
+                },
+              },
               qualityClass: { select: { domestic: true } },
             },
           },
@@ -687,7 +698,7 @@ export async function getHomeOverdueCharts(): Promise<{
         row.purchaseOrder.importerId,
         row.dispatchDate,
         purchaseDispatchDueDelta(
-          row.purchaseOrder.finalRate,
+          purchaseFinalFromLoadedDispatch(row),
           row.dispatchedQuantity,
         ),
       );
@@ -851,7 +862,7 @@ export async function getHomeDebtorDueByCoal(): Promise<HomeDebtorDueByCoal> {
       addDueMovement(movementsByCustomer, row.purchaseOrder.importerId, {
         date: row.dispatchDate,
         amount: purchaseDispatchDueDelta(
-          row.purchaseOrder.finalRate,
+          purchaseFinalFromLoadedDispatch(row),
           row.dispatchedQuantity,
         ),
         sortKey: `2|purchase|${row.createdAt.toISOString()}|${row.id}`,
@@ -1181,7 +1192,20 @@ export async function getHomeVendorBalances(): Promise<HomeVendorBalances> {
           dispatchDate: true,
           dispatchedQuantity: true,
           purchaseOrder: {
-            select: { importerId: true, finalRate: true },
+            select: {
+              importerId: true,
+              rate: true,
+              finalRate: true,
+              tcsCalculationBasis: true,
+              importer: {
+                select: {
+                  tcsCalculationBasis: true,
+                  tcsBasisHistory: {
+                    select: { basis: true, effectiveFrom: true },
+                  },
+                },
+              },
+            },
           },
         },
       });
@@ -1189,7 +1213,7 @@ export async function getHomeVendorBalances(): Promise<HomeVendorBalances> {
       for (const row of purchaseDispatches) {
         const vendorId = row.purchaseOrder.importerId;
         const amount = dispatchedAmount(
-          row.purchaseOrder.finalRate,
+          purchaseFinalFromLoadedDispatch(row),
           row.dispatchedQuantity,
         );
         if (amount.lte(0)) continue;

@@ -20,6 +20,7 @@ import {
   formatLorryNumber,
   formatQualityClass,
 } from "@/lib/domain/format";
+import { purchasePricingOnDate } from "@/lib/domain/purchaseTcsAtDate";
 import { OrderDetailClient } from "./OrderDetailClient";
 
 export default async function OrderDetailPage({
@@ -118,12 +119,30 @@ export default async function OrderDetailPage({
             tcs: formatPurchaseTcsAmount(
               d.dispatchedQuantity,
               d.purchaseOrder?.rate,
-              d.purchaseOrder?.tcsCalculationBasis,
+              d.purchaseOrder
+                ? purchasePricingOnDate({
+                    rate: d.purchaseOrder.rate,
+                    asOf: d.dispatchDate,
+                    history: d.purchaseOrder.importer.tcsBasisHistory,
+                    fallbackBasis:
+                      d.purchaseOrder.importer.tcsCalculationBasis ??
+                      d.purchaseOrder.tcsCalculationBasis,
+                  }).basis
+                : null,
             ),
             invoiceAmount: formatPurchaseTotalAmount(
               d.dispatchedQuantity,
               d.purchaseOrder?.rate,
-              d.purchaseOrder?.tcsCalculationBasis,
+              d.purchaseOrder
+                ? purchasePricingOnDate({
+                    rate: d.purchaseOrder.rate,
+                    asOf: d.dispatchDate,
+                    history: d.purchaseOrder.importer.tcsBasisHistory,
+                    fallbackBasis:
+                      d.purchaseOrder.importer.tcsCalculationBasis ??
+                      d.purchaseOrder.tcsCalculationBasis,
+                  }).basis
+                : null,
             ),
           };
         }),

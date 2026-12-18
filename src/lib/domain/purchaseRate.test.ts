@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   computePurchaseRateBreakdown,
   resolveTcsBasisAsOf,
+  tcsSpansForPurchaseOrder,
 } from "@/lib/domain/purchaseRate";
 
 describe("resolveTcsBasisAsOf", () => {
@@ -28,6 +29,36 @@ describe("resolveTcsBasisAsOf", () => {
     expect(resolveTcsBasisAsOf([], "2026-01-01", "BASIC_PRICE")).toBe(
       "BASIC_PRICE",
     );
+  });
+});
+
+describe("tcsSpansForPurchaseOrder", () => {
+  const history = [
+    { basis: "BASIC_PRICE" as const, effectiveFrom: "2026-07-28" },
+    { basis: "BASIC_PLUS_GST" as const, effectiveFrom: "2026-09-09" },
+  ];
+
+  it("includes a later change while the purchase order is still running", () => {
+    expect(
+      tcsSpansForPurchaseOrder({
+        history,
+        orderDate: "2026-08-01",
+        throughDate: "2026-12-18",
+      }),
+    ).toEqual([
+      { basis: "BASIC_PRICE", from: "2026-08-01" },
+      { basis: "BASIC_PLUS_GST", from: "2026-09-09" },
+    ]);
+  });
+
+  it("stops at the last dispatch when the purchase order is finished", () => {
+    expect(
+      tcsSpansForPurchaseOrder({
+        history,
+        orderDate: "2026-08-01",
+        throughDate: "2026-09-02",
+      }),
+    ).toEqual([{ basis: "BASIC_PRICE", from: "2026-08-01" }]);
   });
 });
 

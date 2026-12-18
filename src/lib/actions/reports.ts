@@ -3,6 +3,7 @@
 import { CustomerCategory, type Prisma } from "@/generated/prisma";
 import { Decimal } from "@prisma/client/runtime/library";
 import { prisma } from "@/lib/prisma";
+import { purchaseFinalFromLoadedDispatch, purchasePricingOnDate } from "@/lib/domain/purchaseTcsAtDate";
 import {
   analysisDispatchProfit,
   balanceOrder,
@@ -112,7 +113,16 @@ export async function listMasterDispatchReport(
           poNumber: true,
           rate: true,
           finalRate: true,
-          importer: { select: { id: true, name: true } },
+          importer: {
+            select: {
+              id: true,
+              name: true,
+              tcsCalculationBasis: true,
+              tcsBasisHistory: {
+                select: { basis: true, effectiveFrom: true },
+              },
+            },
+          },
           qualityClass: { include: qualityClassInclude },
         },
       },
@@ -146,7 +156,14 @@ export async function listMasterDispatchReport(
       purchaseOrderId: row.purchaseOrder?.id ?? null,
       vendorName: row.purchaseOrder?.importer?.name ?? null,
       purchaseBasicRate: row.purchaseOrder?.rate ?? null,
-      purchaseTotalRate: row.purchaseOrder?.finalRate ?? null,
+      purchaseTotalRate: row.purchaseOrder
+        ? purchasePricingOnDate({
+            rate: row.purchaseOrder.rate,
+            asOf: row.dispatchDate,
+            history: row.purchaseOrder.importer.tcsBasisHistory,
+            fallbackBasis: row.purchaseOrder.importer.tcsCalculationBasis,
+          }).finalRate
+        : null,
       purchaseInvoiceNumber: row.purchaseInvoiceNumber,
       salePoNumber: row.poNumber,
       orderId: row.order?.id ?? null,
@@ -284,7 +301,20 @@ export async function listCustomerAnalysisReport(
               createdAt: true,
               order: { select: { customerId: true, finalRate: true } },
               purchaseOrder: {
-                select: { importerId: true, finalRate: true },
+                select: {
+                  importerId: true,
+                  rate: true,
+                  finalRate: true,
+                  tcsCalculationBasis: true,
+                  importer: {
+                    select: {
+                      tcsCalculationBasis: true,
+                      tcsBasisHistory: {
+                        select: { basis: true, effectiveFrom: true },
+                      },
+                    },
+                  },
+                },
               },
             },
           }),
@@ -394,7 +424,7 @@ export async function listCustomerAnalysisReport(
         {
           date: row.dispatchDate,
           amount: purchaseDispatchDueDelta(
-            row.purchaseOrder.finalRate,
+            purchaseFinalFromLoadedDispatch(row),
             row.dispatchedQuantity,
           ),
           sortKey: `2|purchase|${row.createdAt.toISOString()}|${row.id}`,
@@ -2085,7 +2115,21 @@ export async function listPurchaseSaleReport(
       dispatchDate: true,
       dispatchedQuantity: true,
       freight: true,
-      purchaseOrder: { select: { finalRate: true } },
+      purchaseOrder: {
+        select: {
+          rate: true,
+          finalRate: true,
+          tcsCalculationBasis: true,
+          importer: {
+            select: {
+              tcsCalculationBasis: true,
+              tcsBasisHistory: {
+                select: { basis: true, effectiveFrom: true },
+              },
+            },
+          },
+        },
+      },
       order: { select: { finalRate: true } },
     },
   });
@@ -2105,7 +2149,7 @@ export async function listPurchaseSaleReport(
 
     // Invoice total = all-in rate (basic + GST + TCS) × dispatched quantity.
     const purchase = purchaseBasicAmount(
-      d.purchaseOrder.finalRate,
+      purchaseFinalFromLoadedDispatch(d),
       d.dispatchedQuantity,
     );
     if (purchase != null) {

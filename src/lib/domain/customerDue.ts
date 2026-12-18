@@ -6,6 +6,7 @@ import {
 import { Decimal } from "@prisma/client/runtime/library";
 import { toDecimal, type DecimalLike } from "@/lib/domain/computations";
 import { prisma, type PrismaTx } from "@/lib/prisma";
+import { purchaseFinalFromLoadedDispatch } from "@/lib/domain/purchaseTcsAtDate";
 
 /**
  * Billed MT for an order: contracted quantity minus closing quantity when set,
@@ -258,9 +259,25 @@ export async function dueDeltasAfter(
   const dispatches = await prisma.dispatch.findMany({
     where: dispatchWhere,
     select: {
+      dispatchDate: true,
       dispatchedQuantity: true,
       order: { select: { customerId: true, finalRate: true } },
-      purchaseOrder: { select: { importerId: true, finalRate: true } },
+      purchaseOrder: {
+        select: {
+          importerId: true,
+          rate: true,
+          finalRate: true,
+          tcsCalculationBasis: true,
+          importer: {
+            select: {
+              tcsCalculationBasis: true,
+              tcsBasisHistory: {
+                select: { basis: true, effectiveFrom: true },
+              },
+            },
+          },
+        },
+      },
     },
   });
   const payments = await prisma.payment.findMany({
@@ -296,7 +313,7 @@ export async function dueDeltasAfter(
       addDelta(
         row.purchaseOrder.importerId,
         purchaseDispatchDueDelta(
-          row.purchaseOrder.finalRate,
+          purchaseFinalFromLoadedDispatch(row),
           row.dispatchedQuantity,
         ),
       );
@@ -333,64 +350,92 @@ export function dueAsOfFromLive(
 }
 
 /**
+ * Rebuild one customer's due.
+ * Sales use the sale order's all-in rate.
+ * Purchases use the vendor TCS basis in force on each dispatch date.
+ */
+export async function recalculateCustomerDue(
+  db: PrismaTx,
+  customerId: string,
+): Promise<void> {
+  const customer = await db.customer.findUnique({
+    where: { id: customerId },
+    select: { openingDue: true },
+  });
+  if (!customer) return;
+
+  const [orders, purchaseDispatches, payments, discounts] = await Promise.all([
+    db.order.findMany({
+      where: { customerId },
+      select: { finalRate: true, dispatchedOrder: true },
+    }),
+    db.dispatch.findMany({
+      where: { purchaseOrder: { importerId: customerId } },
+      select: {
+        dispatchDate: true,
+        dispatchedQuantity: true,
+        purchaseOrder: {
+          select: {
+            rate: true,
+            finalRate: true,
+            tcsCalculationBasis: true,
+            importer: {
+              select: {
+                tcsCalculationBasis: true,
+                tcsBasisHistory: {
+                  select: { basis: true, effectiveFrom: true },
+                },
+              },
+            },
+          },
+        },
+      },
+    }),
+    db.payment.findMany({
+      where: { customerId },
+      select: { direction: true, amount: true },
+    }),
+    db.discount.findMany({
+      where: { customerId },
+      select: { status: true, amount: true },
+    }),
+  ]);
+
+  let due = toDecimal(customer.openingDue);
+  for (const order of orders) {
+    due = due.plus(
+      saleDispatchDueDelta(order.finalRate, order.dispatchedOrder),
+    );
+  }
+  for (const row of purchaseDispatches) {
+    due = due.plus(
+      purchaseDispatchDueDelta(
+        purchaseFinalFromLoadedDispatch(row),
+        row.dispatchedQuantity,
+      ),
+    );
+  }
+  for (const payment of payments) {
+    due = due.plus(paymentDueDelta(payment.direction, payment.amount));
+  }
+  for (const discount of discounts) {
+    due = due.plus(discountDueDelta(discount.status, discount.amount));
+  }
+
+  await db.customer.update({
+    where: { id: customerId },
+    data: { due: due.toDecimalPlaces(2) },
+  });
+}
+
+/**
  * Recompute every customer's due from opening due, dispatch-backed sales/purchases, and payments.
  */
 export async function recalculateAllCustomerDues(): Promise<void> {
   const customers = await prisma.customer.findMany({
-    select: { id: true, openingDue: true },
+    select: { id: true },
   });
-
   for (const customer of customers) {
-    const [orders, purchaseOrders, payments, discounts] = await Promise.all([
-      prisma.order.findMany({
-        where: { customerId: customer.id },
-        select: {
-          finalRate: true,
-          quantity: true,
-          dispatchedOrder: true,
-          closingQuantity: true,
-        },
-      }),
-      prisma.purchaseOrder.findMany({
-        where: { importerId: customer.id },
-        select: {
-          finalRate: true,
-          quantity: true,
-          dispatchedOrder: true,
-          closingQuantity: true,
-        },
-      }),
-      prisma.payment.findMany({
-        where: { customerId: customer.id },
-        select: { direction: true, amount: true },
-      }),
-      prisma.discount.findMany({
-        where: { customerId: customer.id },
-        select: { status: true, amount: true },
-      }),
-    ]);
-
-    let due = toDecimal(customer.openingDue);
-    for (const order of orders) {
-      due = due.plus(
-        saleDispatchDueDelta(order.finalRate, order.dispatchedOrder),
-      );
-    }
-    for (const po of purchaseOrders) {
-      due = due.plus(
-        purchaseDispatchDueDelta(po.finalRate, po.dispatchedOrder),
-      );
-    }
-    for (const payment of payments) {
-      due = due.plus(paymentDueDelta(payment.direction, payment.amount));
-    }
-    for (const discount of discounts) {
-      due = due.plus(discountDueDelta(discount.status, discount.amount));
-    }
-
-    await prisma.customer.update({
-      where: { id: customer.id },
-      data: { due: due.toDecimalPlaces(2) },
-    });
+    await recalculateCustomerDue(prisma as unknown as PrismaTx, customer.id);
   }
 }
