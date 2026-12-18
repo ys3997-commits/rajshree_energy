@@ -647,11 +647,10 @@ async function updatePurchaseOrderFieldsInner(
     data.orderDate !== undefined
       ? data.orderDate
       : isoDateOnly(existing.orderDate);
-  const tcsCalculationBasis = importerChanged
-    ? await loadImporterTcsBasis(importerId, asOfDate)
-    : existing.tcsCalculationBasis;
+  const tcsCalculationBasis = await loadImporterTcsBasis(importerId, asOfDate);
+  const basisChanged = tcsCalculationBasis !== existing.tcsCalculationBasis;
   const finalRate =
-    data.rate !== undefined || importerChanged
+    data.rate !== undefined || importerChanged || basisChanged
       ? computePurchaseFinalRate(rate, tcsCalculationBasis)
       : existing.finalRate;
 
@@ -670,7 +669,8 @@ async function updatePurchaseOrderFieldsInner(
               : existing.blockAmount,
           tcsCalculationBasis,
         })
-      : data.rate !== undefined && existing.doCalculationAsPer
+      : (data.rate !== undefined || basisChanged || importerChanged) &&
+          existing.doCalculationAsPer
         ? resolveDoFields({
             rate,
             doCalculationAsPer: existing.doCalculationAsPer,
@@ -707,7 +707,9 @@ async function updatePurchaseOrderFieldsInner(
         quantity,
         rate,
         tcsCalculationBasis,
-        ...(data.rate !== undefined || importerChanged ? { finalRate } : {}),
+        ...(data.rate !== undefined || importerChanged || basisChanged
+          ? { finalRate }
+          : {}),
         ...(doFields
           ? {
               doCalculationAsPer: doFields.doCalculationAsPer,
@@ -792,10 +794,17 @@ export async function completeOpenPurchaseOrder(
       details.rate === undefined || details.rate === null
         ? null
         : toDecimal(details.rate);
+    const tcsCalculationBasis =
+      details.rate === undefined
+        ? order.tcsCalculationBasis
+        : await loadImporterTcsBasis(
+            order.importerId,
+            isoDateOnly(order.orderDate),
+          );
     const nextFinalRate =
       details.rate === undefined
         ? order.finalRate
-        : computePurchaseFinalRate(rate, order.tcsCalculationBasis);
+        : computePurchaseFinalRate(rate, tcsCalculationBasis);
 
     const nextStatus = computePurchaseOrderStatus({
       quantity,
@@ -811,7 +820,9 @@ export async function completeOpenPurchaseOrder(
       data: {
         quantity,
         rate,
-        ...(details.rate !== undefined ? { finalRate: nextFinalRate } : {}),
+        ...(details.rate !== undefined
+          ? { finalRate: nextFinalRate, tcsCalculationBasis }
+          : {}),
         qualityClassId:
           details.qualityClassId === undefined
             ? undefined

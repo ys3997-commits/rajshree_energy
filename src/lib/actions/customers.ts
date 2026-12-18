@@ -22,6 +22,7 @@ import {
   type TcsBasisPeriod,
   type TcsCalculationBasis,
 } from "@/lib/domain/purchaseRate";
+import { syncImporterPurchaseOrdersToTcs } from "@/lib/domain/syncPurchaseTcs";
 import { Decimal } from "@prisma/client/runtime/library";
 import { memoize } from "@/lib/memoryCache";
 import { revalidatePath } from "next/cache";
@@ -67,12 +68,19 @@ async function syncCustomerTcsBasisCache(tx: PrismaTx, customerId: string) {
     data: { tcsCalculationBasis: latest.basis },
     select: { id: true },
   });
+  await syncImporterPurchaseOrdersToTcs(tx, customerId);
 }
 
+const TCS_SYNC_TX = { maxWait: 15_000, timeout: 30_000 };
+
 function revalidateCustomerTcsPaths() {
+  revalidatePath("/", "layout");
   revalidatePath("/customers");
   revalidatePath("/payments");
   revalidatePath("/purchase-orders");
+  revalidatePath("/dispatches");
+  revalidatePath("/orders");
+  revalidatePath("/reports");
 }
 
 async function recordTcsBasisPeriod(
@@ -767,7 +775,7 @@ export async function updateCustomer(id: string, input: CustomerInput) {
     }
     const delta = openingDue.minus(toDecimal(existing.openingDue));
     await adjustCustomerDue(tx, id, delta);
-  });
+  }, TCS_SYNC_TX);
   revalidateCustomerTcsPaths();
 }
 
@@ -811,7 +819,7 @@ export async function updateCustomerTcsBasisHistory(
       select: { id: true },
     });
     await syncCustomerTcsBasisCache(tx, existing.customerId);
-  });
+  }, TCS_SYNC_TX);
 
   revalidateCustomerTcsPaths();
 }
@@ -838,7 +846,7 @@ export async function deleteCustomerTcsBasisHistory(historyId: string) {
       select: { id: true },
     });
     await syncCustomerTcsBasisCache(tx, existing.customerId);
-  });
+  }, TCS_SYNC_TX);
 
   revalidateCustomerTcsPaths();
 }

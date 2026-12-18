@@ -140,15 +140,17 @@ export function PurchaseOrderDetailClient({
   );
 
   const tcsBasis = useMemo(() => {
-    if (importerId !== order.importerId) {
-      const vendor = vendors.find((row) => row.id === importerId);
+    const vendor = vendors.find((row) => row.id === importerId);
+    const history = vendor?.tcsBasisHistory ?? [];
+    if (history.length > 0) {
       return resolveTcsBasisAsOf(
-        vendor?.tcsBasisHistory,
+        history,
         orderDate,
         vendor?.tcsCalculationBasis ?? order.tcsCalculationBasis,
       );
     }
-    return order.tcsCalculationBasis;
+    if (importerId === order.importerId) return order.tcsCalculationBasis;
+    return vendor?.tcsCalculationBasis ?? order.tcsCalculationBasis;
   }, [
     importerId,
     order.importerId,

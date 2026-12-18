@@ -616,7 +616,7 @@ model PurchaseOrder {
   rate           Decimal?    @db.Decimal(18, 3)
   /// All-in cost: rate + GST(18%) + TCS. TCS is 2% of (rate+GST), or 2% of rate when the snapshotted basis is basic price only.
   finalRate      Decimal?    @db.Decimal(18, 3)
-  /// Vendor TCS basis copied onto the order so later edits keep the same total.
+  /// Vendor TCS basis in force on the purchase order date. Refreshed when that history changes.
   tcsCalculationBasis TcsCalculationBasis @default(BASIC_PLUS_GST)
   /// How DO rate is calculated from basic / final / handling.
   doCalculationAsPer DoCalculationAsPer?
