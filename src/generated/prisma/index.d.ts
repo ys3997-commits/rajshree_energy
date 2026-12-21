@@ -33036,7 +33036,7 @@ export namespace Prisma {
        */
       finalRate: Prisma.Decimal | null
       /**
-       * Vendor TCS basis copied onto the order so later edits keep the same total.
+       * Vendor TCS basis in force on the purchase order date. Refreshed when that history changes.
        */
       tcsCalculationBasis: $Enums.TcsCalculationBasis
       /**
@@ -33912,12 +33912,14 @@ export namespace Prisma {
     dispatchedQuantity: Decimal | null
     freight: Decimal | null
     receivingQuantity: Decimal | null
+    transporterInvoiceQty: Decimal | null
   }
 
   export type DispatchSumAggregateOutputType = {
     dispatchedQuantity: Decimal | null
     freight: Decimal | null
     receivingQuantity: Decimal | null
+    transporterInvoiceQty: Decimal | null
   }
 
   export type DispatchMinAggregateOutputType = {
@@ -33941,6 +33943,7 @@ export namespace Prisma {
     reconciled: boolean | null
     biltyHardCopy: boolean | null
     transportInvoiceNo: string | null
+    transporterInvoiceQty: Decimal | null
     invoiceHardCopy: boolean | null
     transportEntryInTally: boolean | null
     saleInvoiceNumber: string | null
@@ -33975,6 +33978,7 @@ export namespace Prisma {
     reconciled: boolean | null
     biltyHardCopy: boolean | null
     transportInvoiceNo: string | null
+    transporterInvoiceQty: Decimal | null
     invoiceHardCopy: boolean | null
     transportEntryInTally: boolean | null
     saleInvoiceNumber: string | null
@@ -34009,6 +34013,7 @@ export namespace Prisma {
     reconciled: number
     biltyHardCopy: number
     transportInvoiceNo: number
+    transporterInvoiceQty: number
     invoiceHardCopy: number
     transportEntryInTally: number
     saleInvoiceNumber: number
@@ -34028,12 +34033,14 @@ export namespace Prisma {
     dispatchedQuantity?: true
     freight?: true
     receivingQuantity?: true
+    transporterInvoiceQty?: true
   }
 
   export type DispatchSumAggregateInputType = {
     dispatchedQuantity?: true
     freight?: true
     receivingQuantity?: true
+    transporterInvoiceQty?: true
   }
 
   export type DispatchMinAggregateInputType = {
@@ -34057,6 +34064,7 @@ export namespace Prisma {
     reconciled?: true
     biltyHardCopy?: true
     transportInvoiceNo?: true
+    transporterInvoiceQty?: true
     invoiceHardCopy?: true
     transportEntryInTally?: true
     saleInvoiceNumber?: true
@@ -34091,6 +34099,7 @@ export namespace Prisma {
     reconciled?: true
     biltyHardCopy?: true
     transportInvoiceNo?: true
+    transporterInvoiceQty?: true
     invoiceHardCopy?: true
     transportEntryInTally?: true
     saleInvoiceNumber?: true
@@ -34125,6 +34134,7 @@ export namespace Prisma {
     reconciled?: true
     biltyHardCopy?: true
     transportInvoiceNo?: true
+    transporterInvoiceQty?: true
     invoiceHardCopy?: true
     transportEntryInTally?: true
     saleInvoiceNumber?: true
@@ -34246,6 +34256,7 @@ export namespace Prisma {
     reconciled: boolean
     biltyHardCopy: boolean
     transportInvoiceNo: string | null
+    transporterInvoiceQty: Decimal | null
     invoiceHardCopy: boolean
     transportEntryInTally: boolean
     saleInvoiceNumber: string | null
@@ -34299,6 +34310,7 @@ export namespace Prisma {
     reconciled?: boolean
     biltyHardCopy?: boolean
     transportInvoiceNo?: boolean
+    transporterInvoiceQty?: boolean
     invoiceHardCopy?: boolean
     transportEntryInTally?: boolean
     saleInvoiceNumber?: boolean
@@ -34341,6 +34353,7 @@ export namespace Prisma {
     reconciled?: boolean
     biltyHardCopy?: boolean
     transportInvoiceNo?: boolean
+    transporterInvoiceQty?: boolean
     invoiceHardCopy?: boolean
     transportEntryInTally?: boolean
     saleInvoiceNumber?: boolean
@@ -34381,6 +34394,7 @@ export namespace Prisma {
     reconciled?: boolean
     biltyHardCopy?: boolean
     transportInvoiceNo?: boolean
+    transporterInvoiceQty?: boolean
     invoiceHardCopy?: boolean
     transportEntryInTally?: boolean
     saleInvoiceNumber?: boolean
@@ -34463,6 +34477,10 @@ export namespace Prisma {
        * Transport checklist — transporter invoice number.
        */
       transportInvoiceNo: string | null
+      /**
+       * Quantity billed on the transporter invoice (MT).
+       */
+      transporterInvoiceQty: Prisma.Decimal | null
       /**
        * Transport checklist — sale/transport invoice hard copy received.
        */
@@ -34906,6 +34924,7 @@ export namespace Prisma {
     readonly reconciled: FieldRef<"Dispatch", 'Boolean'>
     readonly biltyHardCopy: FieldRef<"Dispatch", 'Boolean'>
     readonly transportInvoiceNo: FieldRef<"Dispatch", 'String'>
+    readonly transporterInvoiceQty: FieldRef<"Dispatch", 'Decimal'>
     readonly invoiceHardCopy: FieldRef<"Dispatch", 'Boolean'>
     readonly transportEntryInTally: FieldRef<"Dispatch", 'Boolean'>
     readonly saleInvoiceNumber: FieldRef<"Dispatch", 'String'>
@@ -55840,6 +55859,7 @@ export namespace Prisma {
     reconciled: 'reconciled',
     biltyHardCopy: 'biltyHardCopy',
     transportInvoiceNo: 'transportInvoiceNo',
+    transporterInvoiceQty: 'transporterInvoiceQty',
     invoiceHardCopy: 'invoiceHardCopy',
     transportEntryInTally: 'transportEntryInTally',
     saleInvoiceNumber: 'saleInvoiceNumber',
@@ -58682,6 +58702,7 @@ export namespace Prisma {
     reconciled?: BoolFilter<"Dispatch"> | boolean
     biltyHardCopy?: BoolFilter<"Dispatch"> | boolean
     transportInvoiceNo?: StringNullableFilter<"Dispatch"> | string | null
+    transporterInvoiceQty?: DecimalNullableFilter<"Dispatch"> | Decimal | DecimalJsLike | number | string | null
     invoiceHardCopy?: BoolFilter<"Dispatch"> | boolean
     transportEntryInTally?: BoolFilter<"Dispatch"> | boolean
     saleInvoiceNumber?: StringNullableFilter<"Dispatch"> | string | null
@@ -58723,6 +58744,7 @@ export namespace Prisma {
     reconciled?: SortOrder
     biltyHardCopy?: SortOrder
     transportInvoiceNo?: SortOrderInput | SortOrder
+    transporterInvoiceQty?: SortOrderInput | SortOrder
     invoiceHardCopy?: SortOrder
     transportEntryInTally?: SortOrder
     saleInvoiceNumber?: SortOrderInput | SortOrder
@@ -58767,6 +58789,7 @@ export namespace Prisma {
     reconciled?: BoolFilter<"Dispatch"> | boolean
     biltyHardCopy?: BoolFilter<"Dispatch"> | boolean
     transportInvoiceNo?: StringNullableFilter<"Dispatch"> | string | null
+    transporterInvoiceQty?: DecimalNullableFilter<"Dispatch"> | Decimal | DecimalJsLike | number | string | null
     invoiceHardCopy?: BoolFilter<"Dispatch"> | boolean
     transportEntryInTally?: BoolFilter<"Dispatch"> | boolean
     saleInvoiceNumber?: StringNullableFilter<"Dispatch"> | string | null
@@ -58808,6 +58831,7 @@ export namespace Prisma {
     reconciled?: SortOrder
     biltyHardCopy?: SortOrder
     transportInvoiceNo?: SortOrderInput | SortOrder
+    transporterInvoiceQty?: SortOrderInput | SortOrder
     invoiceHardCopy?: SortOrder
     transportEntryInTally?: SortOrder
     saleInvoiceNumber?: SortOrderInput | SortOrder
@@ -58850,6 +58874,7 @@ export namespace Prisma {
     reconciled?: BoolWithAggregatesFilter<"Dispatch"> | boolean
     biltyHardCopy?: BoolWithAggregatesFilter<"Dispatch"> | boolean
     transportInvoiceNo?: StringNullableWithAggregatesFilter<"Dispatch"> | string | null
+    transporterInvoiceQty?: DecimalNullableWithAggregatesFilter<"Dispatch"> | Decimal | DecimalJsLike | number | string | null
     invoiceHardCopy?: BoolWithAggregatesFilter<"Dispatch"> | boolean
     transportEntryInTally?: BoolWithAggregatesFilter<"Dispatch"> | boolean
     saleInvoiceNumber?: StringNullableWithAggregatesFilter<"Dispatch"> | string | null
@@ -62784,6 +62809,7 @@ export namespace Prisma {
     reconciled?: boolean
     biltyHardCopy?: boolean
     transportInvoiceNo?: string | null
+    transporterInvoiceQty?: Decimal | DecimalJsLike | number | string | null
     invoiceHardCopy?: boolean
     transportEntryInTally?: boolean
     saleInvoiceNumber?: string | null
@@ -62824,6 +62850,7 @@ export namespace Prisma {
     reconciled?: boolean
     biltyHardCopy?: boolean
     transportInvoiceNo?: string | null
+    transporterInvoiceQty?: Decimal | DecimalJsLike | number | string | null
     invoiceHardCopy?: boolean
     transportEntryInTally?: boolean
     saleInvoiceNumber?: string | null
@@ -62854,6 +62881,7 @@ export namespace Prisma {
     reconciled?: BoolFieldUpdateOperationsInput | boolean
     biltyHardCopy?: BoolFieldUpdateOperationsInput | boolean
     transportInvoiceNo?: NullableStringFieldUpdateOperationsInput | string | null
+    transporterInvoiceQty?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     invoiceHardCopy?: BoolFieldUpdateOperationsInput | boolean
     transportEntryInTally?: BoolFieldUpdateOperationsInput | boolean
     saleInvoiceNumber?: NullableStringFieldUpdateOperationsInput | string | null
@@ -62894,6 +62922,7 @@ export namespace Prisma {
     reconciled?: BoolFieldUpdateOperationsInput | boolean
     biltyHardCopy?: BoolFieldUpdateOperationsInput | boolean
     transportInvoiceNo?: NullableStringFieldUpdateOperationsInput | string | null
+    transporterInvoiceQty?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     invoiceHardCopy?: BoolFieldUpdateOperationsInput | boolean
     transportEntryInTally?: BoolFieldUpdateOperationsInput | boolean
     saleInvoiceNumber?: NullableStringFieldUpdateOperationsInput | string | null
@@ -62929,6 +62958,7 @@ export namespace Prisma {
     reconciled?: boolean
     biltyHardCopy?: boolean
     transportInvoiceNo?: string | null
+    transporterInvoiceQty?: Decimal | DecimalJsLike | number | string | null
     invoiceHardCopy?: boolean
     transportEntryInTally?: boolean
     saleInvoiceNumber?: string | null
@@ -62958,6 +62988,7 @@ export namespace Prisma {
     reconciled?: BoolFieldUpdateOperationsInput | boolean
     biltyHardCopy?: BoolFieldUpdateOperationsInput | boolean
     transportInvoiceNo?: NullableStringFieldUpdateOperationsInput | string | null
+    transporterInvoiceQty?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     invoiceHardCopy?: BoolFieldUpdateOperationsInput | boolean
     transportEntryInTally?: BoolFieldUpdateOperationsInput | boolean
     saleInvoiceNumber?: NullableStringFieldUpdateOperationsInput | string | null
@@ -62991,6 +63022,7 @@ export namespace Prisma {
     reconciled?: BoolFieldUpdateOperationsInput | boolean
     biltyHardCopy?: BoolFieldUpdateOperationsInput | boolean
     transportInvoiceNo?: NullableStringFieldUpdateOperationsInput | string | null
+    transporterInvoiceQty?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     invoiceHardCopy?: BoolFieldUpdateOperationsInput | boolean
     transportEntryInTally?: BoolFieldUpdateOperationsInput | boolean
     saleInvoiceNumber?: NullableStringFieldUpdateOperationsInput | string | null
@@ -66424,6 +66456,7 @@ export namespace Prisma {
     reconciled?: SortOrder
     biltyHardCopy?: SortOrder
     transportInvoiceNo?: SortOrder
+    transporterInvoiceQty?: SortOrder
     invoiceHardCopy?: SortOrder
     transportEntryInTally?: SortOrder
     saleInvoiceNumber?: SortOrder
@@ -66441,6 +66474,7 @@ export namespace Prisma {
     dispatchedQuantity?: SortOrder
     freight?: SortOrder
     receivingQuantity?: SortOrder
+    transporterInvoiceQty?: SortOrder
   }
 
   export type DispatchMaxOrderByAggregateInput = {
@@ -66464,6 +66498,7 @@ export namespace Prisma {
     reconciled?: SortOrder
     biltyHardCopy?: SortOrder
     transportInvoiceNo?: SortOrder
+    transporterInvoiceQty?: SortOrder
     invoiceHardCopy?: SortOrder
     transportEntryInTally?: SortOrder
     saleInvoiceNumber?: SortOrder
@@ -66498,6 +66533,7 @@ export namespace Prisma {
     reconciled?: SortOrder
     biltyHardCopy?: SortOrder
     transportInvoiceNo?: SortOrder
+    transporterInvoiceQty?: SortOrder
     invoiceHardCopy?: SortOrder
     transportEntryInTally?: SortOrder
     saleInvoiceNumber?: SortOrder
@@ -66515,6 +66551,7 @@ export namespace Prisma {
     dispatchedQuantity?: SortOrder
     freight?: SortOrder
     receivingQuantity?: SortOrder
+    transporterInvoiceQty?: SortOrder
   }
 
   export type EnumDispatchTermsWithAggregatesFilter<$PrismaModel = never> = {
@@ -72574,6 +72611,7 @@ export namespace Prisma {
     reconciled?: boolean
     biltyHardCopy?: boolean
     transportInvoiceNo?: string | null
+    transporterInvoiceQty?: Decimal | DecimalJsLike | number | string | null
     invoiceHardCopy?: boolean
     transportEntryInTally?: boolean
     saleInvoiceNumber?: string | null
@@ -72613,6 +72651,7 @@ export namespace Prisma {
     reconciled?: boolean
     biltyHardCopy?: boolean
     transportInvoiceNo?: string | null
+    transporterInvoiceQty?: Decimal | DecimalJsLike | number | string | null
     invoiceHardCopy?: boolean
     transportEntryInTally?: boolean
     saleInvoiceNumber?: string | null
@@ -73274,6 +73313,7 @@ export namespace Prisma {
     reconciled?: BoolFilter<"Dispatch"> | boolean
     biltyHardCopy?: BoolFilter<"Dispatch"> | boolean
     transportInvoiceNo?: StringNullableFilter<"Dispatch"> | string | null
+    transporterInvoiceQty?: DecimalNullableFilter<"Dispatch"> | Decimal | DecimalJsLike | number | string | null
     invoiceHardCopy?: BoolFilter<"Dispatch"> | boolean
     transportEntryInTally?: BoolFilter<"Dispatch"> | boolean
     saleInvoiceNumber?: StringNullableFilter<"Dispatch"> | string | null
@@ -73953,6 +73993,7 @@ export namespace Prisma {
     reconciled?: boolean
     biltyHardCopy?: boolean
     transportInvoiceNo?: string | null
+    transporterInvoiceQty?: Decimal | DecimalJsLike | number | string | null
     invoiceHardCopy?: boolean
     transportEntryInTally?: boolean
     saleInvoiceNumber?: string | null
@@ -73991,6 +74032,7 @@ export namespace Prisma {
     reconciled?: boolean
     biltyHardCopy?: boolean
     transportInvoiceNo?: string | null
+    transporterInvoiceQty?: Decimal | DecimalJsLike | number | string | null
     invoiceHardCopy?: boolean
     transportEntryInTally?: boolean
     saleInvoiceNumber?: string | null
@@ -75458,6 +75500,7 @@ export namespace Prisma {
     reconciled?: boolean
     biltyHardCopy?: boolean
     transportInvoiceNo?: string | null
+    transporterInvoiceQty?: Decimal | DecimalJsLike | number | string | null
     invoiceHardCopy?: boolean
     transportEntryInTally?: boolean
     saleInvoiceNumber?: string | null
@@ -75496,6 +75539,7 @@ export namespace Prisma {
     reconciled?: boolean
     biltyHardCopy?: boolean
     transportInvoiceNo?: string | null
+    transporterInvoiceQty?: Decimal | DecimalJsLike | number | string | null
     invoiceHardCopy?: boolean
     transportEntryInTally?: boolean
     saleInvoiceNumber?: string | null
@@ -76550,6 +76594,7 @@ export namespace Prisma {
     reconciled?: boolean
     biltyHardCopy?: boolean
     transportInvoiceNo?: string | null
+    transporterInvoiceQty?: Decimal | DecimalJsLike | number | string | null
     invoiceHardCopy?: boolean
     transportEntryInTally?: boolean
     saleInvoiceNumber?: string | null
@@ -76588,6 +76633,7 @@ export namespace Prisma {
     reconciled?: boolean
     biltyHardCopy?: boolean
     transportInvoiceNo?: string | null
+    transporterInvoiceQty?: Decimal | DecimalJsLike | number | string | null
     invoiceHardCopy?: boolean
     transportEntryInTally?: boolean
     saleInvoiceNumber?: string | null
@@ -77010,6 +77056,7 @@ export namespace Prisma {
     reconciled?: boolean
     biltyHardCopy?: boolean
     transportInvoiceNo?: string | null
+    transporterInvoiceQty?: Decimal | DecimalJsLike | number | string | null
     invoiceHardCopy?: boolean
     transportEntryInTally?: boolean
     saleInvoiceNumber?: string | null
@@ -77048,6 +77095,7 @@ export namespace Prisma {
     reconciled?: boolean
     biltyHardCopy?: boolean
     transportInvoiceNo?: string | null
+    transporterInvoiceQty?: Decimal | DecimalJsLike | number | string | null
     invoiceHardCopy?: boolean
     transportEntryInTally?: boolean
     saleInvoiceNumber?: string | null
@@ -77579,6 +77627,7 @@ export namespace Prisma {
     reconciled?: boolean
     biltyHardCopy?: boolean
     transportInvoiceNo?: string | null
+    transporterInvoiceQty?: Decimal | DecimalJsLike | number | string | null
     invoiceHardCopy?: boolean
     transportEntryInTally?: boolean
     saleInvoiceNumber?: string | null
@@ -77617,6 +77666,7 @@ export namespace Prisma {
     reconciled?: boolean
     biltyHardCopy?: boolean
     transportInvoiceNo?: string | null
+    transporterInvoiceQty?: Decimal | DecimalJsLike | number | string | null
     invoiceHardCopy?: boolean
     transportEntryInTally?: boolean
     saleInvoiceNumber?: string | null
@@ -78774,6 +78824,7 @@ export namespace Prisma {
     reconciled?: boolean
     biltyHardCopy?: boolean
     transportInvoiceNo?: string | null
+    transporterInvoiceQty?: Decimal | DecimalJsLike | number | string | null
     invoiceHardCopy?: boolean
     transportEntryInTally?: boolean
     saleInvoiceNumber?: string | null
@@ -78813,6 +78864,7 @@ export namespace Prisma {
     reconciled?: boolean
     biltyHardCopy?: boolean
     transportInvoiceNo?: string | null
+    transporterInvoiceQty?: Decimal | DecimalJsLike | number | string | null
     invoiceHardCopy?: boolean
     transportEntryInTally?: boolean
     saleInvoiceNumber?: string | null
@@ -79106,6 +79158,7 @@ export namespace Prisma {
     reconciled?: BoolFieldUpdateOperationsInput | boolean
     biltyHardCopy?: BoolFieldUpdateOperationsInput | boolean
     transportInvoiceNo?: NullableStringFieldUpdateOperationsInput | string | null
+    transporterInvoiceQty?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     invoiceHardCopy?: BoolFieldUpdateOperationsInput | boolean
     transportEntryInTally?: BoolFieldUpdateOperationsInput | boolean
     saleInvoiceNumber?: NullableStringFieldUpdateOperationsInput | string | null
@@ -79145,6 +79198,7 @@ export namespace Prisma {
     reconciled?: BoolFieldUpdateOperationsInput | boolean
     biltyHardCopy?: BoolFieldUpdateOperationsInput | boolean
     transportInvoiceNo?: NullableStringFieldUpdateOperationsInput | string | null
+    transporterInvoiceQty?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     invoiceHardCopy?: BoolFieldUpdateOperationsInput | boolean
     transportEntryInTally?: BoolFieldUpdateOperationsInput | boolean
     saleInvoiceNumber?: NullableStringFieldUpdateOperationsInput | string | null
@@ -83987,6 +84041,7 @@ export namespace Prisma {
     reconciled?: boolean
     biltyHardCopy?: boolean
     transportInvoiceNo?: string | null
+    transporterInvoiceQty?: Decimal | DecimalJsLike | number | string | null
     invoiceHardCopy?: boolean
     transportEntryInTally?: boolean
     saleInvoiceNumber?: string | null
@@ -84504,6 +84559,7 @@ export namespace Prisma {
     reconciled?: BoolFieldUpdateOperationsInput | boolean
     biltyHardCopy?: BoolFieldUpdateOperationsInput | boolean
     transportInvoiceNo?: NullableStringFieldUpdateOperationsInput | string | null
+    transporterInvoiceQty?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     invoiceHardCopy?: BoolFieldUpdateOperationsInput | boolean
     transportEntryInTally?: BoolFieldUpdateOperationsInput | boolean
     saleInvoiceNumber?: NullableStringFieldUpdateOperationsInput | string | null
@@ -84543,6 +84599,7 @@ export namespace Prisma {
     reconciled?: BoolFieldUpdateOperationsInput | boolean
     biltyHardCopy?: BoolFieldUpdateOperationsInput | boolean
     transportInvoiceNo?: NullableStringFieldUpdateOperationsInput | string | null
+    transporterInvoiceQty?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     invoiceHardCopy?: BoolFieldUpdateOperationsInput | boolean
     transportEntryInTally?: BoolFieldUpdateOperationsInput | boolean
     saleInvoiceNumber?: NullableStringFieldUpdateOperationsInput | string | null
@@ -84577,6 +84634,7 @@ export namespace Prisma {
     reconciled?: BoolFieldUpdateOperationsInput | boolean
     biltyHardCopy?: BoolFieldUpdateOperationsInput | boolean
     transportInvoiceNo?: NullableStringFieldUpdateOperationsInput | string | null
+    transporterInvoiceQty?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     invoiceHardCopy?: BoolFieldUpdateOperationsInput | boolean
     transportEntryInTally?: BoolFieldUpdateOperationsInput | boolean
     saleInvoiceNumber?: NullableStringFieldUpdateOperationsInput | string | null
@@ -85008,6 +85066,7 @@ export namespace Prisma {
     reconciled?: boolean
     biltyHardCopy?: boolean
     transportInvoiceNo?: string | null
+    transporterInvoiceQty?: Decimal | DecimalJsLike | number | string | null
     invoiceHardCopy?: boolean
     transportEntryInTally?: boolean
     saleInvoiceNumber?: string | null
@@ -85074,6 +85133,7 @@ export namespace Prisma {
     reconciled?: BoolFieldUpdateOperationsInput | boolean
     biltyHardCopy?: BoolFieldUpdateOperationsInput | boolean
     transportInvoiceNo?: NullableStringFieldUpdateOperationsInput | string | null
+    transporterInvoiceQty?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     invoiceHardCopy?: BoolFieldUpdateOperationsInput | boolean
     transportEntryInTally?: BoolFieldUpdateOperationsInput | boolean
     saleInvoiceNumber?: NullableStringFieldUpdateOperationsInput | string | null
@@ -85112,6 +85172,7 @@ export namespace Prisma {
     reconciled?: BoolFieldUpdateOperationsInput | boolean
     biltyHardCopy?: BoolFieldUpdateOperationsInput | boolean
     transportInvoiceNo?: NullableStringFieldUpdateOperationsInput | string | null
+    transporterInvoiceQty?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     invoiceHardCopy?: BoolFieldUpdateOperationsInput | boolean
     transportEntryInTally?: BoolFieldUpdateOperationsInput | boolean
     saleInvoiceNumber?: NullableStringFieldUpdateOperationsInput | string | null
@@ -85146,6 +85207,7 @@ export namespace Prisma {
     reconciled?: BoolFieldUpdateOperationsInput | boolean
     biltyHardCopy?: BoolFieldUpdateOperationsInput | boolean
     transportInvoiceNo?: NullableStringFieldUpdateOperationsInput | string | null
+    transporterInvoiceQty?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     invoiceHardCopy?: BoolFieldUpdateOperationsInput | boolean
     transportEntryInTally?: BoolFieldUpdateOperationsInput | boolean
     saleInvoiceNumber?: NullableStringFieldUpdateOperationsInput | string | null
@@ -85987,6 +86049,7 @@ export namespace Prisma {
     reconciled?: boolean
     biltyHardCopy?: boolean
     transportInvoiceNo?: string | null
+    transporterInvoiceQty?: Decimal | DecimalJsLike | number | string | null
     invoiceHardCopy?: boolean
     transportEntryInTally?: boolean
     saleInvoiceNumber?: string | null
@@ -86206,6 +86269,7 @@ export namespace Prisma {
     reconciled?: BoolFieldUpdateOperationsInput | boolean
     biltyHardCopy?: BoolFieldUpdateOperationsInput | boolean
     transportInvoiceNo?: NullableStringFieldUpdateOperationsInput | string | null
+    transporterInvoiceQty?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     invoiceHardCopy?: BoolFieldUpdateOperationsInput | boolean
     transportEntryInTally?: BoolFieldUpdateOperationsInput | boolean
     saleInvoiceNumber?: NullableStringFieldUpdateOperationsInput | string | null
@@ -86244,6 +86308,7 @@ export namespace Prisma {
     reconciled?: BoolFieldUpdateOperationsInput | boolean
     biltyHardCopy?: BoolFieldUpdateOperationsInput | boolean
     transportInvoiceNo?: NullableStringFieldUpdateOperationsInput | string | null
+    transporterInvoiceQty?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     invoiceHardCopy?: BoolFieldUpdateOperationsInput | boolean
     transportEntryInTally?: BoolFieldUpdateOperationsInput | boolean
     saleInvoiceNumber?: NullableStringFieldUpdateOperationsInput | string | null
@@ -86278,6 +86343,7 @@ export namespace Prisma {
     reconciled?: BoolFieldUpdateOperationsInput | boolean
     biltyHardCopy?: BoolFieldUpdateOperationsInput | boolean
     transportInvoiceNo?: NullableStringFieldUpdateOperationsInput | string | null
+    transporterInvoiceQty?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     invoiceHardCopy?: BoolFieldUpdateOperationsInput | boolean
     transportEntryInTally?: BoolFieldUpdateOperationsInput | boolean
     saleInvoiceNumber?: NullableStringFieldUpdateOperationsInput | string | null
@@ -86570,6 +86636,7 @@ export namespace Prisma {
     reconciled?: boolean
     biltyHardCopy?: boolean
     transportInvoiceNo?: string | null
+    transporterInvoiceQty?: Decimal | DecimalJsLike | number | string | null
     invoiceHardCopy?: boolean
     transportEntryInTally?: boolean
     saleInvoiceNumber?: string | null
@@ -86687,6 +86754,7 @@ export namespace Prisma {
     reconciled?: BoolFieldUpdateOperationsInput | boolean
     biltyHardCopy?: BoolFieldUpdateOperationsInput | boolean
     transportInvoiceNo?: NullableStringFieldUpdateOperationsInput | string | null
+    transporterInvoiceQty?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     invoiceHardCopy?: BoolFieldUpdateOperationsInput | boolean
     transportEntryInTally?: BoolFieldUpdateOperationsInput | boolean
     saleInvoiceNumber?: NullableStringFieldUpdateOperationsInput | string | null
@@ -86725,6 +86793,7 @@ export namespace Prisma {
     reconciled?: BoolFieldUpdateOperationsInput | boolean
     biltyHardCopy?: BoolFieldUpdateOperationsInput | boolean
     transportInvoiceNo?: NullableStringFieldUpdateOperationsInput | string | null
+    transporterInvoiceQty?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     invoiceHardCopy?: BoolFieldUpdateOperationsInput | boolean
     transportEntryInTally?: BoolFieldUpdateOperationsInput | boolean
     saleInvoiceNumber?: NullableStringFieldUpdateOperationsInput | string | null
@@ -86759,6 +86828,7 @@ export namespace Prisma {
     reconciled?: BoolFieldUpdateOperationsInput | boolean
     biltyHardCopy?: BoolFieldUpdateOperationsInput | boolean
     transportInvoiceNo?: NullableStringFieldUpdateOperationsInput | string | null
+    transporterInvoiceQty?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     invoiceHardCopy?: BoolFieldUpdateOperationsInput | boolean
     transportEntryInTally?: BoolFieldUpdateOperationsInput | boolean
     saleInvoiceNumber?: NullableStringFieldUpdateOperationsInput | string | null
@@ -86840,6 +86910,7 @@ export namespace Prisma {
     reconciled?: boolean
     biltyHardCopy?: boolean
     transportInvoiceNo?: string | null
+    transporterInvoiceQty?: Decimal | DecimalJsLike | number | string | null
     invoiceHardCopy?: boolean
     transportEntryInTally?: boolean
     saleInvoiceNumber?: string | null
@@ -86884,6 +86955,7 @@ export namespace Prisma {
     reconciled?: BoolFieldUpdateOperationsInput | boolean
     biltyHardCopy?: BoolFieldUpdateOperationsInput | boolean
     transportInvoiceNo?: NullableStringFieldUpdateOperationsInput | string | null
+    transporterInvoiceQty?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     invoiceHardCopy?: BoolFieldUpdateOperationsInput | boolean
     transportEntryInTally?: BoolFieldUpdateOperationsInput | boolean
     saleInvoiceNumber?: NullableStringFieldUpdateOperationsInput | string | null
@@ -86922,6 +86994,7 @@ export namespace Prisma {
     reconciled?: BoolFieldUpdateOperationsInput | boolean
     biltyHardCopy?: BoolFieldUpdateOperationsInput | boolean
     transportInvoiceNo?: NullableStringFieldUpdateOperationsInput | string | null
+    transporterInvoiceQty?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     invoiceHardCopy?: BoolFieldUpdateOperationsInput | boolean
     transportEntryInTally?: BoolFieldUpdateOperationsInput | boolean
     saleInvoiceNumber?: NullableStringFieldUpdateOperationsInput | string | null
@@ -86956,6 +87029,7 @@ export namespace Prisma {
     reconciled?: BoolFieldUpdateOperationsInput | boolean
     biltyHardCopy?: BoolFieldUpdateOperationsInput | boolean
     transportInvoiceNo?: NullableStringFieldUpdateOperationsInput | string | null
+    transporterInvoiceQty?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     invoiceHardCopy?: BoolFieldUpdateOperationsInput | boolean
     transportEntryInTally?: BoolFieldUpdateOperationsInput | boolean
     saleInvoiceNumber?: NullableStringFieldUpdateOperationsInput | string | null
@@ -87034,6 +87108,7 @@ export namespace Prisma {
     reconciled?: boolean
     biltyHardCopy?: boolean
     transportInvoiceNo?: string | null
+    transporterInvoiceQty?: Decimal | DecimalJsLike | number | string | null
     invoiceHardCopy?: boolean
     transportEntryInTally?: boolean
     saleInvoiceNumber?: string | null
@@ -87094,6 +87169,7 @@ export namespace Prisma {
     reconciled?: BoolFieldUpdateOperationsInput | boolean
     biltyHardCopy?: BoolFieldUpdateOperationsInput | boolean
     transportInvoiceNo?: NullableStringFieldUpdateOperationsInput | string | null
+    transporterInvoiceQty?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     invoiceHardCopy?: BoolFieldUpdateOperationsInput | boolean
     transportEntryInTally?: BoolFieldUpdateOperationsInput | boolean
     saleInvoiceNumber?: NullableStringFieldUpdateOperationsInput | string | null
@@ -87132,6 +87208,7 @@ export namespace Prisma {
     reconciled?: BoolFieldUpdateOperationsInput | boolean
     biltyHardCopy?: BoolFieldUpdateOperationsInput | boolean
     transportInvoiceNo?: NullableStringFieldUpdateOperationsInput | string | null
+    transporterInvoiceQty?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     invoiceHardCopy?: BoolFieldUpdateOperationsInput | boolean
     transportEntryInTally?: BoolFieldUpdateOperationsInput | boolean
     saleInvoiceNumber?: NullableStringFieldUpdateOperationsInput | string | null
@@ -87166,6 +87243,7 @@ export namespace Prisma {
     reconciled?: BoolFieldUpdateOperationsInput | boolean
     biltyHardCopy?: BoolFieldUpdateOperationsInput | boolean
     transportInvoiceNo?: NullableStringFieldUpdateOperationsInput | string | null
+    transporterInvoiceQty?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     invoiceHardCopy?: BoolFieldUpdateOperationsInput | boolean
     transportEntryInTally?: BoolFieldUpdateOperationsInput | boolean
     saleInvoiceNumber?: NullableStringFieldUpdateOperationsInput | string | null

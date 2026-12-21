@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { Modal } from "@/components/Modal";
 import {
   updateTransportChecklist,
-  type TransportChecklistInput,
+  type TransportChecklistUpdate,
 } from "@/lib/actions/transportEngine";
 import { CHECKLIST_EDIT_LOCK_HINT } from "@/lib/auth/editLockHint";
 import {
@@ -30,6 +30,8 @@ export type TransportEditRowSummary = {
   loadingWeight: string;
   receivingWeight: string;
   diffInWeight: string;
+  transporterInvoiceQty: string;
+  invoiceDiffQty: string;
   customer: string;
   portName: string;
   unloadingPlace: string;
@@ -72,6 +74,7 @@ export function EditTransportChecklistButton({
   dispatchId,
   biltyHardCopy: initialBiltyHardCopy,
   transportInvoiceNo: initialTransportInvoiceNo,
+  transporterInvoiceQty: initialTransporterInvoiceQty,
   invoiceHardCopy: initialInvoiceHardCopy,
   softCopyStatus,
   transportEntryInTally: initialTransportEntryInTally,
@@ -84,13 +87,14 @@ export function EditTransportChecklistButton({
   dispatchId: string;
   biltyHardCopy: boolean;
   transportInvoiceNo: string | null;
+  transporterInvoiceQty: string | null;
   invoiceHardCopy: boolean;
   softCopyStatus: boolean;
   transportEntryInTally: boolean;
   rowSummary?: TransportEditRowSummary;
   buttonLabel?: string;
   mode?: TransportChecklistMode;
-  onUpdated?: (result: TransportChecklistInput) => void;
+  onUpdated?: (result: TransportChecklistUpdate) => void;
   canEdit?: boolean;
 }) {
   const router = useRouter();
@@ -98,6 +102,9 @@ export function EditTransportChecklistButton({
   const [biltyHardCopy, setBiltyHardCopy] = useState(initialBiltyHardCopy);
   const [transportInvoiceNo, setTransportInvoiceNo] = useState(
     initialTransportInvoiceNo ?? "",
+  );
+  const [transporterInvoiceQty, setTransporterInvoiceQty] = useState(
+    initialTransporterInvoiceQty ?? "",
   );
   const [invoiceHardCopy, setInvoiceHardCopy] = useState(initialInvoiceHardCopy);
   const [transportEntryInTally, setTransportEntryInTally] = useState(
@@ -138,6 +145,7 @@ export function EditTransportChecklistButton({
   function openModal() {
     setBiltyHardCopy(initialBiltyHardCopy);
     setTransportInvoiceNo(initialTransportInvoiceNo ?? "");
+    setTransporterInvoiceQty(initialTransporterInvoiceQty ?? "");
     setInvoiceHardCopy(initialInvoiceHardCopy);
     setTransportEntryInTally(initialTransportEntryInTally);
     setError(null);
@@ -156,6 +164,11 @@ export function EditTransportChecklistButton({
             ? null
             : transportInvoiceNo
           : initialTransportInvoiceNo,
+        transporterInvoiceQty: showTransportInvoice
+          ? transporterInvoiceQty.trim() === ""
+            ? null
+            : transporterInvoiceQty
+          : initialTransporterInvoiceQty,
         invoiceHardCopy: showHardCopy ? invoiceHardCopy : initialInvoiceHardCopy,
         softCopyStatus,
         transportEntryInTally: showTally
@@ -213,7 +226,12 @@ export function EditTransportChecklistButton({
                 label="Unloaded Qty"
                 value={rowSummary.receivingWeight}
               />
-              <SummaryField label="Diff qty" value={rowSummary.diffInWeight} />
+              <SummaryField label="Shortage Qty" value={rowSummary.diffInWeight} />
+              <SummaryField
+                label="Transporter Invoice Qty"
+                value={rowSummary.transporterInvoiceQty}
+              />
+              <SummaryField label="Diff Qty" value={rowSummary.invoiceDiffQty} />
               <SummaryField label="Customer name" value={rowSummary.customer} />
               <SummaryField
                 label="Loading place"
@@ -286,6 +304,21 @@ export function EditTransportChecklistButton({
                 placeholder="Transport invoice number"
                 autoFocus={!rowSummary}
               />
+              <label htmlFor={`te-invoice-qty-${fieldId}`}>
+                Transporter Invoice Qty
+              </label>
+              <div className="field-with-unit">
+                <input
+                  id={`te-invoice-qty-${fieldId}`}
+                  type="number"
+                  step="any"
+                  min="0"
+                  value={transporterInvoiceQty}
+                  onChange={(e) => setTransporterInvoiceQty(e.target.value)}
+                  placeholder="Quantity on transporter invoice"
+                />
+                <span className="field-unit">MT</span>
+              </div>
             </>
           ) : null}
 

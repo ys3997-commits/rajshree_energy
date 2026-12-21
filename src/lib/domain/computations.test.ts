@@ -18,6 +18,7 @@ import {
   diffInQuantity,
   effectiveSaleRate,
   freightBillQuantity,
+  transporterInvoiceDiffQty,
   freightAmount,
   lineProfit,
   marginOnCostPercent,
@@ -290,6 +291,22 @@ describe("freightBillQuantity", () => {
   it("uses the lesser of loading and receiving", () => {
     expect(freightBillQuantity(30, 28).toString()).toBe("28");
     expect(freightBillQuantity(27, 29).toString()).toBe("27");
+  });
+});
+
+describe("transporterInvoiceDiffQty", () => {
+  it("is null until transporter invoice qty is entered", () => {
+    expect(transporterInvoiceDiffQty(null, 30, 28)).toBeNull();
+    expect(transporterInvoiceDiffQty("", 30, 28)).toBeNull();
+  });
+
+  it("subtracts the lower of loaded and unloaded qty", () => {
+    expect(transporterInvoiceDiffQty(32, 30, 28)?.toString()).toBe("4");
+    expect(transporterInvoiceDiffQty("31.5", 30, 32)?.toString()).toBe("1.5");
+  });
+
+  it("uses loaded qty when unloaded qty is missing", () => {
+    expect(transporterInvoiceDiffQty(29, 30, null)?.toString()).toBe("-1");
   });
 });
 

@@ -178,10 +178,26 @@ export function freightBillQuantity(
   receivingWeight: DecimalLike | null | undefined,
 ): Decimal {
   const loading = toDecimal(loadingWeight);
-  if (receivingWeight == null) return loading;
+  if (receivingWeight == null || receivingWeight === "") return loading;
   const receiving = toDecimal(receivingWeight);
   if (!receiving.isFinite()) return loading;
   return Decimal.min(loading, receiving);
+}
+
+/**
+ * Transporter Invoice Qty minus the lower of Loaded Qty and Unloaded Qty.
+ * When Unloaded Qty is missing, Loaded Qty is the comparison weight.
+ * Null until a transporter invoice quantity has been entered.
+ */
+export function transporterInvoiceDiffQty(
+  transporterInvoiceQty: DecimalLike | null | undefined,
+  loadingWeight: DecimalLike,
+  receivingWeight: DecimalLike | null | undefined,
+): Decimal | null {
+  if (transporterInvoiceQty == null || transporterInvoiceQty === "") return null;
+  const invoice = toDecimal(transporterInvoiceQty);
+  if (!invoice.isFinite()) return null;
+  return invoice.minus(freightBillQuantity(loadingWeight, receivingWeight));
 }
 
 export function computeOrderStatus(order: {

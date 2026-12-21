@@ -6,6 +6,7 @@ import {
   diffInQuantity,
   effectiveReceivingQuantity,
   toDecimal,
+  transporterInvoiceDiffQty,
 } from "@/lib/domain/computations";
 import {
   isTransportChecklistComplete,
@@ -33,6 +34,9 @@ export type TransportEngineRow = {
   loadingWeight: string;
   receivingWeight: string | null;
   diffInWeight: string | null;
+  transporterInvoiceQty: string | null;
+  /** Transporter Invoice Qty minus the lower of Loaded Qty and Unloaded Qty. */
+  invoiceDiffQty: string | null;
   customerName: string | null;
   customerCity: string | null;
   portName: string | null;
@@ -63,10 +67,29 @@ export type TransportEngineRow = {
 export type TransportChecklistInput = {
   biltyHardCopy: boolean;
   transportInvoiceNo: string | null;
+  transporterInvoiceQty: string | null;
   invoiceHardCopy: boolean;
   softCopyStatus: boolean;
   transportEntryInTally: boolean;
 };
+
+export type TransportChecklistUpdate = TransportChecklistInput & {
+  invoiceDiffQty: string | null;
+};
+
+function parseTransporterInvoiceQty(value: string | null | undefined) {
+  if (value == null || value.trim() === "") return null;
+  let qty;
+  try {
+    qty = toDecimal(value.trim());
+  } catch {
+    throw new Error("Transporter Invoice Qty must be a number");
+  }
+  if (!qty.isFinite() || qty.lt(0)) {
+    throw new Error("Transporter Invoice Qty must be non-negative");
+  }
+  return qty;
+}
 
 /** Dispatch-wise rows for the transport checklist / freight report. */
 export async function listTransportEngineRows(): Promise<TransportEngineRow[]> {
@@ -89,6 +112,7 @@ export async function listTransportEngineRows(): Promise<TransportEngineRow[]> {
       freight: true,
       biltyHardCopy: true,
       transportInvoiceNo: true,
+      transporterInvoiceQty: true,
       invoiceHardCopy: true,
       softCopyStatus: true,
       transportEntryInTally: true,
@@ -129,6 +153,11 @@ export async function listTransportEngineRows(): Promise<TransportEngineRow[]> {
         ? toDecimal(freightPerTon).mul(toDecimal(freightBillWeight))
         : null;
     const diff = diffInQuantity(row);
+    const invoiceDiff = transporterInvoiceDiffQty(
+      row.transporterInvoiceQty,
+      row.dispatchedQuantity,
+      receivingWeight,
+    );
     const dispatchDay =
       isoDateOnly(row.dispatchDate) ??
       row.dispatchDate.toISOString().slice(0, 10);
@@ -157,6 +186,8 @@ export async function listTransportEngineRows(): Promise<TransportEngineRow[]> {
       loadingWeight: row.dispatchedQuantity.toString(),
       receivingWeight: receivingWeight?.toString() ?? null,
       diffInWeight: diff?.toString() ?? null,
+      transporterInvoiceQty: row.transporterInvoiceQty?.toString() ?? null,
+      invoiceDiffQty: invoiceDiff?.toString() ?? null,
       customerName: row.order?.customer?.name ?? null,
       customerCity: row.order?.customer?.city ?? null,
       portName: row.order?.port?.name ?? row.vessel?.port?.name ?? null,
@@ -183,7 +214,7 @@ export async function listTransportEngineRows(): Promise<TransportEngineRow[]> {
 export async function updateTransportChecklist(
   dispatchId: string,
   input: TransportChecklistInput,
-): Promise<TransportChecklistInput> {
+): Promise<TransportChecklistUpdate> {
   if (!dispatchId) throw new Error("Dispatch is required");
 
   const access = await requireSignedIn();
@@ -191,8 +222,12 @@ export async function updateTransportChecklist(
     where: { id: dispatchId },
     select: {
       id: true,
+      dispatchedQuantity: true,
+      receivingQuantity: true,
+      dispatchTerms: true,
       biltyHardCopy: true,
       transportInvoiceNo: true,
+      transporterInvoiceQty: true,
       invoiceHardCopy: true,
       softCopyStatus: true,
       transportEntryInTally: true,
@@ -206,6 +241,9 @@ export async function updateTransportChecklist(
     input.transportInvoiceNo == null || input.transportInvoiceNo.trim() === ""
       ? null
       : input.transportInvoiceNo.trim().toUpperCase();
+  const transporterInvoiceQty = parseTransporterInvoiceQty(
+    input.transporterInvoiceQty,
+  );
 
   const nextTransportComplete = isTransportChecklistComplete({
     biltyHardCopy: Boolean(input.biltyHardCopy),
@@ -219,6 +257,7 @@ export async function updateTransportChecklist(
     data: {
       biltyHardCopy: Boolean(input.biltyHardCopy),
       transportInvoiceNo,
+      transporterInvoiceQty,
       invoiceHardCopy: Boolean(input.invoiceHardCopy),
       softCopyStatus: Boolean(input.softCopyStatus),
       transportEntryInTally: Boolean(input.transportEntryInTally),
@@ -231,6 +270,7 @@ export async function updateTransportChecklist(
     select: {
       biltyHardCopy: true,
       transportInvoiceNo: true,
+      transporterInvoiceQty: true,
       invoiceHardCopy: true,
       softCopyStatus: true,
       transportEntryInTally: true,
@@ -247,6 +287,13 @@ export async function updateTransportChecklist(
   return {
     biltyHardCopy: row.biltyHardCopy,
     transportInvoiceNo: row.transportInvoiceNo,
+    transporterInvoiceQty: row.transporterInvoiceQty?.toString() ?? null,
+    invoiceDiffQty:
+      transporterInvoiceDiffQty(
+        row.transporterInvoiceQty,
+        existing.dispatchedQuantity,
+        effectiveReceivingQuantity(existing),
+      )?.toString() ?? null,
     invoiceHardCopy: row.invoiceHardCopy,
     softCopyStatus: row.softCopyStatus,
     transportEntryInTally: row.transportEntryInTally,

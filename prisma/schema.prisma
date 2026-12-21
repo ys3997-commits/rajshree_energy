@@ -676,6 +676,8 @@ model Dispatch {
   biltyHardCopy       Boolean       @default(false)
   /// Transport checklist — transporter invoice number.
   transportInvoiceNo  String?
+  /// Quantity billed on the transporter invoice (MT).
+  transporterInvoiceQty Decimal?    @db.Decimal(18, 3)
   /// Transport checklist — sale/transport invoice hard copy received.
   invoiceHardCopy     Boolean       @default(false)
   /// Transport checklist — transport invoice recorded in Tally accounting software.

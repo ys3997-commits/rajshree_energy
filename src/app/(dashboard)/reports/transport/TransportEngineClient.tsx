@@ -6,7 +6,7 @@ import { UpdateTableInteraction } from "@/components/UpdateTableInteraction";
 import { EditTransportChecklistButton } from "@/components/EditTransportChecklistButton";
 import { TableDownloadButtons } from "@/components/TableDownloadButtons";
 import {
-  type TransportChecklistInput,
+  type TransportChecklistUpdate,
   type TransportEngineRow,
 } from "@/lib/actions/transportEngine";
 import {
@@ -99,6 +99,22 @@ function compareText(a: string | null | undefined, b: string | null | undefined)
   return left.localeCompare(right);
 }
 
+function applyTransportChecklist(
+  item: TransportEngineRow,
+  result: TransportChecklistUpdate,
+): TransportEngineRow {
+  return {
+    ...item,
+    biltyHardCopy: result.biltyHardCopy,
+    transportInvoiceNo: result.transportInvoiceNo,
+    transporterInvoiceQty: result.transporterInvoiceQty,
+    invoiceDiffQty: result.invoiceDiffQty,
+    invoiceHardCopy: result.invoiceHardCopy,
+    softCopyStatus: result.softCopyStatus,
+    transportEntryInTally: result.transportEntryInTally,
+  };
+}
+
 function buildTransportEditRowSummary(row: TransportEngineRow) {
   const lorry = formatLorryNumber(row.lorryNumber);
   return {
@@ -109,6 +125,8 @@ function buildTransportEditRowSummary(row: TransportEngineRow) {
     loadingWeight: formatDispatchMt(row.loadingWeight),
     receivingWeight: formatDispatchMt(row.receivingWeight),
     diffInWeight: formatDispatchMt(row.diffInWeight),
+    transporterInvoiceQty: formatDispatchMt(row.transporterInvoiceQty),
+    invoiceDiffQty: formatDispatchMt(row.invoiceDiffQty),
     customer: row.customerName
       ? (capitalizeName(row.customerName) ?? row.customerName)
       : "—",
@@ -202,14 +220,23 @@ export function TransportEngineClient({
       }
       if (variant === "update") {
         if (pendingFilter === "bilty" && row.biltyHardCopy) return false;
-        if (pendingFilter === "hardCopy" && row.invoiceHardCopy) return false;
+        const forDispatch = row.dispatchTerms === DispatchTerms.FOR;
         if (
-          pendingFilter === "transportInvoice" &&
-          Boolean(row.transportInvoiceNo?.trim())
+          pendingFilter === "hardCopy" &&
+          (!forDispatch || row.invoiceHardCopy)
         ) {
           return false;
         }
-        if (pendingFilter === "tally" && row.transportEntryInTally) {
+        if (
+          pendingFilter === "transportInvoice" &&
+          (!forDispatch || Boolean(row.transportInvoiceNo?.trim()))
+        ) {
+          return false;
+        }
+        if (
+          pendingFilter === "tally" &&
+          (!forDispatch || row.transportEntryInTally)
+        ) {
           return false;
         }
         if (unloadedQtyStatusFilter === "missing" && row.receivingWeight != null) {
@@ -337,7 +364,7 @@ export function TransportEngineClient({
     { key: "transportEntryInTally", header: "Transport in Tally" },
     ];
     if (variant === "update") {
-      return [
+      const mapped = [
         { key: "dispatchNumber", header: "Dispatch No" },
         ...base.map((column) => {
           const titleCaseHeaders: Record<string, string> = {
@@ -346,7 +373,7 @@ export function TransportEngineClient({
             lorryNumber: "Lorry Number",
             loadingWeight: "Loaded Qty",
             receivingWeight: "Unloaded Qty",
-            diffInWeight: "Diff Qty",
+            diffInWeight: "Shortage Qty",
             customer: "Customer Name",
             portName: "Loading Place",
             unloadingPlace: "Unloading Place",
@@ -365,6 +392,24 @@ export function TransportEngineClient({
           return header ? { ...column, header } : column;
         }),
       ];
+      const shortageIndex = mapped.findIndex(
+        (column) => column.key === "diffInWeight",
+      );
+      mapped.splice(
+        shortageIndex + 1,
+        0,
+        {
+          key: "transporterInvoiceQty",
+          header: "Transporter Invoice Qty",
+          align: "right" as const,
+        },
+        {
+          key: "invoiceDiffQty",
+          header: "Diff Qty",
+          align: "right" as const,
+        },
+      );
+      return mapped;
     }
     return base.filter((column) => column.key !== "unloadingPlace");
   }, [variant]);
@@ -396,14 +441,25 @@ export function TransportEngineClient({
         transportGst: formatReportTransportGst(row).text,
         totalFreightAmount: formatTotalFreightAmount(row),
         biltyHardCopy: formatChecklistYes(row.biltyHardCopy),
-        invoiceHardCopy: formatChecklistYes(row.invoiceHardCopy),
-        transportInvoiceNo: row.transportInvoiceNo?.trim() || "—",
-        transportEntryInTally: formatChecklistYes(row.transportEntryInTally),
+        invoiceHardCopy:
+          variant === "update" && row.dispatchTerms !== DispatchTerms.FOR
+            ? "-"
+            : formatChecklistYes(row.invoiceHardCopy),
+        transportInvoiceNo:
+          variant === "update" && row.dispatchTerms !== DispatchTerms.FOR
+            ? "-"
+            : row.transportInvoiceNo?.trim() || "—",
+        transportEntryInTally:
+          variant === "update" && row.dispatchTerms !== DispatchTerms.FOR
+            ? "-"
+            : formatChecklistYes(row.transportEntryInTally),
         };
         if (variant === "update") {
           return {
             dispatchNumber: displayDispatchNumber(row.dispatchNumber),
             ...base,
+            transporterInvoiceQty: formatDispatchMt(row.transporterInvoiceQty),
+            invoiceDiffQty: formatDispatchMt(row.invoiceDiffQty),
           };
         }
         return base;
@@ -580,6 +636,8 @@ export function TransportEngineClient({
                 <col className="update-transport-col-qty" />
                 <col className="update-transport-col-qty" />
                 <col className="update-transport-col-qty" />
+                <col className="update-transport-col-invoice-qty" />
+                <col className="update-transport-col-qty" />
                 <col className="update-transport-col-name" />
                 <col className="update-transport-col-port" />
                 <col className="update-transport-col-place" />
@@ -639,13 +697,19 @@ export function TransportEngineClient({
                     className="th-sort"
                     onClick={() => toggleSort("diffInWeight")}
                   >
-                    Diff Qty
+                    Shortage Qty
                     {sortIndicator(sortKey === "diffInWeight", sortDir)}
                   </button>
                 ) : (
                   "Diff in weight"
                 )}
               </th>
+              {isUpdateLayout ? (
+                <>
+                  <th className="cell-num">Transporter Invoice Qty</th>
+                  <th className="cell-num">Diff Qty</th>
+                </>
+              ) : null}
               <th className={isUpdateLayout ? undefined : "report-customer-col"}>
                 {isUpdateLayout ? "Customer Name" : "Customer name"}
               </th>
@@ -704,24 +768,19 @@ export function TransportEngineClient({
             {displayed.map((row) => {
               const lorry = formatLorryNumber(row.lorryNumber);
               const transportGst = formatReportTransportGst(row);
-              const applyChecklist = (result: TransportChecklistInput) => {
+              const applyChecklist = (result: TransportChecklistUpdate) => {
                 setRows((prev) =>
                   prev.map((item) =>
                     item.id === row.id
-                      ? {
-                          ...item,
-                          biltyHardCopy: result.biltyHardCopy,
-                          transportInvoiceNo: result.transportInvoiceNo,
-                          invoiceHardCopy: result.invoiceHardCopy,
-                          softCopyStatus: result.softCopyStatus,
-                          transportEntryInTally: result.transportEntryInTally,
-                        }
+                      ? applyTransportChecklist(item, result)
                       : item,
                   ),
                 );
               };
               const missingUnloaded =
                 isUpdateLayout && row.receivingWeight == null;
+              const transportInvoiceApplies =
+                row.dispatchTerms === DispatchTerms.FOR;
               return (
                 <tr
                   key={row.id}
@@ -771,6 +830,26 @@ export function TransportEngineClient({
                   >
                     {formatDispatchMt(row.diffInWeight)}
                   </td>
+                  {isUpdateLayout ? (
+                    <>
+                      <td
+                        className={
+                          row.transporterInvoiceQty != null
+                            ? "cell-num"
+                            : "cell-center"
+                        }
+                      >
+                        {formatDispatchMt(row.transporterInvoiceQty)}
+                      </td>
+                      <td
+                        className={
+                          row.invoiceDiffQty != null ? "cell-num" : "cell-center"
+                        }
+                      >
+                        {formatDispatchMt(row.invoiceDiffQty)}
+                      </td>
+                    </>
+                  ) : null}
                   <td
                     className={
                       row.customerName
@@ -840,19 +919,26 @@ export function TransportEngineClient({
                     {formatChecklistYes(row.biltyHardCopy)}
                   </td>
                   <td className="cell-center">
-                    {formatChecklistYes(row.invoiceHardCopy)}
+                    {isUpdateLayout && !transportInvoiceApplies
+                      ? "-"
+                      : formatChecklistYes(row.invoiceHardCopy)}
                   </td>
                   <td
                     className={
-                      row.transportInvoiceNo?.trim()
-                        ? undefined
-                        : "cell-center"
+                      (isUpdateLayout && !transportInvoiceApplies) ||
+                      !row.transportInvoiceNo?.trim()
+                        ? "cell-center"
+                        : undefined
                     }
                   >
-                    {row.transportInvoiceNo?.trim() || "—"}
+                    {isUpdateLayout && !transportInvoiceApplies
+                      ? "-"
+                      : row.transportInvoiceNo?.trim() || "—"}
                   </td>
                   <td className="cell-center">
-                    {formatChecklistYes(row.transportEntryInTally)}
+                    {isUpdateLayout && !transportInvoiceApplies
+                      ? "-"
+                      : formatChecklistYes(row.transportEntryInTally)}
                   </td>
                   <td className={isUpdateLayout ? "update-transport-actions-col" : undefined}>
                     <div className="dispatch-edit-actions">
@@ -863,6 +949,7 @@ export function TransportEngineClient({
                             mode="bilty"
                             biltyHardCopy={row.biltyHardCopy}
                             transportInvoiceNo={row.transportInvoiceNo}
+                            transporterInvoiceQty={row.transporterInvoiceQty}
                             invoiceHardCopy={row.invoiceHardCopy}
                             softCopyStatus={row.softCopyStatus}
                             transportEntryInTally={row.transportEntryInTally}
@@ -871,51 +958,59 @@ export function TransportEngineClient({
                             rowSummary={buildTransportEditRowSummary(row)}
                             onUpdated={applyChecklist}
                           />
-                          <EditTransportChecklistButton
-                            dispatchId={row.id}
-                            mode="hardCopy"
-                            biltyHardCopy={row.biltyHardCopy}
-                            transportInvoiceNo={row.transportInvoiceNo}
-                            invoiceHardCopy={row.invoiceHardCopy}
-                            softCopyStatus={row.softCopyStatus}
-                            transportEntryInTally={row.transportEntryInTally}
-                            canEdit={row.canEdit}
-                            buttonLabel="Invoice Hard Copy"
-                            rowSummary={buildTransportEditRowSummary(row)}
-                            onUpdated={applyChecklist}
-                          />
-                          <EditTransportChecklistButton
-                            dispatchId={row.id}
-                            mode="transportInvoice"
-                            biltyHardCopy={row.biltyHardCopy}
-                            transportInvoiceNo={row.transportInvoiceNo}
-                            invoiceHardCopy={row.invoiceHardCopy}
-                            softCopyStatus={row.softCopyStatus}
-                            transportEntryInTally={row.transportEntryInTally}
-                            canEdit={row.canEdit}
-                            buttonLabel="Transport Invoice"
-                            rowSummary={buildTransportEditRowSummary(row)}
-                            onUpdated={applyChecklist}
-                          />
-                          <EditTransportChecklistButton
-                            dispatchId={row.id}
-                            mode="tally"
-                            biltyHardCopy={row.biltyHardCopy}
-                            transportInvoiceNo={row.transportInvoiceNo}
-                            invoiceHardCopy={row.invoiceHardCopy}
-                            softCopyStatus={row.softCopyStatus}
-                            transportEntryInTally={row.transportEntryInTally}
-                            canEdit={row.canEdit}
-                            buttonLabel="Transport in Tally"
-                            rowSummary={buildTransportEditRowSummary(row)}
-                            onUpdated={applyChecklist}
-                          />
+                          {transportInvoiceApplies ? (
+                            <>
+                              <EditTransportChecklistButton
+                                dispatchId={row.id}
+                                mode="hardCopy"
+                                biltyHardCopy={row.biltyHardCopy}
+                                transportInvoiceNo={row.transportInvoiceNo}
+                                transporterInvoiceQty={row.transporterInvoiceQty}
+                                invoiceHardCopy={row.invoiceHardCopy}
+                                softCopyStatus={row.softCopyStatus}
+                                transportEntryInTally={row.transportEntryInTally}
+                                canEdit={row.canEdit}
+                                buttonLabel="Invoice Hard Copy"
+                                rowSummary={buildTransportEditRowSummary(row)}
+                                onUpdated={applyChecklist}
+                              />
+                              <EditTransportChecklistButton
+                                dispatchId={row.id}
+                                mode="transportInvoice"
+                                biltyHardCopy={row.biltyHardCopy}
+                                transportInvoiceNo={row.transportInvoiceNo}
+                                transporterInvoiceQty={row.transporterInvoiceQty}
+                                invoiceHardCopy={row.invoiceHardCopy}
+                                softCopyStatus={row.softCopyStatus}
+                                transportEntryInTally={row.transportEntryInTally}
+                                canEdit={row.canEdit}
+                                buttonLabel="Transport Invoice"
+                                rowSummary={buildTransportEditRowSummary(row)}
+                                onUpdated={applyChecklist}
+                              />
+                              <EditTransportChecklistButton
+                                dispatchId={row.id}
+                                mode="tally"
+                                biltyHardCopy={row.biltyHardCopy}
+                                transportInvoiceNo={row.transportInvoiceNo}
+                                transporterInvoiceQty={row.transporterInvoiceQty}
+                                invoiceHardCopy={row.invoiceHardCopy}
+                                softCopyStatus={row.softCopyStatus}
+                                transportEntryInTally={row.transportEntryInTally}
+                                canEdit={row.canEdit}
+                                buttonLabel="Transport in Tally"
+                                rowSummary={buildTransportEditRowSummary(row)}
+                                onUpdated={applyChecklist}
+                              />
+                            </>
+                          ) : null}
                         </>
                       ) : (
                         <EditTransportChecklistButton
                           dispatchId={row.id}
                           biltyHardCopy={row.biltyHardCopy}
                           transportInvoiceNo={row.transportInvoiceNo}
+                          transporterInvoiceQty={row.transporterInvoiceQty}
                           invoiceHardCopy={row.invoiceHardCopy}
                           softCopyStatus={row.softCopyStatus}
                           transportEntryInTally={row.transportEntryInTally}
@@ -925,16 +1020,7 @@ export function TransportEngineClient({
                             setRows((prev) =>
                               prev.map((item) =>
                                 item.id === row.id
-                                  ? {
-                                      ...item,
-                                      biltyHardCopy: result.biltyHardCopy,
-                                      transportInvoiceNo:
-                                        result.transportInvoiceNo,
-                                      invoiceHardCopy: result.invoiceHardCopy,
-                                      softCopyStatus: result.softCopyStatus,
-                                      transportEntryInTally:
-                                        result.transportEntryInTally,
-                                    }
+                                  ? applyTransportChecklist(item, result)
                                   : item,
                               ),
                             );
@@ -948,7 +1034,7 @@ export function TransportEngineClient({
             })}
             {displayed.length === 0 && (
               <tr>
-                <td colSpan={isUpdateLayout ? 21 : 19}>
+                <td colSpan={isUpdateLayout ? 23 : 19}>
                   {rows.length === 0
                     ? "No dispatches yet."
                     : "No dispatches match these filters."}

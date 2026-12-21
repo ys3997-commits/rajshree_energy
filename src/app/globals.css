@@ -8826,6 +8826,10 @@ table.data.update-transport-table col.update-transport-col-qty {
   width: 7rem;
 }
 
+table.data.update-transport-table col.update-transport-col-invoice-qty {
+  width: 13rem;
+}
+
 table.data.update-transport-table col.update-transport-col-name {
   width: 13rem;
 }

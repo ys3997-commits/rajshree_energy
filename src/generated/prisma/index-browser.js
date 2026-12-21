@@ -453,6 +453,7 @@ exports.Prisma.DispatchScalarFieldEnum = {
   reconciled: 'reconciled',
   biltyHardCopy: 'biltyHardCopy',
   transportInvoiceNo: 'transportInvoiceNo',
+  transporterInvoiceQty: 'transporterInvoiceQty',
   invoiceHardCopy: 'invoiceHardCopy',
   transportEntryInTally: 'transportEntryInTally',
   saleInvoiceNumber: 'saleInvoiceNumber',
