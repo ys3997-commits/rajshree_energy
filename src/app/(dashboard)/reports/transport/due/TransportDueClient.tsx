@@ -7,7 +7,7 @@ import { TableDownloadButtons } from "@/components/TableDownloadButtons";
 import type { TransportDueRow } from "@/lib/actions/transportDue";
 import { capitalizeName, formatDateDdMmYyyy, formatAmount } from "@/lib/domain/format";
 
-type SortKey = "due" | "transporterDue";
+type SortKey = "openingDue" | "due" | "transporterDue";
 type SortDir = "asc" | "desc";
 
 function distinctTrimmed(values: Array<string | null | undefined>): string[] {
@@ -101,13 +101,15 @@ export function TransportDueClient({
   }, [initialRows, cityFilter, stateFilter, sortKey, sortDir]);
 
   const totals = useMemo(() => {
+    let openingDue = 0;
     let due = 0;
     let transporterDue = 0;
     for (const row of filteredRows) {
+      openingDue += numericValue(row.openingDue);
       due += numericValue(row.due);
       transporterDue += numericValue(row.transporterDue);
     }
-    return { due, transporterDue };
+    return { openingDue, due, transporterDue };
   }, [filteredRows]);
 
   const exportColumns = [
@@ -116,6 +118,7 @@ export function TransportDueClient({
     { key: "contact", header: "Contact" },
     { key: "city", header: "City" },
     { key: "state", header: "State" },
+    { key: "openingDue", header: "Opening Balance", align: "right" as const },
     { key: "due", header: "Transport due", align: "right" as const },
     { key: "transporterDue", header: "Transport due after TDS", align: "right" as const },
     { key: "lastFundPaidDate", header: "Date of last fund paid", align: "center" as const },
@@ -132,6 +135,7 @@ export function TransportDueClient({
     contact: row.ownerContactNumber1 ?? "—",
     city: row.city ?? "—",
     state: row.state ?? "—",
+    openingDue: formatAmount(row.openingDue),
     due: formatAmount(row.due),
     transporterDue: formatAmount(row.transporterDue),
     lastFundPaidDate: formatDateDdMmYyyy(row.lastFundPaidDate),
@@ -244,6 +248,16 @@ export function TransportDueClient({
                 <button
                   type="button"
                   className="th-sort"
+                  onClick={() => toggleSort("openingDue")}
+                >
+                  Opening Balance
+                  {sortIndicator(sortKey === "openingDue", sortDir)}
+                </button>
+              </th>
+              <th className="cell-num">
+                <button
+                  type="button"
+                  className="th-sort"
                   onClick={() => toggleSort("due")}
                 >
                   Transport Due
@@ -293,6 +307,7 @@ export function TransportDueClient({
                 <td>{row.ownerContactNumber1 ?? "—"}</td>
                 <td>{row.city ?? "—"}</td>
                 <td>{row.state ?? "—"}</td>
+                <td className="cell-num">{formatAmount(row.openingDue)}</td>
                 <td className="cell-num">{formatAmount(row.due)}</td>
                 <td className="cell-num">{formatAmount(row.transporterDue)}</td>
                 <td className="cell-center">
@@ -307,7 +322,7 @@ export function TransportDueClient({
             ))}
             {filteredRows.length === 0 && (
               <tr>
-                <td colSpan={9}>
+                <td colSpan={10}>
                   {initialRows.length === 0
                     ? "No outstanding transporter dues."
                     : "No transporters match these filters."}
@@ -320,6 +335,9 @@ export function TransportDueClient({
               <tr>
                 <td>Total Due</td>
                 <td colSpan={4} />
+                <td className="cell-num">
+                  {formatAmount(String(totals.openingDue))}
+                </td>
                 <td className="cell-num">{formatAmount(String(totals.due))}</td>
                 <td className="cell-num">
                   {formatAmount(String(totals.transporterDue))}

@@ -264,7 +264,7 @@ export async function listTransportDueRows(
       ownerContactNumber1: transporter.ownerContactNumber1,
       city: transporter.city,
       state: transporter.state,
-      openingDue: transporter.openingDue.toDecimalPlaces(2).toString(),
+      openingDue: balances.openingDue.toString(),
       freightBilled: inRange.freight.toDecimalPlaces(2).toString(),
       paid: inRange.paid.toDecimalPlaces(2).toString(),
       received: inRange.received.toDecimalPlaces(2).toString(),

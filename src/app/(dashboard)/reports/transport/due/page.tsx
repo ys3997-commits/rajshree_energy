@@ -32,9 +32,6 @@ export default async function TransportDuePage({
             Transport Due
           </p>
           <h1 className="page-title">Transport Due</h1>
-          <p className="page-subtitle">
-            Outstanding freight balances with transporters.
-          </p>
         </div>
       </div>
 
