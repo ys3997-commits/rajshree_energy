@@ -6,10 +6,17 @@ import { TableDownloadButtons } from "@/components/TableDownloadButtons";
 import type { CustomerAnalysisListRow } from "@/lib/actions/reports";
 import { formatAmount, formatSaleOrderMt } from "@/lib/domain/format";
 
-type SortKey = "name" | "totalQuantity" | "due" | "totalProfit" | "marginPmt";
+type SortKey =
+  | "name"
+  | "openingDue"
+  | "totalQuantity"
+  | "due"
+  | "totalProfit"
+  | "marginPmt";
 type SortDir = "asc" | "desc";
 
 const NUMERIC_SORT_KEYS: ReadonlySet<SortKey> = new Set([
+  "openingDue",
   "totalQuantity",
   "due",
   "totalProfit",
@@ -98,6 +105,11 @@ export function VendorAnalysisList({
   const exportColumns = [
     { key: "vendor", header: "Vendor" },
     {
+      key: "openingBalance",
+      header: "Opening Balance",
+      align: "right" as const,
+    },
+    {
       key: "totalQuantity",
       header: "Total quantities",
       align: "right" as const,
@@ -111,6 +123,7 @@ export function VendorAnalysisList({
     () =>
       filtered.map((v) => ({
         vendor: v.name,
+        openingBalance: formatAmount(v.openingDue),
         totalQuantity: formatSaleOrderMt(v.totalQuantity),
         totalDue: formatAmount(v.due),
         totalMargin: formatAmount(v.totalProfit),
@@ -215,6 +228,16 @@ export function VendorAnalysisList({
                   <button
                     type="button"
                     className="th-sort"
+                    onClick={() => toggleSort("openingDue")}
+                  >
+                    Opening Balance
+                    {sortIndicator(sortKey === "openingDue", sortDir)}
+                  </button>
+                </th>
+                <th className="cell-num">
+                  <button
+                    type="button"
+                    className="th-sort"
                     onClick={() => toggleSort("totalQuantity")}
                   >
                     Total quantities
@@ -271,6 +294,7 @@ export function VendorAnalysisList({
                       {v.name}
                     </Link>
                   </td>
+                  <td className="cell-num">{formatAmount(v.openingDue)}</td>
                   <td className="cell-num">
                     {formatSaleOrderMt(v.totalQuantity)}
                   </td>

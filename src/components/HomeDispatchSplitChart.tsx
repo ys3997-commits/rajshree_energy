@@ -328,38 +328,48 @@ export function HomeDispatchSplitChart({
                   : "—"}
               </div>
               <div className="home-split-pair">
-                <div className="home-split-bar">
-                  <div className="home-split-value">
-                    {singleSeries
-                      ? ""
-                      : hasBarValue(left, valueKind)
-                        ? formatValue(left, valueKind)
-                        : ""}
-                  </div>
-                  <div className="home-split-track">
-                    <div
-                      className={`home-split-fill ${leftFillClass}${valueKind === "rupees" && left < 0 ? " is-negative" : ""}`}
-                      style={{ height: `${barHeight(left, maxValue)}%` }}
-                      title={`${labels.left}: ${formatStat(left, valueKind)}`}
-                    />
-                  </div>
-                </div>
                 {!singleSeries ? (
-                  <div className="home-split-bar">
-                    <div className="home-split-value">
+                  <div className="home-split-values">
+                    <div
+                      className="home-split-value is-domestic"
+                      title={`${labels.left}: ${formatStat(left, valueKind)}`}
+                    >
+                      {hasBarValue(left, valueKind)
+                        ? formatValue(left, valueKind)
+                        : "\u00a0"}
+                    </div>
+                    <div
+                      className="home-split-value is-imported"
+                      title={`${labels.right}: ${formatStat(right, valueKind)}`}
+                    >
                       {hasBarValue(right, valueKind)
                         ? formatValue(right, valueKind)
-                        : ""}
-                    </div>
-                    <div className="home-split-track">
-                      <div
-                        className={`home-split-fill is-imported${valueKind === "rupees" && right < 0 ? " is-negative" : ""}`}
-                        style={{ height: `${barHeight(right, maxValue)}%` }}
-                        title={`${labels.right}: ${formatStat(right, valueKind)}`}
-                      />
+                        : "\u00a0"}
                     </div>
                   </div>
                 ) : null}
+                <div className="home-split-tracks">
+                  <div className="home-split-bar">
+                    <div className="home-split-track">
+                      <div
+                        className={`home-split-fill ${leftFillClass}${valueKind === "rupees" && left < 0 ? " is-negative" : ""}`}
+                        style={{ height: `${barHeight(left, maxValue)}%` }}
+                        title={`${labels.left}: ${formatStat(left, valueKind)}`}
+                      />
+                    </div>
+                  </div>
+                  {!singleSeries ? (
+                    <div className="home-split-bar">
+                      <div className="home-split-track">
+                        <div
+                          className={`home-split-fill is-imported${valueKind === "rupees" && right < 0 ? " is-negative" : ""}`}
+                          style={{ height: `${barHeight(right, maxValue)}%` }}
+                          title={`${labels.right}: ${formatStat(right, valueKind)}`}
+                        />
+                      </div>
+                    </div>
+                  ) : null}
+                </div>
               </div>
               <div className="home-split-label">{bucket.label}</div>
             </div>

@@ -5545,9 +5545,27 @@ table.data tbody tr.payment-editing-row .customer-edit-extra select {
 
 .home-split-pair {
   display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.28rem;
+  width: 100%;
+  min-width: 0;
+}
+
+.home-split-values {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.18rem;
+  width: 100%;
+  min-width: 0;
+}
+
+.home-split-tracks {
+  display: flex;
   align-items: flex-end;
   justify-content: center;
-  gap: 3px;
+  gap: 4px;
   width: 100%;
 }
 
@@ -5555,21 +5573,31 @@ table.data tbody tr.payment-editing-row .customer-edit-extra select {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.3rem;
   flex: 1;
   min-width: 0;
   max-width: 28px;
 }
 
 .home-split-value {
-  font-size: 0.6rem;
-  font-weight: 500;
+  font-size: 0.68rem;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
   color: var(--muted);
-  line-height: 1;
-  min-height: 0.7rem;
+  line-height: 1.1;
+  min-height: 0.78rem;
   text-align: center;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.home-split-value.is-domestic {
+  color: var(--accent);
+}
+
+.home-split-value.is-imported {
+  color: #9a6b2f;
 }
 
 .home-split-track {
@@ -6407,7 +6435,7 @@ a.home-quality-row:hover {
   }
 
   .home-split-value {
-    font-size: 0.55rem;
+    font-size: 0.62rem;
   }
 
   .home-split-label {

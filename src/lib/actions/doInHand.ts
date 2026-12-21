@@ -305,9 +305,16 @@ export type HomeDoInHandRow = {
   doInHand: string;
 };
 
+/** True when the quantity would render as 0.00 MT. */
+function displaysAsZeroMt(value: string): boolean {
+  const n = Number(value);
+  if (!Number.isFinite(n)) return false;
+  return Math.abs(n) < 0.005;
+}
+
 /**
  * Home DO in Hand lists: domestic / imported, one row per running PO.
- * Includes computable DO (including 0 MT). Hides uncomputable rows.
+ * Hides uncomputable rows and rows that display as 0.00 MT.
  */
 export async function getHomeDoInHandLists(): Promise<{
   domestic: HomeDoInHandRow[];
@@ -345,8 +352,8 @@ export async function getHomeDoInHandLists(): Promise<{
           doInHand: deliveryOrder?.toString() ?? null,
         };
       })
-      // Running POs only (from openBalancePurchaseOrders). Show 0 MT rows too.
-      .filter((row) => row.doInHand != null);
+      // Running POs only (from openBalancePurchaseOrders). Hide 0 MT rows.
+      .filter((row) => row.doInHand != null && !displaysAsZeroMt(row.doInHand));
 
     function toList(domestic: boolean): HomeDoInHandRow[] {
       return mapped
