@@ -206,7 +206,7 @@ export function transporterInvoiceDiffQty(
   return invoice.minus(Decimal.min(loading, receiving));
 }
 
-/** Coal debit applies only when Diff Qty is more than this weight. */
+/** Coal debit applies only when Shortage Qty is more than this weight. */
 export const TRANSPORT_COAL_DEBIT_THRESHOLD_MT = "0.15";
 
 export type TransportDebitAmounts = {
@@ -217,12 +217,13 @@ export type TransportDebitAmounts = {
 
 /**
  * Debit Freight = Diff Qty × Freight PMT.
- * Debit Coal = Diff Qty × (Basic Price − Freight PMT) when Diff Qty > 0.15 MT,
- * otherwise 0.
+ * Debit Coal = Shortage Qty × (Basic Price − Freight PMT) when Shortage Qty
+ * is more than 0.15 MT, otherwise 0.
  * Debit Total = Debit Freight + Debit Coal.
  */
 export function transportDebitAmounts(input: {
   diffQty: DecimalLike | null | undefined;
+  shortageQty: DecimalLike | null | undefined;
   freightPerTon: DecimalLike | null | undefined;
   basicPrice: DecimalLike | null | undefined;
 }): TransportDebitAmounts {
@@ -257,7 +258,11 @@ export function transportDebitAmounts(input: {
       : null;
 
   let debitCoalAmount: Decimal | null = new Decimal(0);
-  if (diff.gt(TRANSPORT_COAL_DEBIT_THRESHOLD_MT)) {
+  const shortage =
+    input.shortageQty == null || input.shortageQty === ""
+      ? null
+      : toDecimal(input.shortageQty);
+  if (shortage != null && shortage.isFinite() && shortage.gt(TRANSPORT_COAL_DEBIT_THRESHOLD_MT)) {
     if (
       basicPrice == null ||
       freightPerTon == null ||
@@ -266,7 +271,7 @@ export function transportDebitAmounts(input: {
     ) {
       debitCoalAmount = null;
     } else {
-      debitCoalAmount = diff.mul(basicPrice.minus(freightPerTon));
+      debitCoalAmount = shortage.mul(basicPrice.minus(freightPerTon));
     }
   }
 

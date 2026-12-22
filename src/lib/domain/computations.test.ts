@@ -312,24 +312,26 @@ describe("transporterInvoiceDiffQty", () => {
 });
 
 describe("transportDebitAmounts", () => {
-  it("debits freight on the full diff and coal only above 0.15 MT", () => {
+  it("debits freight on the full diff and coal from shortage above 0.15 MT", () => {
     const below = transportDebitAmounts({
-      diffQty: "0.15",
+      diffQty: "0.16",
+      shortageQty: "0.15",
       freightPerTon: 100,
       basicPrice: 5000,
     });
-    expect(below.debitFreightAmount?.toString()).toBe("15");
+    expect(below.debitFreightAmount?.toString()).toBe("16");
     expect(below.debitCoalAmount?.toString()).toBe("0");
-    expect(below.debitTotalAmount?.toString()).toBe("15");
+    expect(below.debitTotalAmount?.toString()).toBe("16");
 
     const above = transportDebitAmounts({
-      diffQty: "0.16",
+      diffQty: "0.10",
+      shortageQty: "0.16",
       freightPerTon: 100,
       basicPrice: 5000,
     });
-    expect(above.debitFreightAmount?.toString()).toBe("16");
+    expect(above.debitFreightAmount?.toString()).toBe("10");
     expect(above.debitCoalAmount?.toString()).toBe("784");
-    expect(above.debitTotalAmount?.toString()).toBe("800");
+    expect(above.debitTotalAmount?.toString()).toBe("794");
   });
 });
 

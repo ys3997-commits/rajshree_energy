@@ -11,7 +11,44 @@ import {
   formatDispatchMt,
   formatLorryNumber,
 } from "@/lib/domain/format";
-import { displayDispatchNumber } from "@/lib/domain/dispatchNumbers";
+import {
+  displayDispatchNumber,
+  parseDispatchSequence,
+} from "@/lib/domain/dispatchNumbers";
+
+type SortKey =
+  | "dispatchNumber"
+  | "date"
+  | "saleInvoice"
+  | "lorryNumber"
+  | "customer"
+  | "coalBasicPrice"
+  | "portName"
+  | "transporter"
+  | "freightPerTon"
+  | "loadingWeight"
+  | "receivingWeight"
+  | "shortageQty"
+  | "transporterInvoiceQty"
+  | "diffQty"
+  | "debitFreightAmount"
+  | "debitCoalAmount"
+  | "debitTotalAmount";
+type SortDir = "asc" | "desc";
+
+const NUMBER_SORT_KEYS = new Set<SortKey>([
+  "dispatchNumber",
+  "coalBasicPrice",
+  "freightPerTon",
+  "loadingWeight",
+  "receivingWeight",
+  "shortageQty",
+  "transporterInvoiceQty",
+  "diffQty",
+  "debitFreightAmount",
+  "debitCoalAmount",
+  "debitTotalAmount",
+]);
 
 function distinctTrimmed(values: Array<string | null | undefined>): string[] {
   const names = new Set<string>();
@@ -38,6 +75,108 @@ function sumValues(values: Array<string | null>): number | null {
   return any ? total : null;
 }
 
+function sortIndicator(active: boolean, dir: SortDir): string {
+  if (!active) return "";
+  return dir === "asc" ? " ↑" : " ↓";
+}
+
+function compareText(a: string | null | undefined, b: string | null | undefined): number {
+  const left = a?.trim() ?? "";
+  const right = b?.trim() ?? "";
+  if (!left && !right) return 0;
+  if (!left) return 1;
+  if (!right) return -1;
+  return left.localeCompare(right);
+}
+
+function compareNumber(
+  a: string | number | null | undefined,
+  b: string | number | null | undefined,
+): number {
+  const an = a == null || a === "" ? null : Number(a);
+  const bn = b == null || b === "" ? null : Number(b);
+  const aValid = an != null && Number.isFinite(an);
+  const bValid = bn != null && Number.isFinite(bn);
+  if (!aValid && !bValid) return 0;
+  if (!aValid) return 1;
+  if (!bValid) return -1;
+  return an - bn;
+}
+
+function sortValue(row: TransportDebitNoteRow, key: SortKey): string | number | null {
+  switch (key) {
+    case "dispatchNumber":
+      return parseDispatchSequence(row.dispatchNumber);
+    case "date":
+      return row.dispatchDate;
+    case "saleInvoice":
+      return row.saleInvoiceNumber;
+    case "lorryNumber":
+      return formatLorryNumber(row.lorryNumber);
+    case "customer":
+      return row.customerName;
+    case "coalBasicPrice":
+      return row.coalBasicPrice;
+    case "portName":
+      return row.portName;
+    case "transporter":
+      return row.transporterName;
+    case "freightPerTon":
+      return row.freightPerTon;
+    case "loadingWeight":
+      return row.loadingWeight;
+    case "receivingWeight":
+      return row.receivingWeight;
+    case "shortageQty":
+      return row.shortageQty;
+    case "transporterInvoiceQty":
+      return row.transporterInvoiceQty;
+    case "diffQty":
+      return row.diffQty;
+    case "debitFreightAmount":
+      return row.debitFreightAmount;
+    case "debitCoalAmount":
+      return row.debitCoalAmount;
+    case "debitTotalAmount":
+      return row.debitTotalAmount;
+  }
+}
+
+function SortHeader({
+  label,
+  sortKey,
+  activeKey,
+  dir,
+  numeric,
+  onSort,
+}: {
+  label: [string] | [string, string];
+  sortKey: SortKey;
+  activeKey: SortKey | null;
+  dir: SortDir;
+  numeric?: boolean;
+  onSort: (key: SortKey) => void;
+}) {
+  return (
+    <th className={numeric ? "cell-num" : undefined}>
+      <button
+        type="button"
+        className="th-sort"
+        onClick={() => onSort(sortKey)}
+      >
+        {label[0]}
+        {label[1] ? (
+          <>
+            <br />
+            {label[1]}
+          </>
+        ) : null}
+        {sortIndicator(activeKey === sortKey, dir)}
+      </button>
+    </th>
+  );
+}
+
 export function TransportDebitNoteClient({
   initialRows,
 }: {
@@ -47,6 +186,8 @@ export function TransportDebitNoteClient({
   const [transporterFilter, setTransporterFilter] = useState("");
   const [dateStart, setDateStart] = useState("");
   const [dateEnd, setDateEnd] = useState("");
+  const [sortKey, setSortKey] = useState<SortKey | null>(null);
+  const [sortDir, setSortDir] = useState<SortDir>("asc");
 
   const customerOptions = useMemo(
     () => distinctTrimmed(initialRows.map((row) => row.customerName)),
@@ -81,26 +222,53 @@ export function TransportDebitNoteClient({
     });
   }, [initialRows, customerFilter, transporterFilter, dateStart, dateEnd]);
 
+  const displayed = useMemo(() => {
+    if (!sortKey) return filtered;
+    const dir = sortDir === "asc" ? 1 : -1;
+    return [...filtered].sort((a, b) => {
+      const left = sortValue(a, sortKey);
+      const right = sortValue(b, sortKey);
+      const cmp = NUMBER_SORT_KEYS.has(sortKey)
+        ? compareNumber(left, right)
+        : compareText(
+            left == null ? null : String(left),
+            right == null ? null : String(right),
+          );
+      if (cmp !== 0) return cmp * dir;
+      return a.id.localeCompare(b.id);
+    });
+  }, [filtered, sortKey, sortDir]);
+
   const totals = useMemo(() => {
     return {
-      diffQty: sumValues(filtered.map((row) => row.diffQty)),
+      diffQty: sumValues(displayed.map((row) => row.diffQty)),
       debitFreightAmount: sumValues(
-        filtered.map((row) => row.debitFreightAmount),
+        displayed.map((row) => row.debitFreightAmount),
       ),
-      debitCoalAmount: sumValues(filtered.map((row) => row.debitCoalAmount)),
-      debitTotalAmount: sumValues(filtered.map((row) => row.debitTotalAmount)),
+      debitCoalAmount: sumValues(displayed.map((row) => row.debitCoalAmount)),
+      debitTotalAmount: sumValues(displayed.map((row) => row.debitTotalAmount)),
     };
-  }, [filtered]);
+  }, [displayed]);
+
+  function toggleSort(key: SortKey) {
+    if (sortKey === key) {
+      setSortDir((prev) => (prev === "asc" ? "desc" : "asc"));
+      return;
+    }
+    setSortKey(key);
+    setSortDir(NUMBER_SORT_KEYS.has(key) || key === "date" ? "desc" : "asc");
+  }
 
   const exportColumns = [
     { key: "dispatchNumber", header: "Dispatch No" },
     { key: "date", header: "Date" },
     { key: "saleInvoice", header: "Sale Invoice" },
+    { key: "lorryNumber", header: "Lorry No" },
     { key: "customer", header: "Customer Name" },
+    { key: "coalBasicPrice", header: "Coal Basic Price", align: "right" as const },
     { key: "portName", header: "Loading Place" },
     { key: "transporter", header: "Transporter Name" },
     { key: "freightPerTon", header: "Freight PMT", align: "right" as const },
-    { key: "lorryNumber", header: "Lorry Number" },
     { key: "loadingWeight", header: "Loaded Qty", align: "right" as const },
     { key: "receivingWeight", header: "Unloaded Qty", align: "right" as const },
     { key: "shortageQty", header: "Shortage Qty", align: "right" as const },
@@ -127,25 +295,27 @@ export function TransportDebitNoteClient({
     },
   ];
 
-  const exportRows = filtered.map((row) => ({
+  const exportRows = displayed.map((row) => ({
     dispatchNumber: displayDispatchNumber(row.dispatchNumber),
     date: formatDateDdMmYyyy(row.dispatchDate),
     saleInvoice: row.saleInvoiceNumber ?? "—",
     lorryNumber: formatLorryNumber(row.lorryNumber) ?? "—",
-    loadingWeight: formatDispatchMt(row.loadingWeight),
-    receivingWeight: formatDispatchMt(row.receivingWeight),
-    shortageQty: formatDispatchMt(row.shortageQty),
-    transporterInvoiceQty: formatDispatchMt(row.transporterInvoiceQty),
-    diffQty: formatDispatchMt(row.diffQty),
     customer: row.customerName
       ? (capitalizeName(row.customerName) ?? row.customerName)
       : "—",
+    coalBasicPrice:
+      row.coalBasicPrice != null ? formatAmount(row.coalBasicPrice) : "—",
     portName: row.portName ?? "—",
     transporter: row.transporterName
       ? (capitalizeName(row.transporterName) ?? row.transporterName)
       : "—",
     freightPerTon:
       row.freightPerTon != null ? formatAmount(row.freightPerTon) : "—",
+    loadingWeight: formatDispatchMt(row.loadingWeight),
+    receivingWeight: formatDispatchMt(row.receivingWeight),
+    shortageQty: formatDispatchMt(row.shortageQty),
+    transporterInvoiceQty: formatDispatchMt(row.transporterInvoiceQty),
+    diffQty: formatDispatchMt(row.diffQty),
     debitFreightAmount: amountText(row.debitFreightAmount),
     debitCoalAmount: amountText(row.debitCoalAmount),
     debitTotalAmount: amountText(row.debitTotalAmount),
@@ -226,7 +396,7 @@ export function TransportDebitNoteClient({
         />
       </form>
 
-      {filtered.length > 0 ? (
+      {displayed.length > 0 ? (
         <div className="detail-stat-row transport-due-totals">
           <div className="detail-stat">
             <span className="detail-stat-label">Diff Qty</span>
@@ -270,50 +440,166 @@ export function TransportDebitNoteClient({
       <div className="table-wrap">
         <table className="data transport-debit-note-table">
           <colgroup>
-            <col />
-            <col />
-            <col />
-            <col />
-            <col />
-            <col />
-            <col />
-            <col />
+            <col className="debit-note-dispatch" />
+            <col className="debit-note-date" />
+            <col className="debit-note-invoice" />
+            <col className="debit-note-lorry" />
+            <col className="debit-note-name" />
+            <col className="debit-note-price" />
+            <col className="debit-note-place" />
+            <col className="debit-note-name" />
+            <col className="debit-note-price" />
             <col className="debit-note-qty" />
             <col className="debit-note-qty" />
             <col className="debit-note-qty" />
             <col className="debit-note-qty" />
             <col className="debit-note-qty" />
-            <col />
-            <col />
-            <col />
+            <col className="debit-note-amt" />
+            <col className="debit-note-amt" />
+            <col className="debit-note-amt" />
           </colgroup>
           <thead>
             <tr>
-              <th>Dispatch No</th>
-              <th>Date</th>
-              <th>Sale Invoice</th>
-              <th>Customer Name</th>
-              <th>Loading Place</th>
-              <th>Transporter Name</th>
-              <th className="cell-num">Freight PMT</th>
-              <th>Lorry Number</th>
-              <th className="cell-num">Loaded Qty</th>
-              <th className="cell-num">Unloaded Qty</th>
-              <th className="cell-num debit-note-qty">Shortage Qty</th>
-              <th className="cell-num debit-note-invoice-qty">
-                Transporter
-                <br />
-                Invoice Qty
-              </th>
-              <th className="cell-num">Diff Qty</th>
-              <th className="cell-num">Debit Freight Amount</th>
-              <th className="cell-num">Debit Coal Amount</th>
-              <th className="cell-num">Debit Total Amount</th>
+              <SortHeader
+                label={["Dispatch", "No"]}
+                sortKey="dispatchNumber"
+                activeKey={sortKey}
+                dir={sortDir}
+                onSort={toggleSort}
+              />
+              <SortHeader
+                label={["Date"]}
+                sortKey="date"
+                activeKey={sortKey}
+                dir={sortDir}
+                onSort={toggleSort}
+              />
+              <SortHeader
+                label={["Sale", "Invoice"]}
+                sortKey="saleInvoice"
+                activeKey={sortKey}
+                dir={sortDir}
+                onSort={toggleSort}
+              />
+              <SortHeader
+                label={["Lorry", "No"]}
+                sortKey="lorryNumber"
+                activeKey={sortKey}
+                dir={sortDir}
+                onSort={toggleSort}
+              />
+              <SortHeader
+                label={["Customer", "Name"]}
+                sortKey="customer"
+                activeKey={sortKey}
+                dir={sortDir}
+                onSort={toggleSort}
+              />
+              <SortHeader
+                label={["Coal Basic", "Price"]}
+                sortKey="coalBasicPrice"
+                activeKey={sortKey}
+                dir={sortDir}
+                numeric
+                onSort={toggleSort}
+              />
+              <SortHeader
+                label={["Loading", "Place"]}
+                sortKey="portName"
+                activeKey={sortKey}
+                dir={sortDir}
+                onSort={toggleSort}
+              />
+              <SortHeader
+                label={["Transporter", "Name"]}
+                sortKey="transporter"
+                activeKey={sortKey}
+                dir={sortDir}
+                onSort={toggleSort}
+              />
+              <SortHeader
+                label={["Freight", "PMT"]}
+                sortKey="freightPerTon"
+                activeKey={sortKey}
+                dir={sortDir}
+                numeric
+                onSort={toggleSort}
+              />
+              <SortHeader
+                label={["Loaded", "Qty"]}
+                sortKey="loadingWeight"
+                activeKey={sortKey}
+                dir={sortDir}
+                numeric
+                onSort={toggleSort}
+              />
+              <SortHeader
+                label={["Unloaded", "Qty"]}
+                sortKey="receivingWeight"
+                activeKey={sortKey}
+                dir={sortDir}
+                numeric
+                onSort={toggleSort}
+              />
+              <SortHeader
+                label={["Shortage", "Qty"]}
+                sortKey="shortageQty"
+                activeKey={sortKey}
+                dir={sortDir}
+                numeric
+                onSort={toggleSort}
+              />
+              <SortHeader
+                label={["Transporter", "Invoice Qty"]}
+                sortKey="transporterInvoiceQty"
+                activeKey={sortKey}
+                dir={sortDir}
+                numeric
+                onSort={toggleSort}
+              />
+              <SortHeader
+                label={["Diff", "Qty"]}
+                sortKey="diffQty"
+                activeKey={sortKey}
+                dir={sortDir}
+                numeric
+                onSort={toggleSort}
+              />
+              <SortHeader
+                label={["Debit Freight", "Amount"]}
+                sortKey="debitFreightAmount"
+                activeKey={sortKey}
+                dir={sortDir}
+                numeric
+                onSort={toggleSort}
+              />
+              <SortHeader
+                label={["Debit Coal", "Amount"]}
+                sortKey="debitCoalAmount"
+                activeKey={sortKey}
+                dir={sortDir}
+                numeric
+                onSort={toggleSort}
+              />
+              <SortHeader
+                label={["Debit Total", "Amount"]}
+                sortKey="debitTotalAmount"
+                activeKey={sortKey}
+                dir={sortDir}
+                numeric
+                onSort={toggleSort}
+              />
             </tr>
           </thead>
           <tbody>
-            {filtered.map((row) => {
+            {displayed.map((row) => {
               const lorry = formatLorryNumber(row.lorryNumber);
+              const customer = row.customerName
+                ? (capitalizeName(row.customerName) ?? row.customerName)
+                : null;
+              const transporter = row.transporterName
+                ? (capitalizeName(row.transporterName) ?? row.transporterName)
+                : null;
               return (
                 <tr key={row.id}>
                   <td>{displayDispatchNumber(row.dispatchNumber)}</td>
@@ -321,33 +607,40 @@ export function TransportDebitNoteClient({
                   <td className={row.saleInvoiceNumber ? undefined : "cell-center"}>
                     {row.saleInvoiceNumber ?? "—"}
                   </td>
+                  <td className={lorry ? undefined : "cell-center"}>
+                    {lorry ?? "—"}
+                  </td>
                   <td
-                    className={row.customerName ? undefined : "cell-center"}
-                    title={row.customerName ?? undefined}
+                    className={customer ? "debit-note-clip" : "cell-center"}
+                    title={customer ?? undefined}
                   >
-                    {row.customerName
-                      ? (capitalizeName(row.customerName) ?? row.customerName)
+                    {customer ?? "—"}
+                  </td>
+                  <td
+                    className={
+                      row.coalBasicPrice != null ? "cell-num" : "cell-center"
+                    }
+                  >
+                    {row.coalBasicPrice != null
+                      ? formatAmount(row.coalBasicPrice)
                       : "—"}
                   </td>
-                  <td className={row.portName ? undefined : "cell-center"}>
+                  <td
+                    className={row.portName ? "debit-note-clip" : "cell-center"}
+                    title={row.portName ?? undefined}
+                  >
                     {row.portName ?? "—"}
                   </td>
                   <td
-                    className={row.transporterName ? undefined : "cell-center"}
-                    title={row.transporterName ?? undefined}
+                    className={transporter ? "debit-note-clip" : "cell-center"}
+                    title={transporter ?? undefined}
                   >
-                    {row.transporterName
-                      ? (capitalizeName(row.transporterName) ??
-                        row.transporterName)
-                      : "—"}
+                    {transporter ?? "—"}
                   </td>
                   <td className="cell-num">
                     {row.freightPerTon != null
                       ? formatAmount(row.freightPerTon)
                       : "—"}
-                  </td>
-                  <td className={lorry ? undefined : "cell-center"}>
-                    {lorry ?? "—"}
                   </td>
                   <td className="cell-num">
                     {formatDispatchMt(row.loadingWeight)}
@@ -357,14 +650,12 @@ export function TransportDebitNoteClient({
                   </td>
                   <td
                     className={
-                      row.shortageQty != null
-                        ? "cell-num debit-note-qty"
-                        : "cell-center debit-note-qty"
+                      row.shortageQty != null ? "cell-num" : "cell-center"
                     }
                   >
                     {formatDispatchMt(row.shortageQty)}
                   </td>
-                  <td className="cell-num debit-note-qty">
+                  <td className="cell-num">
                     {formatDispatchMt(row.transporterInvoiceQty)}
                   </td>
                   <td className="cell-num">{formatDispatchMt(row.diffQty)}</td>
@@ -392,9 +683,9 @@ export function TransportDebitNoteClient({
                 </tr>
               );
             })}
-            {filtered.length === 0 ? (
+            {displayed.length === 0 ? (
               <tr>
-                <td colSpan={16}>
+                <td colSpan={17}>
                   {initialRows.length === 0
                     ? "No debit note rows."
                     : "No rows match these filters."}
@@ -402,11 +693,11 @@ export function TransportDebitNoteClient({
               </tr>
             ) : null}
           </tbody>
-          {filtered.length > 0 ? (
+          {displayed.length > 0 ? (
             <tfoot>
               <tr>
                 <td>Total</td>
-                <td colSpan={11} />
+                <td colSpan={12} />
                 <td className="cell-num">{formatDispatchMt(totals.diffQty)}</td>
                 <td className="cell-num">
                   {amountText(

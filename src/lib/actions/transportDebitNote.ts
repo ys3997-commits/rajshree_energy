@@ -22,6 +22,7 @@ export type TransportDebitNoteRow = {
   transporterInvoiceQty: string;
   diffQty: string;
   customerName: string | null;
+  coalBasicPrice: string | null;
   portName: string | null;
   transporterName: string | null;
   freightPerTon: string | null;
@@ -75,15 +76,16 @@ export async function listTransportDebitNoteRows(): Promise<
 
     const freightPerTon = row.freight;
     const basicPrice = row.order?.rate ?? null;
-    const amounts = transportDebitAmounts({
-      diffQty: diff,
-      freightPerTon,
-      basicPrice,
-    });
     const shortage =
       row.receivingQuantity == null
         ? null
         : row.dispatchedQuantity.minus(row.receivingQuantity);
+    const amounts = transportDebitAmounts({
+      diffQty: diff,
+      shortageQty: shortage,
+      freightPerTon,
+      basicPrice,
+    });
 
     result.push({
       id: row.id,
@@ -99,6 +101,7 @@ export async function listTransportDebitNoteRows(): Promise<
       transporterInvoiceQty: row.transporterInvoiceQty.toString(),
       diffQty: diff.toString(),
       customerName: row.order?.customer?.name ?? null,
+      coalBasicPrice: basicPrice?.toString() ?? null,
       portName: row.order?.port?.name ?? row.vessel?.port?.name ?? null,
       transporterName: row.transporter?.name ?? null,
       freightPerTon: freightPerTon?.toString() ?? null,

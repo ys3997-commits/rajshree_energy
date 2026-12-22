@@ -1295,22 +1295,80 @@ table.data.collection-table th.cell-num button.th-sort {
   margin-bottom: 1.5rem;
 }
 
-table.data.transport-debit-note-table th.debit-note-qty,
-table.data.transport-debit-note-table td.debit-note-qty,
-table.data.transport-debit-note-table th.debit-note-invoice-qty {
+table.data.transport-debit-note-table {
+  table-layout: fixed;
+  width: max-content;
+  min-width: 100%;
+}
+
+table.data.transport-debit-note-table col.debit-note-dispatch {
+  width: 5.4rem;
+}
+
+table.data.transport-debit-note-table col.debit-note-date {
+  width: 5.6rem;
+}
+
+table.data.transport-debit-note-table col.debit-note-invoice,
+table.data.transport-debit-note-table col.debit-note-lorry {
+  width: 6.2rem;
+}
+
+table.data.transport-debit-note-table col.debit-note-name {
   width: 8rem;
-  min-width: 8rem;
-  max-width: 8rem;
+}
+
+table.data.transport-debit-note-table col.debit-note-place {
+  width: 6.4rem;
+}
+
+table.data.transport-debit-note-table col.debit-note-price {
+  width: 5.8rem;
+}
+
+table.data.transport-debit-note-table col.debit-note-qty {
+  width: 5.6rem;
+}
+
+table.data.transport-debit-note-table col.debit-note-amt {
+  width: 6.4rem;
+}
+
+table.data.transport-debit-note-table thead th,
+table.data.transport-debit-note-table thead th.cell-num {
+  white-space: normal;
+  line-height: 1.2;
+  padding: 0.4rem 0.35rem;
+  text-align: left;
+}
+
+table.data.transport-debit-note-table thead th.cell-num,
+table.data.transport-debit-note-table thead th.cell-num button.th-sort {
+  text-align: right;
+}
+
+table.data.transport-debit-note-table thead th button.th-sort {
+  white-space: normal;
+  line-height: 1.2;
+  width: 100%;
+  padding: 0;
+  background: transparent;
+}
+
+table.data.transport-debit-note-table tbody td,
+table.data.transport-debit-note-table tfoot td {
+  padding: 0.4rem 0.35rem;
+  white-space: nowrap;
+}
+
+table.data.transport-debit-note-table td.debit-note-clip {
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 table.data.transport-debit-note-table tfoot td {
   font-weight: 600;
   background: #f8fafb;
-}
-
-table.data.transport-debit-note-table th.debit-note-invoice-qty {
-  white-space: normal;
-  line-height: 1.25;
 }
 
 .collection-table tfoot td {
