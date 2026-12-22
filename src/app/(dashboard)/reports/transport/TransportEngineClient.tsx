@@ -636,7 +636,7 @@ export function TransportEngineClient({
                 <col className="update-transport-col-qty" />
                 <col className="update-transport-col-qty" />
                 <col className="update-transport-col-qty" />
-                <col className="update-transport-col-invoice-qty" />
+                <col className="update-transport-col-qty" />
                 <col className="update-transport-col-qty" />
                 <col className="update-transport-col-name" />
                 <col className="update-transport-col-port" />

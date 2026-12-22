@@ -186,18 +186,96 @@ export function freightBillQuantity(
 
 /**
  * Transporter Invoice Qty minus the lower of Loaded Qty and Unloaded Qty.
- * When Unloaded Qty is missing, Loaded Qty is the comparison weight.
- * Null until a transporter invoice quantity has been entered.
+ * Calculated only when loaded qty, unloaded qty, and transporter invoice qty
+ * are all present.
  */
 export function transporterInvoiceDiffQty(
   transporterInvoiceQty: DecimalLike | null | undefined,
-  loadingWeight: DecimalLike,
+  loadingWeight: DecimalLike | null | undefined,
   receivingWeight: DecimalLike | null | undefined,
 ): Decimal | null {
   if (transporterInvoiceQty == null || transporterInvoiceQty === "") return null;
+  if (loadingWeight == null || loadingWeight === "") return null;
+  if (receivingWeight == null || receivingWeight === "") return null;
   const invoice = toDecimal(transporterInvoiceQty);
-  if (!invoice.isFinite()) return null;
-  return invoice.minus(freightBillQuantity(loadingWeight, receivingWeight));
+  const loading = toDecimal(loadingWeight);
+  const receiving = toDecimal(receivingWeight);
+  if (!invoice.isFinite() || !loading.isFinite() || !receiving.isFinite()) {
+    return null;
+  }
+  return invoice.minus(Decimal.min(loading, receiving));
+}
+
+/** Coal debit applies only when Diff Qty is more than this weight. */
+export const TRANSPORT_COAL_DEBIT_THRESHOLD_MT = "0.15";
+
+export type TransportDebitAmounts = {
+  debitFreightAmount: Decimal | null;
+  debitCoalAmount: Decimal | null;
+  debitTotalAmount: Decimal | null;
+};
+
+/**
+ * Debit Freight = Diff Qty × Freight PMT.
+ * Debit Coal = Diff Qty × (Basic Price − Freight PMT) when Diff Qty > 0.15 MT,
+ * otherwise 0.
+ * Debit Total = Debit Freight + Debit Coal.
+ */
+export function transportDebitAmounts(input: {
+  diffQty: DecimalLike | null | undefined;
+  freightPerTon: DecimalLike | null | undefined;
+  basicPrice: DecimalLike | null | undefined;
+}): TransportDebitAmounts {
+  if (input.diffQty == null || input.diffQty === "") {
+    return {
+      debitFreightAmount: null,
+      debitCoalAmount: null,
+      debitTotalAmount: null,
+    };
+  }
+  const diff = toDecimal(input.diffQty);
+  if (!diff.isFinite()) {
+    return {
+      debitFreightAmount: null,
+      debitCoalAmount: null,
+      debitTotalAmount: null,
+    };
+  }
+
+  const freightPerTon =
+    input.freightPerTon == null || input.freightPerTon === ""
+      ? null
+      : toDecimal(input.freightPerTon);
+  const basicPrice =
+    input.basicPrice == null || input.basicPrice === ""
+      ? null
+      : toDecimal(input.basicPrice);
+
+  const debitFreightAmount =
+    freightPerTon != null && freightPerTon.isFinite()
+      ? diff.mul(freightPerTon)
+      : null;
+
+  let debitCoalAmount: Decimal | null = new Decimal(0);
+  if (diff.gt(TRANSPORT_COAL_DEBIT_THRESHOLD_MT)) {
+    if (
+      basicPrice == null ||
+      freightPerTon == null ||
+      !basicPrice.isFinite() ||
+      !freightPerTon.isFinite()
+    ) {
+      debitCoalAmount = null;
+    } else {
+      debitCoalAmount = diff.mul(basicPrice.minus(freightPerTon));
+    }
+  }
+
+  const debitTotalAmount =
+    debitFreightAmount != null && debitCoalAmount != null
+      ? debitFreightAmount.plus(debitCoalAmount)
+      : null;
+
+  return { debitFreightAmount, debitCoalAmount, debitTotalAmount };
 }
 
 export function computeOrderStatus(order: {

@@ -395,9 +395,9 @@ export const REPORT_SUB_PAGES = [
     reportSubPage: true,
   },
   {
-    key: "reports-transport-engine",
+    key: "reports-transport-debit-note",
     href: "/reports/transport",
-    label: "Transport Engine Report",
+    label: "Transport Debit Note",
     group: "Reports" as const,
     reportSubPage: true,
   },
@@ -539,7 +539,7 @@ export const REPORT_ACCESS_GROUPS: ReportAccessGroup[] = [
     id: "transport",
     label: "Transport",
     pages: [
-      { key: "reports-transport-engine", label: "Transport Engine Report" },
+      { key: "reports-transport-debit-note", label: "Transport Debit Note" },
       { key: "reports-transport-due", label: "Transport Due" },
       { key: "reports-transport-ledger", label: "Ledger" },
     ],
@@ -715,11 +715,19 @@ function expandLegacyDocumentPageKeys(pageKeys: string[]): string[] {
   return [...new Set([...withoutLegacy, "documents"])];
 }
 
+function expandLegacyTransportReportPageKeys(pageKeys: string[]): string[] {
+  if (!pageKeys.includes("reports-transport-engine")) return pageKeys;
+  if (pageKeys.includes("reports-transport-debit-note")) return pageKeys;
+  return [...pageKeys, "reports-transport-debit-note"];
+}
+
 export function expandStaffPageKeys(pageKeys: string[]): string[] {
-  return expandLegacyDocumentPageKeys(
-    expandLegacyOptionsPageKeys(
-      expandLegacyBankPageKeys(
-        expandLegacyUpdatePageKeys(expandLegacyDispatchPageKeys(pageKeys)),
+  return expandLegacyTransportReportPageKeys(
+    expandLegacyDocumentPageKeys(
+      expandLegacyOptionsPageKeys(
+        expandLegacyBankPageKeys(
+          expandLegacyUpdatePageKeys(expandLegacyDispatchPageKeys(pageKeys)),
+        ),
       ),
     ),
   );
@@ -917,7 +925,8 @@ function canAccessUpdatePath(pageKeys: string[], pathname: string): boolean {
     if (expanded.includes(subKey)) return true;
     if (
       subKey === "update-transport" &&
-      pageKeys.includes("reports-transport-engine")
+      (pageKeys.includes("reports-transport-engine") ||
+        pageKeys.includes("reports-transport-debit-note"))
     ) {
       return true;
     }
@@ -1015,6 +1024,7 @@ export function isReportPath(pathname: string): boolean {
 }
 
 export function hasAnyReportAccess(pageKeys: string[]): boolean {
+  if (pageKeys.includes("reports-transport-engine")) return true;
   return REPORT_SUB_PAGE_KEYS.some((key) => pageKeys.includes(key));
 }
 

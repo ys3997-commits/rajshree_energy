@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { listTransportEngineRows } from "@/lib/actions/transportEngine";
-import { TransportEngineClient } from "./TransportEngineClient";
+import { listTransportDebitNoteRows } from "@/lib/actions/transportDebitNote";
+import { TransportDebitNoteClient } from "./TransportDebitNoteClient";
 
-export default async function TransportEnginePage() {
-  const rows = await listTransportEngineRows();
+export default async function TransportDebitNotePage() {
+  const rows = await listTransportDebitNoteRows();
 
   return (
     <div>
@@ -14,16 +14,13 @@ export default async function TransportEnginePage() {
             <span aria-hidden="true"> · </span>
             Transport
             <span aria-hidden="true"> · </span>
-            Transport Engine Report
+            Transport Debit Note
           </p>
-          <h1 className="page-title">Transport Engine Report</h1>
-          <p className="page-subtitle">
-            Dispatch-wise freight, weights, and transport document checklist.
-          </p>
+          <h1 className="page-title">Transport Debit Note</h1>
         </div>
       </div>
 
-      <TransportEngineClient initialRows={rows} />
+      <TransportDebitNoteClient initialRows={rows} />
     </div>
   );
 }

@@ -99,6 +99,12 @@ describe("canAccessPath", () => {
     expect(
       canAccessPath(["reports-transport-engine"], "/update/transport"),
     ).toBe(true);
+    expect(
+      canAccessPath(["reports-transport-engine"], "/reports/transport"),
+    ).toBe(true);
+    expect(
+      canAccessPath(["reports-transport-debit-note"], "/reports/transport"),
+    ).toBe(true);
   });
 
   it("scopes dispatch sub-pages separately", () => {

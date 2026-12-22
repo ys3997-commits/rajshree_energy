@@ -13,7 +13,10 @@ import {
   nextChecklistCompletedAt,
 } from "@/lib/domain/dispatchChecklist";
 import { prisma } from "@/lib/prisma";
-import { getCurrentAccess, requirePage, requireSignedIn } from "@/lib/auth/access";
+import { requireSignedIn } from "@/lib/auth/access";
+import { staffHasPageKey } from "@/lib/auth/pages";
+import { hasFullPower } from "@/lib/auth/fullPower";
+import { AccessDeniedError } from "@/lib/auth/errors";
 import {
   assertCanEditTransportChecklist,
   canEditTransportChecklist,
@@ -93,9 +96,13 @@ function parseTransporterInvoiceQty(value: string | null | undefined) {
 
 /** Dispatch-wise rows for the transport checklist / freight report. */
 export async function listTransportEngineRows(): Promise<TransportEngineRow[]> {
-  await requirePage("reports-transport-engine");
-  const access = await getCurrentAccess();
-  if (access.kind === "none") return [];
+  const access = await requireSignedIn();
+  const canReadTransport =
+    hasFullPower(access) ||
+    access.pageKeys === "all" ||
+    staffHasPageKey(access.pageKeys, "update-transport") ||
+    staffHasPageKey(access.pageKeys, "reports-transport-engine");
+  if (!canReadTransport) throw new AccessDeniedError();
 
   const rows = await prisma.dispatch.findMany({
     select: {

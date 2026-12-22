@@ -1295,6 +1295,24 @@ table.data.collection-table th.cell-num button.th-sort {
   margin-bottom: 1.5rem;
 }
 
+table.data.transport-debit-note-table th.debit-note-qty,
+table.data.transport-debit-note-table td.debit-note-qty,
+table.data.transport-debit-note-table th.debit-note-invoice-qty {
+  width: 8rem;
+  min-width: 8rem;
+  max-width: 8rem;
+}
+
+table.data.transport-debit-note-table tfoot td {
+  font-weight: 600;
+  background: #f8fafb;
+}
+
+table.data.transport-debit-note-table th.debit-note-invoice-qty {
+  white-space: normal;
+  line-height: 1.25;
+}
+
 .collection-table tfoot td {
   font-weight: 600;
   background: #f8fafb;
@@ -8824,10 +8842,6 @@ table.data.update-transport-table col.update-transport-col-lorry {
 
 table.data.update-transport-table col.update-transport-col-qty {
   width: 7rem;
-}
-
-table.data.update-transport-table col.update-transport-col-invoice-qty {
-  width: 13rem;
 }
 
 table.data.update-transport-table col.update-transport-col-name {

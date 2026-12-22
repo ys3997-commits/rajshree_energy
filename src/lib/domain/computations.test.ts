@@ -19,6 +19,7 @@ import {
   effectiveSaleRate,
   freightBillQuantity,
   transporterInvoiceDiffQty,
+  transportDebitAmounts,
   freightAmount,
   lineProfit,
   marginOnCostPercent,
@@ -300,13 +301,35 @@ describe("transporterInvoiceDiffQty", () => {
     expect(transporterInvoiceDiffQty("", 30, 28)).toBeNull();
   });
 
-  it("subtracts the lower of loaded and unloaded qty", () => {
-    expect(transporterInvoiceDiffQty(32, 30, 28)?.toString()).toBe("4");
-    expect(transporterInvoiceDiffQty("31.5", 30, 32)?.toString()).toBe("1.5");
+  it("is null until unloaded qty is available", () => {
+    expect(transporterInvoiceDiffQty(29, 30, null)).toBeNull();
   });
 
-  it("uses loaded qty when unloaded qty is missing", () => {
-    expect(transporterInvoiceDiffQty(29, 30, null)?.toString()).toBe("-1");
+  it("is transporter invoice qty minus the lower of loaded and unloaded qty", () => {
+    expect(transporterInvoiceDiffQty(26, 30, 28)?.toString()).toBe("-2");
+    expect(transporterInvoiceDiffQty("31.5", 30, 32)?.toString()).toBe("1.5");
+  });
+});
+
+describe("transportDebitAmounts", () => {
+  it("debits freight on the full diff and coal only above 0.15 MT", () => {
+    const below = transportDebitAmounts({
+      diffQty: "0.15",
+      freightPerTon: 100,
+      basicPrice: 5000,
+    });
+    expect(below.debitFreightAmount?.toString()).toBe("15");
+    expect(below.debitCoalAmount?.toString()).toBe("0");
+    expect(below.debitTotalAmount?.toString()).toBe("15");
+
+    const above = transportDebitAmounts({
+      diffQty: "0.16",
+      freightPerTon: 100,
+      basicPrice: 5000,
+    });
+    expect(above.debitFreightAmount?.toString()).toBe("16");
+    expect(above.debitCoalAmount?.toString()).toBe("784");
+    expect(above.debitTotalAmount?.toString()).toBe("800");
   });
 });
 

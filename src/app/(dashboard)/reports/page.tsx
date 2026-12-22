@@ -160,8 +160,8 @@ const reportGroups: ReportGroup[] = [
     items: [
       {
         href: "/reports/transport",
-        title: "Transport Engine Report",
-        desc: "Dispatch freight, weight diffs, and transport document checklist.",
+        title: "Transport Debit Note",
+        desc: "Freight and coal debit amounts from transporter invoice quantity differences.",
       },
       {
         href: "/reports/transport/due",
