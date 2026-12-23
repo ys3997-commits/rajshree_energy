@@ -10095,6 +10095,10 @@ table.data tfoot td {
   table-layout: fixed;
 }
 
+.correction-table .correction-col-date {
+  width: 8%;
+}
+
 .correction-table .correction-col-creator {
   width: 9%;
 }
@@ -10104,11 +10108,11 @@ table.data tfoot td {
 }
 
 .correction-table .correction-col-serial {
-  width: 12%;
+  width: 11%;
 }
 
 .correction-table .correction-col-message {
-  width: 29%;
+  width: 24%;
 }
 
 .correction-table .correction-col-tag {
@@ -10116,13 +10120,15 @@ table.data tfoot td {
 }
 
 .correction-table .correction-col-status {
-  width: 16%;
+  width: 15%;
 }
 
 .correction-table .correction-col-actions {
-  width: 14%;
+  width: 13%;
 }
 
+table.data.correction-table th,
+table.data.correction-table td,
 .correction-table th,
 .correction-table td {
   padding-left: 0.5rem;
@@ -10136,6 +10142,7 @@ table.data tfoot td {
   line-height: 1.2;
 }
 
+.correction-date-cell,
 .correction-creator-cell,
 .correction-type-cell,
 .correction-serial-cell,
@@ -11053,5 +11060,178 @@ table.data.time-tracking-table td:nth-child(n + 2) {
   background: rgba(31, 92, 85, 0.1);
   color: #1f5c55;
   font-size: 0.875rem;
+}
+
+/*
+  Phone screens: keep table columns from shrinking until text runs into
+  the next column, and keep stacked frozen columns from covering neighbors.
+*/
+@media (max-width: 768px) {
+  .home-profit-table th,
+  .home-profit-table td {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .correction-list .table-wrap {
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .app-main .table-wrap > table.data.correction-table {
+    width: max-content;
+    min-width: 100%;
+    max-width: none;
+    table-layout: auto;
+  }
+
+  table.data.correction-table .correction-col-date,
+  table.data.correction-table th:nth-child(1),
+  table.data.correction-table td:nth-child(1) {
+    min-width: 6.75rem;
+  }
+
+  table.data.correction-table .correction-col-creator,
+  table.data.correction-table th:nth-child(2),
+  table.data.correction-table td:nth-child(2) {
+    min-width: 8rem;
+  }
+
+  table.data.correction-table .correction-col-type,
+  table.data.correction-table th:nth-child(3),
+  table.data.correction-table td:nth-child(3) {
+    min-width: 8.5rem;
+  }
+
+  table.data.correction-table .correction-col-serial,
+  table.data.correction-table th:nth-child(4),
+  table.data.correction-table td:nth-child(4) {
+    min-width: 8rem;
+  }
+
+  table.data.correction-table .correction-col-message,
+  table.data.correction-table th:nth-child(5),
+  table.data.correction-table td:nth-child(5) {
+    min-width: 12rem;
+  }
+
+  table.data.correction-table .correction-col-tag,
+  table.data.correction-table th:nth-child(6),
+  table.data.correction-table td:nth-child(6) {
+    min-width: 8.5rem;
+  }
+
+  table.data.correction-table .correction-col-status,
+  table.data.correction-table th:nth-child(7),
+  table.data.correction-table td:nth-child(7) {
+    min-width: 8.5rem;
+  }
+
+  table.data.correction-table .correction-col-actions,
+  table.data.correction-table th:nth-child(8),
+  table.data.correction-table td:nth-child(8) {
+    min-width: 9.5rem;
+  }
+
+  table.data.correction-table .correction-row-actions {
+    flex-wrap: wrap;
+  }
+
+  .app-main .ledger-panel,
+  .report-page .ledger-panels-transport .ledger-panel {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .app-main .ledger-panels-transport .ledger-panel-dispatch > .ledger-panel-body > .table-h-scroll > table.data {
+    width: max-content;
+    min-width: 56rem;
+    table-layout: auto;
+  }
+
+  .ledger-panels-transport .ledger-panel-dispatch table.data th,
+  .ledger-panels-transport .ledger-panel-dispatch table.data td {
+    width: auto;
+    min-width: 4.75rem;
+    overflow: hidden;
+  }
+
+  .ledger-panels-transport .ledger-panel-dispatch table.data th:nth-child(1),
+  .ledger-panels-transport .ledger-panel-dispatch table.data td:nth-child(1),
+  .ledger-panels-transport .ledger-panel-dispatch table.data th:nth-child(2),
+  .ledger-panels-transport .ledger-panel-dispatch table.data td:nth-child(2) {
+    min-width: 6.25rem;
+    white-space: nowrap;
+  }
+
+  .ledger-panels-transport .ledger-panel-dispatch table.data th:nth-child(11),
+  .ledger-panels-transport .ledger-panel-dispatch table.data td:nth-child(11) {
+    min-width: 7rem;
+  }
+
+  .ledger-panels-transport .ledger-panel-dispatch table.data th:nth-child(12),
+  .ledger-panels-transport .ledger-panel-dispatch table.data td:nth-child(12) {
+    min-width: 9rem;
+  }
+
+  .ledger-panels-transport .ledger-panel-funds > .ledger-panel-body > .table-h-scroll > table.data {
+    width: max-content;
+    min-width: 100%;
+  }
+
+  /* Keep only the first frozen column; extra frozen columns cover neighbors on a phone. */
+  table.data.orders-table th.orders-sticky-date,
+  table.data.orders-table td.orders-sticky-date,
+  table.data.orders-table th.orders-sticky-customer,
+  table.data.orders-table td.orders-sticky-customer,
+  .app-main .table-h-scroll > table.data.orders-table thead th.orders-sticky-date,
+  .app-main .table-wrap > table.data.orders-table thead th.orders-sticky-date,
+  .app-main .table-h-scroll > table.data.orders-table thead th.orders-sticky-customer,
+  .app-main .table-wrap > table.data.orders-table thead th.orders-sticky-customer {
+    position: static;
+    left: auto;
+  }
+
+  table.data.update-sale-table th.update-sale-date-col,
+  table.data.update-sale-table td.update-sale-date-col,
+  table.data.update-sale-table th.update-sale-invoice-col,
+  table.data.update-sale-table td.update-sale-invoice-col,
+  table.data.update-sale-table th.update-sale-lorry-col,
+  table.data.update-sale-table td.update-sale-lorry-col,
+  table.data.update-sale-table th.update-sale-weight-col,
+  table.data.update-sale-table td.update-sale-weight-col,
+  .app-main .update-sale-table-wrap table.data.update-sale-table thead th.update-sale-date-col,
+  .app-main .table-h-scroll > table.data.update-sale-table thead th.update-sale-date-col,
+  .app-main .table-wrap > table.data.update-sale-table thead th.update-sale-date-col,
+  .app-main .update-sale-table-wrap table.data.update-sale-table thead th.update-sale-invoice-col,
+  .app-main .table-h-scroll > table.data.update-sale-table thead th.update-sale-invoice-col,
+  .app-main .table-wrap > table.data.update-sale-table thead th.update-sale-invoice-col,
+  .app-main .update-sale-table-wrap table.data.update-sale-table thead th.update-sale-lorry-col,
+  .app-main .table-h-scroll > table.data.update-sale-table thead th.update-sale-lorry-col,
+  .app-main .table-wrap > table.data.update-sale-table thead th.update-sale-lorry-col,
+  .app-main .update-sale-table-wrap table.data.update-sale-table thead th.update-sale-weight-col,
+  .app-main .table-h-scroll > table.data.update-sale-table thead th.update-sale-weight-col,
+  .app-main .table-wrap > table.data.update-sale-table thead th.update-sale-weight-col {
+    position: static;
+    left: auto;
+  }
+
+  table.data.update-purchase-table th.update-purchase-date-col,
+  table.data.update-purchase-table td.update-purchase-date-col,
+  .app-main .table-h-scroll > table.data.update-purchase-table thead th.update-purchase-date-col,
+  .app-main .table-wrap > table.data.update-purchase-table thead th.update-purchase-date-col {
+    position: static;
+    left: auto;
+  }
+
+  table.data.update-transport-table th.update-transport-date-col,
+  table.data.update-transport-table td.update-transport-date-col,
+  .app-main .table-h-scroll > table.data.update-transport-table thead th.update-transport-date-col,
+  .app-main .table-wrap > table.data.update-transport-table thead th.update-transport-date-col,
+  .app-main .update-transport-table-wrap table.data.update-transport-table thead th.update-transport-date-col {
+    position: static;
+    left: auto;
+  }
 }
 

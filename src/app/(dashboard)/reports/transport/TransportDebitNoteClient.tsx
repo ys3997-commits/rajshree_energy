@@ -6,7 +6,6 @@ import type { TransportDebitNoteRow } from "@/lib/actions/transportDebitNote";
 import {
   capitalizeName,
   formatAmount,
-  formatBankAmount,
   formatDateDdMmYyyy,
   formatDispatchMt,
   formatLorryNumber,
@@ -59,7 +58,7 @@ function distinctTrimmed(values: Array<string | null | undefined>): string[] {
 }
 
 function amountText(value: string | null): string {
-  return value != null ? formatBankAmount(value) : "—";
+  return value != null ? formatAmount(value) : "—";
 }
 
 function sumValues(values: Array<string | null>): number | null {

@@ -21,6 +21,7 @@ import {
   type CorrectionStatus,
   type CorrectionTransactionType,
 } from "@/lib/domain/corrections";
+import { formatDateDdMmYyyy } from "@/lib/domain/format";
 
 function sortCorrectionRows(rows: CorrectionRow[]): CorrectionRow[] {
   return [...rows].sort((a, b) => {
@@ -29,6 +30,13 @@ function sortCorrectionRows(rows: CorrectionRow[]): CorrectionRow[] {
     }
     return b.createdAt.localeCompare(a.createdAt);
   });
+}
+
+function correctionCreatedDateLabel(createdAtIso: string): string {
+  const date = new Date(createdAtIso);
+  if (Number.isNaN(date.getTime())) return "—";
+  const istDay = date.toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
+  return formatDateDdMmYyyy(istDay);
 }
 
 export function CorrectionClient({
@@ -377,6 +385,7 @@ export function CorrectionClient({
         <div className="table-wrap">
           <table className="data correction-table">
             <colgroup>
+              <col className="correction-col-date" />
               <col className="correction-col-creator" />
               <col className="correction-col-type" />
               <col className="correction-col-serial" />
@@ -387,6 +396,7 @@ export function CorrectionClient({
             </colgroup>
             <thead>
               <tr>
+                <th>Date</th>
                 <th>Created by</th>
                 <th>Transaction Type</th>
                 <th>Serial No</th>
@@ -399,7 +409,7 @@ export function CorrectionClient({
             <tbody>
               {rows.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="cell-center">
+                  <td colSpan={8} className="cell-center">
                     No corrections yet. Add one above.
                   </td>
                 </tr>
@@ -415,6 +425,9 @@ export function CorrectionClient({
                   });
                   return (
                     <tr key={row.id}>
+                      <td className="correction-date-cell">
+                        {correctionCreatedDateLabel(row.createdAt)}
+                      </td>
                       <td className="correction-creator-cell">
                         {row.createdByName}
                       </td>
