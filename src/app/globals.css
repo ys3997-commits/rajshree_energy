@@ -5267,7 +5267,7 @@ table.data tbody tr.payment-editing-row .customer-edit-extra select {
 }
 
 .home-latest-row {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
 .home-kpi {
@@ -6441,7 +6441,7 @@ a.home-quality-row:hover {
   }
 
   .home-latest-row {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .home-pending-row {
@@ -11232,6 +11232,223 @@ table.data.time-tracking-table td:nth-child(n + 2) {
   .app-main .update-transport-table-wrap table.data.update-transport-table thead th.update-transport-date-col {
     position: static;
     left: auto;
+  }
+}
+
+/* —— Tally Entry Date —— */
+.tally-date-page {
+  max-width: 34rem;
+  margin: 0 auto;
+}
+
+.tally-date-page-head {
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.tally-date-page-head .page-title {
+  margin-bottom: 0;
+}
+
+.tally-date-stage {
+  position: relative;
+}
+
+.tally-date-stage::before {
+  content: "";
+  position: absolute;
+  inset: 12% 8% auto;
+  height: 58%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(31, 92, 85, 0.18), transparent 70%);
+  filter: blur(18px);
+  pointer-events: none;
+}
+
+.tally-date-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(31, 92, 85, 0.14);
+  border-radius: 24px;
+  background: #fff;
+  box-shadow:
+    0 1px 2px rgba(20, 23, 28, 0.04),
+    0 22px 48px rgba(31, 92, 85, 0.12);
+}
+
+.tally-date-banner {
+  padding: 1.15rem 1.35rem 1.1rem;
+  background:
+    linear-gradient(135deg, #1f5c55 0%, #174943 58%, #123833 100%);
+  color: #fff;
+  text-align: center;
+}
+
+.tally-date-banner-month {
+  margin: 0;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.45rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.tally-date-hero {
+  padding: 1.55rem 1.25rem 1.2rem;
+  text-align: center;
+  background:
+    linear-gradient(180deg, rgba(31, 92, 85, 0.05), transparent 70%),
+    #fff;
+}
+
+.tally-date-hero.is-empty {
+  min-height: 12.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+}
+
+.tally-date-weekday {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.tally-date-day {
+  margin: 0.2rem 0 0;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(4.4rem, 12vw, 5.8rem);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+  color: var(--ink);
+}
+
+.tally-date-compact {
+  display: inline-block;
+  margin: 0.85rem 0 0;
+  padding: 0.28rem 0.8rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+}
+
+.tally-date-empty-mark {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 4.2rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.06em;
+  color: rgba(31, 92, 85, 0.18);
+}
+
+.tally-date-empty {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.tally-date-form {
+  display: grid;
+  gap: 0.85rem;
+  padding: 0 1.25rem 1.35rem;
+}
+
+.tally-date-field {
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.tally-date-input {
+  min-height: 3.15rem;
+  border-radius: 12px;
+  font-size: 1.08rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  background: #f7faf9;
+}
+
+.tally-date-shortcuts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+
+.tally-date-chip {
+  min-height: 2.45rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink-soft);
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.tally-date-chip:hover {
+  border-color: rgba(31, 92, 85, 0.35);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.tally-date-chip.is-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.tally-date-save {
+  width: 100%;
+  min-height: 3rem;
+  border-radius: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.tally-date-save:disabled {
+  opacity: 1;
+  background: #d7e6e3;
+  color: #1f5c55;
+}
+
+.tally-date-error,
+.tally-date-ok {
+  margin: 0;
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.45;
+}
+
+.tally-date-error {
+  color: var(--danger);
+}
+
+.tally-date-ok {
+  color: var(--accent);
+}
+
+@media (max-width: 640px) {
+  .tally-date-banner,
+  .tally-date-form {
+    padding-left: 1rem;
+    padding-right: 1rem;
   }
 }
 

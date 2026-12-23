@@ -251,6 +251,11 @@ export type SavingAccountTxn = $Result.DefaultSelection<Prisma.$SavingAccountTxn
  * Unallocated bank receipts (Bank → Unallocated Receipt A/c). Same shape as SavingAccountTxn.
  */
 export type UnallocatedReceiptTxn = $Result.DefaultSelection<Prisma.$UnallocatedReceiptTxnPayload>
+/**
+ * Model TallyEntryDateSetting
+ * Singleton books date shown on the dashboard Latest Entry strip.
+ */
+export type TallyEntryDateSetting = $Result.DefaultSelection<Prisma.$TallyEntryDateSettingPayload>
 
 /**
  * Enums
@@ -1083,6 +1088,16 @@ export class PrismaClient<
     * ```
     */
   get unallocatedReceiptTxn(): Prisma.UnallocatedReceiptTxnDelegate<ExtArgs>;
+
+  /**
+   * `prisma.tallyEntryDateSetting`: Exposes CRUD operations for the **TallyEntryDateSetting** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more TallyEntryDateSettings
+    * const tallyEntryDateSettings = await prisma.tallyEntryDateSetting.findMany()
+    * ```
+    */
+  get tallyEntryDateSetting(): Prisma.TallyEntryDateSettingDelegate<ExtArgs>;
 }
 
 export namespace Prisma {
@@ -1570,7 +1585,8 @@ export namespace Prisma {
     BookExpense: 'BookExpense',
     TaxExpense: 'TaxExpense',
     SavingAccountTxn: 'SavingAccountTxn',
-    UnallocatedReceiptTxn: 'UnallocatedReceiptTxn'
+    UnallocatedReceiptTxn: 'UnallocatedReceiptTxn',
+    TallyEntryDateSetting: 'TallyEntryDateSetting'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1586,7 +1602,7 @@ export namespace Prisma {
 
   export type TypeMap<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, ClientOptions = {}> = {
     meta: {
-      modelProps: "staff" | "editPass" | "loginSession" | "transporter" | "transporterGstMethodHistory" | "originOption" | "qualityOption" | "portOption" | "saleExecutiveOption" | "saleExecutiveCommissionRate" | "cityOption" | "stateOption" | "sectorOption" | "dealingCompanyOption" | "indirectExpenseOption" | "governmentTaxOption" | "documentOption" | "documentEntry" | "memberDocument" | "ownerOption" | "qualityClass" | "customer" | "customerTcsBasisHistory" | "veg" | "vessel" | "order" | "purchaseOrder" | "dispatch" | "dispatchCorrection" | "payment" | "discount" | "salesCommissionPayment" | "vegPayment" | "vegDiscount" | "bill" | "billFile" | "investmentCompany" | "investmentOpenDue" | "investmentPeriod" | "investmentPeriodValue" | "bankAccountTypeOption" | "bankAccount" | "bankTransfer" | "bookExpense" | "taxExpense" | "savingAccountTxn" | "unallocatedReceiptTxn"
+      modelProps: "staff" | "editPass" | "loginSession" | "transporter" | "transporterGstMethodHistory" | "originOption" | "qualityOption" | "portOption" | "saleExecutiveOption" | "saleExecutiveCommissionRate" | "cityOption" | "stateOption" | "sectorOption" | "dealingCompanyOption" | "indirectExpenseOption" | "governmentTaxOption" | "documentOption" | "documentEntry" | "memberDocument" | "ownerOption" | "qualityClass" | "customer" | "customerTcsBasisHistory" | "veg" | "vessel" | "order" | "purchaseOrder" | "dispatch" | "dispatchCorrection" | "payment" | "discount" | "salesCommissionPayment" | "vegPayment" | "vegDiscount" | "bill" | "billFile" | "investmentCompany" | "investmentOpenDue" | "investmentPeriod" | "investmentPeriodValue" | "bankAccountTypeOption" | "bankAccount" | "bankTransfer" | "bookExpense" | "taxExpense" | "savingAccountTxn" | "unallocatedReceiptTxn" | "tallyEntryDateSetting"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -4877,6 +4893,76 @@ export namespace Prisma {
           count: {
             args: Prisma.UnallocatedReceiptTxnCountArgs<ExtArgs>
             result: $Utils.Optional<UnallocatedReceiptTxnCountAggregateOutputType> | number
+          }
+        }
+      }
+      TallyEntryDateSetting: {
+        payload: Prisma.$TallyEntryDateSettingPayload<ExtArgs>
+        fields: Prisma.TallyEntryDateSettingFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.TallyEntryDateSettingFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TallyEntryDateSettingPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.TallyEntryDateSettingFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TallyEntryDateSettingPayload>
+          }
+          findFirst: {
+            args: Prisma.TallyEntryDateSettingFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TallyEntryDateSettingPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.TallyEntryDateSettingFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TallyEntryDateSettingPayload>
+          }
+          findMany: {
+            args: Prisma.TallyEntryDateSettingFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TallyEntryDateSettingPayload>[]
+          }
+          create: {
+            args: Prisma.TallyEntryDateSettingCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TallyEntryDateSettingPayload>
+          }
+          createMany: {
+            args: Prisma.TallyEntryDateSettingCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.TallyEntryDateSettingCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TallyEntryDateSettingPayload>[]
+          }
+          delete: {
+            args: Prisma.TallyEntryDateSettingDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TallyEntryDateSettingPayload>
+          }
+          update: {
+            args: Prisma.TallyEntryDateSettingUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TallyEntryDateSettingPayload>
+          }
+          deleteMany: {
+            args: Prisma.TallyEntryDateSettingDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.TallyEntryDateSettingUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.TallyEntryDateSettingUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TallyEntryDateSettingPayload>
+          }
+          aggregate: {
+            args: Prisma.TallyEntryDateSettingAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateTallyEntryDateSetting>
+          }
+          groupBy: {
+            args: Prisma.TallyEntryDateSettingGroupByArgs<ExtArgs>
+            result: $Utils.Optional<TallyEntryDateSettingGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.TallyEntryDateSettingCountArgs<ExtArgs>
+            result: $Utils.Optional<TallyEntryDateSettingCountAggregateOutputType> | number
           }
         }
       }
@@ -55434,6 +55520,894 @@ export namespace Prisma {
 
 
   /**
+   * Model TallyEntryDateSetting
+   */
+
+  export type AggregateTallyEntryDateSetting = {
+    _count: TallyEntryDateSettingCountAggregateOutputType | null
+    _avg: TallyEntryDateSettingAvgAggregateOutputType | null
+    _sum: TallyEntryDateSettingSumAggregateOutputType | null
+    _min: TallyEntryDateSettingMinAggregateOutputType | null
+    _max: TallyEntryDateSettingMaxAggregateOutputType | null
+  }
+
+  export type TallyEntryDateSettingAvgAggregateOutputType = {
+    id: number | null
+  }
+
+  export type TallyEntryDateSettingSumAggregateOutputType = {
+    id: number | null
+  }
+
+  export type TallyEntryDateSettingMinAggregateOutputType = {
+    id: number | null
+    date: Date | null
+    updatedAt: Date | null
+  }
+
+  export type TallyEntryDateSettingMaxAggregateOutputType = {
+    id: number | null
+    date: Date | null
+    updatedAt: Date | null
+  }
+
+  export type TallyEntryDateSettingCountAggregateOutputType = {
+    id: number
+    date: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type TallyEntryDateSettingAvgAggregateInputType = {
+    id?: true
+  }
+
+  export type TallyEntryDateSettingSumAggregateInputType = {
+    id?: true
+  }
+
+  export type TallyEntryDateSettingMinAggregateInputType = {
+    id?: true
+    date?: true
+    updatedAt?: true
+  }
+
+  export type TallyEntryDateSettingMaxAggregateInputType = {
+    id?: true
+    date?: true
+    updatedAt?: true
+  }
+
+  export type TallyEntryDateSettingCountAggregateInputType = {
+    id?: true
+    date?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type TallyEntryDateSettingAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which TallyEntryDateSetting to aggregate.
+     */
+    where?: TallyEntryDateSettingWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TallyEntryDateSettings to fetch.
+     */
+    orderBy?: TallyEntryDateSettingOrderByWithRelationInput | TallyEntryDateSettingOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: TallyEntryDateSettingWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TallyEntryDateSettings from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TallyEntryDateSettings.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned TallyEntryDateSettings
+    **/
+    _count?: true | TallyEntryDateSettingCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: TallyEntryDateSettingAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: TallyEntryDateSettingSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: TallyEntryDateSettingMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: TallyEntryDateSettingMaxAggregateInputType
+  }
+
+  export type GetTallyEntryDateSettingAggregateType<T extends TallyEntryDateSettingAggregateArgs> = {
+        [P in keyof T & keyof AggregateTallyEntryDateSetting]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateTallyEntryDateSetting[P]>
+      : GetScalarType<T[P], AggregateTallyEntryDateSetting[P]>
+  }
+
+
+
+
+  export type TallyEntryDateSettingGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TallyEntryDateSettingWhereInput
+    orderBy?: TallyEntryDateSettingOrderByWithAggregationInput | TallyEntryDateSettingOrderByWithAggregationInput[]
+    by: TallyEntryDateSettingScalarFieldEnum[] | TallyEntryDateSettingScalarFieldEnum
+    having?: TallyEntryDateSettingScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: TallyEntryDateSettingCountAggregateInputType | true
+    _avg?: TallyEntryDateSettingAvgAggregateInputType
+    _sum?: TallyEntryDateSettingSumAggregateInputType
+    _min?: TallyEntryDateSettingMinAggregateInputType
+    _max?: TallyEntryDateSettingMaxAggregateInputType
+  }
+
+  export type TallyEntryDateSettingGroupByOutputType = {
+    id: number
+    date: Date
+    updatedAt: Date
+    _count: TallyEntryDateSettingCountAggregateOutputType | null
+    _avg: TallyEntryDateSettingAvgAggregateOutputType | null
+    _sum: TallyEntryDateSettingSumAggregateOutputType | null
+    _min: TallyEntryDateSettingMinAggregateOutputType | null
+    _max: TallyEntryDateSettingMaxAggregateOutputType | null
+  }
+
+  type GetTallyEntryDateSettingGroupByPayload<T extends TallyEntryDateSettingGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<TallyEntryDateSettingGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof TallyEntryDateSettingGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], TallyEntryDateSettingGroupByOutputType[P]>
+            : GetScalarType<T[P], TallyEntryDateSettingGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type TallyEntryDateSettingSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    date?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["tallyEntryDateSetting"]>
+
+  export type TallyEntryDateSettingSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    date?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["tallyEntryDateSetting"]>
+
+  export type TallyEntryDateSettingSelectScalar = {
+    id?: boolean
+    date?: boolean
+    updatedAt?: boolean
+  }
+
+
+  export type $TallyEntryDateSettingPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "TallyEntryDateSetting"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      date: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["tallyEntryDateSetting"]>
+    composites: {}
+  }
+
+  type TallyEntryDateSettingGetPayload<S extends boolean | null | undefined | TallyEntryDateSettingDefaultArgs> = $Result.GetResult<Prisma.$TallyEntryDateSettingPayload, S>
+
+  type TallyEntryDateSettingCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<TallyEntryDateSettingFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: TallyEntryDateSettingCountAggregateInputType | true
+    }
+
+  export interface TallyEntryDateSettingDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['TallyEntryDateSetting'], meta: { name: 'TallyEntryDateSetting' } }
+    /**
+     * Find zero or one TallyEntryDateSetting that matches the filter.
+     * @param {TallyEntryDateSettingFindUniqueArgs} args - Arguments to find a TallyEntryDateSetting
+     * @example
+     * // Get one TallyEntryDateSetting
+     * const tallyEntryDateSetting = await prisma.tallyEntryDateSetting.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends TallyEntryDateSettingFindUniqueArgs>(args: SelectSubset<T, TallyEntryDateSettingFindUniqueArgs<ExtArgs>>): Prisma__TallyEntryDateSettingClient<$Result.GetResult<Prisma.$TallyEntryDateSettingPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one TallyEntryDateSetting that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {TallyEntryDateSettingFindUniqueOrThrowArgs} args - Arguments to find a TallyEntryDateSetting
+     * @example
+     * // Get one TallyEntryDateSetting
+     * const tallyEntryDateSetting = await prisma.tallyEntryDateSetting.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends TallyEntryDateSettingFindUniqueOrThrowArgs>(args: SelectSubset<T, TallyEntryDateSettingFindUniqueOrThrowArgs<ExtArgs>>): Prisma__TallyEntryDateSettingClient<$Result.GetResult<Prisma.$TallyEntryDateSettingPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first TallyEntryDateSetting that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TallyEntryDateSettingFindFirstArgs} args - Arguments to find a TallyEntryDateSetting
+     * @example
+     * // Get one TallyEntryDateSetting
+     * const tallyEntryDateSetting = await prisma.tallyEntryDateSetting.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends TallyEntryDateSettingFindFirstArgs>(args?: SelectSubset<T, TallyEntryDateSettingFindFirstArgs<ExtArgs>>): Prisma__TallyEntryDateSettingClient<$Result.GetResult<Prisma.$TallyEntryDateSettingPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first TallyEntryDateSetting that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TallyEntryDateSettingFindFirstOrThrowArgs} args - Arguments to find a TallyEntryDateSetting
+     * @example
+     * // Get one TallyEntryDateSetting
+     * const tallyEntryDateSetting = await prisma.tallyEntryDateSetting.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends TallyEntryDateSettingFindFirstOrThrowArgs>(args?: SelectSubset<T, TallyEntryDateSettingFindFirstOrThrowArgs<ExtArgs>>): Prisma__TallyEntryDateSettingClient<$Result.GetResult<Prisma.$TallyEntryDateSettingPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more TallyEntryDateSettings that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TallyEntryDateSettingFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all TallyEntryDateSettings
+     * const tallyEntryDateSettings = await prisma.tallyEntryDateSetting.findMany()
+     * 
+     * // Get first 10 TallyEntryDateSettings
+     * const tallyEntryDateSettings = await prisma.tallyEntryDateSetting.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const tallyEntryDateSettingWithIdOnly = await prisma.tallyEntryDateSetting.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends TallyEntryDateSettingFindManyArgs>(args?: SelectSubset<T, TallyEntryDateSettingFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TallyEntryDateSettingPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a TallyEntryDateSetting.
+     * @param {TallyEntryDateSettingCreateArgs} args - Arguments to create a TallyEntryDateSetting.
+     * @example
+     * // Create one TallyEntryDateSetting
+     * const TallyEntryDateSetting = await prisma.tallyEntryDateSetting.create({
+     *   data: {
+     *     // ... data to create a TallyEntryDateSetting
+     *   }
+     * })
+     * 
+     */
+    create<T extends TallyEntryDateSettingCreateArgs>(args: SelectSubset<T, TallyEntryDateSettingCreateArgs<ExtArgs>>): Prisma__TallyEntryDateSettingClient<$Result.GetResult<Prisma.$TallyEntryDateSettingPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many TallyEntryDateSettings.
+     * @param {TallyEntryDateSettingCreateManyArgs} args - Arguments to create many TallyEntryDateSettings.
+     * @example
+     * // Create many TallyEntryDateSettings
+     * const tallyEntryDateSetting = await prisma.tallyEntryDateSetting.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends TallyEntryDateSettingCreateManyArgs>(args?: SelectSubset<T, TallyEntryDateSettingCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many TallyEntryDateSettings and returns the data saved in the database.
+     * @param {TallyEntryDateSettingCreateManyAndReturnArgs} args - Arguments to create many TallyEntryDateSettings.
+     * @example
+     * // Create many TallyEntryDateSettings
+     * const tallyEntryDateSetting = await prisma.tallyEntryDateSetting.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many TallyEntryDateSettings and only return the `id`
+     * const tallyEntryDateSettingWithIdOnly = await prisma.tallyEntryDateSetting.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends TallyEntryDateSettingCreateManyAndReturnArgs>(args?: SelectSubset<T, TallyEntryDateSettingCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TallyEntryDateSettingPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a TallyEntryDateSetting.
+     * @param {TallyEntryDateSettingDeleteArgs} args - Arguments to delete one TallyEntryDateSetting.
+     * @example
+     * // Delete one TallyEntryDateSetting
+     * const TallyEntryDateSetting = await prisma.tallyEntryDateSetting.delete({
+     *   where: {
+     *     // ... filter to delete one TallyEntryDateSetting
+     *   }
+     * })
+     * 
+     */
+    delete<T extends TallyEntryDateSettingDeleteArgs>(args: SelectSubset<T, TallyEntryDateSettingDeleteArgs<ExtArgs>>): Prisma__TallyEntryDateSettingClient<$Result.GetResult<Prisma.$TallyEntryDateSettingPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one TallyEntryDateSetting.
+     * @param {TallyEntryDateSettingUpdateArgs} args - Arguments to update one TallyEntryDateSetting.
+     * @example
+     * // Update one TallyEntryDateSetting
+     * const tallyEntryDateSetting = await prisma.tallyEntryDateSetting.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends TallyEntryDateSettingUpdateArgs>(args: SelectSubset<T, TallyEntryDateSettingUpdateArgs<ExtArgs>>): Prisma__TallyEntryDateSettingClient<$Result.GetResult<Prisma.$TallyEntryDateSettingPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more TallyEntryDateSettings.
+     * @param {TallyEntryDateSettingDeleteManyArgs} args - Arguments to filter TallyEntryDateSettings to delete.
+     * @example
+     * // Delete a few TallyEntryDateSettings
+     * const { count } = await prisma.tallyEntryDateSetting.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends TallyEntryDateSettingDeleteManyArgs>(args?: SelectSubset<T, TallyEntryDateSettingDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more TallyEntryDateSettings.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TallyEntryDateSettingUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many TallyEntryDateSettings
+     * const tallyEntryDateSetting = await prisma.tallyEntryDateSetting.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends TallyEntryDateSettingUpdateManyArgs>(args: SelectSubset<T, TallyEntryDateSettingUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one TallyEntryDateSetting.
+     * @param {TallyEntryDateSettingUpsertArgs} args - Arguments to update or create a TallyEntryDateSetting.
+     * @example
+     * // Update or create a TallyEntryDateSetting
+     * const tallyEntryDateSetting = await prisma.tallyEntryDateSetting.upsert({
+     *   create: {
+     *     // ... data to create a TallyEntryDateSetting
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the TallyEntryDateSetting we want to update
+     *   }
+     * })
+     */
+    upsert<T extends TallyEntryDateSettingUpsertArgs>(args: SelectSubset<T, TallyEntryDateSettingUpsertArgs<ExtArgs>>): Prisma__TallyEntryDateSettingClient<$Result.GetResult<Prisma.$TallyEntryDateSettingPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of TallyEntryDateSettings.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TallyEntryDateSettingCountArgs} args - Arguments to filter TallyEntryDateSettings to count.
+     * @example
+     * // Count the number of TallyEntryDateSettings
+     * const count = await prisma.tallyEntryDateSetting.count({
+     *   where: {
+     *     // ... the filter for the TallyEntryDateSettings we want to count
+     *   }
+     * })
+    **/
+    count<T extends TallyEntryDateSettingCountArgs>(
+      args?: Subset<T, TallyEntryDateSettingCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], TallyEntryDateSettingCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a TallyEntryDateSetting.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TallyEntryDateSettingAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends TallyEntryDateSettingAggregateArgs>(args: Subset<T, TallyEntryDateSettingAggregateArgs>): Prisma.PrismaPromise<GetTallyEntryDateSettingAggregateType<T>>
+
+    /**
+     * Group by TallyEntryDateSetting.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TallyEntryDateSettingGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends TallyEntryDateSettingGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: TallyEntryDateSettingGroupByArgs['orderBy'] }
+        : { orderBy?: TallyEntryDateSettingGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, TallyEntryDateSettingGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetTallyEntryDateSettingGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the TallyEntryDateSetting model
+   */
+  readonly fields: TallyEntryDateSettingFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for TallyEntryDateSetting.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__TallyEntryDateSettingClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the TallyEntryDateSetting model
+   */ 
+  interface TallyEntryDateSettingFieldRefs {
+    readonly id: FieldRef<"TallyEntryDateSetting", 'Int'>
+    readonly date: FieldRef<"TallyEntryDateSetting", 'DateTime'>
+    readonly updatedAt: FieldRef<"TallyEntryDateSetting", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * TallyEntryDateSetting findUnique
+   */
+  export type TallyEntryDateSettingFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TallyEntryDateSetting
+     */
+    select?: TallyEntryDateSettingSelect<ExtArgs> | null
+    /**
+     * Filter, which TallyEntryDateSetting to fetch.
+     */
+    where: TallyEntryDateSettingWhereUniqueInput
+  }
+
+  /**
+   * TallyEntryDateSetting findUniqueOrThrow
+   */
+  export type TallyEntryDateSettingFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TallyEntryDateSetting
+     */
+    select?: TallyEntryDateSettingSelect<ExtArgs> | null
+    /**
+     * Filter, which TallyEntryDateSetting to fetch.
+     */
+    where: TallyEntryDateSettingWhereUniqueInput
+  }
+
+  /**
+   * TallyEntryDateSetting findFirst
+   */
+  export type TallyEntryDateSettingFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TallyEntryDateSetting
+     */
+    select?: TallyEntryDateSettingSelect<ExtArgs> | null
+    /**
+     * Filter, which TallyEntryDateSetting to fetch.
+     */
+    where?: TallyEntryDateSettingWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TallyEntryDateSettings to fetch.
+     */
+    orderBy?: TallyEntryDateSettingOrderByWithRelationInput | TallyEntryDateSettingOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for TallyEntryDateSettings.
+     */
+    cursor?: TallyEntryDateSettingWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TallyEntryDateSettings from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TallyEntryDateSettings.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of TallyEntryDateSettings.
+     */
+    distinct?: TallyEntryDateSettingScalarFieldEnum | TallyEntryDateSettingScalarFieldEnum[]
+  }
+
+  /**
+   * TallyEntryDateSetting findFirstOrThrow
+   */
+  export type TallyEntryDateSettingFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TallyEntryDateSetting
+     */
+    select?: TallyEntryDateSettingSelect<ExtArgs> | null
+    /**
+     * Filter, which TallyEntryDateSetting to fetch.
+     */
+    where?: TallyEntryDateSettingWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TallyEntryDateSettings to fetch.
+     */
+    orderBy?: TallyEntryDateSettingOrderByWithRelationInput | TallyEntryDateSettingOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for TallyEntryDateSettings.
+     */
+    cursor?: TallyEntryDateSettingWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TallyEntryDateSettings from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TallyEntryDateSettings.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of TallyEntryDateSettings.
+     */
+    distinct?: TallyEntryDateSettingScalarFieldEnum | TallyEntryDateSettingScalarFieldEnum[]
+  }
+
+  /**
+   * TallyEntryDateSetting findMany
+   */
+  export type TallyEntryDateSettingFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TallyEntryDateSetting
+     */
+    select?: TallyEntryDateSettingSelect<ExtArgs> | null
+    /**
+     * Filter, which TallyEntryDateSettings to fetch.
+     */
+    where?: TallyEntryDateSettingWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TallyEntryDateSettings to fetch.
+     */
+    orderBy?: TallyEntryDateSettingOrderByWithRelationInput | TallyEntryDateSettingOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing TallyEntryDateSettings.
+     */
+    cursor?: TallyEntryDateSettingWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TallyEntryDateSettings from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TallyEntryDateSettings.
+     */
+    skip?: number
+    distinct?: TallyEntryDateSettingScalarFieldEnum | TallyEntryDateSettingScalarFieldEnum[]
+  }
+
+  /**
+   * TallyEntryDateSetting create
+   */
+  export type TallyEntryDateSettingCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TallyEntryDateSetting
+     */
+    select?: TallyEntryDateSettingSelect<ExtArgs> | null
+    /**
+     * The data needed to create a TallyEntryDateSetting.
+     */
+    data: XOR<TallyEntryDateSettingCreateInput, TallyEntryDateSettingUncheckedCreateInput>
+  }
+
+  /**
+   * TallyEntryDateSetting createMany
+   */
+  export type TallyEntryDateSettingCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many TallyEntryDateSettings.
+     */
+    data: TallyEntryDateSettingCreateManyInput | TallyEntryDateSettingCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * TallyEntryDateSetting createManyAndReturn
+   */
+  export type TallyEntryDateSettingCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TallyEntryDateSetting
+     */
+    select?: TallyEntryDateSettingSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many TallyEntryDateSettings.
+     */
+    data: TallyEntryDateSettingCreateManyInput | TallyEntryDateSettingCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * TallyEntryDateSetting update
+   */
+  export type TallyEntryDateSettingUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TallyEntryDateSetting
+     */
+    select?: TallyEntryDateSettingSelect<ExtArgs> | null
+    /**
+     * The data needed to update a TallyEntryDateSetting.
+     */
+    data: XOR<TallyEntryDateSettingUpdateInput, TallyEntryDateSettingUncheckedUpdateInput>
+    /**
+     * Choose, which TallyEntryDateSetting to update.
+     */
+    where: TallyEntryDateSettingWhereUniqueInput
+  }
+
+  /**
+   * TallyEntryDateSetting updateMany
+   */
+  export type TallyEntryDateSettingUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update TallyEntryDateSettings.
+     */
+    data: XOR<TallyEntryDateSettingUpdateManyMutationInput, TallyEntryDateSettingUncheckedUpdateManyInput>
+    /**
+     * Filter which TallyEntryDateSettings to update
+     */
+    where?: TallyEntryDateSettingWhereInput
+  }
+
+  /**
+   * TallyEntryDateSetting upsert
+   */
+  export type TallyEntryDateSettingUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TallyEntryDateSetting
+     */
+    select?: TallyEntryDateSettingSelect<ExtArgs> | null
+    /**
+     * The filter to search for the TallyEntryDateSetting to update in case it exists.
+     */
+    where: TallyEntryDateSettingWhereUniqueInput
+    /**
+     * In case the TallyEntryDateSetting found by the `where` argument doesn't exist, create a new TallyEntryDateSetting with this data.
+     */
+    create: XOR<TallyEntryDateSettingCreateInput, TallyEntryDateSettingUncheckedCreateInput>
+    /**
+     * In case the TallyEntryDateSetting was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<TallyEntryDateSettingUpdateInput, TallyEntryDateSettingUncheckedUpdateInput>
+  }
+
+  /**
+   * TallyEntryDateSetting delete
+   */
+  export type TallyEntryDateSettingDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TallyEntryDateSetting
+     */
+    select?: TallyEntryDateSettingSelect<ExtArgs> | null
+    /**
+     * Filter which TallyEntryDateSetting to delete.
+     */
+    where: TallyEntryDateSettingWhereUniqueInput
+  }
+
+  /**
+   * TallyEntryDateSetting deleteMany
+   */
+  export type TallyEntryDateSettingDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which TallyEntryDateSettings to delete
+     */
+    where?: TallyEntryDateSettingWhereInput
+  }
+
+  /**
+   * TallyEntryDateSetting without action
+   */
+  export type TallyEntryDateSettingDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TallyEntryDateSetting
+     */
+    select?: TallyEntryDateSettingSelect<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -56156,6 +57130,15 @@ export namespace Prisma {
   };
 
   export type UnallocatedReceiptTxnScalarFieldEnum = (typeof UnallocatedReceiptTxnScalarFieldEnum)[keyof typeof UnallocatedReceiptTxnScalarFieldEnum]
+
+
+  export const TallyEntryDateSettingScalarFieldEnum: {
+    id: 'id',
+    date: 'date',
+    updatedAt: 'updatedAt'
+  };
+
+  export type TallyEntryDateSettingScalarFieldEnum = (typeof TallyEntryDateSettingScalarFieldEnum)[keyof typeof TallyEntryDateSettingScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -60439,6 +61422,50 @@ export namespace Prisma {
     updatedAt?: DateTimeWithAggregatesFilter<"UnallocatedReceiptTxn"> | Date | string
   }
 
+  export type TallyEntryDateSettingWhereInput = {
+    AND?: TallyEntryDateSettingWhereInput | TallyEntryDateSettingWhereInput[]
+    OR?: TallyEntryDateSettingWhereInput[]
+    NOT?: TallyEntryDateSettingWhereInput | TallyEntryDateSettingWhereInput[]
+    id?: IntFilter<"TallyEntryDateSetting"> | number
+    date?: DateTimeFilter<"TallyEntryDateSetting"> | Date | string
+    updatedAt?: DateTimeFilter<"TallyEntryDateSetting"> | Date | string
+  }
+
+  export type TallyEntryDateSettingOrderByWithRelationInput = {
+    id?: SortOrder
+    date?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type TallyEntryDateSettingWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    AND?: TallyEntryDateSettingWhereInput | TallyEntryDateSettingWhereInput[]
+    OR?: TallyEntryDateSettingWhereInput[]
+    NOT?: TallyEntryDateSettingWhereInput | TallyEntryDateSettingWhereInput[]
+    date?: DateTimeFilter<"TallyEntryDateSetting"> | Date | string
+    updatedAt?: DateTimeFilter<"TallyEntryDateSetting"> | Date | string
+  }, "id">
+
+  export type TallyEntryDateSettingOrderByWithAggregationInput = {
+    id?: SortOrder
+    date?: SortOrder
+    updatedAt?: SortOrder
+    _count?: TallyEntryDateSettingCountOrderByAggregateInput
+    _avg?: TallyEntryDateSettingAvgOrderByAggregateInput
+    _max?: TallyEntryDateSettingMaxOrderByAggregateInput
+    _min?: TallyEntryDateSettingMinOrderByAggregateInput
+    _sum?: TallyEntryDateSettingSumOrderByAggregateInput
+  }
+
+  export type TallyEntryDateSettingScalarWhereWithAggregatesInput = {
+    AND?: TallyEntryDateSettingScalarWhereWithAggregatesInput | TallyEntryDateSettingScalarWhereWithAggregatesInput[]
+    OR?: TallyEntryDateSettingScalarWhereWithAggregatesInput[]
+    NOT?: TallyEntryDateSettingScalarWhereWithAggregatesInput | TallyEntryDateSettingScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"TallyEntryDateSetting"> | number
+    date?: DateTimeWithAggregatesFilter<"TallyEntryDateSetting"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"TallyEntryDateSetting"> | Date | string
+  }
+
   export type StaffCreateInput = {
     id?: string
     name: string
@@ -64627,6 +65654,48 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type TallyEntryDateSettingCreateInput = {
+    id?: number
+    date: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type TallyEntryDateSettingUncheckedCreateInput = {
+    id?: number
+    date: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type TallyEntryDateSettingUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TallyEntryDateSettingUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TallyEntryDateSettingCreateManyInput = {
+    id?: number
+    date: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type TallyEntryDateSettingUpdateManyMutationInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TallyEntryDateSettingUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -67696,6 +68765,32 @@ export namespace Prisma {
 
   export type UnallocatedReceiptTxnSumOrderByAggregateInput = {
     amount?: SortOrder
+  }
+
+  export type TallyEntryDateSettingCountOrderByAggregateInput = {
+    id?: SortOrder
+    date?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type TallyEntryDateSettingAvgOrderByAggregateInput = {
+    id?: SortOrder
+  }
+
+  export type TallyEntryDateSettingMaxOrderByAggregateInput = {
+    id?: SortOrder
+    date?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type TallyEntryDateSettingMinOrderByAggregateInput = {
+    id?: SortOrder
+    date?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type TallyEntryDateSettingSumOrderByAggregateInput = {
+    id?: SortOrder
   }
 
   export type StaffCreatepageKeysInput = {
@@ -88333,6 +89428,10 @@ export namespace Prisma {
      * @deprecated Use UnallocatedReceiptTxnDefaultArgs instead
      */
     export type UnallocatedReceiptTxnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = UnallocatedReceiptTxnDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use TallyEntryDateSettingDefaultArgs instead
+     */
+    export type TallyEntryDateSettingArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = TallyEntryDateSettingDefaultArgs<ExtArgs>
 
   /**
    * Batch Payload for updateMany & deleteMany & createMany

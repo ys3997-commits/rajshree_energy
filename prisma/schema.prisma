@@ -1127,3 +1127,10 @@ model UnallocatedReceiptTxn {
   @@index([createdByStaffId])
   @@index([date])
 }
+
+/// Singleton books date shown on the dashboard Latest Entry strip.
+model TallyEntryDateSetting {
+  id        Int      @id @default(1)
+  date      DateTime
+  updatedAt DateTime @updatedAt
+}

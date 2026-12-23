@@ -692,6 +692,12 @@ exports.Prisma.UnallocatedReceiptTxnScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
+exports.Prisma.TallyEntryDateSettingScalarFieldEnum = {
+  id: 'id',
+  date: 'date',
+  updatedAt: 'updatedAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -865,7 +871,8 @@ exports.Prisma.ModelName = {
   BookExpense: 'BookExpense',
   TaxExpense: 'TaxExpense',
   SavingAccountTxn: 'SavingAccountTxn',
-  UnallocatedReceiptTxn: 'UnallocatedReceiptTxn'
+  UnallocatedReceiptTxn: 'UnallocatedReceiptTxn',
+  TallyEntryDateSetting: 'TallyEntryDateSetting'
 };
 
 /**

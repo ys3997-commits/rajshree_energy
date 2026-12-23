@@ -196,24 +196,31 @@ export async function getHomePendingBillsByOwner(): Promise<
 export type HomeLatestActivity = {
   purchaseSalesDate: string | null;
   paymentDate: string | null;
+  tallyEntryDate: string | null;
   discountDate: string | null;
 };
 
-/** Latest calendar dates entered for dispatch, bank, and discount. */
+/** Latest calendar dates entered for dispatch, bank, tally, and discount. */
 export async function getHomeLatestActivity(): Promise<HomeLatestActivity> {
   await requireSignedIn();
   return memoize("home:latest-activity", HOME_CACHE_TTL_MS, async () => {
-    const [dispatchAgg, paymentAgg, discountAgg] = await Promise.all([
-      prisma.dispatch.aggregate({ _max: { dispatchDate: true } }),
-      prisma.payment.aggregate({ _max: { date: true } }),
-      prisma.discount.aggregate({ _max: { date: true } }),
-    ]);
+    const [dispatchAgg, paymentAgg, tallyDateRow, discountAgg] =
+      await Promise.all([
+        prisma.dispatch.aggregate({ _max: { dispatchDate: true } }),
+        prisma.payment.aggregate({ _max: { date: true } }),
+        prisma.tallyEntryDateSetting.findUnique({
+          where: { id: 1 },
+          select: { date: true },
+        }),
+        prisma.discount.aggregate({ _max: { date: true } }),
+      ]);
 
     return {
       purchaseSalesDate: dispatchAgg._max.dispatchDate
         ? utcDayKey(dispatchAgg._max.dispatchDate)
         : null,
       paymentDate: paymentAgg._max.date ? utcDayKey(paymentAgg._max.date) : null,
+      tallyEntryDate: tallyDateRow ? utcDayKey(tallyDateRow.date) : null,
       discountDate: discountAgg._max.date
         ? utcDayKey(discountAgg._max.date)
         : null,

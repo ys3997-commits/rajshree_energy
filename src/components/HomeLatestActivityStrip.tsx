@@ -4,12 +4,14 @@ import { formatDateDdMmYyyy } from "@/lib/domain/format";
 type Props = {
   purchaseSalesDate: string | null;
   paymentDate: string | null;
+  tallyEntryDate: string | null;
   discountDate: string | null;
 };
 
 export function HomeLatestActivityStrip({
   purchaseSalesDate,
   paymentDate,
+  tallyEntryDate,
   discountDate,
 }: Props) {
   const tiles = [
@@ -24,6 +26,11 @@ export function HomeLatestActivityStrip({
       label: "Bank received & Payment",
       value: formatDateDdMmYyyy(paymentDate),
       href: "/payments",
+    },
+    {
+      label: "Tally Entry Date",
+      value: formatDateDdMmYyyy(tallyEntryDate),
+      href: "/update/tally-date",
     },
     {
       label: "Discount received & paid",

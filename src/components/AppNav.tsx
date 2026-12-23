@@ -225,6 +225,7 @@ const updateLinks: ReportLeaf[] = [
   { href: "/update/sale", label: "Sales" },
   { href: "/update/transport", label: "Transport" },
   { href: "/update/tally", label: "Tally Entry" },
+  { href: "/update/tally-date", label: "Tally Entry Date" },
 ];
 
 function isActivePath(pathname: string, href: string, exact = false) {

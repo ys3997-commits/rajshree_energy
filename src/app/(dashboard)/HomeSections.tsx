@@ -125,6 +125,7 @@ export async function HomeAboveFold() {
       <HomeLatestActivityStrip
         purchaseSalesDate={latestActivity.purchaseSalesDate}
         paymentDate={latestActivity.paymentDate}
+        tallyEntryDate={latestActivity.tallyEntryDate}
         discountDate={latestActivity.discountDate}
       />
 

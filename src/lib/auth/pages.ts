@@ -81,6 +81,13 @@ export const UPDATE_SUB_PAGES = [
     group: "Pages" as const,
     updateSubPage: true,
   },
+  {
+    key: "update-tally-date",
+    href: "/update/tally-date",
+    label: "Tally Entry Date",
+    group: "Pages" as const,
+    updateSubPage: true,
+  },
 ] satisfies AppPage[];
 
 export const UPDATE_SUB_PAGE_KEYS = UPDATE_SUB_PAGES.map((page) => page.key);

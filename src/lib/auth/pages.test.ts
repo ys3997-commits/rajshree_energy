@@ -95,6 +95,10 @@ describe("canAccessPath", () => {
     expect(canAccessPath(["update"], "/update/tally")).toBe(true);
     expect(canAccessPath(["update-tally"], "/update/tally")).toBe(true);
     expect(canAccessPath(["update-purchase"], "/update/tally")).toBe(false);
+    expect(canAccessPath(["update"], "/update/tally-date")).toBe(true);
+    expect(canAccessPath(["update-tally-date"], "/update/tally-date")).toBe(true);
+    expect(canAccessPath(["update-tally"], "/update/tally-date")).toBe(false);
+    expect(canAccessPath(["update-tally-date"], "/update/tally")).toBe(false);
     expect(canAccessPath(["update-sale"], "/update/transport")).toBe(false);
     expect(
       canAccessPath(["reports-transport-engine"], "/update/transport"),
