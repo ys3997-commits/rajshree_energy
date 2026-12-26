@@ -4,9 +4,9 @@
     "api": {
       "root": "apps/api",
       "framework": "express",
-      "entrypoint": "server-vercel.js",
+      "entrypoint": "src/vercel.ts",
       "installCommand": "cd ../.. && npm install",
-      "buildCommand": "cd ../.. && npm run build:shared && npm run build:vercel -w @rajshree/api"
+      "buildCommand": "cd ../.. && npm run build:shared"
     },
     "web": {
       "root": "apps/web",
