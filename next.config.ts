@@ -32,6 +32,7 @@ const nextConfig: NextConfig = {
       "AGENTS.md",
       "CLAUDE.md",
       "build-out.txt",
+      "taskeasy/**",
     ],
   },
   outputFileTracingIncludes: {
