@@ -6,7 +6,7 @@ import {
   HomeQuickActionsSection,
   HomeSectionFallback,
   HomeStockListsSection,
-} from "./HomeSections";
+} from "../HomeSections";
 
 export default function HomePage() {
   return (

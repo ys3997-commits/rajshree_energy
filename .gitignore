@@ -15,6 +15,21 @@
 # testing
 /coverage
 
+# nested apps
+apps/*/node_modules/
+apps/*/.next/
+apps/*/out/
+apps/*/.vercel/
+
+# Task Easy
+taskeasy/node_modules/
+taskeasy/**/node_modules/
+taskeasy/**/.next/
+taskeasy/**/dist/
+taskeasy/**/.vercel/
+taskeasy/**/*.tsbuildinfo
+taskeasy/apps/api/server-vercel.js
+
 # next.js
 /.next/
 /out/
@@ -44,3 +59,6 @@ src/generated/prisma/*.node.tmp*
 src/generated/prisma/libquery_engine-*
 src/generated/prisma/query_engine-*
 .env*
+!.env.example
+!**/.env.example
+!**/.env.local.example

@@ -9,6 +9,10 @@ const script = `(function () {
     if (path === "/sso" || path.indexOf("/sso/") === 0) return;
     if (path === "/sso/complete") return;
     if (path === "/api/end-browser-session") return;
+    if (window.self !== window.top) {
+      sessionStorage.setItem(${JSON.stringify(BROWSER_SESSION_KEY)}, "1");
+      return;
+    }
     if (sessionStorage.getItem(${JSON.stringify(BROWSER_SESSION_KEY)}) === "1") return;
     location.replace("/api/end-browser-session");
   } catch (e) {}

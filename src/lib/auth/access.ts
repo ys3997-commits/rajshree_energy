@@ -21,6 +21,10 @@ import {
   ownerSessionCookieOptions,
   readOwnerSessionToken,
 } from "@/lib/auth/owner-session";
+import {
+  HUB_SESSION_COOKIE,
+  readHubSessionToken,
+} from "@/lib/auth/hub-session";
 import { AccessDeniedError } from "@/lib/auth/errors";
 import { asSessionCookie } from "@/lib/auth/browserSession";
 
@@ -47,9 +51,12 @@ export const getCurrentAccess = cache(async function getCurrentAccess(): Promise
   if (hint === "1") return OWNER_ACCESS;
 
   const jar = await cookies();
-  const staffId = await readStaffIdFromToken(
-    jar.get(STAFF_SESSION_COOKIE)?.value,
-  );
+  const hubSession = readHubSessionToken(jar.get(HUB_SESSION_COOKIE)?.value);
+  if (hubSession?.kind === "owner") return OWNER_ACCESS;
+  const staffId =
+    hubSession?.kind === "staff" && hubSession.staffId
+      ? hubSession.staffId
+      : await readStaffIdFromToken(jar.get(STAFF_SESSION_COOKIE)?.value);
   const ownerCookie = await readOwnerSessionToken(
     jar.get(OWNER_SESSION_COOKIE)?.value,
   );

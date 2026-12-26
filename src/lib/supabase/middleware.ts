@@ -9,7 +9,10 @@ import {
   OWNER_SESSION_COOKIE,
   readOwnerSessionToken,
 } from "@/lib/auth/owner-session";
-import { hubBaseUrl, hubLoginUrl } from "@/lib/auth/sso";
+import {
+  HUB_SESSION_COOKIE,
+  readHubSessionToken,
+} from "@/lib/auth/hub-session";
 
 function nextWithPath(request: NextRequest, authUser?: "0" | "1") {
   const requestHeaders = new Headers(request.headers);
@@ -30,16 +33,10 @@ function isPublicPath(pathname: string) {
 
 export async function updateSession(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
-  if (
-    pathname === "/documents" ||
-    pathname.startsWith("/documents/") ||
-    pathname.startsWith("/api/member-documents/")
-  ) {
-    return NextResponse.redirect(`${hubBaseUrl()}/launch/documents`);
-  }
-
   const isLogin = pathname.startsWith("/login");
-  const isSso = pathname.startsWith("/sso");
+  const hubSession = readHubSessionToken(
+    request.cookies.get(HUB_SESSION_COOKIE)?.value,
+  );
   const staffId = await readStaffIdFromToken(
     request.cookies.get(STAFF_SESSION_COOKIE)?.value,
   );
@@ -47,13 +44,17 @@ export async function updateSession(request: NextRequest) {
     request.cookies.get(OWNER_SESSION_COOKIE)?.value,
   );
 
-  if (ownerCookie && !isLogin) {
+  if (hubSession?.kind === "owner" || ownerCookie) {
+    if (isLogin) {
+      return NextResponse.redirect(new URL("/", request.url));
+    }
     return nextWithPath(request, "1");
   }
 
-  // Staff login is a local signed cookie. Skip the Supabase round trip.
-  // Do not rewrite cookies here — that was turning them into session cookies.
-  if (staffId && !isLogin) {
+  if (hubSession?.kind === "staff" || staffId) {
+    if (isLogin) {
+      return NextResponse.redirect(new URL("/", request.url));
+    }
     return nextWithPath(request, "0");
   }
 
@@ -84,30 +85,15 @@ export async function updateSession(request: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser();
 
-  const signedIn = Boolean(user || staffId || ownerCookie);
-
-  if (!signedIn && !isPublicPath(pathname)) {
-    return NextResponse.redirect(hubLoginUrl());
-  }
-
-  if (isLogin) {
-    if (user || ownerCookie) {
-      return NextResponse.redirect(new URL("/", request.url));
-    }
-    return NextResponse.redirect(hubLoginUrl());
-  }
-
-  if ((user || ownerCookie) && isSso) {
-    return supabaseResponse;
+  if (!user && !isPublicPath(pathname)) {
+    return NextResponse.redirect(new URL("/login", request.url));
   }
 
   if (user && isLogin) {
-    const url = request.nextUrl.clone();
-    url.pathname = "/";
-    return NextResponse.redirect(url);
+    return NextResponse.redirect(new URL("/", request.url));
   }
+
+  if (user) return nextWithPath(request, "1");
 
   return supabaseResponse;
 }
-
-export { hubBaseUrl };

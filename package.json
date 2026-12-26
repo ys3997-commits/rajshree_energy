@@ -3,7 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "cross-env NODE_OPTIONS='--dns-result-order=ipv4first' next dev",
+    "dev": "node scripts/dev-site.mjs",
+    "dev:site": "cross-env NODE_OPTIONS='--dns-result-order=ipv4first' next dev",
     "build": "prisma generate && node scripts/prune-prisma-nft.mjs && next build",
     "start": "NODE_OPTIONS='--dns-result-order=ipv4first' next start",
     "lint": "eslint",

@@ -28,7 +28,7 @@ export async function GET(request: NextRequest) {
 
   const payload = await consumeSsoTicket(ticket, "books");
   if (!payload) {
-    return NextResponse.redirect(hubLoginUrl());
+    return NextResponse.redirect(new URL("/login", request.url));
   }
 
   const response = NextResponse.redirect(await completeUrl(request, payload));
@@ -49,7 +49,7 @@ export async function GET(request: NextRequest) {
     );
     await recordLogin(payload.staffId);
   } else {
-    return NextResponse.redirect(hubLoginUrl());
+    return NextResponse.redirect(new URL("/login", request.url));
   }
 
   return response;

@@ -1,4 +1,7 @@
 import { AppNav } from "@/components/AppNav";
+import { HubAppRail } from "@/components/HubAppRail";
+import { HubRailSlot } from "@/components/HubRailSlot";
+import { DocumentsNav } from "@/components/DocumentsNav";
 import { EditPassBanner } from "@/components/EditPassBanner";
 import { SessionPresence } from "@/components/SessionPresence";
 import { listBankAccountsForNav } from "@/lib/actions/bankAccounts";
@@ -10,7 +13,6 @@ import { listDocumentGroups } from "@/lib/actions/option-lists";
 import { memoize } from "@/lib/memoryCache";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
-import { hubLoginUrl } from "@/lib/auth/sso";
 
 export const dynamic = "force-dynamic";
 
@@ -19,9 +21,10 @@ export default async function DashboardLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const pathname = (await headers()).get("x-pathname") || "/";
+  const requestHeaders = await headers();
+  const pathname = requestHeaders.get("x-pathname") || "/";
   const access = await getCurrentAccess();
-  if (access.kind === "none") redirect(hubLoginUrl());
+  if (access.kind === "none") redirect("/login");
   if (!canVisit(access, pathname)) {
     redirect(landingPath(access));
   }
@@ -39,14 +42,25 @@ export default async function DashboardLayout({
       : Promise.resolve(0),
   ]);
 
+  const documentsSection =
+    pathname === "/documents" || pathname.startsWith("/documents/");
+
   return (
-    <div className="app-shell">
-      <AppNav
-        access={access}
-        documentGroups={documentGroups}
-        bankAccounts={bankAccounts}
-        pendingCorrections={pendingCorrections}
-      />
+    <div className="hub-frame">
+      <HubRailSlot>
+        <HubAppRail />
+      </HubRailSlot>
+      <div className="hub-frame-app app-shell">
+      {documentsSection ? (
+        <DocumentsNav access={access} documentGroups={documentGroups} />
+      ) : (
+        <AppNav
+          access={access}
+          documentGroups={documentGroups}
+          bankAccounts={bankAccounts}
+          pendingCorrections={pendingCorrections}
+        />
+      )}
       {access.kind === "staff" ? <SessionPresence /> : null}
       <main className="app-main">
         <div className="app-main-inner">
@@ -60,6 +74,7 @@ export default async function DashboardLayout({
           {children}
         </div>
       </main>
+      </div>
     </div>
   );
 }

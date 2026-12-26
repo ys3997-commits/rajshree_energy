@@ -137,7 +137,7 @@ export function VendorAnalysisList({
       <div className="page-header">
         <div>
           <p className="page-eyebrow">
-            <Link href="/">Home</Link>
+            <Link href="/books">Home</Link>
             <span aria-hidden="true"> · </span>
             Reports
           </p>

@@ -511,7 +511,7 @@ export function CustomerAnalysisDetail({
       <div className="page-header">
         <div>
           <p className="page-eyebrow">
-            <Link href="/">Home</Link>
+            <Link href="/books">Home</Link>
             <span aria-hidden="true"> · </span>
             <Link href={copy.listHref}>{copy.listLabel}</Link>
           </p>

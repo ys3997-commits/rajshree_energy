@@ -40,9 +40,39 @@ const nextConfig: NextConfig = {
       "./src/generated/prisma/schema.prisma",
     ],
   },
+  async rewrites() {
+    const taskeasyWeb =
+      process.env.NODE_ENV === "development"
+        ? process.env.TASKEASY_WEB_ORIGIN || "http://127.0.0.1:3003"
+        : "";
+    const taskeasyApi =
+      process.env.NODE_ENV === "development"
+        ? process.env.TASKEASY_API_ORIGIN || "http://127.0.0.1:4000"
+        : "";
+    const rules = [];
+    if (taskeasyWeb) {
+      rules.push(
+        { source: "/taskeasy", destination: `${taskeasyWeb}/taskeasy` },
+        {
+          source: "/taskeasy/:path*",
+          destination: `${taskeasyWeb}/taskeasy/:path*`,
+        },
+      );
+    }
+    if (taskeasyApi) {
+      rules.push({
+        source: "/taskeasy-api/:path*",
+        destination: `${taskeasyApi}/:path*`,
+      });
+    }
+    return rules;
+  },
   async redirects() {
     return [
-      { source: "/dashboard", destination: "/", permanent: false },
+      { source: "/sso", destination: "/taskeasy/dashboard", permanent: false },
+      { source: "/sso/:path*", destination: "/taskeasy/dashboard", permanent: false },
+      { source: "/taskeasy/sso", destination: "/taskeasy/dashboard", permanent: false },
+      { source: "/dashboard", destination: "/books", permanent: false },
       { source: "/orders/new", destination: "/orders", permanent: false },
       {
         source: "/reports/profit-analysis/monthly-wise",

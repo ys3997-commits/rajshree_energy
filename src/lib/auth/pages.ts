@@ -618,7 +618,7 @@ export function reportKeysForAccessGroup(group: ReportAccessGroup): string[] {
 }
 
 export const APP_PAGES: AppPage[] = [
-  { key: "home", href: "/", label: "Home", group: "Pages" },
+  { key: "home", href: "/books", label: "Home", group: "Pages" },
   { key: "orders", href: "/orders", label: "Sale orders", group: "Pages" },
   { key: "purchase-orders", href: "/purchase-orders", label: "Purchase orders", group: "Pages" },
   ...DISPATCH_SUB_PAGES,
@@ -737,6 +737,27 @@ export function expandStaffPageKeys(pageKeys: string[]): string[] {
         ),
       ),
     ),
+  );
+}
+
+export function hasDocumentsAccess(pageKeys: string[] | "all"): boolean {
+  if (pageKeys === "all") return true;
+  const expanded = expandStaffPageKeys(pageKeys);
+  if (expanded.includes("documents")) return true;
+  return expanded.some(
+    (key) =>
+      DOCUMENT_GROUP_PAGE_KEY.test(key) || DOCUMENT_MEMBER_PAGE_KEY.test(key),
+  );
+}
+
+export function hasYuraBooksAccess(pageKeys: string[] | "all"): boolean {
+  if (pageKeys === "all") return true;
+  const expanded = expandStaffPageKeys(pageKeys);
+  return expanded.some(
+    (key) =>
+      key !== "documents" &&
+      !DOCUMENT_GROUP_PAGE_KEY.test(key) &&
+      !DOCUMENT_MEMBER_PAGE_KEY.test(key),
   );
 }
 
@@ -1052,7 +1073,7 @@ export function canAccessPath(pageKeys: string[] | "all", pathname: string): boo
 }
 
 export function firstAllowedPath(pageKeys: string[] | "all"): string {
-  if (pageKeys === "all") return "/";
+  if (pageKeys === "all") return "/books";
   const expanded = expandStaffPageKeys(pageKeys);
   const granted = GRANTABLE_PAGES.filter((item) => expanded.includes(item.key));
   const preferred = granted.find((item) => item.key !== "bills");

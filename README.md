@@ -36,6 +36,8 @@ Supabase → Authentication → Users → Add user (one email/password for the t
 
 ### 4. Run
 
+From this folder, `npm run dev` starts Rajshree Hub. Open http://localhost:3000, sign in once, then choose Yura Books, Task Easy, or Documents.
+
 ```bash
 npm run dev
 ```

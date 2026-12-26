@@ -76,6 +76,46 @@ export function DocumentsMaster({
   );
 }
 
+export function DocumentsMembersMaster({
+  members,
+}: {
+  members: DocumentMember[];
+}) {
+  const [memberRows, setMemberRows] = useState(members);
+
+  return (
+    <div className="options-page">
+      <div className="page-header">
+        <div>
+          <p className="page-eyebrow">Master</p>
+          <h1 className="page-title">Members</h1>
+        </div>
+      </div>
+      <MembersTab members={memberRows} onChange={setMemberRows} />
+    </div>
+  );
+}
+
+export function DocumentsListMaster({
+  entries,
+}: {
+  entries: DocumentEntryRow[];
+}) {
+  const [entryRows, setEntryRows] = useState(entries);
+
+  return (
+    <div className="options-page">
+      <div className="page-header">
+        <div>
+          <p className="page-eyebrow">Master</p>
+          <h1 className="page-title">Documents</h1>
+        </div>
+      </div>
+      <DocumentsTab entries={entryRows} onChange={setEntryRows} />
+    </div>
+  );
+}
+
 function MembersTab({
   members,
   onChange,

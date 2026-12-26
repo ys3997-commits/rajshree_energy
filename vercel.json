@@ -1,0 +1,62 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "hub": {
+      "root": ".",
+      "framework": "nextjs",
+      "bindings": [
+        {
+          "type": "service",
+          "service": "taskeasy_api",
+          "format": "url",
+          "env": "TASKEASY_API_URL"
+        }
+      ]
+    },
+    "taskeasy_web": {
+      "root": "taskeasy/apps/web",
+      "framework": "nextjs",
+      "installCommand": "cd ../.. && npm install",
+      "buildCommand": "cd ../.. && npm run build:shared && npm run build -w @rajshree/web",
+      "bindings": [
+        {
+          "type": "service",
+          "service": "taskeasy_api",
+          "format": "url",
+          "env": "API_URL"
+        }
+      ]
+    },
+    "taskeasy_api": {
+      "root": "taskeasy/apps/api",
+      "framework": "express",
+      "entrypoint": "server-vercel.js",
+      "installCommand": "cd ../.. && npm install",
+      "buildCommand": "cd ../.. && npm run build:shared && npm run build:vercel -w @rajshree/api"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/taskeasy-api/(.*)",
+      "destination": { "service": "taskeasy_api" }
+    },
+    {
+      "source": "/taskeasy",
+      "destination": { "service": "taskeasy_web" }
+    },
+    {
+      "source": "/taskeasy/(.*)",
+      "destination": { "service": "taskeasy_web" }
+    },
+    {
+      "source": "/(.*)",
+      "destination": { "service": "hub" }
+    }
+  ],
+  "crons": [
+    {
+      "path": "/taskeasy-api/cron/generate-occurrences",
+      "schedule": "0 0 * * *"
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+.hub-root {
+  min-height: 100vh;
+  color: #14171c;
+  font-family: var(--font-body), system-ui, sans-serif;
+  background:
+    radial-gradient(900px 500px at 20% 10%, rgba(31, 92, 85, 0.18), transparent 60%),
+    radial-gradient(700px 400px at 90% 80%, rgba(70, 90, 120, 0.14), transparent 55%),
+    linear-gradient(160deg, #edf1f3, #e7eeeb);
+}
+
+.hub-root .brand {
+  margin: 0;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.6rem;
+}
+.hub-root .brand span { color: #1f5c55; }
+.hub-root .lede,
+.hub-root .hub-who { color: #6b7280; }
+
+.hub-root .login-shell {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+}
+.hub-root .login-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 2.25rem;
+  border: 1px solid rgba(20, 23, 28, 0.08);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 20px 50px rgba(20, 23, 28, 0.08);
+}
+.hub-root .login-brand {
+  display: flex;
+  gap: 0.9rem;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+.hub-root .login-brand .lede { margin: 0.25rem 0 0; font-size: 0.92rem; }
+.hub-root .login-field { margin-bottom: 1.1rem; }
+.hub-root .login-field label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 0.8rem;
+}
+.hub-root .login-field input {
+  width: 100%;
+  border: 1px solid rgba(20, 23, 28, 0.14);
+  border-radius: 8px;
+  padding: 0.75rem 0.9rem;
+}
+.hub-root .btn {
+  width: 100%;
+  border: 0;
+  border-radius: 10px;
+  padding: 0.8rem 1rem;
+  background: #1f5c55;
+  color: white;
+  cursor: pointer;
+}
+.hub-root .btn:disabled { opacity: 0.7; }
+.hub-root .btn-secondary {
+  width: auto;
+  background: white;
+  color: #14171c;
+  border: 1px solid rgba(20, 23, 28, 0.14);
+}
+.hub-root .error-box {
+  background: #fdf2f2;
+  color: #9b2c2c;
+  border-radius: 8px;
+  padding: 0.75rem 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.hub-root .hub-shell { min-height: 100vh; padding: 1.5rem; }
+.hub-root .hub-header {
+  max-width: 980px;
+  margin: 0 auto 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+.hub-root .hub-brand { display: flex; gap: 0.75rem; align-items: center; }
+.hub-root .hub-who { margin: 0.15rem 0 0; font-size: 0.9rem; }
+.hub-root .hub-main { max-width: 980px; margin: 0 auto; }
+.hub-root .hub-main h1 {
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 500;
+  margin: 0 0 1.25rem;
+}
+.hub-root .hub-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 0.25rem;
+}
+.hub-root .hub-tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 5.75rem;
+  height: 5.75rem;
+  padding: 0.85rem 1rem;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(20, 23, 28, 0.08);
+  box-shadow: 0 10px 30px rgba(20, 23, 28, 0.05);
+  color: #14171c;
+  text-decoration: none;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(1.05rem, 2.2vw, 1.45rem);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: transform 140ms ease, box-shadow 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+.hub-root .hub-tile:hover,
+.hub-root .hub-tile:focus-visible {
+  transform: translateY(-2px);
+  border-color: rgba(31, 92, 85, 0.28);
+  box-shadow: 0 16px 36px rgba(20, 23, 28, 0.1);
+  color: #1f5c55;
+  outline: none;
+}
+@media (max-width: 720px) {
+  .hub-root .hub-grid { grid-template-columns: 1fr; }
+  .hub-root .hub-tile { min-height: 4.6rem; height: 4.6rem; }
+}

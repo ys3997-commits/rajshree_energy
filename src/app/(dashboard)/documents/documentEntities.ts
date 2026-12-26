@@ -55,8 +55,22 @@ export const DEFAULT_DOCUMENT_ENTITIES: DocumentEntity[] = [
   entity("individuals", "hunar-surana", "Hunar Surana"),
 ];
 
+export const DOCUMENT_HOME_HREF = "/documents";
+export const DOCUMENT_MEMBERS_HREF = "/documents/members";
+export const DOCUMENT_LIST_HREF = "/documents/list";
+
 export function documentHref(item: DocumentEntity): string {
   return `/documents/${item.kind}/${item.slug}`;
+}
+
+export function isDocumentMasterPath(pathname: string): boolean {
+  return (
+    pathname === DOCUMENT_HOME_HREF ||
+    pathname === DOCUMENT_MEMBERS_HREF ||
+    pathname.startsWith(`${DOCUMENT_MEMBERS_HREF}/`) ||
+    pathname === DOCUMENT_LIST_HREF ||
+    pathname.startsWith(`${DOCUMENT_LIST_HREF}/`)
+  );
 }
 
 export function documentGroupsFromEntities(

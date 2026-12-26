@@ -8,7 +8,6 @@ import type { Access } from "@/lib/auth/types";
 import { canAccessPath, hasAnyBankPageAccess, hasAnyDispatchPageAccess, hasAnyUpdatePageAccess } from "@/lib/auth/pages";
 import { BrandMark } from "@/components/BrandMark";
 import { LockedLink } from "@/components/LockedLink";
-import { LogoutButton } from "@/components/LogoutButton";
 import {
   MASTER_OPTION_CATEGORIES,
   optionsHref,
@@ -19,7 +18,7 @@ type NavLeaf = { href: string; label: string };
 
 export type BankAccountNavItem = { id: string; accountName: string };
 
-const leadingLinks = [{ href: "/", label: "Home" }];
+const leadingLinks = [{ href: "/books", label: "Home" }];
 
 const ordersLinks: NavLeaf[] = [
   { href: "/purchase-orders", label: "Purchase orders" },
@@ -666,18 +665,12 @@ export function AppNav({
           </span>
           <span className="app-nav-toggle-icon" aria-hidden="true" />
         </button>
-        <Link href="/" className="brand" aria-label="Yura Books home">
+        <Link href="/books" className="brand" aria-label="Yura Books home">
           <BrandMark />
           <span className="brand-wordmark">
             Yura <span>Books</span>
           </span>
         </Link>
-        <a
-          className="btn btn-secondary"
-          href={`${(process.env.NEXT_PUBLIC_HUB_URL || "https://rajshree-energy.vercel.app").replace(/\/$/, "")}/`}
-        >
-          Hub
-        </a>
         <nav
           id="app-nav"
           className={`app-nav${mobileNavOpen ? " is-open" : ""}`}
@@ -1111,7 +1104,6 @@ export function AppNav({
           </nav>
         <div className="app-header-user">
           <span className="app-header-who">{access.name}</span>
-          <LogoutButton />
         </div>
       </div>
     </header>

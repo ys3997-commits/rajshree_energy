@@ -8,7 +8,7 @@ import {
 
 describe("pageForPath", () => {
   it("matches home exactly", () => {
-    expect(pageForPath("/")?.key).toBe("home");
+    expect(pageForPath("/books")?.key).toBe("home");
     expect(pageForPath("/orders")?.key).toBe("orders");
     expect(pageForPath("/dispatches")?.key).toBe("dispatches-complete");
     expect(pageForPath("/dispatches/reconciliation")?.key).toBe(
@@ -79,7 +79,7 @@ describe("canAccessPath", () => {
     expect(canAccessPath(["payments"], "/bills")).toBe(false);
     expect(canAccessPath(["corrections"], "/corrections")).toBe(true);
     expect(canAccessPath(["payments"], "/corrections")).toBe(false);
-    expect(canAccessPath(["payments"], "/")).toBe(false);
+    expect(canAccessPath(["payments"], "/books")).toBe(false);
   });
 
   it("allows the reports index when any report is granted", () => {
@@ -284,7 +284,7 @@ describe("canAccessPath", () => {
 describe("firstAllowedPath", () => {
   it("returns the first granted page, without requiring Home", () => {
     expect(firstAllowedPath(["payments"])).toBe("/payments");
-    expect(firstAllowedPath(["home", "payments"])).toBe("/");
+    expect(firstAllowedPath(["home", "payments"])).toBe("/books");
     expect(firstAllowedPath([])).toBe("/login");
   });
 
