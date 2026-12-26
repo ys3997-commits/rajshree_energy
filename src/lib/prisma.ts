@@ -7,8 +7,9 @@ dns.setDefaultResultOrder("ipv4first");
 
 const TRANSIENT_CODES = new Set(["P1001", "P1017", "P1008"]);
 const MAX_TRANSIENT_RETRIES = 2;
+const SERVERLESS = Boolean(process.env.VERCEL);
 /** Leave one pool connection free for a transaction that already started. */
-const DB_SLOTS = 4;
+const DB_SLOTS = SERVERLESS ? 4 : 8;
 
 type DbGate = { active: number; queue: Array<() => void> };
 
@@ -70,14 +71,21 @@ function wait(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-/** Keep Prisma from giving up while a few heavy queries hold the tiny pooler limit. */
+/**
+ * Local `next dev` / `next start` is a long-lived process, so the session
+ * pooler (DIRECT_URL) is much faster than the transaction pooler.
+ * Vercel lambdas keep DATABASE_URL (transaction pooler) to avoid EMAXCONNSESSION.
+ */
 function datasourceUrl(): string | undefined {
-  const url = process.env.DATABASE_URL;
+  const url =
+    !SERVERLESS && process.env.DIRECT_URL
+      ? process.env.DIRECT_URL
+      : process.env.DATABASE_URL;
   if (!url) return url;
   let next = url;
   const join = () => (next.includes("?") ? "&" : "?");
   if (!/[?&]connection_limit=/.test(next)) {
-    next += `${join()}connection_limit=5`;
+    next += `${join()}connection_limit=${SERVERLESS ? 5 : 8}`;
   }
   if (!/[?&]pool_timeout=/.test(next)) {
     next += `${join()}pool_timeout=20`;
@@ -142,7 +150,7 @@ const globalForPrisma = globalThis as unknown as {
 };
 
 /** Bump when the generated client or pool settings change so HMR drops stale sockets. */
-const PRISMA_GEN = 57;
+const PRISMA_GEN = 59;
 
 function getPrisma(): AppPrisma {
   if (globalForPrisma.prismaGen === PRISMA_GEN && globalForPrisma.prisma) {

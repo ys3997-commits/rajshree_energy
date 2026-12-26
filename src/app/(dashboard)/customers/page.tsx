@@ -1,4 +1,7 @@
-import { listCustomers, listCustomersPage } from "@/lib/actions/customers";
+import {
+  listCustomersForSelect,
+  listCustomersPage,
+} from "@/lib/actions/customers";
 import {
   listCityOptions,
   listDealingCompanyOptions,
@@ -50,7 +53,7 @@ export default async function CustomersPage({
       category,
       sector,
     }),
-    listCustomers(),
+    listCustomersForSelect(),
     listCityOptions(),
     listStateOptions(),
     listSectorOptions(),

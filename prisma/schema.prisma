@@ -1,8 +1,9 @@
 generator client {
-  provider      = "prisma-client-js"
-  output        = "../src/generated/prisma"
+  provider        = "prisma-client-js"
+  output          = "../src/generated/prisma"
+  previewFeatures = ["relationJoins"]
   /// native for local dev; rhel-openssl-3.0.x for Vercel Node runtimes
-  binaryTargets = ["native", "rhel-openssl-3.0.x"]
+  binaryTargets   = ["native", "rhel-openssl-3.0.x"]
 }
 
 datasource db {
@@ -1133,4 +1134,12 @@ model TallyEntryDateSetting {
   id        Int      @id @default(1)
   date      DateTime
   updatedAt DateTime @updatedAt
+}
+
+/// One-time SSO tickets issued by Rajshree Hub.
+model SsoTicketUse {
+  jti    String   @id
+  usedAt DateTime @default(now())
+
+  @@index([usedAt])
 }

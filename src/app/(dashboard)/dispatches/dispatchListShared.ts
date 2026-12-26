@@ -2,7 +2,11 @@ import "server-only";
 
 import { DispatchTerms, ReceiptStatus } from "@/generated/prisma";
 import { listDispatches, type DispatchFilters } from "@/lib/actions/receipts";
-import { listCustomers } from "@/lib/actions/customers";
+import { listCustomersForSelect } from "@/lib/actions/customers";
+import {
+  daysAgoIsoDayIst,
+  todayIsoDayIst,
+} from "@/lib/domain/dateRange";
 import { listOrdersWithBalance } from "@/lib/actions/orders";
 import {
   listPurchaseOrdersWithBalance,
@@ -39,7 +43,29 @@ export type DispatchSearchParams = {
 
 export type DispatchRow = Awaited<ReturnType<typeof listDispatches>>[number];
 
-export async function loadDispatchListData(sp: DispatchSearchParams) {
+const DEFAULT_DISPATCH_LOOKBACK_DAYS = 7;
+
+function withDefaultDispatchDates(
+  sp: DispatchSearchParams,
+): DispatchSearchParams {
+  if (sp.dispatchDate) return sp;
+  if (sp.dispatchDateStart !== undefined || sp.dispatchDateEnd !== undefined) {
+    return sp;
+  }
+  if (sp.dispatchNumber || sp.poNumber || sp.purchasePoNumber) return sp;
+  return {
+    ...sp,
+    dispatchDateStart: daysAgoIsoDayIst(DEFAULT_DISPATCH_LOOKBACK_DAYS),
+    dispatchDateEnd: todayIsoDayIst(),
+  };
+}
+
+export async function loadDispatchListData(
+  rawSp: DispatchSearchParams,
+  options?: { includeCreateForm?: boolean },
+) {
+  const sp = withDefaultDispatchDates(rawSp);
+  const includeCreateForm = options?.includeCreateForm !== false;
   const purchaseUpdateStatus: DispatchFilters["purchaseUpdateStatus"] =
     sp.purchaseUpdateStatus === "INVOICE" || sp.purchaseUpdateStatus === "TALLY"
       ? sp.purchaseUpdateStatus
@@ -101,15 +127,15 @@ export async function loadDispatchListData(sp: DispatchSearchParams) {
     suggestedDispatchNumber,
   ] = await Promise.all([
     listDispatches(filters),
-    listCustomers({ activeOnly: true }),
+    listCustomersForSelect({ activeOnly: true }),
     listVessels(),
-    listOrdersWithBalance(),
-    listPurchaseOrdersWithBalance(),
+    includeCreateForm ? listOrdersWithBalance() : Promise.resolve([]),
+    includeCreateForm ? listPurchaseOrdersWithBalance() : Promise.resolve([]),
     listPortOptions(),
-    listTransporters(),
-    suggestNextPoNumber(),
-    suggestNextPurchasePoNumber(),
-    suggestNextDispatchNumber(),
+    includeCreateForm ? listTransporters() : Promise.resolve([]),
+    includeCreateForm ? suggestNextPoNumber() : Promise.resolve(""),
+    includeCreateForm ? suggestNextPurchasePoNumber() : Promise.resolve(""),
+    includeCreateForm ? suggestNextDispatchNumber() : Promise.resolve(""),
   ]);
 
   const customerOpts = customers.map((c) => ({

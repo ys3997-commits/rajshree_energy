@@ -7,6 +7,7 @@ import {
   type Prisma,
 } from "@/generated/prisma";
 import { revalidatePath } from "next/cache";
+import { forgetMemoPrefix, memoize } from "@/lib/memoryCache";
 import {
   AccessDeniedError,
   getCurrentAccess,
@@ -234,6 +235,7 @@ export async function listPurchaseOrders(filters: PurchaseOrderFilters = {}) {
       },
     },
     orderBy: { createdAt: "desc" },
+    relationLoadStrategy: "join",
   });
 
   const computed = rows.map(withPurchaseOrderComputed);
@@ -328,32 +330,40 @@ export async function listPurchaseOrdersWithBalance() {
     mergePurchaseOrderImporterFilter(where, execScopeToCustomerWhere(scope));
   }
 
-  const rows = await prisma.purchaseOrder.findMany({
-    include: {
-      importer: { select: { name: true } },
-      vessel: { select: { vesselName: true } },
-      qualityClass: {
-        include: {
-          origin: { select: { name: true } },
-          qualityOption: { select: { name: true } },
+  const scopeKey =
+    access.kind === "staff"
+      ? `${access.id}:${JSON.stringify(getStaffReportExecScope(access, PURCHASE_ORDERS_PAGE_KEY))}`
+      : access.kind;
+  return memoize(`home:pos-with-balance:${scopeKey}`, 20_000, async () => {
+    const rows = await prisma.purchaseOrder.findMany({
+      where: { ...where, quantity: { not: null } },
+      include: {
+        importer: { select: { name: true } },
+        vessel: { select: { vesselName: true } },
+        qualityClass: {
+          include: {
+            origin: { select: { name: true } },
+            qualityOption: { select: { name: true } },
+          },
         },
       },
-    },
-    orderBy: { poNumber: "asc" },
+      orderBy: { poNumber: "asc" },
+    });
+    return rows
+      .map(withPurchaseOrderComputed)
+      .filter((o) => o.balanceOrder != null && !o.balanceOrder.eq(0));
   });
-  return rows
-    .map(withPurchaseOrderComputed)
-    .filter((o) => o.balanceOrder != null && !o.balanceOrder.eq(0));
 }
 
 /** Suggest next sequential purchase order number (PO 0001, PO 0002, …). */
 export async function suggestNextPurchasePoNumber(): Promise<string> {
   await requireSignedIn();
-  const rows = await prisma.purchaseOrder.findMany({
-    select: { poNumber: true },
+  return memoize("home:next-purchase-po", 30_000, async () => {
+    const rows = await prisma.purchaseOrder.findMany({
+      select: { poNumber: true },
+    });
+    return nextPurchaseOrderNumber(rows.map((row) => row.poNumber));
   });
-
-  return nextPurchaseOrderNumber(rows.map((row) => row.poNumber));
 }
 
 async function assertImporterPurchaseOrderAccess(importerId: string) {
@@ -530,6 +540,7 @@ async function createRegularPurchaseOrderInner(
     });
   });
 
+  forgetMemoPrefix("home:");
   revalidatePath("/purchase-orders");
   revalidatePath("/dispatches");
   revalidatePath("/customers");
@@ -586,6 +597,7 @@ export async function createOpenPurchaseOrder(
     },
   });
 
+  forgetMemoPrefix("home:");
   revalidatePath("/purchase-orders");
   revalidatePath("/dispatches");
   return { id: order.id };
@@ -803,6 +815,7 @@ async function updatePurchaseOrderFieldsInner(
     return updated;
   });
 
+  forgetMemoPrefix("home:");
   revalidatePath("/purchase-orders");
   revalidatePath(`/purchase-orders/${id}`);
   revalidatePath("/customers");
@@ -895,6 +908,7 @@ export async function completeOpenPurchaseOrder(
     );
   });
 
+  forgetMemoPrefix("home:");
   revalidatePath("/purchase-orders");
   revalidatePath(`/purchase-orders/${orderId}`);
   revalidatePath("/customers");
@@ -933,6 +947,7 @@ export async function closePurchaseOrderQuantity(id: string) {
     });
   });
 
+  forgetMemoPrefix("home:");
   revalidatePath("/purchase-orders");
   revalidatePath(`/purchase-orders/${id}`);
   revalidatePath("/customers");
@@ -962,6 +977,7 @@ export async function deletePurchaseOrder(id: string): Promise<void> {
     await tx.purchaseOrder.delete({ where: { id } });
   });
 
+  forgetMemoPrefix("home:");
   revalidatePath("/purchase-orders");
   revalidatePath(`/purchase-orders/${id}`);
   revalidatePath("/customers");

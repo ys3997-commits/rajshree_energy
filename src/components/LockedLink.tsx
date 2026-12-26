@@ -28,7 +28,7 @@ export function LockedLink({
   }
 
   return (
-    <Link href={href} className={className} {...rest}>
+    <Link href={href} prefetch={false} className={className} {...rest}>
       {children}
     </Link>
   );

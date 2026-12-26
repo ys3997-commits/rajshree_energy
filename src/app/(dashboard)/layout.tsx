@@ -10,6 +10,7 @@ import { listDocumentGroups } from "@/lib/actions/option-lists";
 import { memoize } from "@/lib/memoryCache";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { hubLoginUrl } from "@/lib/auth/sso";
 
 export const dynamic = "force-dynamic";
 
@@ -20,7 +21,7 @@ export default async function DashboardLayout({
 }) {
   const pathname = (await headers()).get("x-pathname") || "/";
   const access = await getCurrentAccess();
-  if (access.kind === "none") redirect("/login");
+  if (access.kind === "none") redirect(hubLoginUrl());
   if (!canVisit(access, pathname)) {
     redirect(landingPath(access));
   }

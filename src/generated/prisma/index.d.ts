@@ -256,6 +256,11 @@ export type UnallocatedReceiptTxn = $Result.DefaultSelection<Prisma.$Unallocated
  * Singleton books date shown on the dashboard Latest Entry strip.
  */
 export type TallyEntryDateSetting = $Result.DefaultSelection<Prisma.$TallyEntryDateSettingPayload>
+/**
+ * Model SsoTicketUse
+ * One-time SSO tickets issued by Rajshree Hub.
+ */
+export type SsoTicketUse = $Result.DefaultSelection<Prisma.$SsoTicketUsePayload>
 
 /**
  * Enums
@@ -1098,6 +1103,16 @@ export class PrismaClient<
     * ```
     */
   get tallyEntryDateSetting(): Prisma.TallyEntryDateSettingDelegate<ExtArgs>;
+
+  /**
+   * `prisma.ssoTicketUse`: Exposes CRUD operations for the **SsoTicketUse** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more SsoTicketUses
+    * const ssoTicketUses = await prisma.ssoTicketUse.findMany()
+    * ```
+    */
+  get ssoTicketUse(): Prisma.SsoTicketUseDelegate<ExtArgs>;
 }
 
 export namespace Prisma {
@@ -1586,7 +1601,8 @@ export namespace Prisma {
     TaxExpense: 'TaxExpense',
     SavingAccountTxn: 'SavingAccountTxn',
     UnallocatedReceiptTxn: 'UnallocatedReceiptTxn',
-    TallyEntryDateSetting: 'TallyEntryDateSetting'
+    TallyEntryDateSetting: 'TallyEntryDateSetting',
+    SsoTicketUse: 'SsoTicketUse'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1602,7 +1618,7 @@ export namespace Prisma {
 
   export type TypeMap<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, ClientOptions = {}> = {
     meta: {
-      modelProps: "staff" | "editPass" | "loginSession" | "transporter" | "transporterGstMethodHistory" | "originOption" | "qualityOption" | "portOption" | "saleExecutiveOption" | "saleExecutiveCommissionRate" | "cityOption" | "stateOption" | "sectorOption" | "dealingCompanyOption" | "indirectExpenseOption" | "governmentTaxOption" | "documentOption" | "documentEntry" | "memberDocument" | "ownerOption" | "qualityClass" | "customer" | "customerTcsBasisHistory" | "veg" | "vessel" | "order" | "purchaseOrder" | "dispatch" | "dispatchCorrection" | "payment" | "discount" | "salesCommissionPayment" | "vegPayment" | "vegDiscount" | "bill" | "billFile" | "investmentCompany" | "investmentOpenDue" | "investmentPeriod" | "investmentPeriodValue" | "bankAccountTypeOption" | "bankAccount" | "bankTransfer" | "bookExpense" | "taxExpense" | "savingAccountTxn" | "unallocatedReceiptTxn" | "tallyEntryDateSetting"
+      modelProps: "staff" | "editPass" | "loginSession" | "transporter" | "transporterGstMethodHistory" | "originOption" | "qualityOption" | "portOption" | "saleExecutiveOption" | "saleExecutiveCommissionRate" | "cityOption" | "stateOption" | "sectorOption" | "dealingCompanyOption" | "indirectExpenseOption" | "governmentTaxOption" | "documentOption" | "documentEntry" | "memberDocument" | "ownerOption" | "qualityClass" | "customer" | "customerTcsBasisHistory" | "veg" | "vessel" | "order" | "purchaseOrder" | "dispatch" | "dispatchCorrection" | "payment" | "discount" | "salesCommissionPayment" | "vegPayment" | "vegDiscount" | "bill" | "billFile" | "investmentCompany" | "investmentOpenDue" | "investmentPeriod" | "investmentPeriodValue" | "bankAccountTypeOption" | "bankAccount" | "bankTransfer" | "bookExpense" | "taxExpense" | "savingAccountTxn" | "unallocatedReceiptTxn" | "tallyEntryDateSetting" | "ssoTicketUse"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -4966,6 +4982,76 @@ export namespace Prisma {
           }
         }
       }
+      SsoTicketUse: {
+        payload: Prisma.$SsoTicketUsePayload<ExtArgs>
+        fields: Prisma.SsoTicketUseFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.SsoTicketUseFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SsoTicketUsePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.SsoTicketUseFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SsoTicketUsePayload>
+          }
+          findFirst: {
+            args: Prisma.SsoTicketUseFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SsoTicketUsePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.SsoTicketUseFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SsoTicketUsePayload>
+          }
+          findMany: {
+            args: Prisma.SsoTicketUseFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SsoTicketUsePayload>[]
+          }
+          create: {
+            args: Prisma.SsoTicketUseCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SsoTicketUsePayload>
+          }
+          createMany: {
+            args: Prisma.SsoTicketUseCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.SsoTicketUseCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SsoTicketUsePayload>[]
+          }
+          delete: {
+            args: Prisma.SsoTicketUseDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SsoTicketUsePayload>
+          }
+          update: {
+            args: Prisma.SsoTicketUseUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SsoTicketUsePayload>
+          }
+          deleteMany: {
+            args: Prisma.SsoTicketUseDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.SsoTicketUseUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.SsoTicketUseUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SsoTicketUsePayload>
+          }
+          aggregate: {
+            args: Prisma.SsoTicketUseAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateSsoTicketUse>
+          }
+          groupBy: {
+            args: Prisma.SsoTicketUseGroupByArgs<ExtArgs>
+            result: $Utils.Optional<SsoTicketUseGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.SsoTicketUseCountArgs<ExtArgs>
+            result: $Utils.Optional<SsoTicketUseCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -6547,7 +6633,7 @@ export namespace Prisma {
   type StaffGetPayload<S extends boolean | null | undefined | StaffDefaultArgs> = $Result.GetResult<Prisma.$StaffPayload, S>
 
   type StaffCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<StaffFindManyArgs, 'select' | 'include' | 'distinct'> & {
+    Omit<StaffFindManyArgs, 'select' | 'include' | 'distinct' | 'relationLoadStrategy'> & {
       select?: StaffCountAggregateInputType | true
     }
 
@@ -6984,6 +7070,7 @@ export namespace Prisma {
      * Filter, which Staff to fetch.
      */
     where: StaffWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -7002,6 +7089,7 @@ export namespace Prisma {
      * Filter, which Staff to fetch.
      */
     where: StaffWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -7050,6 +7138,7 @@ export namespace Prisma {
      * Filter by unique combinations of Staff.
      */
     distinct?: StaffScalarFieldEnum | StaffScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -7098,6 +7187,7 @@ export namespace Prisma {
      * Filter by unique combinations of Staff.
      */
     distinct?: StaffScalarFieldEnum | StaffScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -7141,6 +7231,7 @@ export namespace Prisma {
      */
     skip?: number
     distinct?: StaffScalarFieldEnum | StaffScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -7159,6 +7250,7 @@ export namespace Prisma {
      * The data needed to create a Staff.
      */
     data: XOR<StaffCreateInput, StaffUncheckedCreateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -7207,6 +7299,7 @@ export namespace Prisma {
      * Choose, which Staff to update.
      */
     where: StaffWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -7247,6 +7340,7 @@ export namespace Prisma {
      * In case the Staff was found with the provided `where` argument, update it with this data.
      */
     update: XOR<StaffUpdateInput, StaffUncheckedUpdateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -7265,6 +7359,7 @@ export namespace Prisma {
      * Filter which Staff to delete.
      */
     where: StaffWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -7894,7 +7989,7 @@ export namespace Prisma {
   type EditPassGetPayload<S extends boolean | null | undefined | EditPassDefaultArgs> = $Result.GetResult<Prisma.$EditPassPayload, S>
 
   type EditPassCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<EditPassFindManyArgs, 'select' | 'include' | 'distinct'> & {
+    Omit<EditPassFindManyArgs, 'select' | 'include' | 'distinct' | 'relationLoadStrategy'> & {
       select?: EditPassCountAggregateInputType | true
     }
 
@@ -8309,6 +8404,7 @@ export namespace Prisma {
      * Filter, which EditPass to fetch.
      */
     where: EditPassWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -8327,6 +8423,7 @@ export namespace Prisma {
      * Filter, which EditPass to fetch.
      */
     where: EditPassWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -8375,6 +8472,7 @@ export namespace Prisma {
      * Filter by unique combinations of EditPasses.
      */
     distinct?: EditPassScalarFieldEnum | EditPassScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -8423,6 +8521,7 @@ export namespace Prisma {
      * Filter by unique combinations of EditPasses.
      */
     distinct?: EditPassScalarFieldEnum | EditPassScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -8466,6 +8565,7 @@ export namespace Prisma {
      */
     skip?: number
     distinct?: EditPassScalarFieldEnum | EditPassScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -8484,6 +8584,7 @@ export namespace Prisma {
      * The data needed to create a EditPass.
      */
     data: XOR<EditPassCreateInput, EditPassUncheckedCreateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -8536,6 +8637,7 @@ export namespace Prisma {
      * Choose, which EditPass to update.
      */
     where: EditPassWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -8576,6 +8678,7 @@ export namespace Prisma {
      * In case the EditPass was found with the provided `where` argument, update it with this data.
      */
     update: XOR<EditPassUpdateInput, EditPassUncheckedUpdateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -8594,6 +8697,7 @@ export namespace Prisma {
      * Filter which EditPass to delete.
      */
     where: EditPassWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -8836,7 +8940,7 @@ export namespace Prisma {
   type LoginSessionGetPayload<S extends boolean | null | undefined | LoginSessionDefaultArgs> = $Result.GetResult<Prisma.$LoginSessionPayload, S>
 
   type LoginSessionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<LoginSessionFindManyArgs, 'select' | 'include' | 'distinct'> & {
+    Omit<LoginSessionFindManyArgs, 'select' | 'include' | 'distinct' | 'relationLoadStrategy'> & {
       select?: LoginSessionCountAggregateInputType | true
     }
 
@@ -9248,6 +9352,7 @@ export namespace Prisma {
      * Filter, which LoginSession to fetch.
      */
     where: LoginSessionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -9266,6 +9371,7 @@ export namespace Prisma {
      * Filter, which LoginSession to fetch.
      */
     where: LoginSessionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -9314,6 +9420,7 @@ export namespace Prisma {
      * Filter by unique combinations of LoginSessions.
      */
     distinct?: LoginSessionScalarFieldEnum | LoginSessionScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -9362,6 +9469,7 @@ export namespace Prisma {
      * Filter by unique combinations of LoginSessions.
      */
     distinct?: LoginSessionScalarFieldEnum | LoginSessionScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -9405,6 +9513,7 @@ export namespace Prisma {
      */
     skip?: number
     distinct?: LoginSessionScalarFieldEnum | LoginSessionScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -9423,6 +9532,7 @@ export namespace Prisma {
      * The data needed to create a LoginSession.
      */
     data: XOR<LoginSessionCreateInput, LoginSessionUncheckedCreateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -9475,6 +9585,7 @@ export namespace Prisma {
      * Choose, which LoginSession to update.
      */
     where: LoginSessionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -9515,6 +9626,7 @@ export namespace Prisma {
      * In case the LoginSession was found with the provided `where` argument, update it with this data.
      */
     update: XOR<LoginSessionUpdateInput, LoginSessionUncheckedUpdateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -9533,6 +9645,7 @@ export namespace Prisma {
      * Filter which LoginSession to delete.
      */
     where: LoginSessionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -9897,7 +10010,7 @@ export namespace Prisma {
   type TransporterGetPayload<S extends boolean | null | undefined | TransporterDefaultArgs> = $Result.GetResult<Prisma.$TransporterPayload, S>
 
   type TransporterCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<TransporterFindManyArgs, 'select' | 'include' | 'distinct'> & {
+    Omit<TransporterFindManyArgs, 'select' | 'include' | 'distinct' | 'relationLoadStrategy'> & {
       select?: TransporterCountAggregateInputType | true
     }
 
@@ -10319,6 +10432,7 @@ export namespace Prisma {
      * Filter, which Transporter to fetch.
      */
     where: TransporterWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -10337,6 +10451,7 @@ export namespace Prisma {
      * Filter, which Transporter to fetch.
      */
     where: TransporterWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -10385,6 +10500,7 @@ export namespace Prisma {
      * Filter by unique combinations of Transporters.
      */
     distinct?: TransporterScalarFieldEnum | TransporterScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -10433,6 +10549,7 @@ export namespace Prisma {
      * Filter by unique combinations of Transporters.
      */
     distinct?: TransporterScalarFieldEnum | TransporterScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -10476,6 +10593,7 @@ export namespace Prisma {
      */
     skip?: number
     distinct?: TransporterScalarFieldEnum | TransporterScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -10494,6 +10612,7 @@ export namespace Prisma {
      * The data needed to create a Transporter.
      */
     data: XOR<TransporterCreateInput, TransporterUncheckedCreateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -10542,6 +10661,7 @@ export namespace Prisma {
      * Choose, which Transporter to update.
      */
     where: TransporterWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -10582,6 +10702,7 @@ export namespace Prisma {
      * In case the Transporter was found with the provided `where` argument, update it with this data.
      */
     update: XOR<TransporterUpdateInput, TransporterUncheckedUpdateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -10600,6 +10721,7 @@ export namespace Prisma {
      * Filter which Transporter to delete.
      */
     where: TransporterWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -10919,7 +11041,7 @@ export namespace Prisma {
   type TransporterGstMethodHistoryGetPayload<S extends boolean | null | undefined | TransporterGstMethodHistoryDefaultArgs> = $Result.GetResult<Prisma.$TransporterGstMethodHistoryPayload, S>
 
   type TransporterGstMethodHistoryCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<TransporterGstMethodHistoryFindManyArgs, 'select' | 'include' | 'distinct'> & {
+    Omit<TransporterGstMethodHistoryFindManyArgs, 'select' | 'include' | 'distinct' | 'relationLoadStrategy'> & {
       select?: TransporterGstMethodHistoryCountAggregateInputType | true
     }
 
@@ -11331,6 +11453,7 @@ export namespace Prisma {
      * Filter, which TransporterGstMethodHistory to fetch.
      */
     where: TransporterGstMethodHistoryWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -11349,6 +11472,7 @@ export namespace Prisma {
      * Filter, which TransporterGstMethodHistory to fetch.
      */
     where: TransporterGstMethodHistoryWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -11397,6 +11521,7 @@ export namespace Prisma {
      * Filter by unique combinations of TransporterGstMethodHistories.
      */
     distinct?: TransporterGstMethodHistoryScalarFieldEnum | TransporterGstMethodHistoryScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -11445,6 +11570,7 @@ export namespace Prisma {
      * Filter by unique combinations of TransporterGstMethodHistories.
      */
     distinct?: TransporterGstMethodHistoryScalarFieldEnum | TransporterGstMethodHistoryScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -11488,6 +11614,7 @@ export namespace Prisma {
      */
     skip?: number
     distinct?: TransporterGstMethodHistoryScalarFieldEnum | TransporterGstMethodHistoryScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -11506,6 +11633,7 @@ export namespace Prisma {
      * The data needed to create a TransporterGstMethodHistory.
      */
     data: XOR<TransporterGstMethodHistoryCreateInput, TransporterGstMethodHistoryUncheckedCreateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -11558,6 +11686,7 @@ export namespace Prisma {
      * Choose, which TransporterGstMethodHistory to update.
      */
     where: TransporterGstMethodHistoryWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -11598,6 +11727,7 @@ export namespace Prisma {
      * In case the TransporterGstMethodHistory was found with the provided `where` argument, update it with this data.
      */
     update: XOR<TransporterGstMethodHistoryUpdateInput, TransporterGstMethodHistoryUncheckedUpdateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -11616,6 +11746,7 @@ export namespace Prisma {
      * Filter which TransporterGstMethodHistory to delete.
      */
     where: TransporterGstMethodHistoryWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -11840,7 +11971,7 @@ export namespace Prisma {
   type OriginOptionGetPayload<S extends boolean | null | undefined | OriginOptionDefaultArgs> = $Result.GetResult<Prisma.$OriginOptionPayload, S>
 
   type OriginOptionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<OriginOptionFindManyArgs, 'select' | 'include' | 'distinct'> & {
+    Omit<OriginOptionFindManyArgs, 'select' | 'include' | 'distinct' | 'relationLoadStrategy'> & {
       select?: OriginOptionCountAggregateInputType | true
     }
 
@@ -12251,6 +12382,7 @@ export namespace Prisma {
      * Filter, which OriginOption to fetch.
      */
     where: OriginOptionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -12269,6 +12401,7 @@ export namespace Prisma {
      * Filter, which OriginOption to fetch.
      */
     where: OriginOptionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -12317,6 +12450,7 @@ export namespace Prisma {
      * Filter by unique combinations of OriginOptions.
      */
     distinct?: OriginOptionScalarFieldEnum | OriginOptionScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -12365,6 +12499,7 @@ export namespace Prisma {
      * Filter by unique combinations of OriginOptions.
      */
     distinct?: OriginOptionScalarFieldEnum | OriginOptionScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -12408,6 +12543,7 @@ export namespace Prisma {
      */
     skip?: number
     distinct?: OriginOptionScalarFieldEnum | OriginOptionScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -12426,6 +12562,7 @@ export namespace Prisma {
      * The data needed to create a OriginOption.
      */
     data: XOR<OriginOptionCreateInput, OriginOptionUncheckedCreateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -12474,6 +12611,7 @@ export namespace Prisma {
      * Choose, which OriginOption to update.
      */
     where: OriginOptionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -12514,6 +12652,7 @@ export namespace Prisma {
      * In case the OriginOption was found with the provided `where` argument, update it with this data.
      */
     update: XOR<OriginOptionUpdateInput, OriginOptionUncheckedUpdateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -12532,6 +12671,7 @@ export namespace Prisma {
      * Filter which OriginOption to delete.
      */
     where: OriginOptionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -12776,7 +12916,7 @@ export namespace Prisma {
   type QualityOptionGetPayload<S extends boolean | null | undefined | QualityOptionDefaultArgs> = $Result.GetResult<Prisma.$QualityOptionPayload, S>
 
   type QualityOptionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<QualityOptionFindManyArgs, 'select' | 'include' | 'distinct'> & {
+    Omit<QualityOptionFindManyArgs, 'select' | 'include' | 'distinct' | 'relationLoadStrategy'> & {
       select?: QualityOptionCountAggregateInputType | true
     }
 
@@ -13187,6 +13327,7 @@ export namespace Prisma {
      * Filter, which QualityOption to fetch.
      */
     where: QualityOptionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -13205,6 +13346,7 @@ export namespace Prisma {
      * Filter, which QualityOption to fetch.
      */
     where: QualityOptionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -13253,6 +13395,7 @@ export namespace Prisma {
      * Filter by unique combinations of QualityOptions.
      */
     distinct?: QualityOptionScalarFieldEnum | QualityOptionScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -13301,6 +13444,7 @@ export namespace Prisma {
      * Filter by unique combinations of QualityOptions.
      */
     distinct?: QualityOptionScalarFieldEnum | QualityOptionScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -13344,6 +13488,7 @@ export namespace Prisma {
      */
     skip?: number
     distinct?: QualityOptionScalarFieldEnum | QualityOptionScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -13362,6 +13507,7 @@ export namespace Prisma {
      * The data needed to create a QualityOption.
      */
     data: XOR<QualityOptionCreateInput, QualityOptionUncheckedCreateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -13410,6 +13556,7 @@ export namespace Prisma {
      * Choose, which QualityOption to update.
      */
     where: QualityOptionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -13450,6 +13597,7 @@ export namespace Prisma {
      * In case the QualityOption was found with the provided `where` argument, update it with this data.
      */
     update: XOR<QualityOptionUpdateInput, QualityOptionUncheckedUpdateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -13468,6 +13616,7 @@ export namespace Prisma {
      * Filter which QualityOption to delete.
      */
     where: QualityOptionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -13729,7 +13878,7 @@ export namespace Prisma {
   type PortOptionGetPayload<S extends boolean | null | undefined | PortOptionDefaultArgs> = $Result.GetResult<Prisma.$PortOptionPayload, S>
 
   type PortOptionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<PortOptionFindManyArgs, 'select' | 'include' | 'distinct'> & {
+    Omit<PortOptionFindManyArgs, 'select' | 'include' | 'distinct' | 'relationLoadStrategy'> & {
       select?: PortOptionCountAggregateInputType | true
     }
 
@@ -14142,6 +14291,7 @@ export namespace Prisma {
      * Filter, which PortOption to fetch.
      */
     where: PortOptionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -14160,6 +14310,7 @@ export namespace Prisma {
      * Filter, which PortOption to fetch.
      */
     where: PortOptionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -14208,6 +14359,7 @@ export namespace Prisma {
      * Filter by unique combinations of PortOptions.
      */
     distinct?: PortOptionScalarFieldEnum | PortOptionScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -14256,6 +14408,7 @@ export namespace Prisma {
      * Filter by unique combinations of PortOptions.
      */
     distinct?: PortOptionScalarFieldEnum | PortOptionScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -14299,6 +14452,7 @@ export namespace Prisma {
      */
     skip?: number
     distinct?: PortOptionScalarFieldEnum | PortOptionScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -14317,6 +14471,7 @@ export namespace Prisma {
      * The data needed to create a PortOption.
      */
     data: XOR<PortOptionCreateInput, PortOptionUncheckedCreateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -14365,6 +14520,7 @@ export namespace Prisma {
      * Choose, which PortOption to update.
      */
     where: PortOptionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -14405,6 +14561,7 @@ export namespace Prisma {
      * In case the PortOption was found with the provided `where` argument, update it with this data.
      */
     update: XOR<PortOptionUpdateInput, PortOptionUncheckedUpdateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -14423,6 +14580,7 @@ export namespace Prisma {
      * Filter which PortOption to delete.
      */
     where: PortOptionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -14735,7 +14893,7 @@ export namespace Prisma {
   type SaleExecutiveOptionGetPayload<S extends boolean | null | undefined | SaleExecutiveOptionDefaultArgs> = $Result.GetResult<Prisma.$SaleExecutiveOptionPayload, S>
 
   type SaleExecutiveOptionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<SaleExecutiveOptionFindManyArgs, 'select' | 'include' | 'distinct'> & {
+    Omit<SaleExecutiveOptionFindManyArgs, 'select' | 'include' | 'distinct' | 'relationLoadStrategy'> & {
       select?: SaleExecutiveOptionCountAggregateInputType | true
     }
 
@@ -15147,6 +15305,7 @@ export namespace Prisma {
      * Filter, which SaleExecutiveOption to fetch.
      */
     where: SaleExecutiveOptionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -15165,6 +15324,7 @@ export namespace Prisma {
      * Filter, which SaleExecutiveOption to fetch.
      */
     where: SaleExecutiveOptionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -15213,6 +15373,7 @@ export namespace Prisma {
      * Filter by unique combinations of SaleExecutiveOptions.
      */
     distinct?: SaleExecutiveOptionScalarFieldEnum | SaleExecutiveOptionScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -15261,6 +15422,7 @@ export namespace Prisma {
      * Filter by unique combinations of SaleExecutiveOptions.
      */
     distinct?: SaleExecutiveOptionScalarFieldEnum | SaleExecutiveOptionScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -15304,6 +15466,7 @@ export namespace Prisma {
      */
     skip?: number
     distinct?: SaleExecutiveOptionScalarFieldEnum | SaleExecutiveOptionScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -15322,6 +15485,7 @@ export namespace Prisma {
      * The data needed to create a SaleExecutiveOption.
      */
     data: XOR<SaleExecutiveOptionCreateInput, SaleExecutiveOptionUncheckedCreateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -15370,6 +15534,7 @@ export namespace Prisma {
      * Choose, which SaleExecutiveOption to update.
      */
     where: SaleExecutiveOptionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -15410,6 +15575,7 @@ export namespace Prisma {
      * In case the SaleExecutiveOption was found with the provided `where` argument, update it with this data.
      */
     update: XOR<SaleExecutiveOptionUpdateInput, SaleExecutiveOptionUncheckedUpdateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -15428,6 +15594,7 @@ export namespace Prisma {
      * Filter which SaleExecutiveOption to delete.
      */
     where: SaleExecutiveOptionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -15732,7 +15899,7 @@ export namespace Prisma {
   type SaleExecutiveCommissionRateGetPayload<S extends boolean | null | undefined | SaleExecutiveCommissionRateDefaultArgs> = $Result.GetResult<Prisma.$SaleExecutiveCommissionRatePayload, S>
 
   type SaleExecutiveCommissionRateCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<SaleExecutiveCommissionRateFindManyArgs, 'select' | 'include' | 'distinct'> & {
+    Omit<SaleExecutiveCommissionRateFindManyArgs, 'select' | 'include' | 'distinct' | 'relationLoadStrategy'> & {
       select?: SaleExecutiveCommissionRateCountAggregateInputType | true
     }
 
@@ -16145,6 +16312,7 @@ export namespace Prisma {
      * Filter, which SaleExecutiveCommissionRate to fetch.
      */
     where: SaleExecutiveCommissionRateWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -16163,6 +16331,7 @@ export namespace Prisma {
      * Filter, which SaleExecutiveCommissionRate to fetch.
      */
     where: SaleExecutiveCommissionRateWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -16211,6 +16380,7 @@ export namespace Prisma {
      * Filter by unique combinations of SaleExecutiveCommissionRates.
      */
     distinct?: SaleExecutiveCommissionRateScalarFieldEnum | SaleExecutiveCommissionRateScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -16259,6 +16429,7 @@ export namespace Prisma {
      * Filter by unique combinations of SaleExecutiveCommissionRates.
      */
     distinct?: SaleExecutiveCommissionRateScalarFieldEnum | SaleExecutiveCommissionRateScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -16302,6 +16473,7 @@ export namespace Prisma {
      */
     skip?: number
     distinct?: SaleExecutiveCommissionRateScalarFieldEnum | SaleExecutiveCommissionRateScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -16320,6 +16492,7 @@ export namespace Prisma {
      * The data needed to create a SaleExecutiveCommissionRate.
      */
     data: XOR<SaleExecutiveCommissionRateCreateInput, SaleExecutiveCommissionRateUncheckedCreateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -16372,6 +16545,7 @@ export namespace Prisma {
      * Choose, which SaleExecutiveCommissionRate to update.
      */
     where: SaleExecutiveCommissionRateWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -16412,6 +16586,7 @@ export namespace Prisma {
      * In case the SaleExecutiveCommissionRate was found with the provided `where` argument, update it with this data.
      */
     update: XOR<SaleExecutiveCommissionRateUpdateInput, SaleExecutiveCommissionRateUncheckedUpdateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -16430,6 +16605,7 @@ export namespace Prisma {
      * Filter which SaleExecutiveCommissionRate to delete.
      */
     where: SaleExecutiveCommissionRateWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -16656,7 +16832,7 @@ export namespace Prisma {
   type CityOptionGetPayload<S extends boolean | null | undefined | CityOptionDefaultArgs> = $Result.GetResult<Prisma.$CityOptionPayload, S>
 
   type CityOptionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<CityOptionFindManyArgs, 'select' | 'include' | 'distinct'> & {
+    Omit<CityOptionFindManyArgs, 'select' | 'include' | 'distinct' | 'relationLoadStrategy'> & {
       select?: CityOptionCountAggregateInputType | true
     }
 
@@ -17063,6 +17239,7 @@ export namespace Prisma {
      * Filter, which CityOption to fetch.
      */
     where: CityOptionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -17077,6 +17254,7 @@ export namespace Prisma {
      * Filter, which CityOption to fetch.
      */
     where: CityOptionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -17121,6 +17299,7 @@ export namespace Prisma {
      * Filter by unique combinations of CityOptions.
      */
     distinct?: CityOptionScalarFieldEnum | CityOptionScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -17165,6 +17344,7 @@ export namespace Prisma {
      * Filter by unique combinations of CityOptions.
      */
     distinct?: CityOptionScalarFieldEnum | CityOptionScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -17204,6 +17384,7 @@ export namespace Prisma {
      */
     skip?: number
     distinct?: CityOptionScalarFieldEnum | CityOptionScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -17218,6 +17399,7 @@ export namespace Prisma {
      * The data needed to create a CityOption.
      */
     data: XOR<CityOptionCreateInput, CityOptionUncheckedCreateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -17262,6 +17444,7 @@ export namespace Prisma {
      * Choose, which CityOption to update.
      */
     where: CityOptionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -17298,6 +17481,7 @@ export namespace Prisma {
      * In case the CityOption was found with the provided `where` argument, update it with this data.
      */
     update: XOR<CityOptionUpdateInput, CityOptionUncheckedUpdateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -17312,6 +17496,7 @@ export namespace Prisma {
      * Filter which CityOption to delete.
      */
     where: CityOptionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -17523,7 +17708,7 @@ export namespace Prisma {
   type StateOptionGetPayload<S extends boolean | null | undefined | StateOptionDefaultArgs> = $Result.GetResult<Prisma.$StateOptionPayload, S>
 
   type StateOptionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<StateOptionFindManyArgs, 'select' | 'include' | 'distinct'> & {
+    Omit<StateOptionFindManyArgs, 'select' | 'include' | 'distinct' | 'relationLoadStrategy'> & {
       select?: StateOptionCountAggregateInputType | true
     }
 
@@ -17929,6 +18114,7 @@ export namespace Prisma {
      * Filter, which StateOption to fetch.
      */
     where: StateOptionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -17943,6 +18129,7 @@ export namespace Prisma {
      * Filter, which StateOption to fetch.
      */
     where: StateOptionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -17987,6 +18174,7 @@ export namespace Prisma {
      * Filter by unique combinations of StateOptions.
      */
     distinct?: StateOptionScalarFieldEnum | StateOptionScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -18031,6 +18219,7 @@ export namespace Prisma {
      * Filter by unique combinations of StateOptions.
      */
     distinct?: StateOptionScalarFieldEnum | StateOptionScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -18070,6 +18259,7 @@ export namespace Prisma {
      */
     skip?: number
     distinct?: StateOptionScalarFieldEnum | StateOptionScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -18084,6 +18274,7 @@ export namespace Prisma {
      * The data needed to create a StateOption.
      */
     data: XOR<StateOptionCreateInput, StateOptionUncheckedCreateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -18128,6 +18319,7 @@ export namespace Prisma {
      * Choose, which StateOption to update.
      */
     where: StateOptionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -18164,6 +18356,7 @@ export namespace Prisma {
      * In case the StateOption was found with the provided `where` argument, update it with this data.
      */
     update: XOR<StateOptionUpdateInput, StateOptionUncheckedUpdateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -18178,6 +18371,7 @@ export namespace Prisma {
      * Filter which StateOption to delete.
      */
     where: StateOptionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -18389,7 +18583,7 @@ export namespace Prisma {
   type SectorOptionGetPayload<S extends boolean | null | undefined | SectorOptionDefaultArgs> = $Result.GetResult<Prisma.$SectorOptionPayload, S>
 
   type SectorOptionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<SectorOptionFindManyArgs, 'select' | 'include' | 'distinct'> & {
+    Omit<SectorOptionFindManyArgs, 'select' | 'include' | 'distinct' | 'relationLoadStrategy'> & {
       select?: SectorOptionCountAggregateInputType | true
     }
 
@@ -18795,6 +18989,7 @@ export namespace Prisma {
      * Filter, which SectorOption to fetch.
      */
     where: SectorOptionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -18809,6 +19004,7 @@ export namespace Prisma {
      * Filter, which SectorOption to fetch.
      */
     where: SectorOptionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -18853,6 +19049,7 @@ export namespace Prisma {
      * Filter by unique combinations of SectorOptions.
      */
     distinct?: SectorOptionScalarFieldEnum | SectorOptionScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -18897,6 +19094,7 @@ export namespace Prisma {
      * Filter by unique combinations of SectorOptions.
      */
     distinct?: SectorOptionScalarFieldEnum | SectorOptionScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -18936,6 +19134,7 @@ export namespace Prisma {
      */
     skip?: number
     distinct?: SectorOptionScalarFieldEnum | SectorOptionScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -18950,6 +19149,7 @@ export namespace Prisma {
      * The data needed to create a SectorOption.
      */
     data: XOR<SectorOptionCreateInput, SectorOptionUncheckedCreateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -18994,6 +19194,7 @@ export namespace Prisma {
      * Choose, which SectorOption to update.
      */
     where: SectorOptionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -19030,6 +19231,7 @@ export namespace Prisma {
      * In case the SectorOption was found with the provided `where` argument, update it with this data.
      */
     update: XOR<SectorOptionUpdateInput, SectorOptionUncheckedUpdateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -19044,6 +19246,7 @@ export namespace Prisma {
      * Filter which SectorOption to delete.
      */
     where: SectorOptionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -19255,7 +19458,7 @@ export namespace Prisma {
   type DealingCompanyOptionGetPayload<S extends boolean | null | undefined | DealingCompanyOptionDefaultArgs> = $Result.GetResult<Prisma.$DealingCompanyOptionPayload, S>
 
   type DealingCompanyOptionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<DealingCompanyOptionFindManyArgs, 'select' | 'include' | 'distinct'> & {
+    Omit<DealingCompanyOptionFindManyArgs, 'select' | 'include' | 'distinct' | 'relationLoadStrategy'> & {
       select?: DealingCompanyOptionCountAggregateInputType | true
     }
 
@@ -19661,6 +19864,7 @@ export namespace Prisma {
      * Filter, which DealingCompanyOption to fetch.
      */
     where: DealingCompanyOptionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -19675,6 +19879,7 @@ export namespace Prisma {
      * Filter, which DealingCompanyOption to fetch.
      */
     where: DealingCompanyOptionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -19719,6 +19924,7 @@ export namespace Prisma {
      * Filter by unique combinations of DealingCompanyOptions.
      */
     distinct?: DealingCompanyOptionScalarFieldEnum | DealingCompanyOptionScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -19763,6 +19969,7 @@ export namespace Prisma {
      * Filter by unique combinations of DealingCompanyOptions.
      */
     distinct?: DealingCompanyOptionScalarFieldEnum | DealingCompanyOptionScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -19802,6 +20009,7 @@ export namespace Prisma {
      */
     skip?: number
     distinct?: DealingCompanyOptionScalarFieldEnum | DealingCompanyOptionScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -19816,6 +20024,7 @@ export namespace Prisma {
      * The data needed to create a DealingCompanyOption.
      */
     data: XOR<DealingCompanyOptionCreateInput, DealingCompanyOptionUncheckedCreateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -19860,6 +20069,7 @@ export namespace Prisma {
      * Choose, which DealingCompanyOption to update.
      */
     where: DealingCompanyOptionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -19896,6 +20106,7 @@ export namespace Prisma {
      * In case the DealingCompanyOption was found with the provided `where` argument, update it with this data.
      */
     update: XOR<DealingCompanyOptionUpdateInput, DealingCompanyOptionUncheckedUpdateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -19910,6 +20121,7 @@ export namespace Prisma {
      * Filter which DealingCompanyOption to delete.
      */
     where: DealingCompanyOptionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -20130,7 +20342,7 @@ export namespace Prisma {
   type IndirectExpenseOptionGetPayload<S extends boolean | null | undefined | IndirectExpenseOptionDefaultArgs> = $Result.GetResult<Prisma.$IndirectExpenseOptionPayload, S>
 
   type IndirectExpenseOptionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<IndirectExpenseOptionFindManyArgs, 'select' | 'include' | 'distinct'> & {
+    Omit<IndirectExpenseOptionFindManyArgs, 'select' | 'include' | 'distinct' | 'relationLoadStrategy'> & {
       select?: IndirectExpenseOptionCountAggregateInputType | true
     }
 
@@ -20541,6 +20753,7 @@ export namespace Prisma {
      * Filter, which IndirectExpenseOption to fetch.
      */
     where: IndirectExpenseOptionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -20559,6 +20772,7 @@ export namespace Prisma {
      * Filter, which IndirectExpenseOption to fetch.
      */
     where: IndirectExpenseOptionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -20607,6 +20821,7 @@ export namespace Prisma {
      * Filter by unique combinations of IndirectExpenseOptions.
      */
     distinct?: IndirectExpenseOptionScalarFieldEnum | IndirectExpenseOptionScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -20655,6 +20870,7 @@ export namespace Prisma {
      * Filter by unique combinations of IndirectExpenseOptions.
      */
     distinct?: IndirectExpenseOptionScalarFieldEnum | IndirectExpenseOptionScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -20698,6 +20914,7 @@ export namespace Prisma {
      */
     skip?: number
     distinct?: IndirectExpenseOptionScalarFieldEnum | IndirectExpenseOptionScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -20716,6 +20933,7 @@ export namespace Prisma {
      * The data needed to create a IndirectExpenseOption.
      */
     data: XOR<IndirectExpenseOptionCreateInput, IndirectExpenseOptionUncheckedCreateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -20764,6 +20982,7 @@ export namespace Prisma {
      * Choose, which IndirectExpenseOption to update.
      */
     where: IndirectExpenseOptionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -20804,6 +21023,7 @@ export namespace Prisma {
      * In case the IndirectExpenseOption was found with the provided `where` argument, update it with this data.
      */
     update: XOR<IndirectExpenseOptionUpdateInput, IndirectExpenseOptionUncheckedUpdateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -20822,6 +21042,7 @@ export namespace Prisma {
      * Filter which IndirectExpenseOption to delete.
      */
     where: IndirectExpenseOptionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -21066,7 +21287,7 @@ export namespace Prisma {
   type GovernmentTaxOptionGetPayload<S extends boolean | null | undefined | GovernmentTaxOptionDefaultArgs> = $Result.GetResult<Prisma.$GovernmentTaxOptionPayload, S>
 
   type GovernmentTaxOptionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<GovernmentTaxOptionFindManyArgs, 'select' | 'include' | 'distinct'> & {
+    Omit<GovernmentTaxOptionFindManyArgs, 'select' | 'include' | 'distinct' | 'relationLoadStrategy'> & {
       select?: GovernmentTaxOptionCountAggregateInputType | true
     }
 
@@ -21477,6 +21698,7 @@ export namespace Prisma {
      * Filter, which GovernmentTaxOption to fetch.
      */
     where: GovernmentTaxOptionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -21495,6 +21717,7 @@ export namespace Prisma {
      * Filter, which GovernmentTaxOption to fetch.
      */
     where: GovernmentTaxOptionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -21543,6 +21766,7 @@ export namespace Prisma {
      * Filter by unique combinations of GovernmentTaxOptions.
      */
     distinct?: GovernmentTaxOptionScalarFieldEnum | GovernmentTaxOptionScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -21591,6 +21815,7 @@ export namespace Prisma {
      * Filter by unique combinations of GovernmentTaxOptions.
      */
     distinct?: GovernmentTaxOptionScalarFieldEnum | GovernmentTaxOptionScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -21634,6 +21859,7 @@ export namespace Prisma {
      */
     skip?: number
     distinct?: GovernmentTaxOptionScalarFieldEnum | GovernmentTaxOptionScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -21652,6 +21878,7 @@ export namespace Prisma {
      * The data needed to create a GovernmentTaxOption.
      */
     data: XOR<GovernmentTaxOptionCreateInput, GovernmentTaxOptionUncheckedCreateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -21700,6 +21927,7 @@ export namespace Prisma {
      * Choose, which GovernmentTaxOption to update.
      */
     where: GovernmentTaxOptionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -21740,6 +21968,7 @@ export namespace Prisma {
      * In case the GovernmentTaxOption was found with the provided `where` argument, update it with this data.
      */
     update: XOR<GovernmentTaxOptionUpdateInput, GovernmentTaxOptionUncheckedUpdateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -21758,6 +21987,7 @@ export namespace Prisma {
      * Filter which GovernmentTaxOption to delete.
      */
     where: GovernmentTaxOptionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -22024,7 +22254,7 @@ export namespace Prisma {
   type DocumentOptionGetPayload<S extends boolean | null | undefined | DocumentOptionDefaultArgs> = $Result.GetResult<Prisma.$DocumentOptionPayload, S>
 
   type DocumentOptionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<DocumentOptionFindManyArgs, 'select' | 'include' | 'distinct'> & {
+    Omit<DocumentOptionFindManyArgs, 'select' | 'include' | 'distinct' | 'relationLoadStrategy'> & {
       select?: DocumentOptionCountAggregateInputType | true
     }
 
@@ -22437,6 +22667,7 @@ export namespace Prisma {
      * Filter, which DocumentOption to fetch.
      */
     where: DocumentOptionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -22455,6 +22686,7 @@ export namespace Prisma {
      * Filter, which DocumentOption to fetch.
      */
     where: DocumentOptionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -22503,6 +22735,7 @@ export namespace Prisma {
      * Filter by unique combinations of DocumentOptions.
      */
     distinct?: DocumentOptionScalarFieldEnum | DocumentOptionScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -22551,6 +22784,7 @@ export namespace Prisma {
      * Filter by unique combinations of DocumentOptions.
      */
     distinct?: DocumentOptionScalarFieldEnum | DocumentOptionScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -22594,6 +22828,7 @@ export namespace Prisma {
      */
     skip?: number
     distinct?: DocumentOptionScalarFieldEnum | DocumentOptionScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -22612,6 +22847,7 @@ export namespace Prisma {
      * The data needed to create a DocumentOption.
      */
     data: XOR<DocumentOptionCreateInput, DocumentOptionUncheckedCreateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -22660,6 +22896,7 @@ export namespace Prisma {
      * Choose, which DocumentOption to update.
      */
     where: DocumentOptionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -22700,6 +22937,7 @@ export namespace Prisma {
      * In case the DocumentOption was found with the provided `where` argument, update it with this data.
      */
     update: XOR<DocumentOptionUpdateInput, DocumentOptionUncheckedUpdateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -22718,6 +22956,7 @@ export namespace Prisma {
      * Filter which DocumentOption to delete.
      */
     where: DocumentOptionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -22976,7 +23215,7 @@ export namespace Prisma {
   type DocumentEntryGetPayload<S extends boolean | null | undefined | DocumentEntryDefaultArgs> = $Result.GetResult<Prisma.$DocumentEntryPayload, S>
 
   type DocumentEntryCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<DocumentEntryFindManyArgs, 'select' | 'include' | 'distinct'> & {
+    Omit<DocumentEntryFindManyArgs, 'select' | 'include' | 'distinct' | 'relationLoadStrategy'> & {
       select?: DocumentEntryCountAggregateInputType | true
     }
 
@@ -23388,6 +23627,7 @@ export namespace Prisma {
      * Filter, which DocumentEntry to fetch.
      */
     where: DocumentEntryWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -23406,6 +23646,7 @@ export namespace Prisma {
      * Filter, which DocumentEntry to fetch.
      */
     where: DocumentEntryWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -23454,6 +23695,7 @@ export namespace Prisma {
      * Filter by unique combinations of DocumentEntries.
      */
     distinct?: DocumentEntryScalarFieldEnum | DocumentEntryScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -23502,6 +23744,7 @@ export namespace Prisma {
      * Filter by unique combinations of DocumentEntries.
      */
     distinct?: DocumentEntryScalarFieldEnum | DocumentEntryScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -23545,6 +23788,7 @@ export namespace Prisma {
      */
     skip?: number
     distinct?: DocumentEntryScalarFieldEnum | DocumentEntryScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -23563,6 +23807,7 @@ export namespace Prisma {
      * The data needed to create a DocumentEntry.
      */
     data: XOR<DocumentEntryCreateInput, DocumentEntryUncheckedCreateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -23611,6 +23856,7 @@ export namespace Prisma {
      * Choose, which DocumentEntry to update.
      */
     where: DocumentEntryWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -23651,6 +23897,7 @@ export namespace Prisma {
      * In case the DocumentEntry was found with the provided `where` argument, update it with this data.
      */
     update: XOR<DocumentEntryUpdateInput, DocumentEntryUncheckedUpdateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -23669,6 +23916,7 @@ export namespace Prisma {
      * Filter which DocumentEntry to delete.
      */
     where: DocumentEntryWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -23988,7 +24236,7 @@ export namespace Prisma {
   type MemberDocumentGetPayload<S extends boolean | null | undefined | MemberDocumentDefaultArgs> = $Result.GetResult<Prisma.$MemberDocumentPayload, S>
 
   type MemberDocumentCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<MemberDocumentFindManyArgs, 'select' | 'include' | 'distinct'> & {
+    Omit<MemberDocumentFindManyArgs, 'select' | 'include' | 'distinct' | 'relationLoadStrategy'> & {
       select?: MemberDocumentCountAggregateInputType | true
     }
 
@@ -24406,6 +24654,7 @@ export namespace Prisma {
      * Filter, which MemberDocument to fetch.
      */
     where: MemberDocumentWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -24424,6 +24673,7 @@ export namespace Prisma {
      * Filter, which MemberDocument to fetch.
      */
     where: MemberDocumentWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -24472,6 +24722,7 @@ export namespace Prisma {
      * Filter by unique combinations of MemberDocuments.
      */
     distinct?: MemberDocumentScalarFieldEnum | MemberDocumentScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -24520,6 +24771,7 @@ export namespace Prisma {
      * Filter by unique combinations of MemberDocuments.
      */
     distinct?: MemberDocumentScalarFieldEnum | MemberDocumentScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -24563,6 +24815,7 @@ export namespace Prisma {
      */
     skip?: number
     distinct?: MemberDocumentScalarFieldEnum | MemberDocumentScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -24581,6 +24834,7 @@ export namespace Prisma {
      * The data needed to create a MemberDocument.
      */
     data: XOR<MemberDocumentCreateInput, MemberDocumentUncheckedCreateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -24633,6 +24887,7 @@ export namespace Prisma {
      * Choose, which MemberDocument to update.
      */
     where: MemberDocumentWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -24673,6 +24928,7 @@ export namespace Prisma {
      * In case the MemberDocument was found with the provided `where` argument, update it with this data.
      */
     update: XOR<MemberDocumentUpdateInput, MemberDocumentUncheckedUpdateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -24691,6 +24947,7 @@ export namespace Prisma {
      * Filter which MemberDocument to delete.
      */
     where: MemberDocumentWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -24906,7 +25163,7 @@ export namespace Prisma {
   type OwnerOptionGetPayload<S extends boolean | null | undefined | OwnerOptionDefaultArgs> = $Result.GetResult<Prisma.$OwnerOptionPayload, S>
 
   type OwnerOptionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<OwnerOptionFindManyArgs, 'select' | 'include' | 'distinct'> & {
+    Omit<OwnerOptionFindManyArgs, 'select' | 'include' | 'distinct' | 'relationLoadStrategy'> & {
       select?: OwnerOptionCountAggregateInputType | true
     }
 
@@ -25312,6 +25569,7 @@ export namespace Prisma {
      * Filter, which OwnerOption to fetch.
      */
     where: OwnerOptionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -25326,6 +25584,7 @@ export namespace Prisma {
      * Filter, which OwnerOption to fetch.
      */
     where: OwnerOptionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -25370,6 +25629,7 @@ export namespace Prisma {
      * Filter by unique combinations of OwnerOptions.
      */
     distinct?: OwnerOptionScalarFieldEnum | OwnerOptionScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -25414,6 +25674,7 @@ export namespace Prisma {
      * Filter by unique combinations of OwnerOptions.
      */
     distinct?: OwnerOptionScalarFieldEnum | OwnerOptionScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -25453,6 +25714,7 @@ export namespace Prisma {
      */
     skip?: number
     distinct?: OwnerOptionScalarFieldEnum | OwnerOptionScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -25467,6 +25729,7 @@ export namespace Prisma {
      * The data needed to create a OwnerOption.
      */
     data: XOR<OwnerOptionCreateInput, OwnerOptionUncheckedCreateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -25511,6 +25774,7 @@ export namespace Prisma {
      * Choose, which OwnerOption to update.
      */
     where: OwnerOptionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -25547,6 +25811,7 @@ export namespace Prisma {
      * In case the OwnerOption was found with the provided `where` argument, update it with this data.
      */
     update: XOR<OwnerOptionUpdateInput, OwnerOptionUncheckedUpdateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -25561,6 +25826,7 @@ export namespace Prisma {
      * Filter which OwnerOption to delete.
      */
     where: OwnerOptionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -25820,7 +26086,7 @@ export namespace Prisma {
   type QualityClassGetPayload<S extends boolean | null | undefined | QualityClassDefaultArgs> = $Result.GetResult<Prisma.$QualityClassPayload, S>
 
   type QualityClassCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<QualityClassFindManyArgs, 'select' | 'include' | 'distinct'> & {
+    Omit<QualityClassFindManyArgs, 'select' | 'include' | 'distinct' | 'relationLoadStrategy'> & {
       select?: QualityClassCountAggregateInputType | true
     }
 
@@ -26237,6 +26503,7 @@ export namespace Prisma {
      * Filter, which QualityClass to fetch.
      */
     where: QualityClassWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -26255,6 +26522,7 @@ export namespace Prisma {
      * Filter, which QualityClass to fetch.
      */
     where: QualityClassWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -26303,6 +26571,7 @@ export namespace Prisma {
      * Filter by unique combinations of QualityClasses.
      */
     distinct?: QualityClassScalarFieldEnum | QualityClassScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -26351,6 +26620,7 @@ export namespace Prisma {
      * Filter by unique combinations of QualityClasses.
      */
     distinct?: QualityClassScalarFieldEnum | QualityClassScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -26394,6 +26664,7 @@ export namespace Prisma {
      */
     skip?: number
     distinct?: QualityClassScalarFieldEnum | QualityClassScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -26412,6 +26683,7 @@ export namespace Prisma {
      * The data needed to create a QualityClass.
      */
     data: XOR<QualityClassCreateInput, QualityClassUncheckedCreateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -26464,6 +26736,7 @@ export namespace Prisma {
      * Choose, which QualityClass to update.
      */
     where: QualityClassWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -26504,6 +26777,7 @@ export namespace Prisma {
      * In case the QualityClass was found with the provided `where` argument, update it with this data.
      */
     update: XOR<QualityClassUpdateInput, QualityClassUncheckedUpdateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -26522,6 +26796,7 @@ export namespace Prisma {
      * Filter which QualityClass to delete.
      */
     where: QualityClassWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -27349,7 +27624,7 @@ export namespace Prisma {
   type CustomerGetPayload<S extends boolean | null | undefined | CustomerDefaultArgs> = $Result.GetResult<Prisma.$CustomerPayload, S>
 
   type CustomerCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<CustomerFindManyArgs, 'select' | 'include' | 'distinct'> & {
+    Omit<CustomerFindManyArgs, 'select' | 'include' | 'distinct' | 'relationLoadStrategy'> & {
       select?: CustomerCountAggregateInputType | true
     }
 
@@ -27806,6 +28081,7 @@ export namespace Prisma {
      * Filter, which Customer to fetch.
      */
     where: CustomerWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -27824,6 +28100,7 @@ export namespace Prisma {
      * Filter, which Customer to fetch.
      */
     where: CustomerWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -27872,6 +28149,7 @@ export namespace Prisma {
      * Filter by unique combinations of Customers.
      */
     distinct?: CustomerScalarFieldEnum | CustomerScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -27920,6 +28198,7 @@ export namespace Prisma {
      * Filter by unique combinations of Customers.
      */
     distinct?: CustomerScalarFieldEnum | CustomerScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -27963,6 +28242,7 @@ export namespace Prisma {
      */
     skip?: number
     distinct?: CustomerScalarFieldEnum | CustomerScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -27981,6 +28261,7 @@ export namespace Prisma {
      * The data needed to create a Customer.
      */
     data: XOR<CustomerCreateInput, CustomerUncheckedCreateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -28033,6 +28314,7 @@ export namespace Prisma {
      * Choose, which Customer to update.
      */
     where: CustomerWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -28073,6 +28355,7 @@ export namespace Prisma {
      * In case the Customer was found with the provided `where` argument, update it with this data.
      */
     update: XOR<CustomerUpdateInput, CustomerUncheckedUpdateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -28091,6 +28374,7 @@ export namespace Prisma {
      * Filter which Customer to delete.
      */
     where: CustomerWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -28485,7 +28769,7 @@ export namespace Prisma {
   type CustomerTcsBasisHistoryGetPayload<S extends boolean | null | undefined | CustomerTcsBasisHistoryDefaultArgs> = $Result.GetResult<Prisma.$CustomerTcsBasisHistoryPayload, S>
 
   type CustomerTcsBasisHistoryCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<CustomerTcsBasisHistoryFindManyArgs, 'select' | 'include' | 'distinct'> & {
+    Omit<CustomerTcsBasisHistoryFindManyArgs, 'select' | 'include' | 'distinct' | 'relationLoadStrategy'> & {
       select?: CustomerTcsBasisHistoryCountAggregateInputType | true
     }
 
@@ -28897,6 +29181,7 @@ export namespace Prisma {
      * Filter, which CustomerTcsBasisHistory to fetch.
      */
     where: CustomerTcsBasisHistoryWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -28915,6 +29200,7 @@ export namespace Prisma {
      * Filter, which CustomerTcsBasisHistory to fetch.
      */
     where: CustomerTcsBasisHistoryWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -28963,6 +29249,7 @@ export namespace Prisma {
      * Filter by unique combinations of CustomerTcsBasisHistories.
      */
     distinct?: CustomerTcsBasisHistoryScalarFieldEnum | CustomerTcsBasisHistoryScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -29011,6 +29298,7 @@ export namespace Prisma {
      * Filter by unique combinations of CustomerTcsBasisHistories.
      */
     distinct?: CustomerTcsBasisHistoryScalarFieldEnum | CustomerTcsBasisHistoryScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -29054,6 +29342,7 @@ export namespace Prisma {
      */
     skip?: number
     distinct?: CustomerTcsBasisHistoryScalarFieldEnum | CustomerTcsBasisHistoryScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -29072,6 +29361,7 @@ export namespace Prisma {
      * The data needed to create a CustomerTcsBasisHistory.
      */
     data: XOR<CustomerTcsBasisHistoryCreateInput, CustomerTcsBasisHistoryUncheckedCreateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -29124,6 +29414,7 @@ export namespace Prisma {
      * Choose, which CustomerTcsBasisHistory to update.
      */
     where: CustomerTcsBasisHistoryWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -29164,6 +29455,7 @@ export namespace Prisma {
      * In case the CustomerTcsBasisHistory was found with the provided `where` argument, update it with this data.
      */
     update: XOR<CustomerTcsBasisHistoryUpdateInput, CustomerTcsBasisHistoryUncheckedUpdateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -29182,6 +29474,7 @@ export namespace Prisma {
      * Filter which CustomerTcsBasisHistory to delete.
      */
     where: CustomerTcsBasisHistoryWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -29543,7 +29836,7 @@ export namespace Prisma {
   type VegGetPayload<S extends boolean | null | undefined | VegDefaultArgs> = $Result.GetResult<Prisma.$VegPayload, S>
 
   type VegCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<VegFindManyArgs, 'select' | 'include' | 'distinct'> & {
+    Omit<VegFindManyArgs, 'select' | 'include' | 'distinct' | 'relationLoadStrategy'> & {
       select?: VegCountAggregateInputType | true
     }
 
@@ -29964,6 +30257,7 @@ export namespace Prisma {
      * Filter, which Veg to fetch.
      */
     where: VegWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -29982,6 +30276,7 @@ export namespace Prisma {
      * Filter, which Veg to fetch.
      */
     where: VegWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -30030,6 +30325,7 @@ export namespace Prisma {
      * Filter by unique combinations of Vegs.
      */
     distinct?: VegScalarFieldEnum | VegScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -30078,6 +30374,7 @@ export namespace Prisma {
      * Filter by unique combinations of Vegs.
      */
     distinct?: VegScalarFieldEnum | VegScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -30121,6 +30418,7 @@ export namespace Prisma {
      */
     skip?: number
     distinct?: VegScalarFieldEnum | VegScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -30139,6 +30437,7 @@ export namespace Prisma {
      * The data needed to create a Veg.
      */
     data: XOR<VegCreateInput, VegUncheckedCreateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -30191,6 +30490,7 @@ export namespace Prisma {
      * Choose, which Veg to update.
      */
     where: VegWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -30231,6 +30531,7 @@ export namespace Prisma {
      * In case the Veg was found with the provided `where` argument, update it with this data.
      */
     update: XOR<VegUpdateInput, VegUncheckedUpdateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -30249,6 +30550,7 @@ export namespace Prisma {
      * Filter which Veg to delete.
      */
     where: VegWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -30563,7 +30865,7 @@ export namespace Prisma {
   type VesselGetPayload<S extends boolean | null | undefined | VesselDefaultArgs> = $Result.GetResult<Prisma.$VesselPayload, S>
 
   type VesselCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<VesselFindManyArgs, 'select' | 'include' | 'distinct'> & {
+    Omit<VesselFindManyArgs, 'select' | 'include' | 'distinct' | 'relationLoadStrategy'> & {
       select?: VesselCountAggregateInputType | true
     }
 
@@ -30981,6 +31283,7 @@ export namespace Prisma {
      * Filter, which Vessel to fetch.
      */
     where: VesselWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -30999,6 +31302,7 @@ export namespace Prisma {
      * Filter, which Vessel to fetch.
      */
     where: VesselWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -31047,6 +31351,7 @@ export namespace Prisma {
      * Filter by unique combinations of Vessels.
      */
     distinct?: VesselScalarFieldEnum | VesselScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -31095,6 +31400,7 @@ export namespace Prisma {
      * Filter by unique combinations of Vessels.
      */
     distinct?: VesselScalarFieldEnum | VesselScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -31138,6 +31444,7 @@ export namespace Prisma {
      */
     skip?: number
     distinct?: VesselScalarFieldEnum | VesselScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -31156,6 +31463,7 @@ export namespace Prisma {
      * The data needed to create a Vessel.
      */
     data: XOR<VesselCreateInput, VesselUncheckedCreateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -31208,6 +31516,7 @@ export namespace Prisma {
      * Choose, which Vessel to update.
      */
     where: VesselWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -31248,6 +31557,7 @@ export namespace Prisma {
      * In case the Vessel was found with the provided `where` argument, update it with this data.
      */
     update: XOR<VesselUpdateInput, VesselUncheckedUpdateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -31266,6 +31576,7 @@ export namespace Prisma {
      * Filter which Vessel to delete.
      */
     where: VesselWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -31848,7 +32159,7 @@ export namespace Prisma {
   type OrderGetPayload<S extends boolean | null | undefined | OrderDefaultArgs> = $Result.GetResult<Prisma.$OrderPayload, S>
 
   type OrderCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<OrderFindManyArgs, 'select' | 'include' | 'distinct'> & {
+    Omit<OrderFindManyArgs, 'select' | 'include' | 'distinct' | 'relationLoadStrategy'> & {
       select?: OrderCountAggregateInputType | true
     }
 
@@ -32279,6 +32590,7 @@ export namespace Prisma {
      * Filter, which Order to fetch.
      */
     where: OrderWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -32297,6 +32609,7 @@ export namespace Prisma {
      * Filter, which Order to fetch.
      */
     where: OrderWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -32345,6 +32658,7 @@ export namespace Prisma {
      * Filter by unique combinations of Orders.
      */
     distinct?: OrderScalarFieldEnum | OrderScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -32393,6 +32707,7 @@ export namespace Prisma {
      * Filter by unique combinations of Orders.
      */
     distinct?: OrderScalarFieldEnum | OrderScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -32436,6 +32751,7 @@ export namespace Prisma {
      */
     skip?: number
     distinct?: OrderScalarFieldEnum | OrderScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -32454,6 +32770,7 @@ export namespace Prisma {
      * The data needed to create a Order.
      */
     data: XOR<OrderCreateInput, OrderUncheckedCreateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -32506,6 +32823,7 @@ export namespace Prisma {
      * Choose, which Order to update.
      */
     where: OrderWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -32546,6 +32864,7 @@ export namespace Prisma {
      * In case the Order was found with the provided `where` argument, update it with this data.
      */
     update: XOR<OrderUpdateInput, OrderUncheckedUpdateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -32564,6 +32883,7 @@ export namespace Prisma {
      * Filter which Order to delete.
      */
     where: OrderWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -33163,7 +33483,7 @@ export namespace Prisma {
   type PurchaseOrderGetPayload<S extends boolean | null | undefined | PurchaseOrderDefaultArgs> = $Result.GetResult<Prisma.$PurchaseOrderPayload, S>
 
   type PurchaseOrderCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<PurchaseOrderFindManyArgs, 'select' | 'include' | 'distinct'> & {
+    Omit<PurchaseOrderFindManyArgs, 'select' | 'include' | 'distinct' | 'relationLoadStrategy'> & {
       select?: PurchaseOrderCountAggregateInputType | true
     }
 
@@ -33595,6 +33915,7 @@ export namespace Prisma {
      * Filter, which PurchaseOrder to fetch.
      */
     where: PurchaseOrderWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -33613,6 +33934,7 @@ export namespace Prisma {
      * Filter, which PurchaseOrder to fetch.
      */
     where: PurchaseOrderWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -33661,6 +33983,7 @@ export namespace Prisma {
      * Filter by unique combinations of PurchaseOrders.
      */
     distinct?: PurchaseOrderScalarFieldEnum | PurchaseOrderScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -33709,6 +34032,7 @@ export namespace Prisma {
      * Filter by unique combinations of PurchaseOrders.
      */
     distinct?: PurchaseOrderScalarFieldEnum | PurchaseOrderScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -33752,6 +34076,7 @@ export namespace Prisma {
      */
     skip?: number
     distinct?: PurchaseOrderScalarFieldEnum | PurchaseOrderScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -33770,6 +34095,7 @@ export namespace Prisma {
      * The data needed to create a PurchaseOrder.
      */
     data: XOR<PurchaseOrderCreateInput, PurchaseOrderUncheckedCreateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -33822,6 +34148,7 @@ export namespace Prisma {
      * Choose, which PurchaseOrder to update.
      */
     where: PurchaseOrderWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -33862,6 +34189,7 @@ export namespace Prisma {
      * In case the PurchaseOrder was found with the provided `where` argument, update it with this data.
      */
     update: XOR<PurchaseOrderUpdateInput, PurchaseOrderUncheckedUpdateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -33880,6 +34208,7 @@ export namespace Prisma {
      * Filter which PurchaseOrder to delete.
      */
     where: PurchaseOrderWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -34597,7 +34926,7 @@ export namespace Prisma {
   type DispatchGetPayload<S extends boolean | null | undefined | DispatchDefaultArgs> = $Result.GetResult<Prisma.$DispatchPayload, S>
 
   type DispatchCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<DispatchFindManyArgs, 'select' | 'include' | 'distinct'> & {
+    Omit<DispatchFindManyArgs, 'select' | 'include' | 'distinct' | 'relationLoadStrategy'> & {
       select?: DispatchCountAggregateInputType | true
     }
 
@@ -35042,6 +35371,7 @@ export namespace Prisma {
      * Filter, which Dispatch to fetch.
      */
     where: DispatchWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -35060,6 +35390,7 @@ export namespace Prisma {
      * Filter, which Dispatch to fetch.
      */
     where: DispatchWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -35108,6 +35439,7 @@ export namespace Prisma {
      * Filter by unique combinations of Dispatches.
      */
     distinct?: DispatchScalarFieldEnum | DispatchScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -35156,6 +35488,7 @@ export namespace Prisma {
      * Filter by unique combinations of Dispatches.
      */
     distinct?: DispatchScalarFieldEnum | DispatchScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -35199,6 +35532,7 @@ export namespace Prisma {
      */
     skip?: number
     distinct?: DispatchScalarFieldEnum | DispatchScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -35217,6 +35551,7 @@ export namespace Prisma {
      * The data needed to create a Dispatch.
      */
     data: XOR<DispatchCreateInput, DispatchUncheckedCreateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -35269,6 +35604,7 @@ export namespace Prisma {
      * Choose, which Dispatch to update.
      */
     where: DispatchWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -35309,6 +35645,7 @@ export namespace Prisma {
      * In case the Dispatch was found with the provided `where` argument, update it with this data.
      */
     update: XOR<DispatchUpdateInput, DispatchUncheckedUpdateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -35327,6 +35664,7 @@ export namespace Prisma {
      * Filter which Dispatch to delete.
      */
     where: DispatchWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -35747,7 +36085,7 @@ export namespace Prisma {
   type DispatchCorrectionGetPayload<S extends boolean | null | undefined | DispatchCorrectionDefaultArgs> = $Result.GetResult<Prisma.$DispatchCorrectionPayload, S>
 
   type DispatchCorrectionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<DispatchCorrectionFindManyArgs, 'select' | 'include' | 'distinct'> & {
+    Omit<DispatchCorrectionFindManyArgs, 'select' | 'include' | 'distinct' | 'relationLoadStrategy'> & {
       select?: DispatchCorrectionCountAggregateInputType | true
     }
 
@@ -36171,6 +36509,7 @@ export namespace Prisma {
      * Filter, which DispatchCorrection to fetch.
      */
     where: DispatchCorrectionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -36189,6 +36528,7 @@ export namespace Prisma {
      * Filter, which DispatchCorrection to fetch.
      */
     where: DispatchCorrectionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -36237,6 +36577,7 @@ export namespace Prisma {
      * Filter by unique combinations of DispatchCorrections.
      */
     distinct?: DispatchCorrectionScalarFieldEnum | DispatchCorrectionScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -36285,6 +36626,7 @@ export namespace Prisma {
      * Filter by unique combinations of DispatchCorrections.
      */
     distinct?: DispatchCorrectionScalarFieldEnum | DispatchCorrectionScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -36328,6 +36670,7 @@ export namespace Prisma {
      */
     skip?: number
     distinct?: DispatchCorrectionScalarFieldEnum | DispatchCorrectionScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -36346,6 +36689,7 @@ export namespace Prisma {
      * The data needed to create a DispatchCorrection.
      */
     data: XOR<DispatchCorrectionCreateInput, DispatchCorrectionUncheckedCreateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -36398,6 +36742,7 @@ export namespace Prisma {
      * Choose, which DispatchCorrection to update.
      */
     where: DispatchCorrectionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -36438,6 +36783,7 @@ export namespace Prisma {
      * In case the DispatchCorrection was found with the provided `where` argument, update it with this data.
      */
     update: XOR<DispatchCorrectionUpdateInput, DispatchCorrectionUncheckedUpdateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -36456,6 +36802,7 @@ export namespace Prisma {
      * Filter which DispatchCorrection to delete.
      */
     where: DispatchCorrectionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -36939,7 +37286,7 @@ export namespace Prisma {
   type PaymentGetPayload<S extends boolean | null | undefined | PaymentDefaultArgs> = $Result.GetResult<Prisma.$PaymentPayload, S>
 
   type PaymentCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<PaymentFindManyArgs, 'select' | 'include' | 'distinct'> & {
+    Omit<PaymentFindManyArgs, 'select' | 'include' | 'distinct' | 'relationLoadStrategy'> & {
       select?: PaymentCountAggregateInputType | true
     }
 
@@ -37366,6 +37713,7 @@ export namespace Prisma {
      * Filter, which Payment to fetch.
      */
     where: PaymentWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -37384,6 +37732,7 @@ export namespace Prisma {
      * Filter, which Payment to fetch.
      */
     where: PaymentWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -37432,6 +37781,7 @@ export namespace Prisma {
      * Filter by unique combinations of Payments.
      */
     distinct?: PaymentScalarFieldEnum | PaymentScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -37480,6 +37830,7 @@ export namespace Prisma {
      * Filter by unique combinations of Payments.
      */
     distinct?: PaymentScalarFieldEnum | PaymentScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -37523,6 +37874,7 @@ export namespace Prisma {
      */
     skip?: number
     distinct?: PaymentScalarFieldEnum | PaymentScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -37541,6 +37893,7 @@ export namespace Prisma {
      * The data needed to create a Payment.
      */
     data: XOR<PaymentCreateInput, PaymentUncheckedCreateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -37593,6 +37946,7 @@ export namespace Prisma {
      * Choose, which Payment to update.
      */
     where: PaymentWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -37633,6 +37987,7 @@ export namespace Prisma {
      * In case the Payment was found with the provided `where` argument, update it with this data.
      */
     update: XOR<PaymentUpdateInput, PaymentUncheckedUpdateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -37651,6 +38006,7 @@ export namespace Prisma {
      * Filter which Payment to delete.
      */
     where: PaymentWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -38121,7 +38477,7 @@ export namespace Prisma {
   type DiscountGetPayload<S extends boolean | null | undefined | DiscountDefaultArgs> = $Result.GetResult<Prisma.$DiscountPayload, S>
 
   type DiscountCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<DiscountFindManyArgs, 'select' | 'include' | 'distinct'> & {
+    Omit<DiscountFindManyArgs, 'select' | 'include' | 'distinct' | 'relationLoadStrategy'> & {
       select?: DiscountCountAggregateInputType | true
     }
 
@@ -38543,6 +38899,7 @@ export namespace Prisma {
      * Filter, which Discount to fetch.
      */
     where: DiscountWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -38561,6 +38918,7 @@ export namespace Prisma {
      * Filter, which Discount to fetch.
      */
     where: DiscountWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -38609,6 +38967,7 @@ export namespace Prisma {
      * Filter by unique combinations of Discounts.
      */
     distinct?: DiscountScalarFieldEnum | DiscountScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -38657,6 +39016,7 @@ export namespace Prisma {
      * Filter by unique combinations of Discounts.
      */
     distinct?: DiscountScalarFieldEnum | DiscountScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -38700,6 +39060,7 @@ export namespace Prisma {
      */
     skip?: number
     distinct?: DiscountScalarFieldEnum | DiscountScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -38718,6 +39079,7 @@ export namespace Prisma {
      * The data needed to create a Discount.
      */
     data: XOR<DiscountCreateInput, DiscountUncheckedCreateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -38770,6 +39132,7 @@ export namespace Prisma {
      * Choose, which Discount to update.
      */
     where: DiscountWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -38810,6 +39173,7 @@ export namespace Prisma {
      * In case the Discount was found with the provided `where` argument, update it with this data.
      */
     update: XOR<DiscountUpdateInput, DiscountUncheckedUpdateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -38828,6 +39192,7 @@ export namespace Prisma {
      * Filter which Discount to delete.
      */
     where: DiscountWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -39194,7 +39559,7 @@ export namespace Prisma {
   type SalesCommissionPaymentGetPayload<S extends boolean | null | undefined | SalesCommissionPaymentDefaultArgs> = $Result.GetResult<Prisma.$SalesCommissionPaymentPayload, S>
 
   type SalesCommissionPaymentCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<SalesCommissionPaymentFindManyArgs, 'select' | 'include' | 'distinct'> & {
+    Omit<SalesCommissionPaymentFindManyArgs, 'select' | 'include' | 'distinct' | 'relationLoadStrategy'> & {
       select?: SalesCommissionPaymentCountAggregateInputType | true
     }
 
@@ -39609,6 +39974,7 @@ export namespace Prisma {
      * Filter, which SalesCommissionPayment to fetch.
      */
     where: SalesCommissionPaymentWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -39627,6 +39993,7 @@ export namespace Prisma {
      * Filter, which SalesCommissionPayment to fetch.
      */
     where: SalesCommissionPaymentWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -39675,6 +40042,7 @@ export namespace Prisma {
      * Filter by unique combinations of SalesCommissionPayments.
      */
     distinct?: SalesCommissionPaymentScalarFieldEnum | SalesCommissionPaymentScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -39723,6 +40091,7 @@ export namespace Prisma {
      * Filter by unique combinations of SalesCommissionPayments.
      */
     distinct?: SalesCommissionPaymentScalarFieldEnum | SalesCommissionPaymentScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -39766,6 +40135,7 @@ export namespace Prisma {
      */
     skip?: number
     distinct?: SalesCommissionPaymentScalarFieldEnum | SalesCommissionPaymentScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -39784,6 +40154,7 @@ export namespace Prisma {
      * The data needed to create a SalesCommissionPayment.
      */
     data: XOR<SalesCommissionPaymentCreateInput, SalesCommissionPaymentUncheckedCreateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -39836,6 +40207,7 @@ export namespace Prisma {
      * Choose, which SalesCommissionPayment to update.
      */
     where: SalesCommissionPaymentWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -39876,6 +40248,7 @@ export namespace Prisma {
      * In case the SalesCommissionPayment was found with the provided `where` argument, update it with this data.
      */
     update: XOR<SalesCommissionPaymentUpdateInput, SalesCommissionPaymentUncheckedUpdateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -39894,6 +40267,7 @@ export namespace Prisma {
      * Filter which SalesCommissionPayment to delete.
      */
     where: SalesCommissionPaymentWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -40206,7 +40580,7 @@ export namespace Prisma {
   type VegPaymentGetPayload<S extends boolean | null | undefined | VegPaymentDefaultArgs> = $Result.GetResult<Prisma.$VegPaymentPayload, S>
 
   type VegPaymentCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<VegPaymentFindManyArgs, 'select' | 'include' | 'distinct'> & {
+    Omit<VegPaymentFindManyArgs, 'select' | 'include' | 'distinct' | 'relationLoadStrategy'> & {
       select?: VegPaymentCountAggregateInputType | true
     }
 
@@ -40621,6 +40995,7 @@ export namespace Prisma {
      * Filter, which VegPayment to fetch.
      */
     where: VegPaymentWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -40639,6 +41014,7 @@ export namespace Prisma {
      * Filter, which VegPayment to fetch.
      */
     where: VegPaymentWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -40687,6 +41063,7 @@ export namespace Prisma {
      * Filter by unique combinations of VegPayments.
      */
     distinct?: VegPaymentScalarFieldEnum | VegPaymentScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -40735,6 +41112,7 @@ export namespace Prisma {
      * Filter by unique combinations of VegPayments.
      */
     distinct?: VegPaymentScalarFieldEnum | VegPaymentScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -40778,6 +41156,7 @@ export namespace Prisma {
      */
     skip?: number
     distinct?: VegPaymentScalarFieldEnum | VegPaymentScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -40796,6 +41175,7 @@ export namespace Prisma {
      * The data needed to create a VegPayment.
      */
     data: XOR<VegPaymentCreateInput, VegPaymentUncheckedCreateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -40848,6 +41228,7 @@ export namespace Prisma {
      * Choose, which VegPayment to update.
      */
     where: VegPaymentWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -40888,6 +41269,7 @@ export namespace Prisma {
      * In case the VegPayment was found with the provided `where` argument, update it with this data.
      */
     update: XOR<VegPaymentUpdateInput, VegPaymentUncheckedUpdateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -40906,6 +41288,7 @@ export namespace Prisma {
      * Filter which VegPayment to delete.
      */
     where: VegPaymentWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -41240,7 +41623,7 @@ export namespace Prisma {
   type VegDiscountGetPayload<S extends boolean | null | undefined | VegDiscountDefaultArgs> = $Result.GetResult<Prisma.$VegDiscountPayload, S>
 
   type VegDiscountCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<VegDiscountFindManyArgs, 'select' | 'include' | 'distinct'> & {
+    Omit<VegDiscountFindManyArgs, 'select' | 'include' | 'distinct' | 'relationLoadStrategy'> & {
       select?: VegDiscountCountAggregateInputType | true
     }
 
@@ -41657,6 +42040,7 @@ export namespace Prisma {
      * Filter, which VegDiscount to fetch.
      */
     where: VegDiscountWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -41675,6 +42059,7 @@ export namespace Prisma {
      * Filter, which VegDiscount to fetch.
      */
     where: VegDiscountWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -41723,6 +42108,7 @@ export namespace Prisma {
      * Filter by unique combinations of VegDiscounts.
      */
     distinct?: VegDiscountScalarFieldEnum | VegDiscountScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -41771,6 +42157,7 @@ export namespace Prisma {
      * Filter by unique combinations of VegDiscounts.
      */
     distinct?: VegDiscountScalarFieldEnum | VegDiscountScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -41814,6 +42201,7 @@ export namespace Prisma {
      */
     skip?: number
     distinct?: VegDiscountScalarFieldEnum | VegDiscountScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -41832,6 +42220,7 @@ export namespace Prisma {
      * The data needed to create a VegDiscount.
      */
     data: XOR<VegDiscountCreateInput, VegDiscountUncheckedCreateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -41884,6 +42273,7 @@ export namespace Prisma {
      * Choose, which VegDiscount to update.
      */
     where: VegDiscountWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -41924,6 +42314,7 @@ export namespace Prisma {
      * In case the VegDiscount was found with the provided `where` argument, update it with this data.
      */
     update: XOR<VegDiscountUpdateInput, VegDiscountUncheckedUpdateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -41942,6 +42333,7 @@ export namespace Prisma {
      * Filter which VegDiscount to delete.
      */
     where: VegDiscountWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -42352,7 +42744,7 @@ export namespace Prisma {
   type BillGetPayload<S extends boolean | null | undefined | BillDefaultArgs> = $Result.GetResult<Prisma.$BillPayload, S>
 
   type BillCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<BillFindManyArgs, 'select' | 'include' | 'distinct'> & {
+    Omit<BillFindManyArgs, 'select' | 'include' | 'distinct' | 'relationLoadStrategy'> & {
       select?: BillCountAggregateInputType | true
     }
 
@@ -42774,6 +43166,7 @@ export namespace Prisma {
      * Filter, which Bill to fetch.
      */
     where: BillWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -42792,6 +43185,7 @@ export namespace Prisma {
      * Filter, which Bill to fetch.
      */
     where: BillWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -42840,6 +43234,7 @@ export namespace Prisma {
      * Filter by unique combinations of Bills.
      */
     distinct?: BillScalarFieldEnum | BillScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -42888,6 +43283,7 @@ export namespace Prisma {
      * Filter by unique combinations of Bills.
      */
     distinct?: BillScalarFieldEnum | BillScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -42931,6 +43327,7 @@ export namespace Prisma {
      */
     skip?: number
     distinct?: BillScalarFieldEnum | BillScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -42949,6 +43346,7 @@ export namespace Prisma {
      * The data needed to create a Bill.
      */
     data: XOR<BillCreateInput, BillUncheckedCreateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -43001,6 +43399,7 @@ export namespace Prisma {
      * Choose, which Bill to update.
      */
     where: BillWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -43041,6 +43440,7 @@ export namespace Prisma {
      * In case the Bill was found with the provided `where` argument, update it with this data.
      */
     update: XOR<BillUpdateInput, BillUncheckedUpdateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -43059,6 +43459,7 @@ export namespace Prisma {
      * Filter which Bill to delete.
      */
     where: BillWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -43371,7 +43772,7 @@ export namespace Prisma {
   type BillFileGetPayload<S extends boolean | null | undefined | BillFileDefaultArgs> = $Result.GetResult<Prisma.$BillFilePayload, S>
 
   type BillFileCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<BillFileFindManyArgs, 'select' | 'include' | 'distinct'> & {
+    Omit<BillFileFindManyArgs, 'select' | 'include' | 'distinct' | 'relationLoadStrategy'> & {
       select?: BillFileCountAggregateInputType | true
     }
 
@@ -43785,6 +44186,7 @@ export namespace Prisma {
      * Filter, which BillFile to fetch.
      */
     where: BillFileWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -43803,6 +44205,7 @@ export namespace Prisma {
      * Filter, which BillFile to fetch.
      */
     where: BillFileWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -43851,6 +44254,7 @@ export namespace Prisma {
      * Filter by unique combinations of BillFiles.
      */
     distinct?: BillFileScalarFieldEnum | BillFileScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -43899,6 +44303,7 @@ export namespace Prisma {
      * Filter by unique combinations of BillFiles.
      */
     distinct?: BillFileScalarFieldEnum | BillFileScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -43942,6 +44347,7 @@ export namespace Prisma {
      */
     skip?: number
     distinct?: BillFileScalarFieldEnum | BillFileScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -43960,6 +44366,7 @@ export namespace Prisma {
      * The data needed to create a BillFile.
      */
     data: XOR<BillFileCreateInput, BillFileUncheckedCreateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -44012,6 +44419,7 @@ export namespace Prisma {
      * Choose, which BillFile to update.
      */
     where: BillFileWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -44052,6 +44460,7 @@ export namespace Prisma {
      * In case the BillFile was found with the provided `where` argument, update it with this data.
      */
     update: XOR<BillFileUpdateInput, BillFileUncheckedUpdateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -44070,6 +44479,7 @@ export namespace Prisma {
      * Filter which BillFile to delete.
      */
     where: BillFileWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -44362,7 +44772,7 @@ export namespace Prisma {
   type InvestmentCompanyGetPayload<S extends boolean | null | undefined | InvestmentCompanyDefaultArgs> = $Result.GetResult<Prisma.$InvestmentCompanyPayload, S>
 
   type InvestmentCompanyCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<InvestmentCompanyFindManyArgs, 'select' | 'include' | 'distinct'> & {
+    Omit<InvestmentCompanyFindManyArgs, 'select' | 'include' | 'distinct' | 'relationLoadStrategy'> & {
       select?: InvestmentCompanyCountAggregateInputType | true
     }
 
@@ -44778,6 +45188,7 @@ export namespace Prisma {
      * Filter, which InvestmentCompany to fetch.
      */
     where: InvestmentCompanyWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -44796,6 +45207,7 @@ export namespace Prisma {
      * Filter, which InvestmentCompany to fetch.
      */
     where: InvestmentCompanyWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -44844,6 +45256,7 @@ export namespace Prisma {
      * Filter by unique combinations of InvestmentCompanies.
      */
     distinct?: InvestmentCompanyScalarFieldEnum | InvestmentCompanyScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -44892,6 +45305,7 @@ export namespace Prisma {
      * Filter by unique combinations of InvestmentCompanies.
      */
     distinct?: InvestmentCompanyScalarFieldEnum | InvestmentCompanyScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -44935,6 +45349,7 @@ export namespace Prisma {
      */
     skip?: number
     distinct?: InvestmentCompanyScalarFieldEnum | InvestmentCompanyScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -44953,6 +45368,7 @@ export namespace Prisma {
      * The data needed to create a InvestmentCompany.
      */
     data: XOR<InvestmentCompanyCreateInput, InvestmentCompanyUncheckedCreateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -45001,6 +45417,7 @@ export namespace Prisma {
      * Choose, which InvestmentCompany to update.
      */
     where: InvestmentCompanyWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -45041,6 +45458,7 @@ export namespace Prisma {
      * In case the InvestmentCompany was found with the provided `where` argument, update it with this data.
      */
     update: XOR<InvestmentCompanyUpdateInput, InvestmentCompanyUncheckedUpdateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -45059,6 +45477,7 @@ export namespace Prisma {
      * Filter which InvestmentCompany to delete.
      */
     where: InvestmentCompanyWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -45431,7 +45850,7 @@ export namespace Prisma {
   type InvestmentOpenDueGetPayload<S extends boolean | null | undefined | InvestmentOpenDueDefaultArgs> = $Result.GetResult<Prisma.$InvestmentOpenDuePayload, S>
 
   type InvestmentOpenDueCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<InvestmentOpenDueFindManyArgs, 'select' | 'include' | 'distinct'> & {
+    Omit<InvestmentOpenDueFindManyArgs, 'select' | 'include' | 'distinct' | 'relationLoadStrategy'> & {
       select?: InvestmentOpenDueCountAggregateInputType | true
     }
 
@@ -45845,6 +46264,7 @@ export namespace Prisma {
      * Filter, which InvestmentOpenDue to fetch.
      */
     where: InvestmentOpenDueWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -45863,6 +46283,7 @@ export namespace Prisma {
      * Filter, which InvestmentOpenDue to fetch.
      */
     where: InvestmentOpenDueWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -45911,6 +46332,7 @@ export namespace Prisma {
      * Filter by unique combinations of InvestmentOpenDues.
      */
     distinct?: InvestmentOpenDueScalarFieldEnum | InvestmentOpenDueScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -45959,6 +46381,7 @@ export namespace Prisma {
      * Filter by unique combinations of InvestmentOpenDues.
      */
     distinct?: InvestmentOpenDueScalarFieldEnum | InvestmentOpenDueScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -46002,6 +46425,7 @@ export namespace Prisma {
      */
     skip?: number
     distinct?: InvestmentOpenDueScalarFieldEnum | InvestmentOpenDueScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -46020,6 +46444,7 @@ export namespace Prisma {
      * The data needed to create a InvestmentOpenDue.
      */
     data: XOR<InvestmentOpenDueCreateInput, InvestmentOpenDueUncheckedCreateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -46072,6 +46497,7 @@ export namespace Prisma {
      * Choose, which InvestmentOpenDue to update.
      */
     where: InvestmentOpenDueWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -46112,6 +46538,7 @@ export namespace Prisma {
      * In case the InvestmentOpenDue was found with the provided `where` argument, update it with this data.
      */
     update: XOR<InvestmentOpenDueUpdateInput, InvestmentOpenDueUncheckedUpdateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -46130,6 +46557,7 @@ export namespace Prisma {
      * Filter which InvestmentOpenDue to delete.
      */
     where: InvestmentOpenDueWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -46424,7 +46852,7 @@ export namespace Prisma {
   type InvestmentPeriodGetPayload<S extends boolean | null | undefined | InvestmentPeriodDefaultArgs> = $Result.GetResult<Prisma.$InvestmentPeriodPayload, S>
 
   type InvestmentPeriodCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<InvestmentPeriodFindManyArgs, 'select' | 'include' | 'distinct'> & {
+    Omit<InvestmentPeriodFindManyArgs, 'select' | 'include' | 'distinct' | 'relationLoadStrategy'> & {
       select?: InvestmentPeriodCountAggregateInputType | true
     }
 
@@ -46838,6 +47266,7 @@ export namespace Prisma {
      * Filter, which InvestmentPeriod to fetch.
      */
     where: InvestmentPeriodWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -46856,6 +47285,7 @@ export namespace Prisma {
      * Filter, which InvestmentPeriod to fetch.
      */
     where: InvestmentPeriodWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -46904,6 +47334,7 @@ export namespace Prisma {
      * Filter by unique combinations of InvestmentPeriods.
      */
     distinct?: InvestmentPeriodScalarFieldEnum | InvestmentPeriodScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -46952,6 +47383,7 @@ export namespace Prisma {
      * Filter by unique combinations of InvestmentPeriods.
      */
     distinct?: InvestmentPeriodScalarFieldEnum | InvestmentPeriodScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -46995,6 +47427,7 @@ export namespace Prisma {
      */
     skip?: number
     distinct?: InvestmentPeriodScalarFieldEnum | InvestmentPeriodScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -47013,6 +47446,7 @@ export namespace Prisma {
      * The data needed to create a InvestmentPeriod.
      */
     data: XOR<InvestmentPeriodCreateInput, InvestmentPeriodUncheckedCreateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -47061,6 +47495,7 @@ export namespace Prisma {
      * Choose, which InvestmentPeriod to update.
      */
     where: InvestmentPeriodWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -47101,6 +47536,7 @@ export namespace Prisma {
      * In case the InvestmentPeriod was found with the provided `where` argument, update it with this data.
      */
     update: XOR<InvestmentPeriodUpdateInput, InvestmentPeriodUncheckedUpdateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -47119,6 +47555,7 @@ export namespace Prisma {
      * Filter which InvestmentPeriod to delete.
      */
     where: InvestmentPeriodWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -47440,7 +47877,7 @@ export namespace Prisma {
   type InvestmentPeriodValueGetPayload<S extends boolean | null | undefined | InvestmentPeriodValueDefaultArgs> = $Result.GetResult<Prisma.$InvestmentPeriodValuePayload, S>
 
   type InvestmentPeriodValueCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<InvestmentPeriodValueFindManyArgs, 'select' | 'include' | 'distinct'> & {
+    Omit<InvestmentPeriodValueFindManyArgs, 'select' | 'include' | 'distinct' | 'relationLoadStrategy'> & {
       select?: InvestmentPeriodValueCountAggregateInputType | true
     }
 
@@ -47855,6 +48292,7 @@ export namespace Prisma {
      * Filter, which InvestmentPeriodValue to fetch.
      */
     where: InvestmentPeriodValueWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -47873,6 +48311,7 @@ export namespace Prisma {
      * Filter, which InvestmentPeriodValue to fetch.
      */
     where: InvestmentPeriodValueWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -47921,6 +48360,7 @@ export namespace Prisma {
      * Filter by unique combinations of InvestmentPeriodValues.
      */
     distinct?: InvestmentPeriodValueScalarFieldEnum | InvestmentPeriodValueScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -47969,6 +48409,7 @@ export namespace Prisma {
      * Filter by unique combinations of InvestmentPeriodValues.
      */
     distinct?: InvestmentPeriodValueScalarFieldEnum | InvestmentPeriodValueScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -48012,6 +48453,7 @@ export namespace Prisma {
      */
     skip?: number
     distinct?: InvestmentPeriodValueScalarFieldEnum | InvestmentPeriodValueScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -48030,6 +48472,7 @@ export namespace Prisma {
      * The data needed to create a InvestmentPeriodValue.
      */
     data: XOR<InvestmentPeriodValueCreateInput, InvestmentPeriodValueUncheckedCreateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -48082,6 +48525,7 @@ export namespace Prisma {
      * Choose, which InvestmentPeriodValue to update.
      */
     where: InvestmentPeriodValueWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -48122,6 +48566,7 @@ export namespace Prisma {
      * In case the InvestmentPeriodValue was found with the provided `where` argument, update it with this data.
      */
     update: XOR<InvestmentPeriodValueUpdateInput, InvestmentPeriodValueUncheckedUpdateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -48140,6 +48585,7 @@ export namespace Prisma {
      * Filter which InvestmentPeriodValue to delete.
      */
     where: InvestmentPeriodValueWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -48364,7 +48810,7 @@ export namespace Prisma {
   type BankAccountTypeOptionGetPayload<S extends boolean | null | undefined | BankAccountTypeOptionDefaultArgs> = $Result.GetResult<Prisma.$BankAccountTypeOptionPayload, S>
 
   type BankAccountTypeOptionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<BankAccountTypeOptionFindManyArgs, 'select' | 'include' | 'distinct'> & {
+    Omit<BankAccountTypeOptionFindManyArgs, 'select' | 'include' | 'distinct' | 'relationLoadStrategy'> & {
       select?: BankAccountTypeOptionCountAggregateInputType | true
     }
 
@@ -48775,6 +49221,7 @@ export namespace Prisma {
      * Filter, which BankAccountTypeOption to fetch.
      */
     where: BankAccountTypeOptionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -48793,6 +49240,7 @@ export namespace Prisma {
      * Filter, which BankAccountTypeOption to fetch.
      */
     where: BankAccountTypeOptionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -48841,6 +49289,7 @@ export namespace Prisma {
      * Filter by unique combinations of BankAccountTypeOptions.
      */
     distinct?: BankAccountTypeOptionScalarFieldEnum | BankAccountTypeOptionScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -48889,6 +49338,7 @@ export namespace Prisma {
      * Filter by unique combinations of BankAccountTypeOptions.
      */
     distinct?: BankAccountTypeOptionScalarFieldEnum | BankAccountTypeOptionScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -48932,6 +49382,7 @@ export namespace Prisma {
      */
     skip?: number
     distinct?: BankAccountTypeOptionScalarFieldEnum | BankAccountTypeOptionScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -48950,6 +49401,7 @@ export namespace Prisma {
      * The data needed to create a BankAccountTypeOption.
      */
     data: XOR<BankAccountTypeOptionCreateInput, BankAccountTypeOptionUncheckedCreateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -48998,6 +49450,7 @@ export namespace Prisma {
      * Choose, which BankAccountTypeOption to update.
      */
     where: BankAccountTypeOptionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -49038,6 +49491,7 @@ export namespace Prisma {
      * In case the BankAccountTypeOption was found with the provided `where` argument, update it with this data.
      */
     update: XOR<BankAccountTypeOptionUpdateInput, BankAccountTypeOptionUncheckedUpdateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -49056,6 +49510,7 @@ export namespace Prisma {
      * Filter which BankAccountTypeOption to delete.
      */
     where: BankAccountTypeOptionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -49391,7 +49846,7 @@ export namespace Prisma {
   type BankAccountGetPayload<S extends boolean | null | undefined | BankAccountDefaultArgs> = $Result.GetResult<Prisma.$BankAccountPayload, S>
 
   type BankAccountCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<BankAccountFindManyArgs, 'select' | 'include' | 'distinct'> & {
+    Omit<BankAccountFindManyArgs, 'select' | 'include' | 'distinct' | 'relationLoadStrategy'> & {
       select?: BankAccountCountAggregateInputType | true
     }
 
@@ -49812,6 +50267,7 @@ export namespace Prisma {
      * Filter, which BankAccount to fetch.
      */
     where: BankAccountWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -49830,6 +50286,7 @@ export namespace Prisma {
      * Filter, which BankAccount to fetch.
      */
     where: BankAccountWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -49878,6 +50335,7 @@ export namespace Prisma {
      * Filter by unique combinations of BankAccounts.
      */
     distinct?: BankAccountScalarFieldEnum | BankAccountScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -49926,6 +50384,7 @@ export namespace Prisma {
      * Filter by unique combinations of BankAccounts.
      */
     distinct?: BankAccountScalarFieldEnum | BankAccountScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -49969,6 +50428,7 @@ export namespace Prisma {
      */
     skip?: number
     distinct?: BankAccountScalarFieldEnum | BankAccountScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -49987,6 +50447,7 @@ export namespace Prisma {
      * The data needed to create a BankAccount.
      */
     data: XOR<BankAccountCreateInput, BankAccountUncheckedCreateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -50039,6 +50500,7 @@ export namespace Prisma {
      * Choose, which BankAccount to update.
      */
     where: BankAccountWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -50079,6 +50541,7 @@ export namespace Prisma {
      * In case the BankAccount was found with the provided `where` argument, update it with this data.
      */
     update: XOR<BankAccountUpdateInput, BankAccountUncheckedUpdateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -50097,6 +50560,7 @@ export namespace Prisma {
      * Filter which BankAccount to delete.
      */
     where: BankAccountWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -50565,7 +51029,7 @@ export namespace Prisma {
   type BankTransferGetPayload<S extends boolean | null | undefined | BankTransferDefaultArgs> = $Result.GetResult<Prisma.$BankTransferPayload, S>
 
   type BankTransferCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<BankTransferFindManyArgs, 'select' | 'include' | 'distinct'> & {
+    Omit<BankTransferFindManyArgs, 'select' | 'include' | 'distinct' | 'relationLoadStrategy'> & {
       select?: BankTransferCountAggregateInputType | true
     }
 
@@ -50982,6 +51446,7 @@ export namespace Prisma {
      * Filter, which BankTransfer to fetch.
      */
     where: BankTransferWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -51000,6 +51465,7 @@ export namespace Prisma {
      * Filter, which BankTransfer to fetch.
      */
     where: BankTransferWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -51048,6 +51514,7 @@ export namespace Prisma {
      * Filter by unique combinations of BankTransfers.
      */
     distinct?: BankTransferScalarFieldEnum | BankTransferScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -51096,6 +51563,7 @@ export namespace Prisma {
      * Filter by unique combinations of BankTransfers.
      */
     distinct?: BankTransferScalarFieldEnum | BankTransferScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -51139,6 +51607,7 @@ export namespace Prisma {
      */
     skip?: number
     distinct?: BankTransferScalarFieldEnum | BankTransferScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -51157,6 +51626,7 @@ export namespace Prisma {
      * The data needed to create a BankTransfer.
      */
     data: XOR<BankTransferCreateInput, BankTransferUncheckedCreateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -51209,6 +51679,7 @@ export namespace Prisma {
      * Choose, which BankTransfer to update.
      */
     where: BankTransferWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -51249,6 +51720,7 @@ export namespace Prisma {
      * In case the BankTransfer was found with the provided `where` argument, update it with this data.
      */
     update: XOR<BankTransferUpdateInput, BankTransferUncheckedUpdateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -51267,6 +51739,7 @@ export namespace Prisma {
      * Filter which BankTransfer to delete.
      */
     where: BankTransferWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -51617,7 +52090,7 @@ export namespace Prisma {
   type BookExpenseGetPayload<S extends boolean | null | undefined | BookExpenseDefaultArgs> = $Result.GetResult<Prisma.$BookExpensePayload, S>
 
   type BookExpenseCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<BookExpenseFindManyArgs, 'select' | 'include' | 'distinct'> & {
+    Omit<BookExpenseFindManyArgs, 'select' | 'include' | 'distinct' | 'relationLoadStrategy'> & {
       select?: BookExpenseCountAggregateInputType | true
     }
 
@@ -52036,6 +52509,7 @@ export namespace Prisma {
      * Filter, which BookExpense to fetch.
      */
     where: BookExpenseWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -52054,6 +52528,7 @@ export namespace Prisma {
      * Filter, which BookExpense to fetch.
      */
     where: BookExpenseWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -52102,6 +52577,7 @@ export namespace Prisma {
      * Filter by unique combinations of BookExpenses.
      */
     distinct?: BookExpenseScalarFieldEnum | BookExpenseScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -52150,6 +52626,7 @@ export namespace Prisma {
      * Filter by unique combinations of BookExpenses.
      */
     distinct?: BookExpenseScalarFieldEnum | BookExpenseScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -52193,6 +52670,7 @@ export namespace Prisma {
      */
     skip?: number
     distinct?: BookExpenseScalarFieldEnum | BookExpenseScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -52211,6 +52689,7 @@ export namespace Prisma {
      * The data needed to create a BookExpense.
      */
     data: XOR<BookExpenseCreateInput, BookExpenseUncheckedCreateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -52263,6 +52742,7 @@ export namespace Prisma {
      * Choose, which BookExpense to update.
      */
     where: BookExpenseWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -52303,6 +52783,7 @@ export namespace Prisma {
      * In case the BookExpense was found with the provided `where` argument, update it with this data.
      */
     update: XOR<BookExpenseUpdateInput, BookExpenseUncheckedUpdateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -52321,6 +52802,7 @@ export namespace Prisma {
      * Filter which BookExpense to delete.
      */
     where: BookExpenseWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -52671,7 +53153,7 @@ export namespace Prisma {
   type TaxExpenseGetPayload<S extends boolean | null | undefined | TaxExpenseDefaultArgs> = $Result.GetResult<Prisma.$TaxExpensePayload, S>
 
   type TaxExpenseCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<TaxExpenseFindManyArgs, 'select' | 'include' | 'distinct'> & {
+    Omit<TaxExpenseFindManyArgs, 'select' | 'include' | 'distinct' | 'relationLoadStrategy'> & {
       select?: TaxExpenseCountAggregateInputType | true
     }
 
@@ -53090,6 +53572,7 @@ export namespace Prisma {
      * Filter, which TaxExpense to fetch.
      */
     where: TaxExpenseWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -53108,6 +53591,7 @@ export namespace Prisma {
      * Filter, which TaxExpense to fetch.
      */
     where: TaxExpenseWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -53156,6 +53640,7 @@ export namespace Prisma {
      * Filter by unique combinations of TaxExpenses.
      */
     distinct?: TaxExpenseScalarFieldEnum | TaxExpenseScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -53204,6 +53689,7 @@ export namespace Prisma {
      * Filter by unique combinations of TaxExpenses.
      */
     distinct?: TaxExpenseScalarFieldEnum | TaxExpenseScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -53247,6 +53733,7 @@ export namespace Prisma {
      */
     skip?: number
     distinct?: TaxExpenseScalarFieldEnum | TaxExpenseScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -53265,6 +53752,7 @@ export namespace Prisma {
      * The data needed to create a TaxExpense.
      */
     data: XOR<TaxExpenseCreateInput, TaxExpenseUncheckedCreateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -53317,6 +53805,7 @@ export namespace Prisma {
      * Choose, which TaxExpense to update.
      */
     where: TaxExpenseWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -53357,6 +53846,7 @@ export namespace Prisma {
      * In case the TaxExpense was found with the provided `where` argument, update it with this data.
      */
     update: XOR<TaxExpenseUpdateInput, TaxExpenseUncheckedUpdateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -53375,6 +53865,7 @@ export namespace Prisma {
      * Filter which TaxExpense to delete.
      */
     where: TaxExpenseWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -53709,7 +54200,7 @@ export namespace Prisma {
   type SavingAccountTxnGetPayload<S extends boolean | null | undefined | SavingAccountTxnDefaultArgs> = $Result.GetResult<Prisma.$SavingAccountTxnPayload, S>
 
   type SavingAccountTxnCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<SavingAccountTxnFindManyArgs, 'select' | 'include' | 'distinct'> & {
+    Omit<SavingAccountTxnFindManyArgs, 'select' | 'include' | 'distinct' | 'relationLoadStrategy'> & {
       select?: SavingAccountTxnCountAggregateInputType | true
     }
 
@@ -54126,6 +54617,7 @@ export namespace Prisma {
      * Filter, which SavingAccountTxn to fetch.
      */
     where: SavingAccountTxnWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -54144,6 +54636,7 @@ export namespace Prisma {
      * Filter, which SavingAccountTxn to fetch.
      */
     where: SavingAccountTxnWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -54192,6 +54685,7 @@ export namespace Prisma {
      * Filter by unique combinations of SavingAccountTxns.
      */
     distinct?: SavingAccountTxnScalarFieldEnum | SavingAccountTxnScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -54240,6 +54734,7 @@ export namespace Prisma {
      * Filter by unique combinations of SavingAccountTxns.
      */
     distinct?: SavingAccountTxnScalarFieldEnum | SavingAccountTxnScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -54283,6 +54778,7 @@ export namespace Prisma {
      */
     skip?: number
     distinct?: SavingAccountTxnScalarFieldEnum | SavingAccountTxnScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -54301,6 +54797,7 @@ export namespace Prisma {
      * The data needed to create a SavingAccountTxn.
      */
     data: XOR<SavingAccountTxnCreateInput, SavingAccountTxnUncheckedCreateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -54353,6 +54850,7 @@ export namespace Prisma {
      * Choose, which SavingAccountTxn to update.
      */
     where: SavingAccountTxnWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -54393,6 +54891,7 @@ export namespace Prisma {
      * In case the SavingAccountTxn was found with the provided `where` argument, update it with this data.
      */
     update: XOR<SavingAccountTxnUpdateInput, SavingAccountTxnUncheckedUpdateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -54411,6 +54910,7 @@ export namespace Prisma {
      * Filter which SavingAccountTxn to delete.
      */
     where: SavingAccountTxnWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -54760,7 +55260,7 @@ export namespace Prisma {
   type UnallocatedReceiptTxnGetPayload<S extends boolean | null | undefined | UnallocatedReceiptTxnDefaultArgs> = $Result.GetResult<Prisma.$UnallocatedReceiptTxnPayload, S>
 
   type UnallocatedReceiptTxnCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<UnallocatedReceiptTxnFindManyArgs, 'select' | 'include' | 'distinct'> & {
+    Omit<UnallocatedReceiptTxnFindManyArgs, 'select' | 'include' | 'distinct' | 'relationLoadStrategy'> & {
       select?: UnallocatedReceiptTxnCountAggregateInputType | true
     }
 
@@ -55177,6 +55677,7 @@ export namespace Prisma {
      * Filter, which UnallocatedReceiptTxn to fetch.
      */
     where: UnallocatedReceiptTxnWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -55195,6 +55696,7 @@ export namespace Prisma {
      * Filter, which UnallocatedReceiptTxn to fetch.
      */
     where: UnallocatedReceiptTxnWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -55243,6 +55745,7 @@ export namespace Prisma {
      * Filter by unique combinations of UnallocatedReceiptTxns.
      */
     distinct?: UnallocatedReceiptTxnScalarFieldEnum | UnallocatedReceiptTxnScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -55291,6 +55794,7 @@ export namespace Prisma {
      * Filter by unique combinations of UnallocatedReceiptTxns.
      */
     distinct?: UnallocatedReceiptTxnScalarFieldEnum | UnallocatedReceiptTxnScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -55334,6 +55838,7 @@ export namespace Prisma {
      */
     skip?: number
     distinct?: UnallocatedReceiptTxnScalarFieldEnum | UnallocatedReceiptTxnScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -55352,6 +55857,7 @@ export namespace Prisma {
      * The data needed to create a UnallocatedReceiptTxn.
      */
     data: XOR<UnallocatedReceiptTxnCreateInput, UnallocatedReceiptTxnUncheckedCreateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -55404,6 +55910,7 @@ export namespace Prisma {
      * Choose, which UnallocatedReceiptTxn to update.
      */
     where: UnallocatedReceiptTxnWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -55444,6 +55951,7 @@ export namespace Prisma {
      * In case the UnallocatedReceiptTxn was found with the provided `where` argument, update it with this data.
      */
     update: XOR<UnallocatedReceiptTxnUpdateInput, UnallocatedReceiptTxnUncheckedUpdateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -55462,6 +55970,7 @@ export namespace Prisma {
      * Filter which UnallocatedReceiptTxn to delete.
      */
     where: UnallocatedReceiptTxnWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -55730,7 +56239,7 @@ export namespace Prisma {
   type TallyEntryDateSettingGetPayload<S extends boolean | null | undefined | TallyEntryDateSettingDefaultArgs> = $Result.GetResult<Prisma.$TallyEntryDateSettingPayload, S>
 
   type TallyEntryDateSettingCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<TallyEntryDateSettingFindManyArgs, 'select' | 'include' | 'distinct'> & {
+    Omit<TallyEntryDateSettingFindManyArgs, 'select' | 'include' | 'distinct' | 'relationLoadStrategy'> & {
       select?: TallyEntryDateSettingCountAggregateInputType | true
     }
 
@@ -56135,6 +56644,7 @@ export namespace Prisma {
      * Filter, which TallyEntryDateSetting to fetch.
      */
     where: TallyEntryDateSettingWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -56149,6 +56659,7 @@ export namespace Prisma {
      * Filter, which TallyEntryDateSetting to fetch.
      */
     where: TallyEntryDateSettingWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -56193,6 +56704,7 @@ export namespace Prisma {
      * Filter by unique combinations of TallyEntryDateSettings.
      */
     distinct?: TallyEntryDateSettingScalarFieldEnum | TallyEntryDateSettingScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -56237,6 +56749,7 @@ export namespace Prisma {
      * Filter by unique combinations of TallyEntryDateSettings.
      */
     distinct?: TallyEntryDateSettingScalarFieldEnum | TallyEntryDateSettingScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -56276,6 +56789,7 @@ export namespace Prisma {
      */
     skip?: number
     distinct?: TallyEntryDateSettingScalarFieldEnum | TallyEntryDateSettingScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -56290,6 +56804,7 @@ export namespace Prisma {
      * The data needed to create a TallyEntryDateSetting.
      */
     data: XOR<TallyEntryDateSettingCreateInput, TallyEntryDateSettingUncheckedCreateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -56334,6 +56849,7 @@ export namespace Prisma {
      * Choose, which TallyEntryDateSetting to update.
      */
     where: TallyEntryDateSettingWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -56370,6 +56886,7 @@ export namespace Prisma {
      * In case the TallyEntryDateSetting was found with the provided `where` argument, update it with this data.
      */
     update: XOR<TallyEntryDateSettingUpdateInput, TallyEntryDateSettingUncheckedUpdateInput>
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -56384,6 +56901,7 @@ export namespace Prisma {
      * Filter which TallyEntryDateSetting to delete.
      */
     where: TallyEntryDateSettingWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
   }
 
   /**
@@ -56404,6 +56922,857 @@ export namespace Prisma {
      * Select specific fields to fetch from the TallyEntryDateSetting
      */
     select?: TallyEntryDateSettingSelect<ExtArgs> | null
+  }
+
+
+  /**
+   * Model SsoTicketUse
+   */
+
+  export type AggregateSsoTicketUse = {
+    _count: SsoTicketUseCountAggregateOutputType | null
+    _min: SsoTicketUseMinAggregateOutputType | null
+    _max: SsoTicketUseMaxAggregateOutputType | null
+  }
+
+  export type SsoTicketUseMinAggregateOutputType = {
+    jti: string | null
+    usedAt: Date | null
+  }
+
+  export type SsoTicketUseMaxAggregateOutputType = {
+    jti: string | null
+    usedAt: Date | null
+  }
+
+  export type SsoTicketUseCountAggregateOutputType = {
+    jti: number
+    usedAt: number
+    _all: number
+  }
+
+
+  export type SsoTicketUseMinAggregateInputType = {
+    jti?: true
+    usedAt?: true
+  }
+
+  export type SsoTicketUseMaxAggregateInputType = {
+    jti?: true
+    usedAt?: true
+  }
+
+  export type SsoTicketUseCountAggregateInputType = {
+    jti?: true
+    usedAt?: true
+    _all?: true
+  }
+
+  export type SsoTicketUseAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SsoTicketUse to aggregate.
+     */
+    where?: SsoTicketUseWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SsoTicketUses to fetch.
+     */
+    orderBy?: SsoTicketUseOrderByWithRelationInput | SsoTicketUseOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: SsoTicketUseWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SsoTicketUses from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SsoTicketUses.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned SsoTicketUses
+    **/
+    _count?: true | SsoTicketUseCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: SsoTicketUseMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: SsoTicketUseMaxAggregateInputType
+  }
+
+  export type GetSsoTicketUseAggregateType<T extends SsoTicketUseAggregateArgs> = {
+        [P in keyof T & keyof AggregateSsoTicketUse]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateSsoTicketUse[P]>
+      : GetScalarType<T[P], AggregateSsoTicketUse[P]>
+  }
+
+
+
+
+  export type SsoTicketUseGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SsoTicketUseWhereInput
+    orderBy?: SsoTicketUseOrderByWithAggregationInput | SsoTicketUseOrderByWithAggregationInput[]
+    by: SsoTicketUseScalarFieldEnum[] | SsoTicketUseScalarFieldEnum
+    having?: SsoTicketUseScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: SsoTicketUseCountAggregateInputType | true
+    _min?: SsoTicketUseMinAggregateInputType
+    _max?: SsoTicketUseMaxAggregateInputType
+  }
+
+  export type SsoTicketUseGroupByOutputType = {
+    jti: string
+    usedAt: Date
+    _count: SsoTicketUseCountAggregateOutputType | null
+    _min: SsoTicketUseMinAggregateOutputType | null
+    _max: SsoTicketUseMaxAggregateOutputType | null
+  }
+
+  type GetSsoTicketUseGroupByPayload<T extends SsoTicketUseGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<SsoTicketUseGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof SsoTicketUseGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], SsoTicketUseGroupByOutputType[P]>
+            : GetScalarType<T[P], SsoTicketUseGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type SsoTicketUseSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    jti?: boolean
+    usedAt?: boolean
+  }, ExtArgs["result"]["ssoTicketUse"]>
+
+  export type SsoTicketUseSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    jti?: boolean
+    usedAt?: boolean
+  }, ExtArgs["result"]["ssoTicketUse"]>
+
+  export type SsoTicketUseSelectScalar = {
+    jti?: boolean
+    usedAt?: boolean
+  }
+
+
+  export type $SsoTicketUsePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "SsoTicketUse"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      jti: string
+      usedAt: Date
+    }, ExtArgs["result"]["ssoTicketUse"]>
+    composites: {}
+  }
+
+  type SsoTicketUseGetPayload<S extends boolean | null | undefined | SsoTicketUseDefaultArgs> = $Result.GetResult<Prisma.$SsoTicketUsePayload, S>
+
+  type SsoTicketUseCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<SsoTicketUseFindManyArgs, 'select' | 'include' | 'distinct' | 'relationLoadStrategy'> & {
+      select?: SsoTicketUseCountAggregateInputType | true
+    }
+
+  export interface SsoTicketUseDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['SsoTicketUse'], meta: { name: 'SsoTicketUse' } }
+    /**
+     * Find zero or one SsoTicketUse that matches the filter.
+     * @param {SsoTicketUseFindUniqueArgs} args - Arguments to find a SsoTicketUse
+     * @example
+     * // Get one SsoTicketUse
+     * const ssoTicketUse = await prisma.ssoTicketUse.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends SsoTicketUseFindUniqueArgs>(args: SelectSubset<T, SsoTicketUseFindUniqueArgs<ExtArgs>>): Prisma__SsoTicketUseClient<$Result.GetResult<Prisma.$SsoTicketUsePayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one SsoTicketUse that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {SsoTicketUseFindUniqueOrThrowArgs} args - Arguments to find a SsoTicketUse
+     * @example
+     * // Get one SsoTicketUse
+     * const ssoTicketUse = await prisma.ssoTicketUse.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends SsoTicketUseFindUniqueOrThrowArgs>(args: SelectSubset<T, SsoTicketUseFindUniqueOrThrowArgs<ExtArgs>>): Prisma__SsoTicketUseClient<$Result.GetResult<Prisma.$SsoTicketUsePayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first SsoTicketUse that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SsoTicketUseFindFirstArgs} args - Arguments to find a SsoTicketUse
+     * @example
+     * // Get one SsoTicketUse
+     * const ssoTicketUse = await prisma.ssoTicketUse.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends SsoTicketUseFindFirstArgs>(args?: SelectSubset<T, SsoTicketUseFindFirstArgs<ExtArgs>>): Prisma__SsoTicketUseClient<$Result.GetResult<Prisma.$SsoTicketUsePayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first SsoTicketUse that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SsoTicketUseFindFirstOrThrowArgs} args - Arguments to find a SsoTicketUse
+     * @example
+     * // Get one SsoTicketUse
+     * const ssoTicketUse = await prisma.ssoTicketUse.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends SsoTicketUseFindFirstOrThrowArgs>(args?: SelectSubset<T, SsoTicketUseFindFirstOrThrowArgs<ExtArgs>>): Prisma__SsoTicketUseClient<$Result.GetResult<Prisma.$SsoTicketUsePayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more SsoTicketUses that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SsoTicketUseFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all SsoTicketUses
+     * const ssoTicketUses = await prisma.ssoTicketUse.findMany()
+     * 
+     * // Get first 10 SsoTicketUses
+     * const ssoTicketUses = await prisma.ssoTicketUse.findMany({ take: 10 })
+     * 
+     * // Only select the `jti`
+     * const ssoTicketUseWithJtiOnly = await prisma.ssoTicketUse.findMany({ select: { jti: true } })
+     * 
+     */
+    findMany<T extends SsoTicketUseFindManyArgs>(args?: SelectSubset<T, SsoTicketUseFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SsoTicketUsePayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a SsoTicketUse.
+     * @param {SsoTicketUseCreateArgs} args - Arguments to create a SsoTicketUse.
+     * @example
+     * // Create one SsoTicketUse
+     * const SsoTicketUse = await prisma.ssoTicketUse.create({
+     *   data: {
+     *     // ... data to create a SsoTicketUse
+     *   }
+     * })
+     * 
+     */
+    create<T extends SsoTicketUseCreateArgs>(args: SelectSubset<T, SsoTicketUseCreateArgs<ExtArgs>>): Prisma__SsoTicketUseClient<$Result.GetResult<Prisma.$SsoTicketUsePayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many SsoTicketUses.
+     * @param {SsoTicketUseCreateManyArgs} args - Arguments to create many SsoTicketUses.
+     * @example
+     * // Create many SsoTicketUses
+     * const ssoTicketUse = await prisma.ssoTicketUse.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends SsoTicketUseCreateManyArgs>(args?: SelectSubset<T, SsoTicketUseCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many SsoTicketUses and returns the data saved in the database.
+     * @param {SsoTicketUseCreateManyAndReturnArgs} args - Arguments to create many SsoTicketUses.
+     * @example
+     * // Create many SsoTicketUses
+     * const ssoTicketUse = await prisma.ssoTicketUse.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many SsoTicketUses and only return the `jti`
+     * const ssoTicketUseWithJtiOnly = await prisma.ssoTicketUse.createManyAndReturn({ 
+     *   select: { jti: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends SsoTicketUseCreateManyAndReturnArgs>(args?: SelectSubset<T, SsoTicketUseCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SsoTicketUsePayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a SsoTicketUse.
+     * @param {SsoTicketUseDeleteArgs} args - Arguments to delete one SsoTicketUse.
+     * @example
+     * // Delete one SsoTicketUse
+     * const SsoTicketUse = await prisma.ssoTicketUse.delete({
+     *   where: {
+     *     // ... filter to delete one SsoTicketUse
+     *   }
+     * })
+     * 
+     */
+    delete<T extends SsoTicketUseDeleteArgs>(args: SelectSubset<T, SsoTicketUseDeleteArgs<ExtArgs>>): Prisma__SsoTicketUseClient<$Result.GetResult<Prisma.$SsoTicketUsePayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one SsoTicketUse.
+     * @param {SsoTicketUseUpdateArgs} args - Arguments to update one SsoTicketUse.
+     * @example
+     * // Update one SsoTicketUse
+     * const ssoTicketUse = await prisma.ssoTicketUse.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends SsoTicketUseUpdateArgs>(args: SelectSubset<T, SsoTicketUseUpdateArgs<ExtArgs>>): Prisma__SsoTicketUseClient<$Result.GetResult<Prisma.$SsoTicketUsePayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more SsoTicketUses.
+     * @param {SsoTicketUseDeleteManyArgs} args - Arguments to filter SsoTicketUses to delete.
+     * @example
+     * // Delete a few SsoTicketUses
+     * const { count } = await prisma.ssoTicketUse.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends SsoTicketUseDeleteManyArgs>(args?: SelectSubset<T, SsoTicketUseDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SsoTicketUses.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SsoTicketUseUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many SsoTicketUses
+     * const ssoTicketUse = await prisma.ssoTicketUse.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends SsoTicketUseUpdateManyArgs>(args: SelectSubset<T, SsoTicketUseUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one SsoTicketUse.
+     * @param {SsoTicketUseUpsertArgs} args - Arguments to update or create a SsoTicketUse.
+     * @example
+     * // Update or create a SsoTicketUse
+     * const ssoTicketUse = await prisma.ssoTicketUse.upsert({
+     *   create: {
+     *     // ... data to create a SsoTicketUse
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the SsoTicketUse we want to update
+     *   }
+     * })
+     */
+    upsert<T extends SsoTicketUseUpsertArgs>(args: SelectSubset<T, SsoTicketUseUpsertArgs<ExtArgs>>): Prisma__SsoTicketUseClient<$Result.GetResult<Prisma.$SsoTicketUsePayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of SsoTicketUses.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SsoTicketUseCountArgs} args - Arguments to filter SsoTicketUses to count.
+     * @example
+     * // Count the number of SsoTicketUses
+     * const count = await prisma.ssoTicketUse.count({
+     *   where: {
+     *     // ... the filter for the SsoTicketUses we want to count
+     *   }
+     * })
+    **/
+    count<T extends SsoTicketUseCountArgs>(
+      args?: Subset<T, SsoTicketUseCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], SsoTicketUseCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a SsoTicketUse.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SsoTicketUseAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends SsoTicketUseAggregateArgs>(args: Subset<T, SsoTicketUseAggregateArgs>): Prisma.PrismaPromise<GetSsoTicketUseAggregateType<T>>
+
+    /**
+     * Group by SsoTicketUse.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SsoTicketUseGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends SsoTicketUseGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: SsoTicketUseGroupByArgs['orderBy'] }
+        : { orderBy?: SsoTicketUseGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, SsoTicketUseGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetSsoTicketUseGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the SsoTicketUse model
+   */
+  readonly fields: SsoTicketUseFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for SsoTicketUse.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__SsoTicketUseClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the SsoTicketUse model
+   */ 
+  interface SsoTicketUseFieldRefs {
+    readonly jti: FieldRef<"SsoTicketUse", 'String'>
+    readonly usedAt: FieldRef<"SsoTicketUse", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * SsoTicketUse findUnique
+   */
+  export type SsoTicketUseFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SsoTicketUse
+     */
+    select?: SsoTicketUseSelect<ExtArgs> | null
+    /**
+     * Filter, which SsoTicketUse to fetch.
+     */
+    where: SsoTicketUseWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * SsoTicketUse findUniqueOrThrow
+   */
+  export type SsoTicketUseFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SsoTicketUse
+     */
+    select?: SsoTicketUseSelect<ExtArgs> | null
+    /**
+     * Filter, which SsoTicketUse to fetch.
+     */
+    where: SsoTicketUseWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * SsoTicketUse findFirst
+   */
+  export type SsoTicketUseFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SsoTicketUse
+     */
+    select?: SsoTicketUseSelect<ExtArgs> | null
+    /**
+     * Filter, which SsoTicketUse to fetch.
+     */
+    where?: SsoTicketUseWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SsoTicketUses to fetch.
+     */
+    orderBy?: SsoTicketUseOrderByWithRelationInput | SsoTicketUseOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SsoTicketUses.
+     */
+    cursor?: SsoTicketUseWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SsoTicketUses from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SsoTicketUses.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SsoTicketUses.
+     */
+    distinct?: SsoTicketUseScalarFieldEnum | SsoTicketUseScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * SsoTicketUse findFirstOrThrow
+   */
+  export type SsoTicketUseFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SsoTicketUse
+     */
+    select?: SsoTicketUseSelect<ExtArgs> | null
+    /**
+     * Filter, which SsoTicketUse to fetch.
+     */
+    where?: SsoTicketUseWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SsoTicketUses to fetch.
+     */
+    orderBy?: SsoTicketUseOrderByWithRelationInput | SsoTicketUseOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SsoTicketUses.
+     */
+    cursor?: SsoTicketUseWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SsoTicketUses from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SsoTicketUses.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SsoTicketUses.
+     */
+    distinct?: SsoTicketUseScalarFieldEnum | SsoTicketUseScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * SsoTicketUse findMany
+   */
+  export type SsoTicketUseFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SsoTicketUse
+     */
+    select?: SsoTicketUseSelect<ExtArgs> | null
+    /**
+     * Filter, which SsoTicketUses to fetch.
+     */
+    where?: SsoTicketUseWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SsoTicketUses to fetch.
+     */
+    orderBy?: SsoTicketUseOrderByWithRelationInput | SsoTicketUseOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing SsoTicketUses.
+     */
+    cursor?: SsoTicketUseWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SsoTicketUses from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SsoTicketUses.
+     */
+    skip?: number
+    distinct?: SsoTicketUseScalarFieldEnum | SsoTicketUseScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * SsoTicketUse create
+   */
+  export type SsoTicketUseCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SsoTicketUse
+     */
+    select?: SsoTicketUseSelect<ExtArgs> | null
+    /**
+     * The data needed to create a SsoTicketUse.
+     */
+    data: XOR<SsoTicketUseCreateInput, SsoTicketUseUncheckedCreateInput>
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * SsoTicketUse createMany
+   */
+  export type SsoTicketUseCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many SsoTicketUses.
+     */
+    data: SsoTicketUseCreateManyInput | SsoTicketUseCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * SsoTicketUse createManyAndReturn
+   */
+  export type SsoTicketUseCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SsoTicketUse
+     */
+    select?: SsoTicketUseSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many SsoTicketUses.
+     */
+    data: SsoTicketUseCreateManyInput | SsoTicketUseCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * SsoTicketUse update
+   */
+  export type SsoTicketUseUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SsoTicketUse
+     */
+    select?: SsoTicketUseSelect<ExtArgs> | null
+    /**
+     * The data needed to update a SsoTicketUse.
+     */
+    data: XOR<SsoTicketUseUpdateInput, SsoTicketUseUncheckedUpdateInput>
+    /**
+     * Choose, which SsoTicketUse to update.
+     */
+    where: SsoTicketUseWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * SsoTicketUse updateMany
+   */
+  export type SsoTicketUseUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update SsoTicketUses.
+     */
+    data: XOR<SsoTicketUseUpdateManyMutationInput, SsoTicketUseUncheckedUpdateManyInput>
+    /**
+     * Filter which SsoTicketUses to update
+     */
+    where?: SsoTicketUseWhereInput
+  }
+
+  /**
+   * SsoTicketUse upsert
+   */
+  export type SsoTicketUseUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SsoTicketUse
+     */
+    select?: SsoTicketUseSelect<ExtArgs> | null
+    /**
+     * The filter to search for the SsoTicketUse to update in case it exists.
+     */
+    where: SsoTicketUseWhereUniqueInput
+    /**
+     * In case the SsoTicketUse found by the `where` argument doesn't exist, create a new SsoTicketUse with this data.
+     */
+    create: XOR<SsoTicketUseCreateInput, SsoTicketUseUncheckedCreateInput>
+    /**
+     * In case the SsoTicketUse was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<SsoTicketUseUpdateInput, SsoTicketUseUncheckedUpdateInput>
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * SsoTicketUse delete
+   */
+  export type SsoTicketUseDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SsoTicketUse
+     */
+    select?: SsoTicketUseSelect<ExtArgs> | null
+    /**
+     * Filter which SsoTicketUse to delete.
+     */
+    where: SsoTicketUseWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * SsoTicketUse deleteMany
+   */
+  export type SsoTicketUseDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SsoTicketUses to delete
+     */
+    where?: SsoTicketUseWhereInput
+  }
+
+  /**
+   * SsoTicketUse without action
+   */
+  export type SsoTicketUseDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SsoTicketUse
+     */
+    select?: SsoTicketUseSelect<ExtArgs> | null
   }
 
 
@@ -56438,6 +57807,14 @@ export namespace Prisma {
   };
 
   export type StaffScalarFieldEnum = (typeof StaffScalarFieldEnum)[keyof typeof StaffScalarFieldEnum]
+
+
+  export const RelationLoadStrategy: {
+    query: 'query',
+    join: 'join'
+  };
+
+  export type RelationLoadStrategy = (typeof RelationLoadStrategy)[keyof typeof RelationLoadStrategy]
 
 
   export const EditPassScalarFieldEnum: {
@@ -57139,6 +58516,14 @@ export namespace Prisma {
   };
 
   export type TallyEntryDateSettingScalarFieldEnum = (typeof TallyEntryDateSettingScalarFieldEnum)[keyof typeof TallyEntryDateSettingScalarFieldEnum]
+
+
+  export const SsoTicketUseScalarFieldEnum: {
+    jti: 'jti',
+    usedAt: 'usedAt'
+  };
+
+  export type SsoTicketUseScalarFieldEnum = (typeof SsoTicketUseScalarFieldEnum)[keyof typeof SsoTicketUseScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -61466,6 +62851,43 @@ export namespace Prisma {
     updatedAt?: DateTimeWithAggregatesFilter<"TallyEntryDateSetting"> | Date | string
   }
 
+  export type SsoTicketUseWhereInput = {
+    AND?: SsoTicketUseWhereInput | SsoTicketUseWhereInput[]
+    OR?: SsoTicketUseWhereInput[]
+    NOT?: SsoTicketUseWhereInput | SsoTicketUseWhereInput[]
+    jti?: StringFilter<"SsoTicketUse"> | string
+    usedAt?: DateTimeFilter<"SsoTicketUse"> | Date | string
+  }
+
+  export type SsoTicketUseOrderByWithRelationInput = {
+    jti?: SortOrder
+    usedAt?: SortOrder
+  }
+
+  export type SsoTicketUseWhereUniqueInput = Prisma.AtLeast<{
+    jti?: string
+    AND?: SsoTicketUseWhereInput | SsoTicketUseWhereInput[]
+    OR?: SsoTicketUseWhereInput[]
+    NOT?: SsoTicketUseWhereInput | SsoTicketUseWhereInput[]
+    usedAt?: DateTimeFilter<"SsoTicketUse"> | Date | string
+  }, "jti">
+
+  export type SsoTicketUseOrderByWithAggregationInput = {
+    jti?: SortOrder
+    usedAt?: SortOrder
+    _count?: SsoTicketUseCountOrderByAggregateInput
+    _max?: SsoTicketUseMaxOrderByAggregateInput
+    _min?: SsoTicketUseMinOrderByAggregateInput
+  }
+
+  export type SsoTicketUseScalarWhereWithAggregatesInput = {
+    AND?: SsoTicketUseScalarWhereWithAggregatesInput | SsoTicketUseScalarWhereWithAggregatesInput[]
+    OR?: SsoTicketUseScalarWhereWithAggregatesInput[]
+    NOT?: SsoTicketUseScalarWhereWithAggregatesInput | SsoTicketUseScalarWhereWithAggregatesInput[]
+    jti?: StringWithAggregatesFilter<"SsoTicketUse"> | string
+    usedAt?: DateTimeWithAggregatesFilter<"SsoTicketUse"> | Date | string
+  }
+
   export type StaffCreateInput = {
     id?: string
     name: string
@@ -65696,6 +67118,41 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type SsoTicketUseCreateInput = {
+    jti: string
+    usedAt?: Date | string
+  }
+
+  export type SsoTicketUseUncheckedCreateInput = {
+    jti: string
+    usedAt?: Date | string
+  }
+
+  export type SsoTicketUseUpdateInput = {
+    jti?: StringFieldUpdateOperationsInput | string
+    usedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SsoTicketUseUncheckedUpdateInput = {
+    jti?: StringFieldUpdateOperationsInput | string
+    usedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SsoTicketUseCreateManyInput = {
+    jti: string
+    usedAt?: Date | string
+  }
+
+  export type SsoTicketUseUpdateManyMutationInput = {
+    jti?: StringFieldUpdateOperationsInput | string
+    usedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SsoTicketUseUncheckedUpdateManyInput = {
+    jti?: StringFieldUpdateOperationsInput | string
+    usedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -68791,6 +70248,21 @@ export namespace Prisma {
 
   export type TallyEntryDateSettingSumOrderByAggregateInput = {
     id?: SortOrder
+  }
+
+  export type SsoTicketUseCountOrderByAggregateInput = {
+    jti?: SortOrder
+    usedAt?: SortOrder
+  }
+
+  export type SsoTicketUseMaxOrderByAggregateInput = {
+    jti?: SortOrder
+    usedAt?: SortOrder
+  }
+
+  export type SsoTicketUseMinOrderByAggregateInput = {
+    jti?: SortOrder
+    usedAt?: SortOrder
   }
 
   export type StaffCreatepageKeysInput = {
@@ -89432,6 +90904,10 @@ export namespace Prisma {
      * @deprecated Use TallyEntryDateSettingDefaultArgs instead
      */
     export type TallyEntryDateSettingArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = TallyEntryDateSettingDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use SsoTicketUseDefaultArgs instead
+     */
+    export type SsoTicketUseArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = SsoTicketUseDefaultArgs<ExtArgs>
 
   /**
    * Batch Payload for updateMany & deleteMany & createMany

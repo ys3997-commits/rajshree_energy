@@ -12,6 +12,7 @@ import {
 } from "@/lib/auth/editPass";
 import { isAdminRole } from "@/lib/auth/fullPower";
 import { staffCanOpenPageKey } from "@/lib/auth/pages";
+import { forgetMemoPrefix } from "@/lib/memoryCache";
 import { prisma } from "@/lib/prisma";
 
 export type EditPassRow = {
@@ -119,6 +120,7 @@ export async function createEditPass(input: {
   await prisma.editPass.create({
     data: { staffId, pageKey, startsAt, endsAt, note },
   });
+  forgetMemoPrefix("staff-passes:");
   return loadRows();
 }
 
@@ -137,5 +139,6 @@ export async function revokeEditPass(id: string): Promise<EditPassRow[]> {
       data: { revokedAt: new Date() },
     });
   }
+  forgetMemoPrefix("staff-passes:");
   return loadRows();
 }

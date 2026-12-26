@@ -1,4 +1,5 @@
 import { listProfitAnalysisReport } from "@/lib/actions/reports";
+import { resolveReportDateRange } from "@/lib/domain/dateRange";
 import { ProfitAnalysisList } from "../ProfitAnalysisList";
 
 type SearchParams = Promise<{
@@ -12,8 +13,7 @@ export default async function ProfitAnalysisDailyPage({
   searchParams: SearchParams;
 }) {
   const sp = await searchParams;
-  const dateFrom = sp.dateFrom?.trim() || "";
-  const dateTo = sp.dateTo?.trim() || "";
+  const { dateFrom, dateTo } = resolveReportDateRange(sp.dateFrom, sp.dateTo);
 
   const rows = await listProfitAnalysisReport({
     dateFrom: dateFrom || undefined,

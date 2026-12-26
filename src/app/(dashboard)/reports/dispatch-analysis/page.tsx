@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { listMasterDispatchReport } from "@/lib/actions/reports";
-import { listCustomers } from "@/lib/actions/customers";
+import { listCustomersForSelect } from "@/lib/actions/customers";
+import { resolveReportDateRange } from "@/lib/domain/dateRange";
 import { listQualityClasses } from "@/lib/actions/qualities";
 import { listTransporters } from "@/lib/actions/transporters";
 import { listVessels } from "@/lib/actions/vessels";
@@ -63,20 +64,21 @@ export default async function MasterDispatchReportPage({
   searchParams: SearchParams;
 }) {
   const sp = await searchParams;
+  const dates = resolveReportDateRange(sp.dateFrom, sp.dateTo);
   const filters = {
     customerId: sp.customerId || "",
     transporterId: sp.transporterId || "",
     vesselId: sp.vesselId || "",
     vendorId: sp.vendorId || "",
     qualityClassId: sp.qualityClassId || "",
-    dateFrom: sp.dateFrom || "",
-    dateTo: sp.dateTo || "",
+    dateFrom: dates.dateFrom,
+    dateTo: dates.dateTo,
   };
 
   const [rows, customers, transporters, vessels, qualityClasses] =
     await Promise.all([
       listMasterDispatchReport(filters),
-      listCustomers({ activeOnly: true }),
+      listCustomersForSelect({ activeOnly: true }),
       listTransporters(),
       listVessels(),
       listQualityClasses(),

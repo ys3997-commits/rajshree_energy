@@ -12,6 +12,7 @@ import {
 import { Decimal } from "@prisma/client/runtime/library";
 import { cache } from "react";
 import { revalidatePath } from "next/cache";
+import { memoize } from "@/lib/memoryCache";
 import { customerAccessFailure } from "@/lib/auth/errors";
 import { assertAuthorisedSaleCustomer } from "@/lib/actions/orders";
 import { assertAuthorisedPurchaseVendor } from "@/lib/actions/purchaseOrders";
@@ -415,12 +416,19 @@ async function updateDispatchReconciliation(
  * Number existing rows from the earliest dispatch (date, then created).
  * New dispatches continue from the highest serial.
  */
+const dispatchNumberState = globalThis as unknown as {
+  __rajshreeDispatchNumbersReady?: boolean;
+};
+
 export const ensureDispatchNumbers = cache(async function ensureDispatchNumbers(): Promise<void> {
+  if (dispatchNumberState.__rajshreeDispatchNumbersReady) return;
   const missing = await prisma.dispatch.count({
     where: { dispatchNumber: null },
   });
-  if (missing === 0) return;
-
+  if (missing === 0) {
+    dispatchNumberState.__rajshreeDispatchNumbersReady = true;
+    return;
+  }
   await prisma.$executeRaw`
     WITH numbered AS (
       SELECT
@@ -452,6 +460,7 @@ export const ensureDispatchNumbers = cache(async function ensureDispatchNumbers(
     FROM numbered AS n, max_existing AS m
     WHERE d.id = n.id
   `;
+  dispatchNumberState.__rajshreeDispatchNumbersReady = true;
 });
 
 async function allocateDispatchNumber(
@@ -592,21 +601,24 @@ async function applyDispatchDelta(
  */
 export async function suggestNextPoNumber(): Promise<string> {
   await requireSignedIn();
-  const rows = await prisma.order.findMany({
-    select: { poNumber: true },
+  return memoize("home:next-sale-po", 30_000, async () => {
+    const rows = await prisma.order.findMany({
+      select: { poNumber: true },
+    });
+    return nextSaleOrderNumber(rows.map((row) => row.poNumber));
   });
-
-  return nextSaleOrderNumber(rows.map((row) => row.poNumber));
 }
 
 /** Suggest next sequential dispatch number (DN 0001, DN 0002, …). */
 export async function suggestNextDispatchNumber(): Promise<string> {
   await requireSignedIn();
   await ensureDispatchNumbers();
-  const rows = await prisma.dispatch.findMany({
-    select: { dispatchNumber: true },
+  return memoize("home:next-dispatch-no", 30_000, async () => {
+    const rows = await prisma.dispatch.findMany({
+      select: { dispatchNumber: true },
+    });
+    return nextDispatchNumber(rows.map((row) => row.dispatchNumber));
   });
-  return nextDispatchNumber(rows.map((row) => row.dispatchNumber));
 }
 
 export async function createDispatch(

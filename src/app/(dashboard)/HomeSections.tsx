@@ -10,6 +10,7 @@ import {
   getHomeTodayKpis,
   getHomeDebtorDueByCoal,
   getHomeVendorBalances,
+  getHomeStockKpis,
   getTopCustomersByCoalOrigin,
 } from "@/lib/actions/dashboard";
 import { getHomeDoInHandLists } from "@/lib/actions/doInHand";
@@ -53,17 +54,6 @@ function bucketTotalForDay(
   );
 }
 
-function sumQtyField(
-  rows: { unsoldQty: string; stockInHand: string }[],
-  field: "unsoldQty" | "stockInHand",
-): string {
-  let total = 0;
-  for (const row of rows) {
-    total += Number(row[field]) || 0;
-  }
-  return total.toString();
-}
-
 export function HomeSectionFallback({ label }: { label: string }) {
   return (
     <div className="home-section-fallback" aria-busy="true" aria-label={label}>
@@ -99,7 +89,7 @@ export async function HomeAboveFold() {
     access,
     latestActivity,
     overdueCharts,
-    qualityStockLists,
+    stockKpis,
     debtorDueByCoal,
     todayKpis,
     pendingBillsByOwner,
@@ -107,7 +97,7 @@ export async function HomeAboveFold() {
     getCurrentAccess(),
     getHomeLatestActivity(),
     getHomeOverdueCharts(),
-    getHomeQualityStockLists(),
+    getHomeStockKpis(),
     getHomeDebtorDueByCoal(),
     getHomeTodayKpis(),
     getHomePendingBillsByOwner(),
@@ -117,8 +107,6 @@ export async function HomeAboveFold() {
     access.kind === "none" ? [] : access.pageKeys,
     "/bills",
   );
-  const domesticQualityStock = qualityStockLists.domestic;
-  const importedQualityStock = qualityStockLists.imported;
 
   return (
     <>
@@ -135,14 +123,8 @@ export async function HomeAboveFold() {
         profit={todayKpis.profit}
         fundReceived={todayKpis.fundReceived}
         overdue={bucketTotalForDay(overdueCharts.days, todayKpis.todayDate)}
-        stockInHand={sumQtyField(
-          [...domesticQualityStock, ...importedQualityStock],
-          "stockInHand",
-        )}
-        unsoldQuantity={sumQtyField(
-          [...domesticQualityStock, ...importedQualityStock],
-          "unsoldQty",
-        )}
+        stockInHand={stockKpis.stockInHand}
+        unsoldQuantity={stockKpis.unsoldQuantity}
       />
 
       {canOpenBills ? (
@@ -370,7 +352,7 @@ export async function HomeStockListsSection() {
             <div>
               <h2 className="home-panel-title">Domestic Coal Stock</h2>
             </div>
-            <Link href="/reports/product" className="home-panel-link">
+            <Link href="/reports/product" prefetch={false} className="home-panel-link">
               Quality report
             </Link>
           </div>
@@ -383,6 +365,7 @@ export async function HomeStockListsSection() {
                 <li key={row.id}>
                   <Link
                     href={`/reports/product/${row.id}`}
+                    prefetch={false}
                     className="home-quality-row"
                   >
                     <div className="home-quality-name">
@@ -428,7 +411,7 @@ export async function HomeStockListsSection() {
             <div>
               <h2 className="home-panel-title">Imported Coal Stock</h2>
             </div>
-            <Link href="/reports/product" className="home-panel-link">
+            <Link href="/reports/product" prefetch={false} className="home-panel-link">
               Quality report
             </Link>
           </div>
@@ -441,6 +424,7 @@ export async function HomeStockListsSection() {
                 <li key={row.id}>
                   <Link
                     href={`/reports/product/${row.id}`}
+                    prefetch={false}
                     className="home-quality-row"
                   >
                     <div className="home-quality-name">
@@ -488,7 +472,7 @@ export async function HomeStockListsSection() {
             <div>
               <h2 className="home-panel-title">Domestic Coal</h2>
             </div>
-            <Link href="/reports/vessel/supplied" className="home-panel-link">
+            <Link href="/reports/vessel/supplied" prefetch={false} className="home-panel-link">
               Vessel supplied
             </Link>
           </div>
@@ -501,6 +485,7 @@ export async function HomeStockListsSection() {
                 <li key={row.id}>
                   <Link
                     href={`/reports/vessel/supplied/${row.id}`}
+                    prefetch={false}
                     className="home-vessel-row"
                   >
                     <div className="home-vessel-main">
@@ -529,7 +514,7 @@ export async function HomeStockListsSection() {
             <div>
               <h2 className="home-panel-title">Imported Coal</h2>
             </div>
-            <Link href="/reports/vessel/supplied" className="home-panel-link">
+            <Link href="/reports/vessel/supplied" prefetch={false} className="home-panel-link">
               Vessel supplied
             </Link>
           </div>
@@ -542,6 +527,7 @@ export async function HomeStockListsSection() {
                 <li key={row.id}>
                   <Link
                     href={`/reports/vessel/supplied/${row.id}`}
+                    prefetch={false}
                     className="home-vessel-row"
                   >
                     <div className="home-vessel-main">
@@ -572,7 +558,7 @@ export async function HomeStockListsSection() {
             <div>
               <h2 className="home-panel-title">DO in Hand — Domestic Coal</h2>
             </div>
-            <Link href="/reports/do-in-hand" className="home-panel-link">
+            <Link href="/reports/do-in-hand" prefetch={false} className="home-panel-link">
               DO in Hand
             </Link>
           </div>
@@ -583,7 +569,7 @@ export async function HomeStockListsSection() {
             <ul className="home-vessel-list">
               {domesticDoInHand.map((row) => (
                 <li key={row.id}>
-                  <Link href="/reports/do-in-hand" className="home-vessel-row">
+                  <Link href="/reports/do-in-hand" prefetch={false} className="home-vessel-row">
                     <div className="home-vessel-main">
                       <span className="home-vessel-name">{row.vesselName}</span>
                       <span className="home-vessel-quality">{row.vendorName}</span>
@@ -611,7 +597,7 @@ export async function HomeStockListsSection() {
             <div>
               <h2 className="home-panel-title">DO in Hand — Imported Coal</h2>
             </div>
-            <Link href="/reports/do-in-hand" className="home-panel-link">
+            <Link href="/reports/do-in-hand" prefetch={false} className="home-panel-link">
               DO in Hand
             </Link>
           </div>
@@ -622,7 +608,7 @@ export async function HomeStockListsSection() {
             <ul className="home-vessel-list">
               {importedDoInHand.map((row) => (
                 <li key={row.id}>
-                  <Link href="/reports/do-in-hand" className="home-vessel-row">
+                  <Link href="/reports/do-in-hand" prefetch={false} className="home-vessel-row">
                     <div className="home-vessel-main">
                       <span className="home-vessel-name">{row.vesselName}</span>
                       <span className="home-vessel-quality">{row.vendorName}</span>
@@ -655,7 +641,7 @@ export async function HomeStockListsSection() {
               <p className="home-eyebrow">Last 30 days · volume</p>
               <h2 className="home-panel-title">Top Domestic Coal Buyer</h2>
             </div>
-            <Link href="/customers" className="home-panel-link">
+            <Link href="/customers" prefetch={false} className="home-panel-link">
               Customers
             </Link>
           </div>
@@ -689,7 +675,7 @@ export async function HomeStockListsSection() {
               <p className="home-eyebrow">Last 30 days · volume</p>
               <h2 className="home-panel-title">Top Imported Coal Buyer</h2>
             </div>
-            <Link href="/customers" className="home-panel-link">
+            <Link href="/customers" prefetch={false} className="home-panel-link">
               Customers
             </Link>
           </div>

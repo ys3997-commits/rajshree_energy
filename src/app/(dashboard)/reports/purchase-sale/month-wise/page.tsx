@@ -1,4 +1,5 @@
 import { listPurchaseSaleMonthReport } from "@/lib/actions/reports";
+import { currentFinancialYearRangeIst } from "@/lib/domain/dateRange";
 import { PurchaseSaleList } from "../PurchaseSaleList";
 
 type SearchParams = Promise<{
@@ -12,8 +13,10 @@ export default async function PurchaseSaleMonthWisePage({
   searchParams: SearchParams;
 }) {
   const sp = await searchParams;
-  const dateFrom = sp.dateFrom?.trim() || "";
-  const dateTo = sp.dateTo?.trim() || "";
+  const fy = currentFinancialYearRangeIst();
+  const firstVisit = sp.dateFrom === undefined && sp.dateTo === undefined;
+  const dateFrom = firstVisit ? fy.from : sp.dateFrom?.trim() || "";
+  const dateTo = firstVisit ? fy.to : sp.dateTo?.trim() || "";
 
   const rows = await listPurchaseSaleMonthReport({
     dateFrom: dateFrom || undefined,

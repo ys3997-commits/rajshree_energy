@@ -2,6 +2,7 @@
 
 import { DispatchTerms, OrderStatus, OrderType, type Prisma } from "@/generated/prisma";
 import { revalidatePath } from "next/cache";
+import { forgetMemoPrefix, memoize } from "@/lib/memoryCache";
 import {
   AccessDeniedError,
   getCurrentAccess,
@@ -104,13 +105,15 @@ async function applySaleOrderExecScope(where: Prisma.OrderWhereInput) {
  * Stored status is Completed, but the Status column shows Running.
  */
 async function runningDisplayCompletedOrderIds(): Promise<string[]> {
-  const rows = await prisma.$queryRaw<Array<{ id: string }>>`
-    SELECT id FROM "Order"
-    WHERE quantity IS NOT NULL
-      AND "orderStatus"::text = 'COMPLETED'
-      AND (quantity - "dispatchedOrder" - COALESCE("closingQuantity", 0)) <> 0
-  `;
-  return rows.map((row) => row.id);
+  return memoize("home:running-display-completed-orders", 15_000, async () => {
+    const rows = await prisma.$queryRaw<Array<{ id: string }>>`
+      SELECT id FROM "Order"
+      WHERE quantity IS NOT NULL
+        AND "orderStatus"::text = 'COMPLETED'
+        AND (quantity - "dispatchedOrder" - COALESCE("closingQuantity", 0)) <> 0
+    `;
+    return rows.map((row) => row.id);
+  });
 }
 
 /**
@@ -179,7 +182,8 @@ export async function listOrders(filters: OrderFilters = {}) {
       orderBy: { select: { id: true, name: true } },
       port: { select: { id: true, name: true } },
       qualityClass: {
-        include: {
+        select: {
+          domestic: true,
           origin: { select: { id: true, name: true } },
           qualityOption: { select: { id: true, name: true } },
         },
@@ -192,7 +196,8 @@ export async function listOrders(filters: OrderFilters = {}) {
           purchaseOrder: {
             select: {
               qualityClass: {
-                include: {
+                select: {
+                  domestic: true,
                   origin: { select: { id: true, name: true } },
                   qualityOption: { select: { id: true, name: true } },
                 },
@@ -200,7 +205,8 @@ export async function listOrders(filters: OrderFilters = {}) {
               vessel: {
                 select: {
                   qualityClass: {
-                    include: {
+                    select: {
+                      domestic: true,
                       origin: { select: { id: true, name: true } },
                       qualityOption: { select: { id: true, name: true } },
                     },
@@ -214,6 +220,7 @@ export async function listOrders(filters: OrderFilters = {}) {
       _count: { select: { dispatches: true } },
     },
     orderBy: { createdAt: "desc" },
+    relationLoadStrategy: "join",
   });
 
   const computed = rows.map((row) => {
@@ -313,14 +320,20 @@ export async function listOrdersWithBalance() {
     mergeOrderCustomerFilter(where, execScopeToCustomerWhere(scope));
   }
 
-  const rows = await prisma.order.findMany({
-    where,
-    include: { customer: { select: { name: true, category: true } } },
-    orderBy: { poNumber: "asc" },
+  const scopeKey =
+    access.kind === "staff"
+      ? `${access.id}:${JSON.stringify(getStaffReportExecScope(access, SALE_ORDERS_PAGE_KEY))}`
+      : access.kind;
+  return memoize(`home:orders-with-balance:${scopeKey}`, 20_000, async () => {
+    const rows = await prisma.order.findMany({
+      where: { ...where, quantity: { not: null } },
+      include: { customer: { select: { name: true, category: true } } },
+      orderBy: { poNumber: "asc" },
+    });
+    return rows
+      .map(withOrderComputed)
+      .filter((o) => o.balanceOrder != null && !o.balanceOrder.eq(0));
   });
-  return rows
-    .map(withOrderComputed)
-    .filter((o) => o.balanceOrder != null && !o.balanceOrder.eq(0));
 }
 
 export type CreateRegularOrderInput = {
@@ -403,6 +416,7 @@ async function createRegularOrderInner(input: CreateRegularOrderInput) {
     });
   });
 
+  forgetMemoPrefix("home:");
   revalidatePath("/orders");
   revalidatePath("/customers");
   return { id: order.id };
@@ -572,6 +586,7 @@ async function updateOrderFieldsInner(
     return updated;
   });
 
+  forgetMemoPrefix("home:");
   revalidatePath("/orders");
   revalidatePath(`/orders/${id}`);
   revalidatePath("/customers");
@@ -612,6 +627,7 @@ export async function closeOrderQuantity(id: string) {
     });
   });
 
+  forgetMemoPrefix("home:");
   revalidatePath("/orders");
   revalidatePath(`/orders/${id}`);
   revalidatePath("/customers");
@@ -639,6 +655,7 @@ export async function deleteOrder(id: string): Promise<void> {
     await tx.order.delete({ where: { id } });
   });
 
+  forgetMemoPrefix("home:");
   revalidatePath("/orders");
   revalidatePath(`/orders/${id}`);
   revalidatePath("/customers");

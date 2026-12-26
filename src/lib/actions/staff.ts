@@ -46,6 +46,7 @@ const GRANTABLE_KEYS = new Set(GRANTABLE_PAGES.map((page) => page.key));
 
 function revalidateStaffPaths() {
   forgetMemoPrefix("staff:");
+  forgetMemoPrefix("staff-passes:");
   for (const path of STAFF_PATHS) {
     revalidatePath(path);
   }

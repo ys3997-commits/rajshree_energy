@@ -3,6 +3,7 @@
 import { FormEvent, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { CustomerCategory, DispatchTerms } from "@/generated/prisma";
+import { useDispatchEditOptions } from "@/components/DispatchEditOptions";
 import { Modal } from "@/components/Modal";
 import { updateDispatch } from "@/lib/actions/dispatch";
 import { throwIfActionError } from "@/lib/auth/errors";
@@ -80,13 +81,6 @@ export function EditDispatchButton({
   currentSaleCustomerName,
   currentPurchaseVendorName,
   currentVesselName,
-  orders,
-  purchaseOrders,
-  transporters,
-  customers,
-  vessels,
-  suggestedPo,
-  suggestedPurchasePo,
   canEdit = true,
 }: {
   dispatchId: string;
@@ -105,15 +99,17 @@ export function EditDispatchButton({
   currentSaleCustomerName: string | null;
   currentPurchaseVendorName: string | null;
   currentVesselName: string | null;
-  orders: OrderOpt[];
-  purchaseOrders: PurchaseOpt[];
-  transporters: TransporterOpt[];
-  customers: CustomerOpt[];
-  vessels: VesselOpt[];
-  suggestedPo: string;
-  suggestedPurchasePo: string;
   canEdit?: boolean;
 }) {
+  const {
+    orders,
+    purchaseOrders,
+    transporters,
+    customers,
+    vessels,
+    suggestedPo,
+    suggestedPurchasePo,
+  } = useDispatchEditOptions();
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [date, setDate] = useState(dispatchDate);

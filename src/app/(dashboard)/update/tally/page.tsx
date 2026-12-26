@@ -13,9 +13,12 @@ export default async function TallyEntryPage({
   searchParams: SearchParams;
 }) {
   const sp = await searchParams;
-  const data = await loadDispatchListData({
-    dispatchDate: tallyEntryDate(sp.dispatchDate),
-  });
+  const data = await loadDispatchListData(
+    {
+      dispatchDate: tallyEntryDate(sp.dispatchDate),
+    },
+    { includeCreateForm: false },
+  );
 
   return (
     <div className="update-page">

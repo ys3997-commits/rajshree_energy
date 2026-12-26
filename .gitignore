@@ -43,3 +43,4 @@ src/generated/prisma/*.node
 src/generated/prisma/*.node.tmp*
 src/generated/prisma/libquery_engine-*
 src/generated/prisma/query_engine-*
+.env*

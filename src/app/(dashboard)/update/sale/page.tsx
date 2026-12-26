@@ -12,7 +12,7 @@ export default async function UpdateSalePage({
   searchParams: SearchParams;
 }) {
   const sp = await searchParams;
-  const data = await loadDispatchListData(sp);
+  const data = await loadDispatchListData(sp, { includeCreateForm: false });
 
   return (
     <div className="update-page">

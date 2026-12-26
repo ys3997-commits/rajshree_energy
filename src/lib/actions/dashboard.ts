@@ -30,14 +30,10 @@ import {
   type DueOrigin,
 } from "@/lib/domain/ageing";
 import { cache } from "react";
-import {
-  listQualityReport,
-  listVesselSuppliedReport,
-} from "@/lib/actions/reports";
 import { memoize } from "@/lib/memoryCache";
 import { requireSignedIn } from "@/lib/auth/access";
 
-const HOME_CACHE_TTL_MS = 20_000;
+const HOME_CACHE_TTL_MS = 60_000;
 
 function startOfLocalDay(d: Date): Date {
   return new Date(d.getFullYear(), d.getMonth(), d.getDate());
@@ -204,26 +200,28 @@ export type HomeLatestActivity = {
 export async function getHomeLatestActivity(): Promise<HomeLatestActivity> {
   await requireSignedIn();
   return memoize("home:latest-activity", HOME_CACHE_TTL_MS, async () => {
-    const [dispatchAgg, paymentAgg, tallyDateRow, discountAgg] =
-      await Promise.all([
-        prisma.dispatch.aggregate({ _max: { dispatchDate: true } }),
-        prisma.payment.aggregate({ _max: { date: true } }),
-        prisma.tallyEntryDateSetting.findUnique({
-          where: { id: 1 },
-          select: { date: true },
-        }),
-        prisma.discount.aggregate({ _max: { date: true } }),
-      ]);
+    const [row] = await prisma.$queryRaw<
+      Array<{
+        purchaseSalesDate: Date | null;
+        paymentDate: Date | null;
+        tallyEntryDate: Date | null;
+        discountDate: Date | null;
+      }>
+    >`
+      SELECT
+        (SELECT MAX("dispatchDate") FROM "Dispatch") AS "purchaseSalesDate",
+        (SELECT MAX("date") FROM "Payment") AS "paymentDate",
+        (SELECT "date" FROM "TallyEntryDateSetting" WHERE id = 1) AS "tallyEntryDate",
+        (SELECT MAX("date") FROM "Discount") AS "discountDate"
+    `;
 
     return {
-      purchaseSalesDate: dispatchAgg._max.dispatchDate
-        ? utcDayKey(dispatchAgg._max.dispatchDate)
+      purchaseSalesDate: row?.purchaseSalesDate
+        ? utcDayKey(row.purchaseSalesDate)
         : null,
-      paymentDate: paymentAgg._max.date ? utcDayKey(paymentAgg._max.date) : null,
-      tallyEntryDate: tallyDateRow ? utcDayKey(tallyDateRow.date) : null,
-      discountDate: discountAgg._max.date
-        ? utcDayKey(discountAgg._max.date)
-        : null,
+      paymentDate: row?.paymentDate ? utcDayKey(row.paymentDate) : null,
+      tallyEntryDate: row?.tallyEntryDate ? utcDayKey(row.tallyEntryDate) : null,
+      discountDate: row?.discountDate ? utcDayKey(row.discountDate) : null,
     };
   });
 }
@@ -414,6 +412,7 @@ export async function getHomeDispatchCharts(): Promise<{
         },
       },
       select: dispatchSplitSelect,
+      relationLoadStrategy: "join",
     }),
     prisma.discount.findMany({
       where: {
@@ -585,16 +584,21 @@ export async function getHomeFundCharts(): Promise<{
  */
 const loadHomeLedger = cache(async () =>
   memoize("home:ledger", HOME_CACHE_TTL_MS, async () => {
-    const [customers, dispatches, payments, discounts] = await Promise.all([
+    const buyerCategory = {
+      in: [CustomerCategory.INDUSTRY, CustomerCategory.TRADER],
+    };
+    const [customers, dispatches, payments, discounts, historyRows] = await Promise.all([
       prisma.customer.findMany({
-        where: {
-          category: {
-            in: [CustomerCategory.INDUSTRY, CustomerCategory.TRADER],
-          },
-        },
+        where: { category: buyerCategory },
         select: { id: true, openingDue: true, creditDays: true, due: true },
       }),
       prisma.dispatch.findMany({
+        where: {
+          OR: [
+            { order: { customer: { category: buyerCategory } } },
+            { purchaseOrder: { importer: { category: buyerCategory } } },
+          ],
+        },
         select: {
           id: true,
           dispatchDate: true,
@@ -616,9 +620,6 @@ const loadHomeLedger = cache(async () =>
               importer: {
                 select: {
                   tcsCalculationBasis: true,
-                  tcsBasisHistory: {
-                    select: { basis: true, effectiveFrom: true },
-                  },
                 },
               },
               qualityClass: { select: { domestic: true } },
@@ -630,6 +631,7 @@ const loadHomeLedger = cache(async () =>
         },
       }),
       prisma.payment.findMany({
+        where: { customer: { category: buyerCategory } },
         select: {
           id: true,
           customerId: true,
@@ -640,6 +642,7 @@ const loadHomeLedger = cache(async () =>
         },
       }),
       prisma.discount.findMany({
+        where: { customer: { category: buyerCategory } },
         select: {
           id: true,
           customerId: true,
@@ -650,8 +653,35 @@ const loadHomeLedger = cache(async () =>
           createdAt: true,
         },
       }),
+      prisma.customerTcsBasisHistory.findMany({
+        select: { customerId: true, basis: true, effectiveFrom: true },
+      }),
     ]);
-    return { customers, dispatches, payments, discounts };
+    const historyByCustomer = new Map<
+      string,
+      Array<{ basis: string; effectiveFrom: Date }>
+    >();
+    for (const history of historyRows) {
+      const list = historyByCustomer.get(history.customerId) ?? [];
+      list.push({ basis: history.basis, effectiveFrom: history.effectiveFrom });
+      historyByCustomer.set(history.customerId, list);
+    }
+    return {
+      customers,
+      dispatches: dispatches.map((row) => ({
+        ...row,
+        purchaseOrder: {
+          ...row.purchaseOrder,
+          importer: {
+            ...row.purchaseOrder.importer,
+            tcsBasisHistory:
+              historyByCustomer.get(row.purchaseOrder.importerId) ?? [],
+          },
+        },
+      })),
+      payments,
+      discounts,
+    };
   }),
 );
 
@@ -1014,6 +1044,47 @@ export async function getTopCustomersByCoalOrigin(limit = 7): Promise<{
   });
 }
 
+export type HomeStockKpis = {
+  stockInHand: string;
+  unsoldQuantity: string;
+};
+
+/** Totals for the home KPI strip without building the per-quality lists. */
+export async function getHomeStockKpis(): Promise<HomeStockKpis> {
+  await requireSignedIn();
+  return memoize("home:stock-kpis", HOME_CACHE_TTL_MS, async () => {
+    const [row] = await prisma.$queryRaw<
+      Array<{ stock: Decimal | string | number; orderInHand: Decimal | string | number }>
+    >`
+      SELECT
+        COALESCE((
+          SELECT SUM(
+            CASE
+              WHEN "orderType"::text = 'OPEN' AND quantity IS NULL THEN 0
+              ELSE COALESCE(quantity, 0) - "dispatchedOrder" - COALESCE("closingQuantity", 0)
+            END
+          )
+          FROM "PurchaseOrder"
+        ), 0) AS stock,
+        COALESCE((
+          SELECT SUM(
+            CASE
+              WHEN "orderType"::text = 'OPEN' AND quantity IS NULL THEN 0
+              ELSE COALESCE(quantity, 0) - "dispatchedOrder" - COALESCE("closingQuantity", 0)
+            END
+          )
+          FROM "Order"
+        ), 0) AS "orderInHand"
+    `;
+    const stock = toDecimal(row?.stock ?? 0);
+    const orderInHand = toDecimal(row?.orderInHand ?? 0);
+    return {
+      stockInHand: stock.toString(),
+      unsoldQuantity: stock.minus(orderInHand).toString(),
+    };
+  });
+}
+
 export type HomeQualityStockRow = {
   id: string;
   origin: string;
@@ -1033,25 +1104,74 @@ export async function getHomeQualityStockLists(): Promise<{
 }> {
   await requireSignedIn();
   return memoize("home:quality-stock", HOME_CACHE_TTL_MS, async () => {
-    const rows = await listQualityReport();
+    const classes = await prisma.$queryRaw<
+      Array<{
+        id: string;
+        domestic: boolean;
+        origin: string;
+        quality: string;
+        stockInHand: Decimal | string | number;
+        orderInHand: Decimal | string | number;
+      }>
+    >`
+      SELECT
+        qc.id,
+        qc.domestic,
+        origin.name AS origin,
+        quality.name AS quality,
+        COALESCE(po.stock, 0) AS "stockInHand",
+        COALESCE(so.orders, 0) AS "orderInHand"
+      FROM "QualityClass" qc
+      JOIN "OriginOption" origin ON origin.id = qc."originId"
+      JOIN "QualityOption" quality ON quality.id = qc."qualityOptionId"
+      LEFT JOIN (
+        SELECT
+          "qualityClassId" AS id,
+          SUM(
+            CASE
+              WHEN quantity IS NULL THEN 0
+              ELSE quantity - "dispatchedOrder" - COALESCE("closingQuantity", 0)
+            END
+          ) AS stock
+        FROM "PurchaseOrder"
+        WHERE "qualityClassId" IS NOT NULL
+        GROUP BY "qualityClassId"
+      ) po ON po.id = qc.id
+      LEFT JOIN (
+        SELECT
+          "qualityClassId" AS id,
+          SUM(
+            CASE
+              WHEN quantity IS NULL THEN 0
+              ELSE quantity - "dispatchedOrder" - COALESCE("closingQuantity", 0)
+            END
+          ) AS orders
+        FROM "Order"
+        WHERE "qualityClassId" IS NOT NULL
+        GROUP BY "qualityClassId"
+      ) so ON so.id = qc.id
+    `;
 
-    const mapped = rows
-      .map((row) => {
-        const stock = Number(row.poBalance) || 0;
-        const order = Number(row.soBalance) || 0;
-        const unsold = Number(row.unsoldQuantity) || 0;
+    const mapped = classes
+      .map((qc) => {
+        const poBalance = toDecimal(qc.stockInHand);
+        const soBalance = toDecimal(qc.orderInHand);
+        const unsold = poBalance.minus(soBalance);
         return {
-          id: row.id,
-          domestic: row.qualityClass.domestic,
-          origin: row.qualityClass.origin.name,
-          quality: row.qualityClass.qualityOption.name,
-          stockInHand: row.poBalance,
-          orderInHand: row.soBalance,
-          unsoldQty: row.unsoldQuantity,
-          allZero: stock === 0 && order === 0 && unsold === 0,
+          id: qc.id,
+          domestic: qc.domestic,
+          origin: qc.origin,
+          quality: qc.quality,
+          stockInHand: poBalance.toString(),
+          orderInHand: soBalance.toString(),
+          unsoldQty: unsold.toString(),
+          allZero: poBalance.isZero() && soBalance.isZero() && unsold.isZero(),
         };
       })
-      .filter((row) => !row.allZero);
+      .filter((row) => !row.allZero)
+      .sort((a, b) =>
+        `${a.origin} ${a.quality}`.localeCompare(`${b.origin} ${b.quality}`),
+      );
 
     function toList(domestic: boolean): HomeQualityStockRow[] {
       return mapped
@@ -1091,21 +1211,48 @@ export async function getHomeVesselStockLists(): Promise<{
 }> {
   await requireSignedIn();
   return memoize("home:vessel-stock", HOME_CACHE_TTL_MS, async () => {
-    const rows = await listVesselSuppliedReport();
+    const vessels = await prisma.$queryRaw<
+      Array<{
+        id: string;
+        vesselName: string;
+        domestic: boolean;
+        origin: string;
+        quality: string;
+        stockInHand: Decimal | string | number;
+      }>
+    >`
+      SELECT
+        v.id,
+        v."vesselName",
+        qc.domestic,
+        origin.name AS origin,
+        quality.name AS quality,
+        COALESCE(SUM(
+          CASE
+            WHEN po.quantity IS NULL THEN 0
+            ELSE po.quantity - po."dispatchedOrder" - COALESCE(po."closingQuantity", 0)
+          END
+        ), 0) AS "stockInHand"
+      FROM "Vessel" v
+      JOIN "QualityClass" qc ON qc.id = v."qualityClassId"
+      JOIN "OriginOption" origin ON origin.id = qc."originId"
+      JOIN "QualityOption" quality ON quality.id = qc."qualityOptionId"
+      LEFT JOIN "PurchaseOrder" po ON po."vesselId" = v.id
+      GROUP BY v.id, v."vesselName", qc.domestic, origin.name, quality.name
+      ORDER BY v."vesselName" ASC
+    `;
 
-    const mapped = rows
-      .filter((row) => row.qualityClass != null)
+    const mapped = vessels
       .map((row) => {
-        const stock = Number(row.stockInHand) || 0;
-        const qc = row.qualityClass!;
+        const stock = toDecimal(row.stockInHand);
         return {
           id: row.id,
           vesselName: row.vesselName,
-          domestic: qc.domestic === true,
-          origin: qc.origin.name,
-          quality: qc.qualityOption.name,
-          stockInHand: row.stockInHand,
-          zero: stock === 0,
+          domestic: row.domestic === true,
+          origin: row.origin,
+          quality: row.quality,
+          stockInHand: stock.toString(),
+          zero: stock.isZero(),
         };
       })
       .filter((row) => !row.zero);
@@ -1193,31 +1340,50 @@ export async function getHomeVendorBalances(): Promise<HomeVendorBalances> {
     >();
 
     if (payableIds.length > 0) {
-      const purchaseDispatches = await prisma.dispatch.findMany({
-        where: { purchaseOrder: { importerId: { in: payableIds } } },
-        select: {
-          dispatchDate: true,
-          dispatchedQuantity: true,
-          purchaseOrder: {
-            select: {
-              importerId: true,
-              rate: true,
-              finalRate: true,
-              tcsCalculationBasis: true,
-              importer: {
-                select: {
-                  tcsCalculationBasis: true,
-                  tcsBasisHistory: {
-                    select: { basis: true, effectiveFrom: true },
+      const [purchaseDispatches, historyRows] = await Promise.all([
+        prisma.dispatch.findMany({
+          where: { purchaseOrder: { importerId: { in: payableIds } } },
+          select: {
+            dispatchDate: true,
+            dispatchedQuantity: true,
+            purchaseOrder: {
+              select: {
+                importerId: true,
+                rate: true,
+                finalRate: true,
+                tcsCalculationBasis: true,
+                importer: {
+                  select: {
+                    tcsCalculationBasis: true,
                   },
                 },
               },
             },
           },
-        },
-      });
+        }),
+        prisma.customerTcsBasisHistory.findMany({
+          where: { customerId: { in: payableIds } },
+          select: { customerId: true, basis: true, effectiveFrom: true },
+        }),
+      ]);
+      const historyByVendor = new Map<
+        string,
+        Array<{ basis: string; effectiveFrom: Date }>
+      >();
+      for (const history of historyRows) {
+        const list = historyByVendor.get(history.customerId) ?? [];
+        list.push({ basis: history.basis, effectiveFrom: history.effectiveFrom });
+        historyByVendor.set(history.customerId, list);
+      }
 
       for (const row of purchaseDispatches) {
+        row.purchaseOrder.importer = {
+          ...row.purchaseOrder.importer,
+          tcsBasisHistory:
+            historyByVendor.get(row.purchaseOrder.importerId) ?? [],
+        } as typeof row.purchaseOrder.importer & {
+          tcsBasisHistory: Array<{ basis: string; effectiveFrom: Date }>;
+        };
         const vendorId = row.purchaseOrder.importerId;
         const amount = dispatchedAmount(
           purchaseFinalFromLoadedDispatch(row),

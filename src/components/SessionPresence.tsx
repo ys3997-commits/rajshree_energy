@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 
 const PRESENCE_URL = "/api/session-presence";
-const PRESENCE_INTERVAL_MS = 15_000;
+const PRESENCE_INTERVAL_MS = 60_000;
 /** Let the login redirect finish before arming close detection. */
 const CLOSE_ARM_MS = 2_500;
 

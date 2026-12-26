@@ -5,6 +5,11 @@ import {
   STAFF_SESSION_COOKIE,
   readStaffIdFromToken,
 } from "@/lib/auth/staff-session";
+import {
+  OWNER_SESSION_COOKIE,
+  readOwnerSessionToken,
+} from "@/lib/auth/owner-session";
+import { hubBaseUrl, hubLoginUrl } from "@/lib/auth/sso";
 
 function nextWithPath(request: NextRequest, authUser?: "0" | "1") {
   const requestHeaders = new Headers(request.headers);
@@ -15,11 +20,36 @@ function nextWithPath(request: NextRequest, authUser?: "0" | "1") {
   });
 }
 
+function isPublicPath(pathname: string) {
+  return (
+    pathname.startsWith("/login") ||
+    pathname.startsWith("/sso") ||
+    pathname.startsWith("/api/end-browser-session")
+  );
+}
+
 export async function updateSession(request: NextRequest) {
-  const isLogin = request.nextUrl.pathname.startsWith("/login");
+  const pathname = request.nextUrl.pathname;
+  if (
+    pathname === "/documents" ||
+    pathname.startsWith("/documents/") ||
+    pathname.startsWith("/api/member-documents/")
+  ) {
+    return NextResponse.redirect(`${hubBaseUrl()}/launch/documents`);
+  }
+
+  const isLogin = pathname.startsWith("/login");
+  const isSso = pathname.startsWith("/sso");
   const staffId = await readStaffIdFromToken(
     request.cookies.get(STAFF_SESSION_COOKIE)?.value,
   );
+  const ownerCookie = await readOwnerSessionToken(
+    request.cookies.get(OWNER_SESSION_COOKIE)?.value,
+  );
+
+  if (ownerCookie && !isLogin) {
+    return nextWithPath(request, "1");
+  }
 
   // Staff login is a local signed cookie. Skip the Supabase round trip.
   // Do not rewrite cookies here — that was turning them into session cookies.
@@ -54,22 +84,30 @@ export async function updateSession(request: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser();
 
-  const signedIn = Boolean(user || staffId);
+  const signedIn = Boolean(user || staffId || ownerCookie);
 
-  if (!signedIn && !isLogin) {
-    const url = request.nextUrl.clone();
-    url.pathname = "/login";
-    return NextResponse.redirect(url);
+  if (!signedIn && !isPublicPath(pathname)) {
+    return NextResponse.redirect(hubLoginUrl());
   }
 
-  // Only the owner session skips the login page. A staff cookie may be stale
-  // after permissions were removed, so allow /login so they can sign in again.
+  if (isLogin) {
+    if (user || ownerCookie) {
+      return NextResponse.redirect(new URL("/", request.url));
+    }
+    return NextResponse.redirect(hubLoginUrl());
+  }
+
+  if ((user || ownerCookie) && isSso) {
+    return supabaseResponse;
+  }
+
   if (user && isLogin) {
     const url = request.nextUrl.clone();
     url.pathname = "/";
     return NextResponse.redirect(url);
   }
 
-  // Return this same response. Rebuilding it drops the cookie expiry Supabase set.
   return supabaseResponse;
 }
+
+export { hubBaseUrl };

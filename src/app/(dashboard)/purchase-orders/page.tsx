@@ -245,6 +245,7 @@ export default async function PurchaseOrdersPage({
                   <td>
                     <Link
                       href={`/purchase-orders/${row.id}`}
+                      prefetch={false}
                       className="font-medium"
                     >
                       {row.poNumber}

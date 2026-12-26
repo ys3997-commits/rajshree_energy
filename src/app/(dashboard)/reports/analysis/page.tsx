@@ -1,4 +1,5 @@
 import { listSaleGeoAnalysisReport } from "@/lib/actions/reports";
+import { resolveReportDateRange } from "@/lib/domain/dateRange";
 import { SaleAnalysisClient } from "./SaleAnalysisClient";
 
 type SearchParams = Promise<{
@@ -12,8 +13,10 @@ export default async function SaleAnalysisPage({
   searchParams: SearchParams;
 }) {
   const params = await searchParams;
-  const dateFrom = params.dateFrom?.trim() ?? "";
-  const dateTo = params.dateTo?.trim() ?? "";
+  const { dateFrom, dateTo } = resolveReportDateRange(
+    params.dateFrom,
+    params.dateTo,
+  );
 
   const report = await listSaleGeoAnalysisReport({
     dateFrom: dateFrom || undefined,

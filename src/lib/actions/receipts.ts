@@ -136,6 +136,11 @@ export async function listDispatches(filters: DispatchFilters = {}) {
   if (filters.dispatchTerms) {
     where.dispatchTerms = filters.dispatchTerms;
   }
+  if (filters.reconciliationStatus === "RECONCILED") {
+    where.reconciled = true;
+  } else if (filters.reconciliationStatus === "PENDING") {
+    where.reconciled = false;
+  }
   if (filters.dispatchDateStart || filters.dispatchDateEnd) {
     where.dispatchDate = {};
     if (filters.dispatchDateStart) {
@@ -157,21 +162,39 @@ export async function listDispatches(filters: DispatchFilters = {}) {
 
   const rows = await prisma.dispatch.findMany({
     where,
-    include: {
+    select: {
+      id: true,
+      dispatchNumber: true,
+      dispatchDate: true,
+      createdAt: true,
+      createdByStaffId: true,
+      lorryNumber: true,
+      dispatchedQuantity: true,
+      receivingQuantity: true,
+      dispatchTerms: true,
+      freight: true,
+      transporterId: true,
+      purchasePoNumber: true,
+      poNumber: true,
+      purchaseInvoiceNumber: true,
+      saleInvoiceNumber: true,
+      softCopyStatus: true,
+      entryInTally: true,
+      reconciled: true,
+      purchaseChecklistCompletedAt: true,
+      saleChecklistCompletedAt: true,
+      reconciliationCompletedAt: true,
       vessel: {
         select: {
-          id: true,
           vesselName: true,
           qualityClass: { include: qualityClassInclude },
           port: { select: { name: true, state: true } },
         },
       },
-      importer: { select: { id: true, name: true } },
-      transporter: { select: { id: true, name: true } },
+      transporter: { select: { name: true } },
       order: {
         select: {
           id: true,
-          poNumber: true,
           rate: true,
           finalRate: true,
           port: { select: { name: true } },
@@ -189,18 +212,13 @@ export async function listDispatches(filters: DispatchFilters = {}) {
       purchaseOrder: {
         select: {
           id: true,
-          poNumber: true,
           rate: true,
-          finalRate: true,
           tcsCalculationBasis: true,
           importer: {
             select: {
               id: true,
               name: true,
               tcsCalculationBasis: true,
-              tcsBasisHistory: {
-                select: { basis: true, effectiveFrom: true },
-              },
             },
           },
           qualityClass: { include: qualityClassInclude },
@@ -208,7 +226,32 @@ export async function listDispatches(filters: DispatchFilters = {}) {
       },
     },
     orderBy: [{ dispatchDate: "desc" }, { createdAt: "desc" }],
+    relationLoadStrategy: "join",
   });
+
+  const importerIds = [
+    ...new Set(
+      rows
+        .map((row) => row.purchaseOrder?.importer?.id)
+        .filter((id): id is string => Boolean(id)),
+    ),
+  ];
+  const historyRows =
+    importerIds.length === 0
+      ? []
+      : await prisma.customerTcsBasisHistory.findMany({
+          where: { customerId: { in: importerIds } },
+          select: { customerId: true, basis: true, effectiveFrom: true },
+        });
+  const historyByImporter = new Map<
+    string,
+    Array<{ basis: string; effectiveFrom: Date }>
+  >();
+  for (const history of historyRows) {
+    const list = historyByImporter.get(history.customerId) ?? [];
+    list.push({ basis: history.basis, effectiveFrom: history.effectiveFrom });
+    historyByImporter.set(history.customerId, list);
+  }
 
   const filteredRows =
     filters.coalOrigin === "domestic" || filters.coalOrigin === "imported"
@@ -223,14 +266,7 @@ export async function listDispatches(filters: DispatchFilters = {}) {
         })
       : rows;
 
-  const statusFilteredRows =
-    filters.reconciliationStatus === "RECONCILED"
-      ? filteredRows.filter((row) => row.reconciled)
-      : filters.reconciliationStatus === "PENDING"
-        ? filteredRows.filter((row) => !row.reconciled)
-        : filteredRows;
-
-  return statusFilteredRows.map((row) => {
+  return filteredRows.map((row) => {
     const freightAmount =
       row.freight != null
         ? toDecimal(row.freight).mul(row.dispatchedQuantity)
@@ -250,7 +286,7 @@ export async function listDispatches(filters: DispatchFilters = {}) {
       ? purchasePricingOnDate({
           rate: row.purchaseOrder.rate,
           asOf: row.dispatchDate,
-          history: row.purchaseOrder.importer.tcsBasisHistory,
+          history: historyByImporter.get(row.purchaseOrder.importer.id) ?? [],
           fallbackBasis:
             row.purchaseOrder.importer.tcsCalculationBasis ??
             row.purchaseOrder.tcsCalculationBasis,

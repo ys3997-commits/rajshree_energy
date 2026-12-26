@@ -15,6 +15,7 @@ import {
   type PaymentParty,
 } from "@/lib/domain/paymentParty";
 import { revalidatePath } from "next/cache";
+import { forgetMemoPrefix } from "@/lib/memoryCache";
 import { prisma } from "@/lib/prisma";
 import { AccessDeniedError, requirePage, type Access } from "@/lib/auth/access";
 import { withEditPass } from "@/lib/auth/editPass";

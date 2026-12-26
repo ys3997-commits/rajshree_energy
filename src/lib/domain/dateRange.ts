@@ -42,6 +42,29 @@ export function monthEndFromStart(monthStart: string): string {
   return `${year}-${String(month).padStart(2, "0")}-${String(lastDay).padStart(2, "0")}`;
 }
 
+/** India calendar day `days` before today, YYYY-MM-DD. */
+export function daysAgoIsoDayIst(days: number, now = new Date()): string {
+  const today = todayIsoDayIst(now);
+  const [year, month, day] = today.split("-").map(Number);
+  const shifted = new Date(Date.UTC(year, month - 1, day - days));
+  return shifted.toISOString().slice(0, 10);
+}
+
+/**
+ * First visit (both params omitted) defaults to the current India month.
+ * Explicit empty values mean the user cleared the dates and wants the full history.
+ */
+export function resolveReportDateRange(
+  dateFrom: string | undefined,
+  dateTo: string | undefined,
+  now = new Date(),
+): { dateFrom: string; dateTo: string } {
+  if (dateFrom === undefined && dateTo === undefined) {
+    return { dateFrom: currentMonthStartIst(now), dateTo: todayIsoDayIst(now) };
+  }
+  return { dateFrom: dateFrom?.trim() || "", dateTo: dateTo?.trim() || "" };
+}
+
 /** Shift a month-start YYYY-MM-01 by `deltaMonths`. */
 export function shiftMonthStart(monthStart: string, deltaMonths: number): string {
   const [year, month] = monthStart.split("-").map(Number);

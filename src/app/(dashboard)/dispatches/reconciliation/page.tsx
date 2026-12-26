@@ -15,7 +15,13 @@ export default async function DispatchReconciliationPage({
 }) {
   const sp = await searchParams;
   const [data, access] = await Promise.all([
-    loadDispatchListData(sp),
+    loadDispatchListData(
+      {
+        ...sp,
+        reconciliationStatus: sp.reconciliationStatus ?? "PENDING",
+      },
+      { includeCreateForm: false },
+    ),
     getCurrentAccess(),
   ]);
 

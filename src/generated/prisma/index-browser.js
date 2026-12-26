@@ -138,6 +138,11 @@ exports.Prisma.StaffScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
+exports.Prisma.RelationLoadStrategy = {
+  query: 'query',
+  join: 'join'
+};
+
 exports.Prisma.EditPassScalarFieldEnum = {
   id: 'id',
   staffId: 'staffId',
@@ -698,6 +703,11 @@ exports.Prisma.TallyEntryDateSettingScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
+exports.Prisma.SsoTicketUseScalarFieldEnum = {
+  jti: 'jti',
+  usedAt: 'usedAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -872,7 +882,8 @@ exports.Prisma.ModelName = {
   TaxExpense: 'TaxExpense',
   SavingAccountTxn: 'SavingAccountTxn',
   UnallocatedReceiptTxn: 'UnallocatedReceiptTxn',
-  TallyEntryDateSetting: 'TallyEntryDateSetting'
+  TallyEntryDateSetting: 'TallyEntryDateSetting',
+  SsoTicketUse: 'SsoTicketUse'
 };
 
 /**

@@ -248,6 +248,7 @@ export function ReconciliationListView({
                       {row.purchaseOrderId ? (
                         <Link
                           href={`/purchase-orders/${row.purchaseOrderId}`}
+                          prefetch={false}
                           className="font-medium"
                         >
                           {purchasePoLabel}

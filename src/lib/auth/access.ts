@@ -15,6 +15,12 @@ import {
   readStaffIdFromToken,
   staffSessionCookieOptions,
 } from "@/lib/auth/staff-session";
+import {
+  OWNER_SESSION_COOKIE,
+  createOwnerSessionToken,
+  ownerSessionCookieOptions,
+  readOwnerSessionToken,
+} from "@/lib/auth/owner-session";
 import { AccessDeniedError } from "@/lib/auth/errors";
 import { asSessionCookie } from "@/lib/auth/browserSession";
 
@@ -44,6 +50,10 @@ export const getCurrentAccess = cache(async function getCurrentAccess(): Promise
   const staffId = await readStaffIdFromToken(
     jar.get(STAFF_SESSION_COOKIE)?.value,
   );
+  const ownerCookie = await readOwnerSessionToken(
+    jar.get(OWNER_SESSION_COOKIE)?.value,
+  );
+  if (ownerCookie) return OWNER_ACCESS;
 
   // Header "0" means middleware already saw a staff cookie and no owner
   // session to refresh. Any other request still checks Supabase first.
@@ -77,15 +87,17 @@ export const getCurrentAccess = cache(async function getCurrentAccess(): Promise
   );
   const now = new Date();
   const passRows = staff
-    ? await prisma.editPass.findMany({
-        where: {
-          staffId: staff.id,
-          revokedAt: null,
-          startsAt: { lte: now },
-          endsAt: { gt: now },
-        },
-        select: { pageKey: true, endsAt: true },
-      })
+    ? await memoize(`staff-passes:${staff.id}`, 15_000, () =>
+        prisma.editPass.findMany({
+          where: {
+            staffId: staff.id,
+            revokedAt: null,
+            startsAt: { lte: now },
+            endsAt: { gt: now },
+          },
+          select: { pageKey: true, endsAt: true },
+        }),
+      )
     : [];
   const admin = isAdminRole(staff?.role);
   if (!staff?.passwordHash || (!admin && staff.pageKeys.length === 0)) {
@@ -171,10 +183,20 @@ export async function writeStaffSession(staffId: string) {
   jar.set(STAFF_SESSION_COOKIE, token, asSessionCookie(staffSessionCookieOptions()));
 }
 
+export async function writeOwnerSession() {
+  const token = await createOwnerSessionToken();
+  const jar = await cookies();
+  jar.set(OWNER_SESSION_COOKIE, token, asSessionCookie(ownerSessionCookieOptions()));
+}
+
 export async function clearStaffSession() {
   const jar = await cookies();
   jar.set(STAFF_SESSION_COOKIE, "", {
     ...staffSessionCookieOptions(),
+    maxAge: 0,
+  });
+  jar.set(OWNER_SESSION_COOKIE, "", {
+    ...ownerSessionCookieOptions(),
     maxAge: 0,
   });
 }

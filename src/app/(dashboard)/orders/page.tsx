@@ -305,6 +305,7 @@ export default async function OrdersPage({
                 <td className="orders-sticky-po">
                   <Link
                     href={`/orders/${row.id}`}
+                    prefetch={false}
                     className="font-medium"
                   >
                     {row.poNumber}

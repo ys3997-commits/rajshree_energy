@@ -6,6 +6,8 @@ const script = `(function () {
   try {
     var path = location.pathname;
     if (path === "/login" || path.indexOf("/login/") === 0) return;
+    if (path === "/sso" || path.indexOf("/sso/") === 0) return;
+    if (path === "/sso/complete") return;
     if (path === "/api/end-browser-session") return;
     if (sessionStorage.getItem(${JSON.stringify(BROWSER_SESSION_KEY)}) === "1") return;
     location.replace("/api/end-browser-session");

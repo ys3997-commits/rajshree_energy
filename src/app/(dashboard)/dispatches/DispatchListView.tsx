@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CreateDispatchButton } from "@/components/CreateDispatchButton";
+import { DispatchEditOptionsProvider } from "@/components/DispatchEditOptions";
 import { EditDispatchButton } from "@/components/EditDispatchButton";
 import { EditDispatchPurchaseButton } from "@/components/EditDispatchPurchaseButton";
 import { EditDispatchSaleButton } from "@/components/EditDispatchSaleButton";
@@ -66,7 +67,17 @@ export function DispatchListView({
   const exportRows = buildDispatchExportRows(dispatches);
 
   return (
-    <>
+    <DispatchEditOptionsProvider
+      value={{
+        orders: balanceOrders,
+        purchaseOrders: balancePurchases,
+        transporters,
+        customers: customerOpts,
+        vessels: activeVessels,
+        suggestedPo,
+        suggestedPurchasePo,
+      }}
+    >
       {showCreateButton ? (
         <div className="page-header">
           <div>
@@ -355,6 +366,7 @@ export function DispatchListView({
                       {linkPoNumbers && row.purchaseOrderId ? (
                         <Link
                           href={`/purchase-orders/${row.purchaseOrderId}`}
+                          prefetch={false}
                           className="font-medium"
                         >
                           {purchasePoLabel}
@@ -406,6 +418,7 @@ export function DispatchListView({
                       {linkPoNumbers && row.orderId ? (
                         <Link
                           href={`/orders/${row.orderId}`}
+                          prefetch={false}
                           className="font-medium"
                         >
                           {salePoLabel}
@@ -509,13 +522,6 @@ export function DispatchListView({
                           currentSaleCustomerName={row.customerName}
                           currentPurchaseVendorName={row.vendorName}
                           currentVesselName={row.vesselName}
-                          orders={balanceOrders}
-                          purchaseOrders={balancePurchases}
-                          transporters={transporters}
-                          customers={customerOpts}
-                          vessels={activeVessels}
-                          suggestedPo={suggestedPo}
-                          suggestedPurchasePo={suggestedPurchasePo}
                           canEdit={row.canEdit}
                         />
                         <EditDispatchPurchaseButton
@@ -547,6 +553,6 @@ export function DispatchListView({
             </tbody>
         </ResizableDataTable>
       </div>
-    </>
+    </DispatchEditOptionsProvider>
   );
 }

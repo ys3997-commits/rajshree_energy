@@ -13,10 +13,7 @@ import {
   MASTER_OPTION_CATEGORIES,
   optionsHref,
 } from "@/app/(dashboard)/options/optionsCategories";
-import {
-  documentHref,
-  type DocumentGroup,
-} from "@/app/(dashboard)/documents/documentEntities";
+import { type DocumentGroup } from "@/app/(dashboard)/documents/documentEntities";
 
 type NavLeaf = { href: string; label: string };
 
@@ -65,7 +62,6 @@ const mastersLinks: (NavLeaf | { label: string; children: NavLeaf[] })[] = [
     children: mastersBankLinks,
   },
   { href: "/customers", label: "Customers" },
-  { href: "/documents", label: "Documents" },
   {
     label: "Options",
     children: optionsLinks,
@@ -86,18 +82,6 @@ function isMastersGroup(
   item: NavLeaf | MastersGroup,
 ): item is MastersGroup {
   return "children" in item;
-}
-
-function documentsNavGroups(groups: DocumentGroup[]): MastersGroup[] {
-  return groups
-    .filter((group) => group.entities.length > 0)
-    .map((group) => ({
-      label: group.label,
-      children: group.entities.map((item) => ({
-        href: documentHref(item),
-        label: item.label,
-      })),
-    }));
 }
 
 type ReportLeaf = NavLeaf;
@@ -358,7 +342,6 @@ function isMastersActive(pathname: string) {
   if (isOptionsActive(pathname)) return true;
   return mastersLinks.some((item) => {
     if (isMastersGroup(item)) return isMastersGroupActive(pathname, item);
-    if (item.href === "/documents") return pathname === "/documents";
     return isActivePath(pathname, item.href);
   });
 }
@@ -394,13 +377,9 @@ function isUsersActive(pathname: string) {
   );
 }
 
-function isDocumentsActive(pathname: string) {
-  return pathname.startsWith("/documents/");
-}
-
 export function AppNav({
   access,
-  documentGroups,
+  documentGroups: _documentGroups,
   bankAccounts = [],
   pendingCorrections = 0,
 }: {
@@ -410,7 +389,6 @@ export function AppNav({
   pendingCorrections?: number;
 }) {
   const pathname = usePathname();
-  const documentsLinks = documentsNavGroups(documentGroups);
   const reportLinks = buildReportLinks(bankAccounts);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [reportOpen, setReportOpen] = useState(false);
@@ -418,28 +396,22 @@ export function AppNav({
   const [dispatchOpen, setDispatchOpen] = useState(false);
   const [ordersOpen, setOrdersOpen] = useState(false);
   const [mastersOpen, setMastersOpen] = useState(false);
-  const [documentsOpen, setDocumentsOpen] = useState(false);
   const [toolsOpen, setToolsOpen] = useState(false);
   const [openSubmenuPath, setOpenSubmenuPath] = useState<string | null>(null);
   const [openMastersSubmenu, setOpenMastersSubmenu] = useState<string | null>(
     null,
   );
-  const [openDocumentsSubmenu, setOpenDocumentsSubmenu] = useState<
-    string | null
-  >(null);
   const reportMenuId = useId();
   const updateMenuId = useId();
   const dispatchMenuId = useId();
   const ordersMenuId = useId();
   const mastersMenuId = useId();
-  const documentsMenuId = useId();
   const toolsMenuId = useId();
   const reportRef = useRef<HTMLDivElement>(null);
   const updateRef = useRef<HTMLDivElement>(null);
   const dispatchRef = useRef<HTMLDivElement>(null);
   const ordersRef = useRef<HTMLDivElement>(null);
   const mastersRef = useRef<HTMLDivElement>(null);
-  const documentsRef = useRef<HTMLDivElement>(null);
   const toolsRef = useRef<HTMLDivElement>(null);
   const reportActive =
     pathname === "/reports" || pathname.startsWith("/reports/");
@@ -451,7 +423,6 @@ export function AppNav({
   const bankActive = isBankActive(pathname);
   const mastersActive = isMastersActive(pathname);
   const usersActive = isUsersActive(pathname);
-  const documentsActive = isDocumentsActive(pathname);
   const allowed = (href: string) =>
     canAccessPath(hasFullPower(access) ? "all" : access.pageKeys, href);
   const fullPower = hasFullPower(access);
@@ -476,11 +447,9 @@ export function AppNav({
     setDispatchOpen(false);
     setOrdersOpen(false);
     setMastersOpen(false);
-    setDocumentsOpen(false);
     setToolsOpen(false);
     setOpenSubmenuPath(null);
     setOpenMastersSubmenu(null);
-    setOpenDocumentsSubmenu(null);
   }, [pathname]);
 
   useEffect(() => {
@@ -642,37 +611,6 @@ export function AppNav({
   }, [reportOpen, openSubmenuPath]);
 
   useEffect(() => {
-    if (!documentsOpen) return;
-
-    function onPointerDown(event: MouseEvent) {
-      if (
-        documentsRef.current &&
-        !documentsRef.current.contains(event.target as Node)
-      ) {
-        setDocumentsOpen(false);
-        setOpenDocumentsSubmenu(null);
-      }
-    }
-
-    function onKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") {
-        if (openDocumentsSubmenu) {
-          setOpenDocumentsSubmenu(null);
-          return;
-        }
-        setDocumentsOpen(false);
-      }
-    }
-
-    document.addEventListener("mousedown", onPointerDown);
-    document.addEventListener("keydown", onKeyDown);
-    return () => {
-      document.removeEventListener("mousedown", onPointerDown);
-      document.removeEventListener("keydown", onKeyDown);
-    };
-  }, [documentsOpen, openDocumentsSubmenu]);
-
-  useEffect(() => {
     if (!toolsOpen) return;
 
     function onPointerDown(event: MouseEvent) {
@@ -734,6 +672,12 @@ export function AppNav({
             Yura <span>Books</span>
           </span>
         </Link>
+        <a
+          className="btn btn-secondary"
+          href={`${(process.env.NEXT_PUBLIC_HUB_URL || "https://rajshree-energy.vercel.app").replace(/\/$/, "")}/`}
+        >
+          Hub
+        </a>
         <nav
           id="app-nav"
           className={`app-nav${mobileNavOpen ? " is-open" : ""}`}
@@ -987,10 +931,7 @@ export function AppNav({
                     );
                   }
 
-                  const active =
-                    item.href === "/documents"
-                      ? pathname === "/documents"
-                      : isActivePath(pathname, item.href);
+                  const active = isActivePath(pathname, item.href);
                   return (
                     <LockedLink
                       key={item.href}
@@ -1106,83 +1047,6 @@ export function AppNav({
               </div>
             </div>
 
-            <div
-              className={`nav-dropdown${documentsOpen ? " open" : ""}${documentsActive ? " active" : ""}`}
-              ref={documentsRef}
-            >
-              <button
-                type="button"
-                className={`nav-dropdown-trigger${documentsActive ? " active" : ""}`}
-                aria-expanded={documentsOpen}
-                aria-controls={documentsMenuId}
-                aria-haspopup="menu"
-                onClick={() => setDocumentsOpen((open) => !open)}
-              >
-                Documents
-                <span className="nav-dropdown-caret" aria-hidden="true" />
-              </button>
-              <div
-                id={documentsMenuId}
-                className="nav-dropdown-menu"
-                role="menu"
-                hidden={!documentsOpen}
-              >
-                {documentsLinks.map((item) => {
-                  const submenuOpen = openDocumentsSubmenu === item.label;
-                  const groupActive = isMastersGroupActive(pathname, item);
-                  const submenuId = `${documentsMenuId}-${item.label.toLowerCase()}`;
-                  return (
-                    <div
-                      key={item.label}
-                      className={`nav-submenu${submenuOpen ? " open" : ""}${groupActive ? " active" : ""}`}
-                    >
-                      <button
-                        type="button"
-                        className={`nav-submenu-trigger${groupActive ? " active" : ""}`}
-                        aria-expanded={submenuOpen}
-                        aria-controls={submenuId}
-                        aria-haspopup="menu"
-                        onClick={() =>
-                          setOpenDocumentsSubmenu((current) =>
-                            current === item.label ? null : item.label,
-                          )
-                        }
-                        onMouseEnter={() => setOpenDocumentsSubmenu(item.label)}
-                      >
-                        {item.label}
-                        <span className="nav-submenu-caret" aria-hidden="true" />
-                      </button>
-                      <div
-                        id={submenuId}
-                        className="nav-submenu-menu nav-submenu-menu-start"
-                        role="menu"
-                        hidden={!submenuOpen}
-                        onMouseEnter={() => setOpenDocumentsSubmenu(item.label)}
-                      >
-                        {item.children.map((child) => {
-                          const active = isActivePath(pathname, child.href);
-                          return (
-                            <LockedLink
-                              key={child.href}
-                              href={child.href}
-                              allowed={allowed(child.href)}
-                              role="menuitem"
-                              className={active ? "active" : undefined}
-                              onClick={() => {
-                                setOpenDocumentsSubmenu(null);
-                                setDocumentsOpen(false);
-                              }}
-                            >
-                              {child.label}
-                            </LockedLink>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
             </div>
 
             <span className="nav-divider" aria-hidden="true" />

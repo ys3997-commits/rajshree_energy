@@ -80,6 +80,7 @@ export type DoInHandFundRow = {
 
 async function openBalancePurchaseOrders() {
   const rows = await prisma.purchaseOrder.findMany({
+    where: { quantity: { not: null } },
     include: {
       importer: { select: { id: true, name: true } },
       vessel: { select: { id: true, vesselName: true } },

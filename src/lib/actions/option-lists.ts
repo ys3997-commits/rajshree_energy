@@ -28,6 +28,12 @@ const OPTION_PATHS = [
 ] as const;
 
 function revalidateOptionPaths() {
+  forgetMemo("opts:cities");
+  forgetMemo("opts:states");
+  forgetMemo("opts:sectors");
+  forgetMemo("opts:dealing-companies");
+  forgetMemo("opts:documents");
+  forgetMemo("opts:sale-executives");
   for (const path of OPTION_PATHS) {
     revalidatePath(path);
   }
@@ -82,7 +88,9 @@ function trimState(state: string, label = "State") {
 
 export async function listCityOptions() {
   await requireSignedIn();
-  return prisma.cityOption.findMany({ orderBy: { name: "asc" } });
+  return memoize("opts:cities", 60_000, () =>
+    prisma.cityOption.findMany({ orderBy: { name: "asc" } }),
+  );
 }
 
 export async function createCityOption(name: string, state: string) {
@@ -118,7 +126,9 @@ export async function deleteCityOption(id: string) {
 
 export async function listStateOptions() {
   await requireSignedIn();
-  return prisma.stateOption.findMany({ orderBy: { name: "asc" } });
+  return memoize("opts:states", 60_000, () =>
+    prisma.stateOption.findMany({ orderBy: { name: "asc" } }),
+  );
 }
 
 export async function createStateOption(name: string) {
@@ -148,7 +158,9 @@ export async function deleteStateOption(id: string) {
 
 export async function listSectorOptions() {
   await requireSignedIn();
-  return prisma.sectorOption.findMany({ orderBy: { name: "asc" } });
+  return memoize("opts:sectors", 60_000, () =>
+    prisma.sectorOption.findMany({ orderBy: { name: "asc" } }),
+  );
 }
 
 export async function createSectorOption(name: string) {
@@ -178,7 +190,9 @@ export async function deleteSectorOption(id: string) {
 
 export async function listDealingCompanyOptions() {
   await requireSignedIn();
-  return prisma.dealingCompanyOption.findMany({ orderBy: { name: "asc" } });
+  return memoize("opts:dealing-companies", 60_000, () =>
+    prisma.dealingCompanyOption.findMany({ orderBy: { name: "asc" } }),
+  );
 }
 
 export async function createDealingCompanyOption(name: string) {
@@ -299,9 +313,11 @@ async function uniqueDocumentSlug(base: string): Promise<string> {
 
 export async function listDocumentOptions() {
   await requireSignedIn();
-  return prisma.documentOption.findMany({
-    orderBy: [{ kind: "asc" }, { name: "asc" }],
-  });
+  return memoize("opts:documents", 60_000, () =>
+    prisma.documentOption.findMany({
+      orderBy: [{ kind: "asc" }, { name: "asc" }],
+    }),
+  );
 }
 
 export async function listDocumentGroups(): Promise<DocumentGroup[]> {
